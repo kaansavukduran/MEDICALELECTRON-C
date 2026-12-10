@@ -1,0 +1,364 @@
+# Tıbbi Cihaz Atölyesi · Yaparak Öğrenme · Claude Code İçin Aşamalı Plan
+
+Bu dosya Claude Code için bir iş planıdır. Claude Code bu plana göre bir GitHub deposu kurar. Depo, hastane cihazlarını sıfırdan, yaparak öğretir.
+
+Amaç: her cihazın çalışma ilkesini küçük, güvenli bir eğitim modeli yaparak öğrenmek. Sonra gerçek cihazla farkı ve gerçek üretim için gereken standartları öğrenmek.
+
+Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz.
+
+Kullanım:
+
+1. Yeni bir boş GitHub deposu aç. Örnek ad: `tibbi-cihaz-atolyesi`.
+2. Bu dosyayı depoya `PLAN.md` adıyla koy.
+3. Claude Code'a önce "BÖLÜM A · Ana prompt" metnini gönder.
+4. Sonra modülleri sırayla gönder: "MODÜL N'i yap. PLAN.md tanımına uy."
+5. Bir modülün kabul ölçütleri geçmeden sonrakine geçme.
+
+---
+
+## BÖLÜM A · Ana prompt (ilk mesaj)
+
+```text
+Bu depoda bir öğrenme rehberi ve yazılım projesi kuracaksın: "Tıbbi Cihaz Atölyesi".
+Hedef okuyucu: elektronik ve kodlama bilgisi sıfır olan, tıbba ilgili bir yetişkin.
+Amaç: hastane cihazlarının çalışma ilkesini güvenli eğitim modelleri yaparak öğretmek.
+PLAN.md dosyasını oku. BÖLÜM B'deki güvenlik kurallarını ve sabit kararları değiştirme. Değiştirmen gerekirse önce bana sor.
+
+Kurallar:
+1. Rehber dili Türkçe. ASD-STE100 tarzı yaz: kısa cümle, bir cümlede bir talimat, edilgen yok, deyim yok, emoji yok.
+2. Her teknik terimi ve kısaltmayı ilk kullanımda tanımla.
+3. Her modül şu bölümlerden oluşsun:
+   a. KLİNİKTE: cihaz hastanede ne için, kim tarafından kullanılır.
+   b. FİZİK VE FİZYOLOJİ: çalışma ilkesi, formüllerle ve basit dille.
+   c. GERÇEK CİHAZIN ANATOMİSİ: anatomy skill ile izometrik, etkileşimli kesit görseli.
+   d. YAP: GEREKENLER > numaralı adımlar > BAŞARI KONTROLÜ > OLMAZSA > NEDEN.
+   e. KOD: test programı ve sinyal işleme (ESP32 + Python).
+   f. GERÇEK CİHAZLA FARK: model nerede yetersiz, gerçek cihaz bunu nasıl çözer.
+   g. STANDART VE MEVZUAT: ilgili standart, ne ister, neden ister.
+   h. KENDİNİ SINA: 5 soru ve cevap anahtarı.
+4. Güvenlik uyarısını ilgili adımın başına koy.
+5. Fiyat, link, standart sürümü ve stok bilgisi uydurma. Emin değilsen "DOĞRULANMADI" yaz.
+6. Donanım kodu: PlatformIO + Arduino framework, ESP32. Analiz ve simülasyon: Python (numpy, scipy, matplotlib), Jupyter notebook.
+7. Gerçek sinyal yoksa, PhysioNet gibi açık veri setlerinden örnek sinyal kullan. Veri lisansını yaz.
+8. Her modülün sonunda: değişen dosyaları listele, kabul ölçütlerini kontrol et, commit at.
+
+Şimdi sadece MODÜL 0'ı yap.
+```
+
+---
+
+## BÖLÜM B · Sabit kurallar ve kararlar
+
+### B1. Güvenlik kuralları (değişmez)
+
+1. Vücuda dokunan her devre sadece pil ile çalışır. Pil en çok 2 adet 18650 veya 4 adet AA olur.
+2. Vücuda bağlıyken USB kablosu bilgisayara takılı olmaz. Veri Bluetooth veya Wi-Fi ile gider. Alternatif: dizüstü bilgisayar prizden çıkarılmış ve pilde olur.
+3. Vücuda elektrik akımı veya enerji veren hiçbir model yapılmaz. Örnek: şok, elektrikle uyarım, ısıtma, lazer.
+4. İyonlaştırıcı radyasyon (röntgen, radyoaktif kaynak) kullanılmaz. Bu cihazlar simülasyon veya görünür ışık modeli ile öğrenilir.
+5. Ventilatör ve pompa modelleri sadece test balonu ve su ile çalışır. İnsana bağlanmaz.
+6. Tansiyon modelinde manşon basıncı yazılımla 200 mmHg, mekanik emniyet valfiyle 250 mmHg üstüne çıkamaz. Ölçüm 60 saniyeden uzun sürmez.
+7. Modelin sonucu ile kendine veya başkasına tanı koyulmaz. Her ekranda "EĞİTİM MODELİ – TANI İÇİN DEĞİL" yazısı olur.
+8. Yüksek voltaj (60 V DC üstü) kullanan tek modül Ultrason II'dir. Bu modül isteğe bağlıdır ve kapalı kutu içinde çalışır.
+
+### B2. Ortak donanım
+
+- ESP32 DevKit V1 (Bluetooth ve Wi-Fi için).
+- Pil, pil koruma kartı, buck (voltaj düşürücü).
+- Breadboard, jumper kablo, delikli pertinaks.
+- Multimetre, havya, lehim seti (örümcek robot rehberindeki lehim dersi kullanılır).
+- 1,3" OLED veya 2,8" TFT ekran.
+
+### B3. Depo yapısı
+
+```
+README.md
+CLAUDE.md
+PLAN.md
+docs/            (her modül bir klasör: teori, yapım, fark, standart, sınav)
+visuals/         (anatomy skill figürleri: gerçek cihaz kesitleri, sinyal akışı)
+hardware/        (BOM, kablo tabloları, OpenSCAD kutular, STL)
+firmware/        (her modül için PlatformIO projesi)
+notebooks/       (Python sinyal işleme, simülasyon)
+data/            (açık veri setleri, lisans notlarıyla)
+dhf/             (MODÜL 16 için tasarım dosyası)
+site/            (GitHub Pages: rehber + 3B modeller)
+```
+
+---
+
+## BÖLÜM C · Modüller (sırayla)
+
+Her modülde Claude Code, A3'teki a–h bölümlerini üretir. Aşağıda her modülün içeriği ve kabul ölçütü var.
+
+### MODÜL 0 · Depo ve temel beceriler
+
+- Yap: B3 yapısını kur. `CLAUDE.md` içine Bölüm A kurallarını ve B1 güvenlik kurallarını yaz.
+- Temel dersler: elektrik (voltaj, akım, direnç), multimetre, lehim, ESP32'ye ilk program, Python kurulumu, ilk grafik.
+- Temel sinyal işleme dersi: örnekleme, gürültü, filtre (alçak geçiren, yüksek geçiren, çentik filtre), FFT (frekans analizi).
+- Kabul ölçütü: okuyucu bir sinüs sinyalini Python'da üretir, gürültü ekler, filtreler ve grafiğini çizer.
+
+### MODÜL 1 · Dijital ateşölçer
+
+- Model: MLX90614 kızılötesi sensör + ESP32 + ekran.
+- Öğrenilen: kızılötesi ışınım, yayınım katsayısı (emisivite), kalibrasyon.
+- Gerçek cihazla fark: klinik kalibrasyon, kulak ve alın ölçüm farkı.
+- Standart: ISO 80601-2-56.
+- Kabul ölçütü: model, referans termometreye göre su banyosunda ±0,3 °C içinde ölçer.
+
+### MODÜL 2 · Nabız oksimetre
+
+- Model: MAX30102 sensör + ESP32.
+- Öğrenilen: PPG (fotopletismografi: ışıkla kan hacmi değişimini ölçme), kırmızı ve kızılötesi ışık, Beer-Lambert yasası, R oranı, SpO2 hesabı.
+- Gerçek cihazla fark: klinik kalibrasyon tablosu, hareket artefaktı, deri rengi etkisi.
+- Standart: ISO 80601-2-61.
+- Kabul ölçütü: nabız değeri, saatle elle sayılan nabızla ±5 atım/dk içinde. SpO2 değeri "eğitim" etiketiyle gösterilir.
+
+### MODÜL 3 · EKG
+
+- Model: AD8232 modülü + 3 elektrot + ESP32, sadece pil ile.
+- Öğrenilen: kalbin elektriksel iletimi, derivasyon (elektrot dizilimi), enstrümantasyon yükselteci, 50 Hz şebeke gürültüsü, R dalgası bulma (Pan-Tompkins algoritması).
+- Ek: PhysioNet MIT-BIH verisiyle aritmi örneklerini Python'da işleme.
+- Gerçek cihazla fark: 12 derivasyon, hasta izolasyonu, defibrilasyon koruması, kaçak akım sınırları.
+- Standart: IEC 60601-1 (temel güvenlik), IEC 60601-2-27 (EKG monitörü).
+- Kabul ölçütü: ekranda P-QRS-T dalgası görünür. Kod kalp hızını hesaplar.
+
+### MODÜL 4 · Elektronik steteskop
+
+- Model: steteskop başlığı + MEMS mikrofon (INMP441) + ESP32.
+- Öğrenilen: kalp sesleri (S1, S2), solunum sesleri, ses filtreleme, spektrogram.
+- Gerçek cihazla fark: akustik tasarım, ortam gürültüsü bastırma.
+- Kabul ölçütü: S1 ve S2 sesleri spektrogramda ayrılır.
+
+### MODÜL 5 · Otomatik tansiyon aleti
+
+- Model: kol manşonu + mini pompa + solenoid valf + basınç sensörü + mekanik emniyet valfi.
+- Güvenlik: B1 kural 6 zorunlu. Önce sadece manşonu bir şişe etrafında test et.
+- Öğrenilen: osilometrik yöntem, sistolik ve diastolik basınç tahmini, kontrollü basınç boşaltma.
+- Gerçek cihazla fark: klinik doğrulama protokolü, aşırı basınç güvenliği.
+- Standart: IEC 80601-2-30, ISO 81060-2.
+- Kabul ölçütü: basınç eğrisi ve salınım zarfı grafikte görünür. Basınç sınırı testi geçer.
+
+### MODÜL 6 · Hasta başı monitörü (entegrasyon)
+
+- Model: MODÜL 1–5 tek kutu ve tek ekranda.
+- Öğrenilen: çok parametreli izleme, alarm tasarımı (öncelik, ses, renk), alarm yorgunluğu.
+- Standart: IEC 60601-1-8 (alarm sistemleri).
+- Kabul ölçütü: üç öncelik seviyesinde alarm çalışır. Telefon sayfasında canlı eğriler görünür.
+
+### MODÜL 7 · Spirometre
+
+- Model: 3B baskı akış borusu + diferansiyel basınç sensörü + tek kullanımlık ağızlık filtresi.
+- Öğrenilen: akış-hacim eğrisi, FEV1, FVC, solunum fizyolojisi.
+- Gerçek cihazla fark: kalibrasyon şırıngası, sıcaklık ve nem düzeltmesi.
+- Standart: ISO 26782.
+- Kabul ölçütü: model, bilinen hacimli bir şırıngayla ±%5 içinde hacim ölçer.
+
+### MODÜL 8 · Şırınga (infüzyon) pompası
+
+- Model: step motor + mil + 3B baskı gövde. Sadece su.
+- Öğrenilen: dozaj hesabı (mL/saat), hassas hareket kontrolü, tıkanma (oklüzyon) alarmı.
+- Gerçek cihazla fark: ilaç kütüphanesi, çift kontrol, hava kabarcığı algılama.
+- Standart: IEC 60601-2-24.
+- Kabul ölçütü: 10 mL/saat ayarında, 30 dakikada hacim hatası %5'ten az (terazi ile ölçülür).
+
+### MODÜL 9 · Ventilatör modeli
+
+- Model: test balonu (yapay akciğer) + körük veya fan + basınç ve akış sensörü. İnsana bağlanmaz.
+- Öğrenilen: basınç kontrollü ve hacim kontrollü mod, PEEP (ekspirasyon sonu pozitif basınç), kompliyans (akciğer esnekliği), alarmlar.
+- Gerçek cihazla fark: oksijen karıştırma, nemlendirme, yedek sistemler.
+- Standart: ISO 80601-2-12.
+- Kabul ölçütü: basınç-zaman ve akış-zaman eğrileri ekranda görünür. Balon kaçağında alarm çalışır.
+
+### MODÜL 10 · Defibrilatör (sadece yazılım ve düşük voltaj)
+
+- Model: yüksek voltaj yok. ESP32 + ekran + LED "şarj" göstergesi. Kalp ritmi PhysioNet verisinden okunur.
+- Öğrenilen: VF (ventrikül fibrilasyonu) ve VT ritimleri, ritim tanıma algoritması, bifazik dalga şekli, enerji (joule) hesabı simülasyonu.
+- Gerçek cihazla fark: kondansatör şarjı, hasta empedansı ölçümü, operatör güvenliği.
+- Standart: IEC 60601-2-4.
+- Kabul ölçütü: algoritma, test veri setinde şoklanabilir ritimleri ayırır. Duyarlılık ve özgüllük raporlanır.
+
+### MODÜL 11 · Ultrason
+
+- Ultrason I (zorunlu): havada 40 kHz sonar. Tek ölçüm = A-mod. Servo ile tarama = B-mod (2B görüntü).
+- Öğrenilen: yankı süresi, ses hızı, akustik empedans, çözünürlük, frekans-derinlik ilişkisi.
+- Ultrason II (isteğe bağlı, ileri): su tankında 1–5 MHz tek elemanlı prob + açık kaynak ultrason kartı (örnek: un0rick, echOpen). B1 kural 8 geçerli.
+- Gerçek cihazla fark: dizi (array) prob, hüzme yönlendirme (beamforming), Doppler.
+- Standart: IEC 60601-2-37.
+- Kabul ölçütü: Ultrason I, masa üstündeki nesnelerin 2B haritasını çizer.
+
+### MODÜL 12 · BT (tomografi) modeli · görünür ışıkla
+
+- Model: LED + ışık sensörü + döner tabla (step motor) + yarı saydam nesne. Radyasyon yok.
+- Öğrenilen: projeksiyon, sinogram, filtrelenmiş geri izdüşüm (filtered back-projection), Hounsfield birimi kavramı.
+- Python: aynı algoritmayı sentetik "Shepp-Logan" görüntüsüyle uygula.
+- Gerçek cihazla fark: X-ışını tüpü, dedektör dizisi, doz yönetimi, radyasyon güvenliği.
+- Standart: IEC 60601-2-44.
+- Kabul ölçütü: model, basit bir nesnenin kesit görüntüsünü yeniden oluşturur.
+
+### MODÜL 13 · MRI
+
+- MRI I (zorunlu): Python simülasyonu. Bloch denklemleri, T1 ve T2 gevşeme, gradyan, k-uzayı, Fourier dönüşümü ile görüntü.
+- MRI II (isteğe bağlı): pusula + bobin ile manyetik alan ve rezonans deneyleri. Tam NMR gerekmez.
+- MRI III (ileri, isteğe bağlı): kalıcı mıknatıslı masaüstü düşük alan NMR projeleri incelenir. Güvenlik: güçlü mıknatıs, metal nesne, kalp pili.
+- Gerçek cihazla fark: süperiletken mıknatıs, sıvı helyum, SAR (dokuda ısınma) sınırları.
+- Standart: IEC 60601-2-33.
+- Kabul ölçütü: simülasyon, k-uzayı verisinden görüntü üretir. T1 ve T2 ağırlıklı görüntü farkı gösterilir.
+
+### MODÜL 14 · Nükleer tıp ve PET (sadece simülasyon)
+
+- Model: Python ile radyoaktif bozunma, gama kamera ve PET çakışma algılama simülasyonu.
+- Öğrenilen: yarı ömür, izleyici madde, sintilasyon dedektörü, görüntü yeniden oluşturma.
+- Kabul ölçütü: simülasyon, sentetik bir tümör bölgesini görüntüde gösterir.
+
+### MODÜL 15 · Ameliyathane ve laboratuvar (kesit görseller + küçük modeller)
+
+- Kesit görseller: anestezi makinesi, elektrokoter, endoskop, otoklav.
+- Küçük modeller: USB kamera ile endoskop modeli, kapaklı mini santrifüj, sıcaklık kontrollü inkübatör (PID kontrol dersi).
+- Kabul ölçütü: inkübatör 37 °C'yi ±0,5 °C içinde 1 saat tutar.
+
+### MODÜL 16 · Gerçek üretime köprü: kalite ve mevzuat
+
+- Yap: MODÜL 2 (nabız oksimetre) için örnek bir tasarım dosyası (`dhf/`).
+- İçerik:
+  1. Kullanım amacı ve kullanıcı ihtiyaçları.
+  2. Risk analizi (ISO 14971).
+  3. Yazılım yaşam döngüsü (IEC 62304).
+  4. Kalite yönetim sistemi özeti (ISO 13485).
+  5. Elektriksel güvenlik ve EMC (IEC 60601-1, IEC 60601-1-2).
+  6. Kullanılabilirlik (IEC 62366-1).
+  7. Klinik değerlendirme mantığı.
+  8. AB MDR (Tıbbi Cihaz Tüzüğü), CE işareti ve Türkiye'de TİTCK süreci.
+- Kariyer bölümü: biyomedikal mühendislik, klinik mühendislik, hekim-mühendis iş birliği, tıbbi cihaz girişimciliği.
+- Kabul ölçütü: risk tablosunda en az 15 tehlike, her biri için risk kontrol önlemi var.
+
+---
+
+## BÖLÜM D · Senin kontrol listen
+
+- [ ] MODÜL 0'ı atlama. Sonraki tüm modüller ona dayanır.
+- [ ] Vücuda bağlanan her modülde B1 kural 1 ve 2'yi kendin kontrol et.
+- [ ] Her modülde "GERÇEK CİHAZLA FARK" bölümünü oku. Uzmanlaşma bu bölümden gelir.
+- [ ] Standart numaralarının güncel sürümünü bir kez doğrula.
+
+---
+
+## BÖLÜM E · Kullanıcının ek istekleri (2026-12-10, plan aşamasında eklendi)
+
+Bu bölüm, ilk konuşmadaki ek istekleri kayda alır. Bölüm B kararlarını değiştirmez. Sadece C modüllerinin çıktısına şart ekler.
+
+- E1. Proje, `temizrobot` (Örümcek Temizlik Robotu) deposunun yöntemini izler: parça parça anlatım, sabit parça kodları, izometrik figürler, her adımda başarı kontrolü.
+- E2. Tüm kodu Claude Code yazar: firmware, Python notebook, site, figür üretim betikleri. Okuyucu kodu yükler ve sadece `config.h` sayılarını değiştirir.
+- E3. Rehber GitHub Pages ile yayınlanır. Site etkileşimlidir. Okuyucu hastanenin bölümlerini ve her cihazın parçalarını sitede gezer.
+- E4. Gerçek cihaz kesitleri `anatomy` skill ile izometrik, etkileşimli SVG olarak üretilir. Fare bir parçanın üstüne gelince parçanın adı ve görevi görünür. Yöntem `temizrobot` ve `ibmpc` depolarındaki figürlerle aynıdır.
+- E5. Hastanedeki tüm cihaz grupları sitede yer alır. Yapılabilir olan cihazın modeli yapılır. Yapılamayan cihaz kesit figürü ve tarayıcı simülasyonu ile öğretilir.
+
+---
+
+## BÖLÜM F · Uygulama planı (Claude Code önerisi, onay bekliyor)
+
+Bu bölüm, Bölüm C modüllerinin nasıl üretileceğini anlatır. Bölüm F'deki her madde ÖNERİ niteliğindedir. Kullanıcı onaylayınca F1–F4 sabitlenir.
+
+### F1. Sonuç
+
+Okuyucu sitede bir "sanal hastane" açar. Hastane izometrik bir kat planıdır. Okuyucu bir odaya tıklar. Odadaki cihazlar görünür. Okuyucu bir cihaza tıklar. Cihaz sayfası açılır. Sayfada dört katman vardır:
+
+1. Kesit figürü: gerçek cihazın içi, parça parça. Parçanın üstüne gelince ad ve görev görünür. "Patlat" kaydırıcısı parçaları ayırır.
+2. Canlı simülatör: cihazın çalışma ilkesi tarayıcıda çalışır. Örnek: EKG eğrisi, filtre kaydırıcısı, R dalgası işaretleri.
+3. Model figürü: senin yapacağın eğitim modelinin parçaları ve kablo bağlantısı, aynı izometrik dille.
+4. Rehber: A3'teki a–h bölümleri (KLİNİKTE … KENDİNİ SINA). Sınav soruları tıklayınca cevabı açar.
+
+Her ekranda "EĞİTİM MODELİ – TANI İÇİN DEĞİL" bandı durur (B1 kural 7).
+
+### F2. Sanal hastane haritası (oda → cihaz → modül)
+
+| Oda | Cihazlar | Modül | Biçim |
+|---|---|---|---|
+| Poliklinik / triyaj | ateşölçer, nabız oksimetre, steteskop, tansiyon aleti | 1, 2, 4, 5 | model + figür + simülatör |
+| Acil servis | EKG, defibrilatör | 3, 10 | model + figür + simülatör |
+| Yoğun bakım | hasta başı monitörü, ventilatör, şırınga pompası | 6, 9, 8 | model + figür + simülatör |
+| Solunum laboratuvarı | spirometre | 7 | model + figür + simülatör |
+| Radyoloji | ultrason, BT, MRI | 11, 12, 13 | model (US I, BT ışık) + figür + simülatör |
+| Nükleer tıp | gama kamera, PET | 14 | figür + simülatör (model yok, B1 kural 4) |
+| Ameliyathane | anestezi makinesi, elektrokoter, endoskop | 15 | figür; endoskop modeli |
+| Laboratuvar / sterilizasyon | santrifüj, inkübatör, otoklav | 15 | figür; santrifüj ve inkübatör modeli |
+| Mühendislik ofisi | tasarım dosyası, risk tablosu, kariyer | 0, 16 | atölye masası figürü + belge |
+
+Elektrokoter ve defibrilatörün enerji veren kısmı sadece figür ve simülasyondur (B1 kural 3).
+
+### F3. Teknik mimari
+
+| Katman | Seçim | Neden |
+|---|---|---|
+| Figür | `anatomy` kit (`visuals/kit/`, MIT lisansı) + `visuals/src/build-*.mjs` | `temizrobot` ile aynı yöntem; Node betiği SVG üretir |
+| Parça kaydı | `visuals/src/parts/<modül>.mjs` | Tek kaynak: kod, ad, görev. Site, rehber ve BOM buradan okur |
+| Site | Vite + saf JavaScript, `site/` içinde | Çerçeve yok; `ibmpc` deposuyla aynı araç |
+| Simülatör | `site/src/sim/<cihaz>.js`, Canvas 2D | Notebook algoritmasının JS kopyası; aynı test verisiyle karşılaştırılır |
+| Firmware | PlatformIO, `board = esp32doit-devkit-v1`, `firmware/m<NN>-<ad>/` | Bölüm A kural 6 |
+| Analiz | `notebooks/m<NN>-*.ipynb` (numpy, scipy, matplotlib) | Bölüm A kural 6 |
+| Yayın | `.github/workflows/pages.yml`: `main` dalına push → build → Pages | `ibmpc` deposundaki akış |
+| Denetim | `tools/check-codes.mjs`, `tools/smoke.mjs` (Playwright: her sayfa açılır, konsol hatası yok) | Kod tutarlılığı ve kırık sayfa kontrolü |
+
+Parça kodu biçimi: `M<modül>-P<NN>`. Örnek: `M03-P02` = AD8232 modülü. Ortak parçalar `C-P<NN>` alır. Örnek: `C-P01` = ESP32 DevKit V1.
+
+### F4. Modül başına teslimat şablonu
+
+Her modül (N) bitince şu dosyalar vardır:
+
+```
+docs/m<NN>-<ad>/README.md          a–h bölümleri
+visuals/m<NN>-<ad>-kesit.html      gerçek cihaz kesiti (açık + koyu)
+visuals/m<NN>-<ad>-model.html      eğitim modeli ve kablo figürü
+hardware/m<NN>-<ad>/bom.csv        parça, adet, alternatif, "satın alırken kontrol et"
+hardware/m<NN>-<ad>/wiring.md      pin tablosu
+firmware/m<NN>-<ad>/               PlatformIO projesi (derlenir)
+notebooks/m<NN>-<ad>.ipynb         analiz; çalışır ve grafik üretir
+site/devices/<ad>.html             cihaz sayfası (figür + simülatör + rehber)
+```
+
+Modül kabulü: (1) PLAN.md Bölüm C kabul ölçütünün yazılım tarafı geçer. (2) `pio run` hatasız derler. (3) Notebook baştan sona hatasız çalışır. (4) Smoke testi geçer. (5) Donanım ölçütü okuyucu ölçümüne bağlıysa durum "OKUYUCU DOĞRULAMASI BEKLİYOR" olarak yazılır. Claude Code donanımı ölçemez.
+
+### F5. İş sırası
+
+| Sıra | İş paketi | Çıktı | Önkoşul |
+|---|---|---|---|
+| 1 | MODÜL 0a · iskelet | B3 klasörleri, `CLAUDE.md`, `README.md`, kit kopyası, Vite site iskeleti, Pages akışı | plan onayı |
+| 2 | MODÜL 0b · sanal hastane haritası | `site/index.html`: izometrik kat planı, 9 oda, odalarda "yakında" kartları | 1 |
+| 3 | MODÜL 0c · temel dersler | elektrik, multimetre, lehim (aşağıdaki not), ESP32 blink, Python kurulumu | 1 |
+| 4 | MODÜL 0d · sinyal işleme | `notebooks/m00-sinyal.ipynb` + site simülatörü: sinüs, gürültü, filtre, FFT | 1 |
+| 5 | MODÜL 1–5 | poliklinik ve acil cihazları | 0 |
+| 6 | MODÜL 6 | monitör entegrasyonu, telefon sayfası | 1–5 |
+| 7 | MODÜL 7–10 | solunum, pompa, ventilatör, defibrilatör | 0 (6'dan bağımsız) |
+| 8 | MODÜL 11–14 | görüntüleme | 0 |
+| 9 | MODÜL 15 | ameliyathane, laboratuvar | 0 |
+| 10 | MODÜL 16 | `dhf/` | 2 |
+
+Bir mesajda bir modül yapılır. Sonraki modüle kendiliğinden geçilmez.
+
+Lehim dersi notu: B2, "örümcek robot rehberindeki lehim dersi"ne yönlendirir. `temizrobot` deposunda bu ders (AŞAMA 4) henüz yazılmadı (durum: Bekliyor, 2026-12-10 okuması). ÖNERİ: MODÜL 0c kısa bir lehim dersini bu depoda yazar.
+
+### F6. Açık veri (lisans doğrulanacak)
+
+| Modül | Veri | Kaynak | Lisans |
+|---|---|---|---|
+| 3 | MIT-BIH Arrhythmia Database | PhysioNet | DOĞRULANMADI |
+| 4 | kalp sesi kayıtları (örnek: PhysioNet/CinC Challenge 2016) | PhysioNet | DOĞRULANMADI |
+| 10 | CU Ventricular Tachyarrhythmia DB, MIT-BIH Malignant Ventricular Ectopy DB | PhysioNet | DOĞRULANMADI |
+| 12 | Shepp-Logan fantomu | kodla üretilir | veri lisansı gerekmez |
+| 13, 14 | sentetik fantom | kodla üretilir | veri lisansı gerekmez |
+
+Her veri seti indirilmeden önce PhysioNet sayfasındaki lisans okunur ve `data/<ad>/LICENSE.md` dosyasına yazılır.
+
+### F7. Riskler
+
+| Risk | Etki | Önlem |
+|---|---|---|
+| Claude Code donanımı ölçemez | donanım kabul ölçütleri doğrulanamaz | ölçütü "OKUYUCU DOĞRULAMASI BEKLİYOR" olarak işaretle; ölçüm tablosu şablonu ver |
+| Standart sürümleri değişir | yanlış sürüm numarası | sürüm yanına erişim tarihi yaz; doğrulanmazsa DOĞRULANMADI |
+| Pages `main` dalından yayınlar | çalışma dalı canlıda görünmez | çalışma dalı birleşince yayın; önizleme için yerel `npm run dev` |
+| Simülatör ile notebook ayrışır | farklı sonuç | aynı test sinyaliyle iki çıktıyı karşılaştıran test |
+| Kesit figürü gerçek cihazdan sapar | yanlış anatomi | figür "şematik, ölçeksiz" etiketi taşır; kaynak belge listesi |
+
+### F8. Bölüm B ile ilgili sorular (cevap gelene kadar B değişmez)
+
+- S1. B1 kural 3 "ışık" (lazer) yasaklar. MODÜL 2 (MAX30102) ve MODÜL 1 kızılötesi ölçüm yapar. ÖNERİ: sensörün kendi düşük güçlü LED'i "enerji vermek" sayılmaz. Bu yorum B1'e açıklama notu olarak eklensin mi?
+- S2. B2 lehim dersini `temizrobot` deposuna bağlar. O ders henüz yok. ÖNERİ: lehim dersi bu depoda MODÜL 0c içinde yazılsın.
