@@ -223,4 +223,17 @@ export const MAKE = {
   "m10.buttons": buy("Düğmenin yaylı kontağı fabrikada üretilir.",
     { names: ["Panel tipi basma düğme (12 mm)", "Momentary push button"], spec: "Bastıkça kapanan (anlık) tip olsun. Biri kırmızı (ŞOK), biri sarı (ŞARJ).", search: ["12 mm panel buton anlık"], where: [ELEK] },
     { connects: ["lid", "esp32"] }),
+
+  // ---------- MODÜL 11 (ÖNERİ) ----------
+  "m11.servo": buy("Servonun dişlileri ve kontrol devresi fabrikada üretilir.",
+    { names: ["Mikro servo motor", "Örnek: SG90"], spec: "Açı aralığı 180°. Sonarın ağırlığını taşısın (yaklaşık 10 g).", search: ["SG90 servo"], where: [ELEK, HOBI] },
+    { connects: ["lid", "sonar", "esp32"], safety: "Servo dönerken koluna parmak sokma." }),
+  "m11.sonar": { mode: "mod", difficulty: 1, time: "30 dk",
+    why: "Sonar kartı hazır alınır. Servo koluna bağlayan tutucuyu sen yaparsın.",
+    materials: ["40 kHz ultrasonik mesafe sensörü kartı", "3B baskı veya karton tutucu", "2 adet M2 vida"],
+    tools: ["3B yazıcı veya makas", "Tornavida"],
+    steps: ["Kartın delik aralığını ölç.", "Tutucuyu bas veya kartondan kes.", "Kartı tutucuya vidala.", "Tutucuyu servo koluna vidala."],
+    check: "Servo dönünce kart sallanmaz. Elini önüne tutunca ölçülen uzaklık değişir.",
+    connects: ["servo", "wires"],
+    source: { names: ["Ultrasonik mesafe sensörü (40 kHz)", "Örnek: HC-SR04"], spec: "Bazı kartlar 5 V ister; yankı (Echo) çıkışını ESP32'ye gerilim bölücüyle bağla (modülde verilir).", search: ["HC-SR04 ultrasonik sensör"], where: [ELEK, PAZAR] } },
 };
