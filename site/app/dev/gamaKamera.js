@@ -21,15 +21,18 @@ export function build() {
   part(g, "kol", box(0.2, 0.15, 0.3, M.zinc, -0.4, 1.32, 0), [0, 0, 0]);
   // Kasa: üstü açık tepsi, x -0.3..0.4, y 1.17..1.42, z -0.3..0.3. Taban kalınlığı 1 cm (giriş penceresi).
   part(g, "ust_bas_kasasi", tray(0.7, 0.25, 0.6, 0.01, M.white, hx, 1.295, 0), [0, 0, 0]);
-  part(g, "bas_kapagi", box(0.7, 0.02, 0.6, M.shell, hx, 1.43, 0, 0.008), [0, 0.4, 0]);
+  // Kapak düz kutudur: alt yüzü kasa duvarlarının üst kenarına (y 1.42) tam oturur.
+  part(g, "bas_kapagi", box(0.7, 0.02, 0.6, M.shell, hx, 1.43, 0), [0, 0.4, 0]);
   // Kolimatör: kasanın altına vidalı kurşun petek (y 1.13..1.17).
   const col = new THREE.Group();
   col.add(box(0.7, 0.04, 0.6, M.zinc, hx, 1.15, 0));
   for (let i = -5; i <= 5; i++) col.add(box(0.005, 0.04, 0.52, M.dark, hx + i * 0.055, 1.15, 0));
   part(g, "kolimator", col, [0, 0, 0.75]);
   part(g, "kristal", box(0.6, 0.02, 0.5, M.teal, hx, 1.19, 0), [0, 0.18, 0]);
+  // Tüpler: kristalin üstünde 1 cm ışık kılavuzu (y 1.20..1.21), tüpler kılavuzun üstünde (y 1.21..1.31).
   const pm = new THREE.Group();
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) pm.add(cyl(0.035, 0.035, 0.1, M.steel, hx - 0.195 + i * 0.13, 1.25, -0.15 + j * 0.15, 14));
+  pm.add(box(0.58, 0.01, 0.48, M.clear, hx, 1.205, 0));
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) pm.add(cyl(0.035, 0.035, 0.1, M.steel, hx - 0.195 + i * 0.13, 1.26, -0.15 + j * 0.15, 14));
   part(g, "fotocogaltici_tupler", pm, [0, 0.3, 0]);
   part(g, "masa", grp(box(0.3, 0.5, 0.4, M.white, hx, 0.25, 0.9, 0.03), box(0.45, 0.05, 2.0, M.shell, hx, 0.525, 0.3, 0.02)), [0.7, 0, 0]);
   return g;
@@ -75,9 +78,9 @@ export const q = {
       source: { names: ["NaI(Tl) sintilasyon kristali", "Sodium iodide scintillation crystal"], spec: "Boyut ve kalınlık dedektör başına uygun olmalıdır.", search: ["NaI(Tl) scintillation crystal"], where: WHERE_MED, alt: ALT14 },
       safety: "Kristal ani sıcaklık değişiminde çatlar. Oda sıcaklığını sabit tut." } },
   fotocogaltici_tupler: { group: "Dedektör başı", color: "#e9c46a", mass: 18, stage: 1, like: "Çok zayıf ışığı duyan ve büyüten gözler.", without: "Kristaldeki ışık elektrik sinyaline dönmez.",
-    detail: "Bir ışık parlaması birkaç tüpe birden ulaşır. Tüplerin sinyal oranlarından parlamanın yeri hesaplanır. Bu yönteme Anger mantığı denir.",
+    detail: "Bir ışık parlaması birkaç tüpe birden ulaşır. Tüplerin sinyal oranlarından parlamanın yeri hesaplanır. Bu yönteme Anger mantığı denir. Tüplerin altındaki saydam levhaya ışık kılavuzu denir. Kılavuz ışığı komşu tüplere dağıtır.",
     make: { mode: "buy", qty: 1, why: "Tüp vakumludur ve yüksek gerilimle çalışır. Fabrikada üretilir.",
-      joins: "Tüpler kristalin üstüne optik jel ile yapışır. Kablolar kasanın içindeki kartlara gider.", connects: ["kristal", "ust_bas_kasasi"],
+      joins: "Işık kılavuzu kristalin üstüne optik jel ile yapışır. Tüpler kılavuzun üstüne aynı jel ile yapışır. Kablolar kasanın içindeki kartlara gider.", connects: ["kristal", "ust_bas_kasasi"],
       source: { names: ["Fotoçoğaltıcı tüp", "Photomultiplier tube (PMT)"], spec: "Çap ve dalga boyu kristale uygun olmalıdır.", search: ["photomultiplier tube gamma camera"], where: WHERE_MED, alt: ALT14 },
       safety: "Tüp yüksek gerilimle çalışır. Cihaz açıkken kasayı açma." } },
   masa: { group: "Hasta", color: "#c77dff", mass: 120, stage: 0, like: "Dar ve uzun bir sedye.", without: "Hasta başın altında sabit tutulamaz.",
