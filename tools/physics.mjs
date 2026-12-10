@@ -3,7 +3,7 @@
 // Kabul ölçütü (PLAN.md "3B standardı"): audit hatası 0, içerik hatası 0, konsol hatası 0. Hata varsa çıkış kodu 1 olur.
 // Gerekenler: çalışma klasöründe  npm i three three-mesh-bvh playwright-core  (varsayılan /tmp/e3).
 // Chromium yolu: CHROME ortam değişkeni (yoksa /usr/bin/google-chrome).
-// Kullanım: node tools/physics.mjs [yap/m03,cihaz/ekg] [--work /tmp/e3] [--jobs 3] [--json rapor.json]
+// Kullanım: node tools/physics.mjs [yap/m03,cihaz/ekg] [--work /tmp/e3] [--jobs 3] [--json rapor.json] [--fast: görüntü yok; kabul için kullanılmaz]
 import { spawn } from "node:child_process";
 import { readdirSync, existsSync, symlinkSync, mkdirSync, writeFileSync, rmSync, cpSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -15,6 +15,7 @@ const CHECK = join(ROOT, ".claude", "skills", "exploded-3d-q", "scripts", "check
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const WORK = opt("--work", "/tmp/e3"), JOBS = +opt("--jobs", 3), JSON_OUT = opt("--json", null);
+const FAST = args.includes("--fast"); // görüntü almadan (sadece geliştirme sırasında)
 const only = args.find((a) => /^(yap|cihaz)\//.test(a))?.split(",");
 
 for (const m of ["three", "three-mesh-bvh", "playwright-core"]) if (!existsSync(join(WORK, "node_modules", m))) {
@@ -37,7 +38,7 @@ function prepare(slot) {
 function run(pageRel, cwd) {
   return new Promise((ok) => {
     const out = join(WORK, "shots-" + pageRel.replace("/", "-"));
-    const p = spawn(process.execPath, [CHECK, join(SITE, pageRel + ".html"), out], { cwd, env: process.env });
+    const p = spawn(process.execPath, [CHECK, join(SITE, pageRel + ".html"), out, ...(FAST ? ["--no-shots"] : [])], { cwd, env: process.env });
     let so = "", se = "";
     p.stdout.on("data", (b) => (so += b)); p.stderr.on("data", (b) => (se += b));
     p.on("close", (code) => {

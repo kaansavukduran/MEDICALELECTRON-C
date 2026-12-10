@@ -241,9 +241,13 @@ const MOTIONS = [];`;
     written.push(write(`yap/${k.id}.html`, qPage({ depth: 1, title: `MODÜL ${k.modul} · ${k.ad}`, nav, info, content })));
   }
 }
-// Hastane cihazları: her cihaz bir exploded-3d-q sayfasıdır (site/cihaz/<id>.html). Geometri: site/app/devices.js. Yapım verisi: site/app/device-make.js.
-const DEV_SRC = readFileSync(join(SITE, "app", "devices.js"), "utf8");
-export const DEVICE_META = [...DEV_SRC.matchAll(/^  (\w+): \{ ad: "([^"]+)", modul: (\d+), klinikte: "([^"]+)"/gm)].map((m) => ({ id: m[1], ad: m[2], modul: +m[3], klinikte: m[4] }));
+// Hastane cihazları: her cihaz bir exploded-3d-q sayfasıdır (site/cihaz/<id>.html). Geometri ve yapım verisi: site/app/dev/<id>.js. Dönüştürücü: site/app/device-make.js.
+// Cihaz sırası devices.js içindeki MODS sırasıdır. Her cihazın bilgisi site/app/dev/<id>.js içindeki "export const info" satırındadır.
+const DEV_ORDER = [...readFileSync(join(SITE, "app", "devices.js"), "utf8").matchAll(/^import \* as d_(\w+) from/gm)].map((m) => m[1]);
+export const DEVICE_META = DEV_ORDER.map((id) => {
+  const m = readFileSync(join(SITE, "app", "dev", id + ".js"), "utf8").match(/^export const info = \{ ad: "([^"]+)", modul: (\d+), klinikte: "([^"]+)"/m);
+  return { id, ad: m[1], modul: +m[2], klinikte: m[3] };
+});
 const KIT_OF_DEV = { atesolcer: "m01", oksimetre: "m02", ekg: "m03", steteskop: "m04", tansiyon: "m05", spirometre: "m07", pompa: "m08", ventilator: "m09", defibrilator: "m10", ultrason: "m11", bt: "m12", inkubator: "m15", esp32: "m00", breadboard: "m00", multimetre: "m00", havya: "m00" };
 function devicePages() {
   for (const d of DEVICE_META) {
@@ -540,7 +544,7 @@ function simIndexPage() {
 indexPage();
 yapPage();
 kitPages();
-// devicePages(); (cihaz sayfaları denetimden geçince açılır)
+devicePages();
 for (const m of MODULES.filter((x) => x.durum === "hazir")) if (existsSync(join(ROOT, "docs", m.slug))) docPages(m.slug);
 simPage();
 atesolcerPage();
