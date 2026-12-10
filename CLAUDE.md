@@ -45,6 +45,7 @@ Bölüm B kararlarını ve B1 güvenlik kurallarını değiştirme. Değiştirme
 - Firmware: PlatformIO + Arduino framework, `board = esp32doit-devkit-v1`, klasör `firmware/m<NN>-<ad>/`. Okuyucu sadece `include/config.h` sayılarını değiştirir.
 - Analiz: Python (numpy, scipy, matplotlib), `notebooks/m<NN>-<ad>.ipynb`. Notebook baştan sona hatasız çalışır.
 - Figür: `anatomy` kiti (`visuals/kit/`, MIT lisansı). Üretim betikleri `visuals/src/`. Figürler izometrik, katı ve etkileşimlidir. Fare parçanın üstüne gelince ad ve görev görünür.
+- 3B: ana arayüz Three.js ile 3B sanal hastanedir (`site/app/`: `hospital.js` odalar, `devices.js` cihazlar ve parçalar, `main.js` sahne). Her cihaz parçalara ayrılır. Her ekran "EĞİTİM MODELİ – TANI İÇİN DEĞİL" gösterir.
 - Parça kodu: `M<NN>-P<NN>` (modül parçası), `C-P<NN>` (ortak parça). Tek kaynak: `visuals/src/parts.mjs`.
 - Site: `node tools/build-site.mjs` komutu `site/` klasörünü üretir. Sayfalar düz HTML'dir. Simülatörler `site/sim/` içinde saf JavaScript'tir.
 - Denetim: `node tools/check.mjs` (kod tutarlılığı, bağlantılar) ve `node tools/smoke.mjs` (Playwright: her sayfa açılır, konsol hatası yok).

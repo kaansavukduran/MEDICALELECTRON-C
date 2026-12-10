@@ -157,7 +157,7 @@ const THEME_JS = `document.body.dataset.theme=matchMedia("(prefers-color-scheme:
 
 function page({ title, depth = 0, body, script = "", module = false, extraCss = "", wide = true }) {
   const up = "../".repeat(depth);
-  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Tıbbi Cihaz Atölyesi</title><style>${ISO_CSS}${PAGE_CSS}${extraCss}</style></head><body class="iso" data-theme="light"><script>${THEME_JS}</script><div class="warnbar" role="note">${WARN}</div><header class="top"><a href="${up}index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="${up}index.html#harita">Sanal hastane</a><a href="${up}m00-temel-beceriler/index.html">Başla: MODÜL 0</a><a href="${up}sim/sinyal.html">Sinyal laboratuvarı</a><a href="${REPO}">GitHub</a></nav></header><main class="${wide ? "" : "doc"}">${body}</main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</footer>${script ? `<script type="${module ? "module" : "text/javascript"}">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
+  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Tıbbi Cihaz Atölyesi</title><style>${ISO_CSS}${PAGE_CSS}${extraCss}</style></head><body class="iso" data-theme="light"><script>${THEME_JS}</script><div class="warnbar" role="note">${WARN}</div><header class="top"><a href="${up}index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="${up}index.html">Sanal hastane (3B)</a><a href="${up}m00-temel-beceriler/index.html">Başla: MODÜL 0</a><a href="${up}sim/sinyal.html">Sinyal laboratuvarı</a><a href="${REPO}">GitHub</a></nav></header><main class="${wide ? "" : "doc"}">${body}</main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</footer>${script ? `<script type="${module ? "module" : "text/javascript"}">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
 }
 
 function write(rel, html) {
@@ -175,40 +175,57 @@ function moduleHref(no, depth) {
   return m.durum === "hazir" ? `${"../".repeat(depth)}${m.slug}/index.html` : null;
 }
 
+const APP_CSS = `
+html,body{height:100%;overflow:hidden}
+.app{position:fixed;inset:33px 0 0 0;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr}
+.bar{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--anatomy-card);box-shadow:0 1px 0 var(--anatomy-faint);font-size:14px;z-index:2}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar a,.bar button{font:inherit;color:var(--anatomy-strong);background:none;border:1px solid var(--anatomy-faint);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar strong{white-space:nowrap}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.view{position:relative;min-height:0;min-width:0;overflow:hidden}
+#panel{overflow:auto;background:var(--anatomy-card);box-shadow:-1px 0 0 var(--anatomy-faint);padding:6px 20px 30px}
+body.nopanel .app{grid-template-columns:minmax(0,1fr) 0}
+body.nopanel #panel{display:none}
+#panel h2{margin:.6em 0 .3em;font-size:22px;border:0;padding:0}
+#panel h3{margin:1.4em 0 .4em;font-size:15px}
+#panel p{font-size:14px}
+#panel .dims{font:12px var(--anatomy-mono);color:var(--anatomy-muted)}
+.list{list-style:none;padding:0;margin:0;font-size:14px}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--anatomy-faint)}
+.how{font-size:14px;padding-left:18px}
+.crumb{font-size:12px;color:var(--anatomy-muted)}
+.hint{font-size:13px;color:var(--anatomy-muted)}
+.slider{display:flex;flex-direction:column;font-weight:600;color:var(--anatomy-strong);margin:14px 0 6px;font-size:14px}
+.slider input{width:100%}
+.chk{font-size:14px;display:flex;gap:8px;align-items:center}
+.partinfo{margin:12px 0;padding:12px 14px;border-radius:8px;background:var(--anatomy-page);font-size:14px;min-height:64px}
+.partinfo b{display:block;color:var(--anatomy-strong);margin-bottom:4px}
+.parts{display:flex;flex-wrap:wrap;gap:6px}
+.parts button{font:13px ui-sans-serif,system-ui,sans-serif;border:1px solid var(--anatomy-faint);background:var(--anatomy-card);color:var(--anatomy-strong);border-radius:16px;padding:5px 11px;cursor:pointer}
+.parts button[aria-pressed="true"]{background:#2f6fd6;color:#fff;border-color:#2f6fd6}
+#tip{position:fixed;pointer-events:none;background:rgba(20,24,30,.9);color:#fff;font-size:13px;padding:5px 9px;border-radius:6px;z-index:9}
+.legend{position:absolute;left:12px;bottom:12px;font-size:12px;background:color-mix(in srgb,var(--anatomy-card) 85%,transparent);padding:6px 10px;border-radius:8px;color:var(--anatomy-text)}
+
+.legend .mob{display:none}
+@media (max-width:900px){.legend .dsk{display:none}.legend .mob{display:inline}.bar{flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}.bar strong{font-size:13px}.bar nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bar a,.bar button{white-space:nowrap;padding:5px 9px;font-size:13px}.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 55% minmax(0,1fr)}#panel{box-shadow:0 -1px 0 var(--anatomy-faint)}body.nopanel .app{grid-template-rows:auto 1fr 0}}
+`;
 function indexPage() {
+  const data = JSON.stringify({ ROOMS, MODULES, BICIM }).replace(/</g, "\\u003c");
+  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sanal hastane · Tıbbi Cihaz Atölyesi</title>
+<style>${ISO_CSS}${PAGE_CSS}${APP_CSS}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script></head>
+<body class="iso" data-theme="light"><div class="warnbar" role="note">${WARN}</div>
+<div class="app"><div class="bar"><strong>Tıbbi Cihaz Atölyesi · Sanal hastane</strong><nav><button id="btn-home" type="button">Hastane</button><a href="m00-temel-beceriler/index.html">Rehber: MODÜL 0</a><a href="sim/sinyal.html">Sinyal laboratuvarı</a><a href="harita.html">Kat planı (2B)</a><button id="btn-panel" type="button">Paneli aç/kapat</button><a href="${REPO}">GitHub</a></nav></div>
+<div class="view"><canvas id="scene" tabindex="0" aria-label="3B sanal hastane. Sürükleyerek döndür, tekerlekle yakınlaştır, odaya ve cihaza tıkla."></canvas><div class="legend"><span class="dsk">Sürükle: döndür · Tekerlek: yakınlaştır · Sağ tuş: kaydır · Tıkla: aç</span><span class="mob">Bir parmak: döndür · İki parmak: yakınlaştır · Dokun: aç</span></div></div>
+<aside id="panel"><div id="panel-body"><p>3B sahne yükleniyor…</p><noscript>Bu sayfa JavaScript ve WebGL ister. Rehbere geç: <a href="m00-temel-beceriler/index.html">MODÜL 0</a>.</noscript></div></aside></div>
+<div id="tip" hidden></div>
+<script type="application/json" id="hastane-data">${data}</script>
+<script type="module" src="app/main.js"></script></body></html>`;
+  written.push(write("index.html", html));
   const plate = hastanePlate();
-  const rooms = ROOMS.map((r) => `<section class="room" id="oda-${r.id}"><h3>${esc(r.ad)}</h3><p>${esc(r.ozet)}</p><ul>${r.cihazlar
-    .map((c) => {
-      const href = moduleHref(c.modul, 0);
-      const name = href ? `<a href="${href}">${esc(c.ad)}</a>` : esc(c.ad);
-      return `<li><span>${name}<br><span class="tag">${esc(BICIM[c.bicim])}</span></span><span class="tag"${href ? " data-on" : ""}>M${c.modul} · ${href ? "hazır" : "yakında"}</span></li>`;
-    })
-    .join("")}</ul></section>`).join("");
-  const mods = MODULES.map((m) => `<tr><td>${m.no}</td><td>${m.durum === "hazir" ? `<a href="${m.slug}/index.html">${esc(m.ad)}</a>` : esc(m.ad)}</td><td>${m.durum === "hazir" ? "hazır" : "yakında"}</td></tr>`).join("");
-  const body = `
-<h1>Tıbbi Cihaz Atölyesi</h1>
-<p class="lead">Hastanedeki cihazları sıfırdan, yaparak öğren. Her cihazın çalışma ilkesini küçük ve güvenli bir eğitim modeliyle kur. Sonra gerçek cihazla farkı ve gerçek üretimin standartlarını öğren.</p>
-<p>Elektronik ve kodlama bilgisi gerekmez. Tüm kod hazırdır. Donanım almadan da öğrenebilirsin: her cihazın tarayıcı simülatörü vardır.</p>
-<p><a class="btn" href="m00-temel-beceriler/index.html">MODÜL 0 ile başla</a></p>
-<h2 id="harita">Sanal hastane</h2>
-<p>Haritada bir odanın üstüne gel. Odaya tıkla. Odadaki cihazlar aşağıda açılır.</p>
-${plate.body}
-<div class="rooms">${rooms}</div>
-<h2>Modüller</h2>
-<p>Modülleri sırayla izle. Bir modülün kabul ölçütü geçmeden sonrakine geçme.</p>
-<div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${mods}</tbody></table></div>
-<h2>Güvenlik kuralları</h2>
-<ol>
-<li>Vücuda dokunan her devre sadece pil ile çalışır.</li>
-<li>Vücuda bağlıyken USB kablosu bilgisayara takılı olmaz.</li>
-<li>Vücuda elektrik akımı veya enerji veren hiçbir model yapılmaz.</li>
-<li>İyonlaştırıcı radyasyon kullanılmaz. Röntgen, BT, nükleer tıp ve PET simülasyon veya görünür ışık modeli ile öğrenilir.</li>
-<li>Ventilatör ve pompa modelleri sadece test balonu ve su ile çalışır.</li>
-<li>Tansiyon modelinde basınç yazılımla 200 mmHg, emniyet valfiyle 250 mmHg üstüne çıkamaz.</li>
-<li>Modelin sonucu ile tanı koyulmaz.</li>
-<li>60 V üstü voltaj sadece isteğe bağlı Ultrason II modülünde, kapalı kutuda kullanılır.</li>
-</ol>`;
-  written.push(write("index.html", page({ title: "Sanal hastane", body, script: kitScript() + plate.live, module: true, extraCss: plate.css })));
+  const body = `<h1>Kat planı (2B)</h1><p class="lead">Hastanenin izometrik kat planı. 3B sanal hastane için <a href="index.html">ana sayfaya</a> dön.</p>${plate.body.replace(/href="#oda-/g, 'href="index.html#oda-')}`;
+  written.push(write("harita.html", page({ title: "Kat planı", body, script: kitScript() + plate.live.replace(/location\.hash = "oda-" \+ current/, 'location.href = "index.html#oda-" + current'), module: true, extraCss: plate.css })));
 }
 
 function docPages(slug) {
@@ -230,7 +247,7 @@ function docPages(slug) {
       });
       body = body.replace(/<h2 id="a-klinikte">/, `<div class="cards">${lessons.join("")}<a href="../sim/sinyal.html"><b>Simülatör</b><span>Sinyal laboratuvarı (tarayıcıda)</span></a></div>$&`);
     }
-    const nav = `<p><a href="index.html">MODÜL 0 ana sayfası</a> · <a href="../index.html#oda-atolye">Atölye odası</a></p>`;
+    const nav = `<p><a href="index.html">MODÜL 0 ana sayfası</a> · <a href="../index.html#oda-atolye">Atölye odası (3B)</a></p>`;
     written.push(write(`${slug}/${f === "README.md" ? "index.html" : f.replace(/\.md$/, ".html")}`, page({ title, depth: 1, body: nav + body, wide: false })));
   }
 }

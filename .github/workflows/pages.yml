@@ -2,7 +2,7 @@ name: GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, ccr-93646321-ok5b1f]
   workflow_dispatch:
 
 permissions:

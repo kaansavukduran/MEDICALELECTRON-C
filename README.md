@@ -14,11 +14,13 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 
 ## Nasıl başlanır
 
-1. Siteyi aç. Site, `main` dalı yayınlanınca GitHub Pages adresinde açılır: `https://kaansavukduran.github.io/MEDICALELECTRON-C/`. Adres yayından önce açılmaz.
-2. Yayından önce: depoyu ZIP olarak indir. `site/index.html` dosyasını tarayıcıda aç.
-3. Sanal hastane haritasında sağ öndeki "Klinik mühendislik atölyesi" odasına tıkla.
-4. MODÜL 0 ile başla. Dersleri sırayla izle.
-5. Bir modülün kabul ölçütü geçmeden sonrakine geçme.
+1. Siteyi aç: `https://kaansavukduran.github.io/MEDICALELECTRON-C/`. Site 3B sanal hastanedir.
+2. Hastaneyi sürükleyerek döndür. Tekerlekle veya iki parmakla yakınlaştır.
+3. Ön sağdaki "Klinik mühendislik atölyesi" odasına tıkla.
+4. Bir cihaza tıkla. Cihaz döner tabla üstünde tek başına açılır.
+5. "Parçala" kaydırıcısını sağa çek. Parçalar ayrılır. Bir parçaya tıkla. Adı ve görevi görünür.
+6. MODÜL 0 ile başla. Dersleri sırayla izle.
+7. Bir modülün kabul ölçütü geçmeden sonrakine geçme.
 
 ## Güvenlik kuralları (değişmez)
 
@@ -87,4 +89,5 @@ node tools/smoke.mjs                        her sayfayı tarayıcıda açar (Pla
 ## Lisanslar
 
 - Figür kiti: `visuals/kit/` MIT lisansı (`visuals/kit/LICENSE-anatomy-kit`).
+- 3B kütüphane: Three.js 0.187.0, `site/vendor/three/` MIT lisansı (`site/vendor/three/LICENSE`).
 - Açık veri setleri: her biri kendi `data/<ad>/LICENSE.md` dosyasında.

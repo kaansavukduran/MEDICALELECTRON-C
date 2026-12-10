@@ -262,9 +262,9 @@ Bu bölüm, Bölüm C modüllerinin nasıl üretileceğini anlatır. Kullanıcı
 
 ### F1. Sonuç
 
-Okuyucu sitede bir "sanal hastane" açar. Hastane izometrik bir kat planıdır. Okuyucu bir odaya tıklar. Odadaki cihazlar görünür. Okuyucu bir cihaza tıklar. Cihaz sayfası açılır. Sayfada dört katman vardır:
+Okuyucu sitede bir "sanal hastane" açar. Hastane 3B (üç boyutlu) bir modeldir. Okuyucu modeli fareyle veya parmakla her açıdan döndürür. Ayrıca 2B izometrik kat planı vardır (`site/harita.html`). Okuyucu bir odaya tıklar. Odadaki cihazlar görünür. Okuyucu bir cihaza tıklar. Cihaz sayfası açılır. Sayfada dört katman vardır:
 
-1. Kesit figürü: gerçek cihazın içi, parça parça. Parçanın üstüne gelince ad ve görev görünür. "Patlat" kaydırıcısı parçaları ayırır.
+1. 3B cihaz modeli: gerçek cihazın içi, parça parça. Model döner tabla üstünde her açıdan görünür. Parçanın üstüne gelince ad ve görev görünür. "Parçala" kaydırıcısı parçaları ayırır.
 2. Canlı simülatör: cihazın çalışma ilkesi tarayıcıda çalışır. Örnek: EKG eğrisi, filtre kaydırıcısı, R dalgası işaretleri.
 3. Model figürü: senin yapacağın eğitim modelinin parçaları ve kablo bağlantısı, aynı izometrik dille.
 4. Rehber: A3'teki a–h bölümleri (KLİNİKTE … KENDİNİ SINA). Sınav soruları tıklayınca cevabı açar.
@@ -356,7 +356,7 @@ Her veri seti indirilmeden önce PhysioNet sayfasındaki lisans okunur ve `data/
 |---|---|---|
 | Claude Code donanımı ölçemez | donanım kabul ölçütleri doğrulanamaz | ölçütü "OKUYUCU DOĞRULAMASI BEKLİYOR" olarak işaretle; ölçüm tablosu şablonu ver |
 | Standart sürümleri değişir | yanlış sürüm numarası | sürüm yanına erişim tarihi yaz; doğrulanmazsa DOĞRULANMADI |
-| Pages `main` dalından yayınlar | çalışma dalı canlıda görünmez | çalışma dalı birleşince yayın; önizleme için `site/index.html` dosyasını tarayıcıda aç |
+| Pages akışı yalnız belirli dallarda çalışır | çalışma dalı canlıda görünmez | akış `main` ve çalışma dalında çalışır; Pages kaynağı "GitHub Actions" olmalı |
 | Simülatör ile notebook ayrışır | farklı sonuç | aynı test sinyaliyle iki çıktıyı karşılaştıran test |
 | Kesit figürü gerçek cihazdan sapar | yanlış anatomi | figür "şematik, ölçeksiz" etiketi taşır; kaynak belge listesi |
 
@@ -375,3 +375,5 @@ Bu notlar B1 ve B2'yi değiştirmez. Sadece uygulamayı netleştirir.
 | 2026-12-10 | Site Vite yerine Node betiğiyle düz HTML olarak üretilir | paket bağımlılığı yok; Pages akışı basit |
 | 2026-12-10 | K1, K2, K3 kabul edildi | kullanıcı kararı Claude Code'a bıraktı (E6) |
 | 2026-12-10 | Her cihaz sayfasında simülatör zorunlu (E7) | okuyucu donanımsız da öğrenir |
+| 2026-12-10 | Ana arayüz Three.js 0.187.0 ile 3B sanal hastanedir (`site/app/`). Kütüphane `site/vendor/three/` içinde, MIT lisansı. 2B anatomy figürleri ikinci görünümdür | kullanıcı ibmpc projesindeki gibi her açıdan dönen, parçalara ayrılan 3B model istedi |
+| 2026-12-10 | Pages akışı `ccr-93646321-ok5b1f` dalında da çalışır; kökteki `index.html` `site/` klasörüne yönlendirir | depoda `main` dalı yok; varsayılan dal çalışma dalıdır |
