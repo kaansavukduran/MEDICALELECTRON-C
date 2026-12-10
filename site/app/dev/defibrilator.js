@@ -22,13 +22,15 @@ export function build() {
   part(g, "kaşıklar", grp(...pad(-0.08), ...pad(0.08)), [0, 0.12, 0.25]);
   // Ekran ve düğmeler ön duvarın dış yüzüne (z = D/2) oturur.
   part(g, "ekran", grp(box(0.17, 0.11, 0.008, M.dark, -0.05, 0.15, D / 2 + 0.004), screen(0.16, 0.1, "defib", -0.05, 0.15, D / 2 + 0.0085)), [0, 0, 0.12]);
-  part(g, "enerji_dugmesi", grp(rotX(cyl(0.025, 0.025, 0.012, M.dark, 0.1, 0.16, D / 2 + 0.006, 28)), rotX(cyl(0.012, 0.012, 0.01, M.red, 0.1, 0.08, D / 2 + 0.005, 20))), [0.06, 0, 0.12]);
+  // Düğmeler düz bir düğme panelinin üstündedir; panel ön duvara değer.
+  part(g, "enerji_dugmesi", grp(box(0.07, 0.14, 0.004, M.dark, 0.1, 0.12, D / 2 + 0.002), rotX(cyl(0.025, 0.025, 0.012, M.dark, 0.1, 0.16, D / 2 + 0.01, 28)), rotX(cyl(0.012, 0.012, 0.01, M.red, 0.1, 0.08, D / 2 + 0.009, 20))), [0.06, 0, 0.12]);
   // İç parçalar.
   part(g, "pil", box(0.12, 0.05, 0.08, M.dark, -0.08, T + 0.025, -0.04), [0, 0.12, 0]);
   const ky = 0.07, kart = grp(box(0.14, 0.004, 0.14, M.pcb, -0.08, ky + 0.002, 0));
   for (const [x, z] of [[-0.145, -0.065], [-0.015, -0.065], [-0.145, 0.065], [-0.015, 0.065]]) kart.add(post(x, T, ky, z));
   part(g, "yuksek_gerilim_karti", kart, [0, 0.2, 0]);
-  part(g, "kondansator", cyl(0.04, 0.04, 0.12, M.dark, 0.08, T + 0.06, -0.03, 28), [0, 0.25, 0]);
+  // Kondansatör bir kelepçe levhasına bağlıdır; levha tabana oturur.
+  part(g, "kondansator", grp(box(0.09, 0.006, 0.09, M.zinc, 0.08, T + 0.003, -0.03), cyl(0.04, 0.04, 0.12, M.dark, 0.08, T + 0.006 + 0.06, -0.03, 28)), [0, 0.25, 0]);
   return g;
 }
 
@@ -76,7 +78,7 @@ export const q = {
       tools: ["Havya", "Matkap", "Tornavida"],
       steps: ["Ön duvara iki delik aç.", "Döner anahtarı üst deliğe somunla sık.", "Kırmızı düğmeyi alt deliğe tak.", "Kabloları ESP32'nin giriş pinlerine bağla."],
       check: "Düğmeye basınca ekranda 'ŞOK (simülasyon)' yazısı çıkar.",
-      joins: "Ön duvardaki deliklere somunla sıkılır. Kablolarla karta bağlanır.", connects: ["govde"],
+      joins: "Düğmeler bir düğme paneline somunla sıkılır. Panel ön duvara 4 vidayla bağlanır. Kablolarla karta bağlanır.", connects: ["govde"],
       source: { names: ["Potansiyometre 10 kΩ", "Basma düğme (push button)"], search: ["potansiyometre 10k", "kırmızı push button"], where: ["Elektronik komponent satıcısı"], alt: KIT10 },
       safety: "Eğitim modelinde düğmeler sadece yazılım olayı üretir. Hiçbir çıkış vücuda bağlanmaz (B1 kural 3)." } },
   kondansator: { group: "Yüksek gerilim", color: "#d62828", mass: 0.5, stage: 2, like: "Bir saniyede boşalan su deposu.", without: "Enerji depolanmaz; şok verilemez.",
