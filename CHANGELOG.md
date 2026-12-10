@@ -1,5 +1,19 @@
 # Sürüm geçmişi
 
+## 0.7.0 · 2026-12-10 · MODÜL 4 · Elektronik steteskop + 3B standardı (exploded-3d-q)
+
+- Rehber: `docs/m04-steteskop/` (a–h bölümleri ve dört ders: kalp sesleri, devre, kod, doğrulama).
+- Firmware: `firmware/m04-steteskop/`. INMP441 I2S dijital mikrofon 8000 Hz okunur; hesap 2000 Hz ile yapılır. Bant geçiren süzgeç, zarf, S1/S2 bulma ve kalp hızı. Ses örnekleri sadece Bluetooth ile gider (115200 baud seri port 2000 satır/s taşıyamaz).
+- Notebook: `notebooks/m04-steteskop.ipynb`. Sentetik kalp sesi (PCG), süzgeç yanıtı, S1/S2 bulma ve kabul sınaması.
+- Simülatör: `site/sim/steteskop.html`. `check-models` MODÜL 4 hesabını da karşılaştırır.
+- Standart: steteskoba özel standart numarası DOĞRULANMADI.
+- 3B standardı (PLAN.md "3B STANDARDI"): bütün 3B işler exploded-3d-q skill ile yeniden kuruldu.
+  - 13 yapım kiti: `site/yap/m<NN>.html`. Her parçada yapım ve temin bilgisi (`site/app/make.js`). Üç sekme: Parça, Malzeme listesi, Montaj sırası.
+  - 25 hastane cihazı: `site/cihaz/<id>.html`. Model ve yapım verisi `site/app/dev/<id>.js` içindedir.
+  - Denetim: `node tools/physics.mjs` skill'in kendi `scripts/check.mjs` betiğini her 3B sayfada çalıştırır. Kabul: fizik 0, içerik 0, konsol 0 hata, 7 görüntü.
+  - Kaldırıldı: `site/app/yap.js`, `tools/physics-audit.js`.
+- Kabul ölçütü: yazılım tarafı geçti. Donanım tarafı: OKUYUCU DOĞRULAMASI BEKLİYOR.
+
 ## 0.6.0 · 2026-12-10 · MODÜL 3 · EKG
 
 - Rehber: `docs/m03-ekg/` (a–h bölümleri ve dört ders: kalbin elektriği, devre, kod ve elektrotlar, P-QRS-T ve kalp hızı doğrulaması).

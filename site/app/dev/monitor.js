@@ -1,26 +1,125 @@
-// MODÜL 6 · Hasta başı monitörü, duvar kolunda.
+// MODÜL 6 · Hasta başı monitörü, tekerlekli ayakta.
 // Geometri birimi metre (sayfada cm'ye büyütülür). Parça bilgisi: info.parts. exploded-3d-q alanları: q.
+// Kasa içi boştur (ön yüzü açık); ekran ön yüzü kapatır. Güç kaynağı ve hoparlör kasanın alt duvarına oturur.
+// Ayak ağır bir taban ve 4 tekerlekle durur; ağırlık merkezi tabanın ortasına yakındır. Kütleler tahminidir.
 import * as THREE from "three";
-import { M, box, cyl, tube, screen, part, grp } from "./lib.js";
+import { M, box, cyl, tube, screen, part, grp, wheels } from "./lib.js";
 
 export const info = { ad: "Hasta başı monitörü", modul: 6, klinikte: "Yoğun bakımda EKG, SpO2, solunum ve kan basıncını sürekli izler. Değer sınır dışına çıkınca alarm verir.", parts: {
-  kol: ["Duvar kolu", "Monitörü yatağın yanında tutar."], kasa: ["Kasa", "Elektroniği taşır."], ekran: ["Ekran", "Eğrileri ve sayıları gösterir."],
+  kol: ["Tekerlekli ayak ve direk", "Monitörü yatağın yanında tutar. Ağır taban monitörün devrilmesini önler."], kasa: ["Kasa", "Elektroniği taşır. Ön yüzü ekranla kapanır."], ekran: ["Ekran", "Eğrileri ve sayıları gösterir."],
   alarm_isigi: ["Alarm ışığı", "Alarm önceliğini renkle gösterir: kırmızı yüksek, sarı orta."], hoparlor: ["Hoparlör", "Alarm sesini verir."],
   olcum_modulleri: ["Ölçüm modülleri", "EKG, SpO2 ve basınç ölçüm devreleri. Takılıp çıkarılabilir."], guc_ve_pil: ["Güç kaynağı ve pil", "Elektrik kesilince izlemeyi sürdürür."],
   hasta_kablolari: ["Hasta kabloları", "Sensörleri monitöre bağlar."] } };
 
-export function build() {
-  const g = new THREE.Group();
-  part(g, "kol", grp(cyl(0.03, 0.03, 1.35, M.zinc, 0, 0.675, 0, 18), box(0.25, 0.04, 0.05, M.zinc, 0.1, 1.35, 0, 0.01)), [0, 0, 0]);
-  part(g, "kasa", box(0.4, 0.3, 0.1, M.white, 0.25, 1.5, 0, 0.025), [0, 0, -0.18]);
-  part(g, "ekran", grp(box(0.34, 0.22, 0.008, M.dark, 0.23, 1.5, 0.052), screen(0.32, 0.2, "monitor", 0.23, 1.5, 0.057)), [0, 0, 0.18]);
-  part(g, "alarm_isigi", box(0.16, 0.02, 0.05, M.ledRed, 0.25, 1.66, 0, 0.008), [0, 0.12, 0]);
-  part(g, "hoparlor", box(0.03, 0.1, 0.004, M.black, 0.43, 1.48, 0.051), [0.12, 0, 0.05]);
-  part(g, "olcum_modulleri", grp(box(0.06, 0.22, 0.08, M.grey, 0.48, 1.5, -0.005, 0.008), box(0.02, 0.04, 0.02, M.blue, 0.515, 1.55, 0.02), box(0.02, 0.04, 0.02, M.red, 0.515, 1.49, 0.02), box(0.02, 0.04, 0.02, M.yellow, 0.515, 1.43, 0.02)), [0.18, 0, 0]);
-  part(g, "guc_ve_pil", box(0.2, 0.12, 0.04, M.dark, 0.25, 1.46, -0.07, 0.008), [0, -0.05, -0.3]);
-  part(g, "hasta_kablolari", grp(tube([[0.515, 1.55, 0.03], [0.56, 1.3, 0.1], [0.5, 1.0, 0.3], [0.4, 0.75, 0.5]], 0.005, M.blue), tube([[0.515, 1.49, 0.03], [0.57, 1.25, 0.06], [0.55, 0.95, 0.25], [0.48, 0.74, 0.45]], 0.005, M.red)), [0.1, 0, 0.1]);
+// Kasa: x -0.20..0.20, y 1.20..1.50, z -0.05..0.05. Duvar kalınlığı T. Ön yüz (z = 0.05) açıktır.
+const KW = 0.4, KH = 0.3, KD = 0.1, T = 0.006, Y0 = 1.2, Y1 = Y0 + KH, ZB = -KD / 2, ZF = KD / 2;
+// Ayak: taban levhası y 0.115..0.155, merkezi z = ZP. Direk x = 0, z = ZP.
+const ZP = -0.1, PR = 0.025, BY = 0.155;
+
+function kasaShell(mat) {
+  const g = new THREE.Group(), yc = (Y0 + Y1) / 2, zc = (ZB + ZF) / 2;
+  g.add(box(KW, KH, T, mat, 0, yc, ZB + T / 2)); // arka duvar
+  g.add(box(KW, T, KD - T, mat, 0, Y0 + T / 2, zc + T / 2)); // alt duvar
+  g.add(box(KW, T, KD - T, mat, 0, Y1 - T / 2, zc + T / 2)); // üst duvar
+  g.add(box(T, KH - 2 * T, KD - T, mat, -KW / 2 + T / 2, yc, zc + T / 2)); // sol duvar
+  g.add(box(T, KH - 2 * T, KD - T, mat, KW / 2 - T / 2, yc, zc + T / 2)); // sağ duvar
   return g;
 }
 
-// exploded-3d-q: her parça için group, mass (kg), stage, like, without, detail, make, order.
-export const q = {};
+export function build() {
+  const g = new THREE.Group();
+  // Ayak: 4 tekerlek, ağır taban levhası, direk ve VESA bağlantı levhası (kasanın arkasına değer).
+  const wh = wheels(0.5, 0.5); wh.position.z = ZP;
+  const plateZ0 = ZB - 0.025; // bağlantı levhası z: plateZ0..ZB; direğin ön yüzü plateZ0'a değer.
+  part(g, "kol", grp(wh, box(0.56, 0.04, 0.56, M.grey, 0, BY - 0.02, ZP, 0.01),
+    cyl(PR, PR, 1.3 - BY, M.zinc, 0, (BY + 1.3) / 2, plateZ0 - PR - 0.0003, 18),
+    box(0.12, 0.14, ZB - plateZ0, M.zinc, 0, 1.3, (plateZ0 + ZB) / 2)), [0, 0, 0]);
+  part(g, "kasa", kasaShell(M.white), [0, 0, 0]);
+  // Ekran: ön çerçeve kasanın ön kenarına oturur.
+  part(g, "ekran", grp(box(0.38, 0.28, 0.01, M.dark, 0, (Y0 + Y1) / 2, ZF + 0.005), screen(0.36, 0.26, "monitor", 0, (Y0 + Y1) / 2, ZF + 0.0105)), [0, 0, 0.25]);
+  part(g, "alarm_isigi", box(0.16, 0.02, 0.05, M.ledRed, 0, Y1 + 0.01, 0, 0.008), [0, 0.1, 0.12]);
+  part(g, "hoparlor", box(0.06, 0.03, 0.04, M.black, 0.12, Y0 + T + 0.015, 0.01, 0.006), [0, 0, 0.12]);
+  part(g, "guc_ve_pil", box(0.14, 0.06, 0.06, M.dark, -KW / 2 + T + 0.07, Y0 + T + 0.03, -0.01), [0, 0, 0.15]);
+  // Ölçüm modülleri kasanın sağ duvarına dışarıdan takılır (modül rafı).
+  const mx = KW / 2 + 0.03;
+  part(g, "olcum_modulleri", grp(box(0.06, 0.22, 0.08, M.grey, mx, 1.35, -0.005, 0.008),
+    box(0.02, 0.04, 0.02, M.blue, mx + 0.015, 1.41, 0.045), box(0.02, 0.04, 0.02, M.red, mx + 0.015, 1.35, 0.045), box(0.02, 0.04, 0.02, M.yellow, mx + 0.015, 1.29, 0.045)), [0.18, 0, 0]);
+  // Hasta kabloları: soketten öne çıkar, aşağı sarkar, ucu taban levhasının üstünde yatar.
+  const cy = BY + 0.0055, sx = mx + 0.015, sz = 0.055;
+  part(g, "hasta_kablolari", grp(
+    tube([[sx, 1.41, sz], [sx, 1.41, sz + 0.03], [sx + 0.03, 1.1, 0.12], [sx, 0.6, 0.14], [0.18, 0.25, 0.12], [0.14, cy, 0.1], [0.04, cy, 0.1]], 0.005, M.blue, 96),
+    tube([[sx, 1.29, sz], [sx, 1.29, sz + 0.03], [sx + 0.05, 1.0, 0.1], [sx + 0.02, 0.55, 0.1], [0.2, 0.25, 0.08], [0.15, cy, 0.06], [0.05, cy, 0.06]], 0.005, M.red, 96)), [0.12, 0, 0.12]);
+  return g;
+}
+
+const SAFE_ELEC = "Kasayı açmadan önce şebeke fişini çek. Gerçek monitörün içini sadece yetkili servis açar.";
+export const q = {
+  kol: { group: "Taşıyıcı", color: "#adb5bd", mass: 9, like: "Ofis sandalyesinin tekerlekli ayağı.", without: "Monitör yatağın yanında duramaz; masaya veya yere konur.",
+    detail: "Taban ağırdır ve geniştir. Monitörün ağırlık merkezi tabanın ortasına yakın durur. Bu yüzden ayak devrilmez.",
+    make: { mode: "buy", difficulty: 1, time: "30 dk montaj", qty: 1,
+      why: "Hastane ayağı yük ve devrilme testinden geçer. Evde yapılan ayak devrilebilir ve monitör düşebilir.",
+      joins: "Monitör kasası arkadaki bağlantı levhasına 4 vidayla bağlanır. Levha direğin üst ucundadır.", connects: ["kasa"],
+      source: { names: ["Tekerlekli monitör ayağı", "Patient monitor roll stand", "VESA bağlantılı ayak"], spec: "VESA delik aralığı monitörle aynı olmalı. Tekerlekte fren olmalı.",
+        search: ["hasta monitörü tekerlekli ayak", "patient monitor roll stand VESA"], where: ["Medikal cihaz yetkili servisi", "Medikal mobilya satıcısı"],
+        alt: "MODÜL 6 eğitim modeli masada durur; ayak gerekmez." },
+      safety: "Tekerlek frenlerini kilitle. Ayağı eğimli zeminde bırakma." } },
+  kasa: { group: "Gövde", color: "#cfd8e3", mass: 2.2, like: "Önü açık bir ayakkabı kutusu.", without: "Kartlar açıkta kalır; toz ve sıvı devreye ulaşır.",
+    make: { mode: "diy", difficulty: 2, time: "4 saat (baskı dahil)", qty: 1,
+      why: "Eğitim modelinde kasa sadece taşıyıcıdır. 3B yazıcıyla veya lazer kesim levhayla yapılır.",
+      materials: ["3 mm akrilik veya kontrplak levha", "M3 vida ve somun (12 adet)", "PLA filament köşe parçaları (isteğe bağlı)"],
+      tools: ["Lazer kesim hizmeti veya 3B yazıcı", "Kumpas", "Tornavida"],
+      steps: ["Arka, alt, üst ve iki yan duvarı ölç ve çiz.", "Parçaları kes veya bas.", "Sağ duvarda modül soketleri için delik aç.", "Duvarları köşe parçalarıyla vidala.", "Arka duvara ayak bağlantısı için 4 delik aç."],
+      check: "Ekran çerçevesi ön kenara boşluksuz oturur. Kasa masada sallanmaz.",
+      joins: "Arka duvar ayağın bağlantı levhasına 4 vidayla bağlanır.", connects: ["kol", "ekran", "hoparlor", "guc_ve_pil", "olcum_modulleri", "alarm_isigi"],
+      source: { names: ["Akrilik levha 3 mm"], search: ["akrilik levha 3 mm"], where: ["Lazer kesim atölyesi", "Yapı market"], alt: "MODÜL 6 eğitim kiti 3B baskı kutu kullanır." },
+      safety: "Lazerde PVC kesme; zehirli gaz çıkar. Kesimden sonra çapakları zımparala." } },
+  ekran: { group: "Arayüz", color: "#4895ef", mass: 1.2, stage: 0, like: "Bilgisayar ekranı, ama eğriler kayar.", without: "Değerler ve eğriler görülmez; sadece alarm sesi kalır.",
+    make: { mode: "buy", difficulty: 1, time: "15 dk takma", qty: 1,
+      why: "Renkli ekran paneli fabrikada üretilir. Evde yapılamaz.",
+      joins: "Çerçeve kasanın ön kenarına oturur ve 4 vidayla bağlanır. Düz kabloyla ana karta takılır.", connects: ["kasa"],
+      source: { names: ["TFT LCD ekran", "Renkli grafik ekran"], spec: "Gerilim ve arayüz (SPI) kartla uyumlu olmalı.", search: ["TFT ekran SPI", "TFT LCD display module"],
+        where: ["Elektronik komponent satıcısı"], alt: "MODÜL 6 eğitim kiti küçük bir TFT ekran kullanır." },
+      safety: "Ekran camını bükme; kırılan cam keser." } },
+  alarm_isigi: { group: "Arayüz", color: "#ef476f", mass: 0.05, stage: 0, like: "Ambulansın tepe lambası.", without: "Alarm uzaktan görülmez. Gürültülü odada alarm kaçabilir.",
+    make: { mode: "mod", difficulty: 2, time: "1 saat", qty: 1,
+      why: "LED hazır alınır. Işık bandının kapağını kendin yaparsın.",
+      materials: ["Kırmızı ve sarı LED (veya RGB LED)", "220 Ω direnç (her LED için 1)", "Buzlu akrilik şerit 160 × 20 mm"],
+      tools: ["Havya", "Lehim teli", "Multimetre"],
+      steps: ["LED'leri kasanın üst duvarına diz.", "Her LED'e seri bir direnç lehimle.", "LED kablolarını kartın çıkış pinlerine bağla.", "Buzlu akrilik şeridi LED'lerin üstüne yapıştır."],
+      check: "Test kodunda kırmızı ve sarı ışık ayrı ayrı yanar.",
+      joins: "Kasanın üst duvarına yapışır. İki kabloyla karta bağlanır.", connects: ["kasa"],
+      source: { names: ["5 mm LED", "RGB LED"], search: ["5mm LED kırmızı", "RGB LED"], where: ["Elektronik komponent satıcısı"] },
+      safety: "LED'i dirençsiz bağlama; LED yanar." } },
+  hoparlor: { group: "Arayüz", color: "#f4a261", mass: 0.05, stage: 1, like: "Kapı zili.", without: "Alarm sesi olmaz. Hemşire başka odadayken alarmı duymaz.",
+    make: { mode: "buy", difficulty: 1, time: "15 dk", qty: 1,
+      why: "Hoparlör mıknatıs ve zar içerir. Hazır almak kolaydır.",
+      joins: "Kasanın alt duvarına iki vidayla bağlanır. İki kabloyla ses yükselticisine gider.", connects: ["kasa", "guc_ve_pil"],
+      source: { names: ["Küçük hoparlör (8 Ω)", "Buzzer"], spec: "Empedans ve güç, yükseltici kartla uyumlu olmalı.", search: ["8 ohm mini hoparlör", "aktif buzzer 5V"], where: ["Elektronik komponent satıcısı"], alt: "Eğitim modelinde aktif buzzer yeterlidir." },
+      safety: "Hoparlörü kulağa yakın test etme." } },
+  guc_ve_pil: { group: "Güç", color: "#e76f51", mass: 0.8, stage: 1, like: "Kesintisiz güç kaynağı.", without: "Elektrik kesilince monitör kapanır; izleme durur.",
+    make: { mode: "buy", difficulty: 2, time: "30 dk", qty: 1,
+      why: "Şebeke güç kaynağı 230 V taşır ve sertifikalı olmalıdır. Pil paketi koruma devresi ister.",
+      joins: "Kasanın alt duvarına oturur. Fişli kabloyla ana karta bağlanır.", connects: ["kasa", "hoparlor"],
+      source: { names: ["Medikal sınıf güç kaynağı", "Li-ion pil paketi (koruma devreli)", "18650 pil"], spec: "Medikal güç kaynağı IEC 60601-1 onaylı olmalı.",
+        search: ["medikal güç kaynağı", "18650 BMS pil paketi"], where: ["Medikal cihaz yetkili servisi", "Elektronik komponent satıcısı"],
+        alt: "MODÜL 6 eğitim kiti sadece pille çalışır (B1 kural 1)." },
+      safety: "230 V güç kaynağını açma. Lityum pili kısa devre yapma ve şişen pili kullanma." } },
+  olcum_modulleri: { group: "Ölçüm", color: "#2a9d8f", mass: 0.6, stage: 1, like: "Bilgisayarın takılır kartları.", without: "Sensör sinyali ölçülmez; ekran boş kalır.",
+    detail: "Her modül bir ölçümü yapar: EKG, SpO2 veya kan basıncı. Modül hastadan yalıtılmıştır.",
+    make: { mode: "mod", difficulty: 3, time: "3 saat", qty: 1,
+      why: "Gerçek modül yalıtımlı ve sertifikalıdır. Eğitim modelinde hazır sensör kartları uyarlanır.",
+      materials: ["AD8232 EKG kartı", "MAX30102 SpO2 kartı", "ESP32 DevKit V1", "3B baskı modül kutusu"],
+      tools: ["Havya", "Kumpas", "3B yazıcı"],
+      steps: ["Sensör kartlarını modül kutusuna yerleştir.", "AD8232 çıkışını ESP32'nin analog girişine bağla.", "MAX30102 kartını I2C hattına bağla.", "Soketleri kutunun ön yüzüne vidala.", "MODÜL 6 firmware'ini yükle."],
+      check: "Seri ekranda nabız ve SpO2 değeri her saniye görünür.",
+      joins: "Modül kutusu kasanın sağ duvarına kızakla takılır.", connects: ["kasa", "hasta_kablolari"],
+      source: { names: ["AD8232", "MAX30102"], search: ["AD8232 EKG modül", "MAX30102 modül"], where: ["Elektronik komponent satıcısı", "Maker mağazası"], alt: "MODÜL 3 AD8232, MODÜL 2 MAX30102 kullanır." },
+      safety: "Vücuda bağlıyken devre sadece pille çalışır. USB kablosu bilgisayara takılı olmaz (B1 kural 1, 2)." } },
+  hasta_kablolari: { group: "Ölçüm", color: "#90e0ef", mass: 0.15, stage: 0, like: "Kulaklık kablosu.", without: "Sensörler monitöre bağlanmaz.",
+    make: { mode: "buy", difficulty: 1, time: "5 dk takma", qty: 2,
+      why: "Hasta kablosu ekranlıdır ve bükülme testinden geçer. Hazır alınır.",
+      joins: "Fiş modül soketine itilir. Kablonun ucu ayağın tabanında durur.", connects: ["olcum_modulleri"],
+      source: { names: ["EKG elektrot kablosu (3 uçlu)", "SpO2 parmak probu"], search: ["3 lead ECG cable snap", "SpO2 finger sensor"], where: ["Medikal sarf malzemesi satıcısı", "Elektronik komponent satıcısı"],
+        alt: "MODÜL 3 eğitim kiti AD8232 ile 3 uçlu kablo kullanır." },
+      safety: "Kabloyu yere sarkıtma; ayağa takılabilir." } },
+};

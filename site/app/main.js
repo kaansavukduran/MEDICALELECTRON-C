@@ -251,6 +251,7 @@ function deviceHtml(id, size) {
   const dims = [size.x, size.y, size.z].map((v) => (v >= 1 ? `${v.toFixed(1)} m` : `${Math.round(v * 100)} cm`)).join(" × ");
   return `<p class="crumb"><a href="#">Hastane</a> / ${room ? `<a href="#oda-${room.id}">${esc(room.ad)}</a> / ` : ""}${esc(d.ad)}</p>
 <h2>${esc(d.ad)}</h2><p>${esc(d.klinikte)}</p><p>${moduleLink(d.modul)}</p>
+<p><a class="btn" href="cihaz/${id}.html">Parçalar, malzeme listesi ve montaj sırası (exploded-3d-q)</a></p>
 ${KIT_OF[id] ? `<p><a class="btn" href="yap/${KIT_OF[id]}.html">Eğitim modelini parça parça kur (3B)</a></p>` : `<p class="hint">Bu cihazın yapılacak eğitim modeli yok. Tarayıcı simülasyonu ile öğrenilir.</p>`}
 ${SIM_OF[id] ? `<p><a class="btn" href="sim/${SIM_OF[id]}">Simülatörü aç</a></p>` : ""}
 <p class="dims">Yaklaşık boyut: ${dims}. Model şematiktir.</p>

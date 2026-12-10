@@ -16,6 +16,38 @@ Kullanım:
 
 ---
 
+## 3B STANDARDI (2026-12-10, kullanıcı kararı; bütün 3B işler için geçerlidir)
+
+Bu bölüm planın geri kalanından önce okunur. 3B veya döndürülebilir görsel üreten her adım bu kurallara uyar.
+
+1. Her 3B model, her döndürülebilir görsel ve her "parçaları göster" işi `exploded-3d-q` skill ile yapılır (`.claude/skills/exploded-3d-q`).
+2. Her parçada `make` alanı olur: kendin yap / hazırı uyarla / hazır al (`diy` / `mod` / `buy`), malzeme, araç, adımlar, doğru oldu mu testi, piyasadaki adı, satıcı türü, nasıl bağlanır ve güvenlik.
+3. Sayfada üç sekme olur: Parça, Malzeme listesi, Montaj sırası.
+4. Montaj sırası sekmesi, o modülün rehberindeki YAP adımlarıyla aynı sırada olur.
+5. `anatomy` skill sadece düz, sabit açılı SVG figür için kalır. 3B istenen yerde anatomy kullanılmaz.
+6. Mağaza adı, fiyat ve bağlantı uydurulmaz (skill `references/making.md`). Satıcı türü yazılır.
+7. `floating` veya `allowOverlap` sadece gerçek delik, geçme veya serbest nesne için, nedeniyle yazılır. Denetimi susturmak için kullanılmaz.
+
+Kabul ölçütleri (her 3B sayfa için; `node tools/physics.mjs`):
+
+- audit hatası 0 (fizik: iç içe geçme, havada parça, zemin, denge, ayrılma yolu),
+- içerik hatası 0 (make ve source alanları),
+- konsol hatası 0,
+- 7 ekran görüntüsü denetlendi (kartta boş bölüm yok, telefonda yatay taşma yok).
+
+Denetimden geçmeyen model yayınlanmaz.
+
+3B sayfalar:
+
+| Sayfa | Ne gösterir | Durum |
+|---|---|---|
+| `site/yap/m00.html` … `site/yap/m15.html` (13 kit) | eğitim modelinin parçaları, malzeme listesi, montaj sırası | revize edildi: 139504d (m00), 3b0bf4c (m01), 04c336a (m02), 2d5a7d5 (m03), d13a7bd (m04), e967baf (m05), ec09851 (m07), 3f71818 (m08), 87f274f (m09), f8fff0f (m10), 3847bb1 (m11), 845e71f (m12), e53b0a4 (m15) |
+| `site/cihaz/<id>.html` (25 hastane cihazı) | gerçek cihazın parçaları; evde yapılamayan parçanın nedeni ve eğitim modelindeki karşılığı | revize edildi: 03c0be7 (yapı + ateşölçer); diğer cihazlar: CİHAZ_COMMITLERİ |
+| `site/index.html` (sanal hastane) | gezinme sahnesi: odalar ve cihazlar. Cihazın parçaları `site/cihaz/<id>.html` sayfasında açılır | gezinme sahnesi olarak kalır |
+| `site/harita.html`, `visuals/00-hastane*.html` | düz izometrik kat planı | anatomy (düz SVG) olarak kalır |
+
+---
+
 ## BÖLÜM A · Ana prompt (ilk mesaj)
 
 ```text
@@ -30,7 +62,7 @@ Kurallar:
 3. Her modül şu bölümlerden oluşsun:
    a. KLİNİKTE: cihaz hastanede ne için, kim tarafından kullanılır.
    b. FİZİK VE FİZYOLOJİ: çalışma ilkesi, formüllerle ve basit dille.
-   c. GERÇEK CİHAZIN ANATOMİSİ: anatomy skill ile izometrik, etkileşimli kesit görseli.
+   c. GERÇEK CİHAZIN ANATOMİSİ: exploded-3d-q ile döndürülebilir, parçalara ayrılan 3B model (`site/cihaz/<id>.html`). Kabul: 3B standardı ölçütleri. Düz, sabit açılı bir figür gerekirse anatomy kullanılır.
    d. YAP: GEREKENLER > numaralı adımlar > BAŞARI KONTROLÜ > OLMAZSA > NEDEN.
    e. KOD: test programı ve sinyal işleme (ESP32 + Python).
    f. GERÇEK CİHAZLA FARK: model nerede yetersiz, gerçek cihaz bunu nasıl çözer.
@@ -75,7 +107,7 @@ README.md
 CLAUDE.md
 PLAN.md
 docs/            (her modül bir klasör: teori, yapım, fark, standart, sınav)
-visuals/         (anatomy skill figürleri: gerçek cihaz kesitleri, sinyal akışı)
+visuals/         (anatomy skill: sadece düz, sabit açılı SVG figürler; 3B işler exploded-3d-q ile site/ içinde)
 hardware/        (BOM, kablo tabloları, OpenSCAD kutular, STL)
 firmware/        (her modül için PlatformIO projesi)
 notebooks/       (Python sinyal işleme, simülasyon)
@@ -212,7 +244,7 @@ Her modülde Claude Code, A3'teki a–h bölümlerini üretir. Aşağıda her mo
 
 ### MODÜL 15 · Ameliyathane ve laboratuvar (kesit görseller + küçük modeller)
 
-- Kesit görseller: anestezi makinesi, elektrokoter, endoskop, otoklav.
+- Gerçek cihaz modelleri: anestezi makinesi, elektrokoter, endoskop, otoklav. exploded-3d-q ile (`site/cihaz/<id>.html`); kabul: 3B standardı ölçütleri.
 - Küçük modeller: USB kamera ile endoskop modeli, kapaklı mini santrifüj, sıcaklık kontrollü inkübatör (PID kontrol dersi).
 - Kabul ölçütü: inkübatör 37 °C'yi ±0,5 °C içinde 1 saat tutar.
 
@@ -249,7 +281,7 @@ Bu bölüm, ilk konuşmadaki ek istekleri kayda alır. Bölüm B kararlarını d
 - E1. Proje, `temizrobot` (Örümcek Temizlik Robotu) deposunun yöntemini izler: parça parça anlatım, sabit parça kodları, izometrik figürler, her adımda başarı kontrolü.
 - E2. Tüm kodu Claude Code yazar: firmware, Python notebook, site, figür üretim betikleri. Okuyucu kodu yükler ve sadece `config.h` sayılarını değiştirir.
 - E3. Rehber GitHub Pages ile yayınlanır. Site etkileşimlidir. Okuyucu hastanenin bölümlerini ve her cihazın parçalarını sitede gezer.
-- E4. Gerçek cihaz kesitleri `anatomy` skill ile izometrik, etkileşimli SVG olarak üretilir. Fare bir parçanın üstüne gelince parçanın adı ve görevi görünür. Yöntem `temizrobot` ve `ibmpc` depolarındaki figürlerle aynıdır.
+- E4. Gerçek cihaz kesitleri `anatomy` skill ile izometrik, etkileşimli SVG olarak üretilir. Fare bir parçanın üstüne gelince parçanın adı ve görevi görünür. Yöntem `temizrobot` ve `ibmpc` depolarındaki figürlerle aynıdır. (2026-12-10 güncellemesi: 3B ve döndürülebilir kesitler exploded-3d-q ile yapılır; bkz. 3B STANDARDI. anatomy sadece düz figür içindir.)
 - E5. Hastanedeki tüm cihaz grupları sitede yer alır. Yapılabilir olan cihazın modeli yapılır. Yapılamayan cihaz kesit figürü ve tarayıcı simülasyonu ile öğretilir.
 - E6. Kullanıcı kararları Claude Code'a bıraktı (2026-12-10): "sen karar ver". Okuyucunun yanında bir öğretmen veya denetçi yoktur. Bu yüzden rehber tek başına yeterli olur: her adım sıfır bilgiyle izlenebilir, her güvenlik kuralı adımın içinde tekrar yazılır.
 - E7. Okuyucu donanım almasa bile site öğretir. Her cihaz sayfasında tarayıcı simülatörü zorunludur. Donanım yolu ek bir yoldur.
@@ -264,9 +296,9 @@ Bu bölüm, Bölüm C modüllerinin nasıl üretileceğini anlatır. Kullanıcı
 
 Okuyucu sitede bir "sanal hastane" açar. Hastane 3B (üç boyutlu) bir modeldir. Okuyucu modeli fareyle veya parmakla her açıdan döndürür. Ayrıca 2B izometrik kat planı vardır (`site/harita.html`). Okuyucu bir odaya tıklar. Odadaki cihazlar görünür. Okuyucu bir cihaza tıklar. Cihaz sayfası açılır. Sayfada dört katman vardır:
 
-1. 3B cihaz modeli: gerçek cihazın içi, parça parça. Model döner tabla üstünde her açıdan görünür. Parçanın üstüne gelince ad ve görev görünür. "Parçala" kaydırıcısı parçaları ayırır.
+1. 3B cihaz modeli: gerçek cihazın içi, parça parça. exploded-3d-q ile (`site/cihaz/<id>.html`): Parça, Malzeme listesi ve Montaj sırası sekmeleri; kabul: 3B standardı ölçütleri.
 2. Canlı simülatör: cihazın çalışma ilkesi tarayıcıda çalışır. Örnek: EKG eğrisi, filtre kaydırıcısı, R dalgası işaretleri.
-3. Model figürü: senin yapacağın eğitim modelinin parçaları ve kablo bağlantısı, aynı izometrik dille.
+3. Eğitim modelinin 3B yapım sayfası: exploded-3d-q ile (`site/yap/m<NN>.html`); montaj sırası rehberin YAP adımlarıyla aynıdır; kabul: 3B standardı ölçütleri.
 4. Rehber: A3'teki a–h bölümleri (KLİNİKTE … KENDİNİ SINA). Sınav soruları tıklayınca cevabı açar.
 
 Her ekranda "EĞİTİM MODELİ – TANI İÇİN DEĞİL" bandı durur (B1 kural 7).
@@ -291,14 +323,15 @@ Elektrokoter ve defibrilatörün enerji veren kısmı sadece figür ve simülasy
 
 | Katman | Seçim | Neden |
 |---|---|---|
-| Figür | `anatomy` kit (`visuals/kit/`, MIT lisansı) + `visuals/src/build-*.mjs` | `temizrobot` ile aynı yöntem; Node betiği SVG üretir |
+| 3B model | exploded-3d-q skill (`.claude/skills/exploded-3d-q`), şablon `tools/q-template.html`, denetim `tools/physics.mjs` | fiziğe uygun, parça başına yapım ve temin bilgisi |
+| Düz figür | `anatomy` kit (`visuals/kit/`, MIT lisansı) + `visuals/src/build-*.mjs` | sadece sabit açılı SVG |
 | Parça kaydı | `visuals/src/parts/<modül>.mjs` | Tek kaynak: kod, ad, görev. Site, rehber ve BOM buradan okur |
 | Site | Node betiği (`tools/build-site.mjs`) düz HTML üretir, `site/` içine yazar | Paket kurulumu yok; okuyucu sadece tarayıcı kullanır |
 | Simülatör | `site/src/sim/<cihaz>.js`, Canvas 2D | Notebook algoritmasının JS kopyası; aynı test verisiyle karşılaştırılır |
 | Firmware | PlatformIO, `board = esp32doit-devkit-v1`, `firmware/m<NN>-<ad>/` | Bölüm A kural 6 |
 | Analiz | `notebooks/m<NN>-*.ipynb` (numpy, scipy, matplotlib) | Bölüm A kural 6 |
 | Yayın | `.github/workflows/pages.yml`: `main` dalına push → `site/` klasörü Pages'e yüklenir | `ibmpc` deposundaki akış |
-| Denetim | `tools/check-codes.mjs`, `tools/smoke.mjs` (Playwright: her sayfa açılır, konsol hatası yok) | Kod tutarlılığı ve kırık sayfa kontrolü |
+| Denetim | `tools/check.mjs`, `tools/smoke.mjs` (Playwright: her sayfa açılır, konsol hatası yok), `tools/physics.mjs` (exploded-3d-q: fizik, içerik, konsol, 7 görüntü) | Kod tutarlılığı, kırık sayfa ve 3B model kontrolü |
 
 Parça kodu biçimi: `M<modül>-P<NN>`. Örnek: `M03-P02` = AD8232 modülü. Ortak parçalar `C-P<NN>` alır. Örnek: `C-P01` = ESP32 DevKit V1.
 
@@ -308,16 +341,16 @@ Her modül (N) bitince şu dosyalar vardır:
 
 ```
 docs/m<NN>-<ad>/README.md          a–h bölümleri
-visuals/m<NN>-<ad>-kesit.html      gerçek cihaz kesiti (açık + koyu)
-visuals/m<NN>-<ad>-model.html      eğitim modeli ve kablo figürü
+site/app/dev/<id>.js              gerçek cihaz 3B modeli ve parça yapım verisi (exploded-3d-q; sayfa site/cihaz/<id>.html)
+site/app/kits.js + make.js         eğitim modeli 3B kiti (exploded-3d-q; sayfa site/yap/m<NN>.html)
 hardware/m<NN>-<ad>/bom.csv        parça, adet, alternatif, "satın alırken kontrol et"
 hardware/m<NN>-<ad>/wiring.md      pin tablosu
 firmware/m<NN>-<ad>/               PlatformIO projesi (derlenir)
 notebooks/m<NN>-<ad>.ipynb         analiz; çalışır ve grafik üretir
-site/devices/<ad>.html             cihaz sayfası (figür + simülatör + rehber)
+site/sim/<ad>.html                 simülatör
 ```
 
-Modül kabulü: (1) PLAN.md Bölüm C kabul ölçütünün yazılım tarafı geçer. (2) `pio run` hatasız derler. (3) Notebook baştan sona hatasız çalışır. (4) Smoke testi geçer. (5) Donanım ölçütü okuyucu ölçümüne bağlıysa durum "OKUYUCU DOĞRULAMASI BEKLİYOR" olarak yazılır. Claude Code donanımı ölçemez.
+Modül kabulü: (1) PLAN.md Bölüm C kabul ölçütünün yazılım tarafı geçer. (2) `pio run` hatasız derler. (3) Notebook baştan sona hatasız çalışır. (4) Smoke testi geçer. (4a) Modülün 3B sayfaları exploded-3d-q denetiminden geçer: audit 0, içerik 0, konsol 0 hata, 7 görüntü denetlendi. (5) Donanım ölçütü okuyucu ölçümüne bağlıysa durum "OKUYUCU DOĞRULAMASI BEKLİYOR" olarak yazılır. Claude Code donanımı ölçemez.
 
 ### F5. İş sırası
 
@@ -385,3 +418,5 @@ Bu notlar B1 ve B2'yi değiştirmez. Sadece uygulamayı netleştirir.
 | 2026-12-10 | Cihaz sayfası (F4 `site/devices/<ad>.html`) yerine: 3B hastane cihaz paneli + `site/sim/<ad>.html` simülatörü + modül rehberi. 2B anatomy kesit figürleri (F4 `visuals/m<NN>-*-kesit.html`) ertelendi; gerçek cihazın anatomisi 3B modelde parça parça anlatılır | F9'daki 3B kararıyla aynı içerik iki kez üretilmez |
 | 2026-12-10 | Bluetooth kullanan firmware `huge_app.csv` bölüm tablosunu kullanır (3 MB program alanı) | Bluetooth kütüphanesi varsayılan 1,25 MB alanın %86'sını doldurur |
 | 2026-12-10 | Pages akışı `ccr-93646321-ok5b1f` dalında da çalışır; kökteki `index.html` `site/` klasörüne yönlendirir | depoda `main` dalı yok; varsayılan dal çalışma dalıdır |
+| 2026-12-10 | 3B STANDARDI: bütün 3B işler exploded-3d-q ile yapılır. 13 kit (`site/yap/m<NN>.html`) ve 25 hastane cihazı (`site/cihaz/<id>.html`) bu skill ile yeniden kuruldu. Eski `site/app/yap.js` ve `tools/physics-audit.js` kaldırıldı. Sanal hastane gezinme sahnesi olarak kalır; cihaz panelinden cihaz sayfasına bağlantı verilir | kullanıcı isteği: her 3B model, döndürülebilir görsel ve "parçaları göster" işi exploded-3d-q ile; her parçada make alanı ve üç sekme |
+| 2026-12-10 | Yukarıdaki iki satır (Three.js yapım atölyesi ve exploded-3d fizik denetimi, 0.3.0) 3B STANDARDI ile güncellendi: denetim artık skill'in kendi `scripts/check.mjs` betiğidir | tek denetim kaynağı |
