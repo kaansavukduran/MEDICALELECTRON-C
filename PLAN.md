@@ -42,7 +42,7 @@ Denetimden geçmeyen model yayınlanmaz.
 | Sayfa | Ne gösterir | Durum |
 |---|---|---|
 | `site/yap/m00.html` … `site/yap/m15.html` (13 kit) | eğitim modelinin parçaları, malzeme listesi, montaj sırası | revize edildi: 139504d (m00), 3b0bf4c (m01), 04c336a (m02), 2d5a7d5 (m03), d13a7bd (m04), e967baf (m05), ec09851 (m07), 3f71818 (m08), 87f274f (m09), f8fff0f (m10), 3847bb1 (m11), 845e71f (m12), e53b0a4 (m15) |
-| `site/cihaz/<id>.html` (25 hastane cihazı) | gerçek cihazın parçaları; evde yapılamayan parçanın nedeni ve eğitim modelindeki karşılığı | revize edildi: 03c0be7 (yapı + ateşölçer); diğer cihazlar: CİHAZ_COMMITLERİ |
+| `site/cihaz/<id>.html` (25 hastane cihazı) | gerçek cihazın parçaları; evde yapılamayan parçanın nedeni ve eğitim modelindeki karşılığı | revize edildi: 03c0be7 (yapı + ateşölçer); diğer cihazlar: anestezi e081bd4, ateşölçer 460a270, defibrilatör d393beb, EKG 7525230, elektrokoter b687a5a, endoskop 0d0090d, gama kamera 0866113, havya 2446c9c, monitör 229bc3c, oksimetre a97ce57, otoklav 2f6f27f, pompa 6a8b311, tansiyon 30cd1a3, ultrason 16586cb, ventilatör 3d6115c; ölçek düzeltmesi 2256f8c |
 | `site/index.html` (sanal hastane) | gezinme sahnesi: odalar ve cihazlar. Cihazın parçaları `site/cihaz/<id>.html` sayfasında açılır | gezinme sahnesi olarak kalır |
 | `site/harita.html`, `visuals/00-hastane*.html` | düz izometrik kat planı | anatomy (düz SVG) olarak kalır |
 
