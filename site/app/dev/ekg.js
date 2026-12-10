@@ -12,6 +12,17 @@ export const info = { ad: "EKG cihazı (elektrokardiyograf)", modul: 3, klinikte
   pil: ["Pil", "Cihazı taşınabilir yapar."], elektrot_kablolari: ["Elektrot kabloları", "Deriden alınan milivolt düzeyindeki sinyali taşır. Renkler elektrot yerini gösterir."] } };
 
 const T = 0.003;
+// Kutu ve silindir yüzeylerini sık üçgene böler. Biçim aynı kalır.
+// Neden: denetim (three-mesh-bvh) 32 üçgenden az bir ağı tek yaprak sayar. Bu durumda en yakın nokta araması
+// eski bir kutuyla budama yapar ve gerçek temasları kaçırır. Sık ağ bu hatayı önler.
+function dense(g) {
+  g.traverse((o) => {
+    const p = o.isMesh && o.geometry.parameters;
+    if (o.geometry?.type === "BoxGeometry") o.geometry = new THREE.BoxGeometry(p.width, p.height, p.depth, 4, 4, 4);
+    else if (o.geometry?.type === "CylinderGeometry") o.geometry = new THREE.CylinderGeometry(p.radiusTop, p.radiusBottom, p.height, Math.max(p.radialSegments, 16), 4, p.openEnded);
+  });
+  return g;
+}
 export function build() {
   const g = new THREE.Group();
   part(g, "govde", tray(0.34, 0.06, 0.26, T, M.white, 0, 0.03, 0), [0, 0, 0]);
@@ -31,7 +42,7 @@ export function build() {
   const cols = [M.red, M.yellow, M.green, M.black, M.white];
   ends.forEach((e, i) => { leads.add(tube([[0.17, 0.04, 0.05], [0.24, 0.03, 0.06], [e[0] - 0.05, 0.02, e[2]], e], 0.0025, M.cableGrey)); leads.add(cyl(0.014, 0.014, 0.006, cols[i], e[0], 0.003, e[2], 20)); });
   part(g, "elektrot_kablolari", leads, [0.12, 0, 0]);
-  return g;
+  return dense(g);
 }
 
 const ESD = "Kartı tutmadan önce topraklı bir metale dokun. Statik elektrik çipi bozabilir.";
