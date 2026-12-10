@@ -21,6 +21,17 @@ function hplate(x0, x1, z0, z1, wx0, wx1, wz0, wz1, y0, y1, mat) {
 }
 
 const W = 0.06, D = 0.035, T = 0.0015;
+// Kutu ve silindir yüzeylerini sık üçgene böler. Biçim aynı kalır.
+// Neden: denetim (three-mesh-bvh) 32 üçgenden az bir ağı tek yaprak sayar. Bu durumda en yakın nokta araması
+// eski bir kutuyla budama yapar ve gerçek temasları kaçırır. Sık ağ bu hatayı önler.
+function dense(g) {
+  g.traverse((o) => {
+    const p = o.isMesh && o.geometry.parameters;
+    if (o.geometry?.type === "BoxGeometry") o.geometry = new THREE.BoxGeometry(p.width, p.height, p.depth, 4, 4, 4);
+    else if (o.geometry?.type === "CylinderGeometry") o.geometry = new THREE.CylinderGeometry(p.radiusTop, p.radiusBottom, p.height, Math.max(p.radialSegments, 16), 4, p.openEnded);
+  });
+  return g;
+}
 export function build() {
   const g = new THREE.Group();
   // Alt yarım: y 0..0.016, üstü açık tepsi. Arkada yay kulağı.
@@ -42,7 +53,7 @@ export function build() {
   for (const [x, z] of [[-0.023, -0.012], [0.023, -0.012], [-0.023, 0.012], [0.023, 0.012]]) kart.add(post(x, 0.025, 0.03, z, M.zinc, 0.0015));
   part(g, "kart", kart, [0, 0.01, -0.05]);
   part(g, "ekran", grp(box(0.03, 0.009, 0.02, M.dark, 0, 0.036, 0), rotX(screen(0.027, 0.017, "spo2", 0, 0.0407, 0), -Math.PI / 2)), [0, 0.012, 0.05]);
-  return g;
+  return dense(g);
 }
 
 const ESD = "Kartı tutmadan önce topraklı bir metale dokun. Statik elektrik çipi bozabilir.";
