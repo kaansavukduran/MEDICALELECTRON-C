@@ -34,6 +34,10 @@ export const MODULE_PARTS = [
   { kod: "M01-P03", ad: "Siyah cisim kabı (ince metal bardak, içi mat siyah)", gorev: "Su banyosunda yüzer. İçi ε ≈ 1 olan bir yüzey gibi davranır." },
   { kod: "M01-P04", ad: "Mat siyah sprey boya", gorev: "Kabın içini mat siyah yapar. Parlak yüzey ışınımı yansıtır." },
   { kod: "M01-P05", ad: "Yalıtımlı su kabı (strafor kutu veya geniş ağızlı termos, 2–3 L)", gorev: "Su banyosunun sıcaklığını ölçüm boyunca sabit tutar." },
+  // MODÜL 2 · Nabız oksimetre
+  { kod: "M02-P01", ad: "MAX30102 nabız ve SpO2 sensör kartı (kırmızı + IR LED, fotodiyot)", gorev: "Parmağa kırmızı ve kızılötesi ışık verir. Dönen ışığı ölçer ve I2C ile verir." },
+  { kod: "M02-P02", ad: "Parmak klipsi (tahta mandal veya 3B baskı klips)", gorev: "Parmağı sensörün üstünde hafif baskıyla sabit tutar." },
+  { kod: "M02-P03", ad: "Siyah elektrik bandı veya siyah kumaş kılıf", gorev: "Dış ışığı keser. Oda ışığı ölçümü bozar." },
 ];
 export const ALL_PARTS = [...COMMON, ...MODULE_PARTS];
 export const byCode = (kod) => ALL_PARTS.find((p) => p.kod === kod);

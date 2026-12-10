@@ -364,6 +364,7 @@ function simPage() {
 export const SIMS = [
   { file: "sinyal.html", ad: "Sinyal laboratuvarı", modul: 0, ozet: "Sinyal üret, gürültü ekle, filtrele, spektrumu gör." },
   { file: "atesolcer.html", ad: "Ateşölçer simülatörü", modul: 1, ozet: "Işınım, yayınım katsayısı, görüş alanı ve kalibrasyon." },
+  { file: "oksimetre.html", ad: "Nabız oksimetre simülatörü", modul: 2, ozet: "Işık sinyali, süzgeç, atım bulma, R oranı ve SpO2." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -371,7 +372,9 @@ function bundle(files, app) {
   const names = {};
   for (const f of files) {
     const src = readFileSync(join(SITE, "sim", f), "utf8");
-    names[f] = [...src.matchAll(/^export (?:async )?(?:function|const|let|class) (\w+)/gm)].map((m) => m[1]);
+    names[f] = [...src.matchAll(/^export (?:async )?(?:function|let|class) (\w+)/gm)].map((m) => m[1]);
+    // "export const a = 1, b = 2;" satırındaki bütün adlar alınır.
+    for (const m of src.matchAll(/^export const (.+)$/gm)) for (const n of m[1].matchAll(/(?:^|,\s*)(\w+)\s*=(?![=>])/g)) names[f].push(n[1]);
     out += src.replace(/^import .*$/gm, "").replace(/^export /gm, "") + "\n";
   }
   const appSrc = readFileSync(join(SITE, "sim", app), "utf8").replace(/^import \* as (\w+) from "\.\/([\w-]+\.js)";$/gm, (_, ns, f) => `const ${ns} = { ${names[f].join(", ")} };`).replace(/^import .*$/gm, "");
@@ -413,6 +416,45 @@ function atesolcerPage() {
   const css = `.sim.ir canvas{height:240px;margin-top:10px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono);position:relative}.oled .big{font-size:44px;font-weight:700;line-height:1}.oled .unit{position:absolute;left:150px;top:12px}.oled .amb{font-size:13px;margin-top:6px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong)}.out b.ok{color:var(--anatomy-green)}.out b.bad{color:var(--anatomy-red)}.ctl select{font:inherit;padding:4px}`;
   written.push(write("sim/atesolcer.html", page({ title: "Ateşölçer simülatörü", depth: 1, body, script: bundle(["ir.js", "plot.js"], "atesolcer-app.js"), module: true, extraCss: css })));
 }
+function oksimetrePage() {
+  const body = `
+<h1>Nabız oksimetre simülatörü</h1>
+<p class="lead">Parmaktan geçen kırmızı ve kızılötesi (IR) ışık her kalp atımında biraz azalır. Model bu küçük dalgadan nabzı ve R oranını bulur. Ayarları değiştir. Ekranı izle.</p>
+<p>Hesap <code>notebooks/m02-nabiz-oksimetre.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m02-nabiz-oksimetre/index.html">MODÜL 2</a>. SpO2 değeri eğitim içindir. Gerçek cihaz kan gazı ile kalibre edilir. Bu model edilmez.</p>
+<div class="sim ox">
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div class="lbl">NABIZ</div><div id="screen-hr" class="big">--</div><div id="screen-l2" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="off"></div>
+</div>
+<canvas id="raw" aria-label="Ham sinyal: IR ve kırmızı ışık, son 6 saniye"></canvas>
+<p class="cap"><b>1. Ham sinyal.</b> <span class="k">siyah</span> IR (880 nm), <span class="r">kırmızı</span> kırmızı ışık (660 nm). Her renk kendi ortalamasına göre yüzde olarak çizilir. Işık her atımda azalır.</p>
+<canvas id="pulse" aria-label="Süzülmüş nabız dalgası, eşik çizgisi ve bulunan atımlar"></canvas>
+<p class="cap"><b>2. Süzülmüş ve ters çevrilmiş IR.</b> Mavi: nabız dalgası. Gri kesikli: eşik (zarfın %50'si). Yeşil kesikli: bulunan atım.</p>
+<canvas id="rcurve" aria-label="R oranından SpO2 hesabı. Kırmızı çizgi şu anki R"></canvas>
+<p class="cap"><b>3. R oranından SpO2.</b> Mavi: ders kitabı doğrusu SpO2 ≈ 110 − 25 × R (eğitim). Kırmızı kesikli: şu anki R.</p>
+<div class="ctl">
+<label>Hazır durum <select id="preset"><option value="">seç…</option><option value="temiz">dinlenme, sıcak el</option><option value="kosu">koşudan sonra</option><option value="hareket">parmak hareket ediyor</option><option value="soguk">soğuk el (zayıf nabız)</option><option value="dusuk">düşük oksijen (yüksek dağ)</option></select></label>
+<label><input id="finger" type="checkbox" checked> Parmak sensörün üstünde</label>
+<label>Gerçek nabız <output id="v-hr"></output><input id="hr" type="range" min="40" max="180" step="1" value="72"></label>
+<label>Gerçek SpO2 <output id="v-spo2"></output><input id="spo2" type="range" min="70" max="100" step="1" value="97"></label>
+<label>Perfüzyon indeksi (PI: atımlı ışık / sabit ışık) <output id="v-pi"></output><input id="pi" type="range" min="0.2" max="5" step="0.1" value="2"></label>
+<label>Elektriksel gürültü <output id="v-noise"></output><input id="noise" type="range" min="0" max="1" step="0.05" value="0"></label>
+<label>Parmak hareketi <output id="v-motion"></output><input id="motion" type="range" min="0" max="1.5" step="0.05" value="0"></label>
+<label>Hız <select id="speed"><option value="1" selected>gerçek zaman</option><option value="0.25">1/4 yavaş</option></select></label>
+<button id="pause" type="button">Durdur</button>
+</div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>"Parmak sensörün üstünde" kutusunu kaldır. Ekran ne der? Kutuyu geri işaretle. Değerin gelmesi neden birkaç saniye sürer?</li>
+<li>Perfüzyon indeksini 0,3 yap ve gürültüyü 0,3 yap. Model neden sayı göstermez? Yanlış sayı göstermek neden daha kötüdür?</li>
+<li>Hareketi 0,8 yap. Ham sinyalde ne görürsün? R oranı ve SpO2 nasıl değişir?</li>
+<li>Gerçek SpO2 değerini 97'den 85'e indir. Ham sinyalde kırmızı dalga mı, IR dalga mı büyür?</li>
+<li>Nabzı 180 yap. İkinci küçük tepe (dikrotik dalga) neden atım sayılmaz?</li>
+</ol>`;
+  const css = `.sim.ox canvas{height:210px;margin-top:10px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono)}.oled .lbl{font-size:12px}.oled .big{font-size:44px;font-weight:700;line-height:1}.oled .amb{font-size:13px;margin-top:6px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}.out b.ok{color:var(--anatomy-green)}.out b.bad{color:var(--anatomy-red)}.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.cap{font-size:13px;color:var(--anatomy-muted);margin:4px 0 0}.cap .k{color:var(--anatomy-strong);font-weight:700}.cap .r{color:var(--anatomy-red);font-weight:700}`;
+  written.push(write("sim/oksimetre.html", page({ title: "Nabız oksimetre simülatörü", depth: 1, body, script: bundle(["ppg.js", "plot.js"], "oksimetre-app.js"), module: true, extraCss: css })));
+}
 function rehberPage() {
   const rows = MODULES.map((m) => `<tr><td>${m.no}</td><td>${m.durum === "hazir" ? `<a href="${m.slug}/index.html">${esc(m.ad)}</a>` : esc(m.ad)}</td><td>${m.durum === "hazir" ? "<b>yazıldı</b>" : "yakında"}</td></tr>`).join("");
   written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` })));
@@ -427,6 +469,7 @@ yapPage();
 for (const m of MODULES.filter((x) => x.durum === "hazir")) if (existsSync(join(ROOT, "docs", m.slug))) docPages(m.slug);
 simPage();
 atesolcerPage();
+oksimetrePage();
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");

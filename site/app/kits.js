@@ -258,21 +258,23 @@ kit({ id: "m01", modul: 1, ad: "Dijital ateşölçer modeli", oda: "poliklinik",
   }) });
 
 // MODÜL 2: nabız oksimetre (parmağa dokunur: sadece pil).
-kit({ id: "m02", modul: 2, ad: "Nabız oksimetre modeli", oda: "poliklinik", durum: "oneri",
+kit({ id: "m02", modul: 2, ad: "Nabız oksimetre modeli", oda: "poliklinik", durum: "hazir",
   ozet: "MAX30102 sensör, parmak klipsi, ESP32, OLED ve pil. Parmağa dokunduğu için sadece pille çalışır.",
+  rehber: "m02-nabiz-oksimetre/02-yap-devre.html",
   parts: boxKit({ screen: [{ t: "NABIZ 72", size: 26, bold: true }, { t: "SpO2 98 (eğitim)", size: 16 }, WARN],
     wires: [[[[-1, 2.4, 1.0], [7, 4, 2], [13.5, 2.3, 0.2]], 0x2a9d8f]],
     extraParts: [
-      { id: "max", name: "MAX30102 sensör", group: "Sensör", color: "#4895ef", mass: 0.002, explode: [7, 0, 0], stage: 1, order: 8,
+      { id: "max", name: "MAX30102 sensör", kod: "M02-P01", group: "Sensör", color: "#4895ef", mass: 0.002, explode: [7, 0, 0], stage: 1, order: 8,
         plain: "Kırmızı ve kızılötesi ışık yakar. Parmaktan dönen ışığı ölçer.", like: "Fenerle eli arkadan aydınlatıp damarları görmek.",
-        without: "Nabız dalgası (PPG: fotopletismografi) okunmaz.", detail: "Kalp her attığında parmaktaki kan hacmi artar ve daha çok ışık emer. İki rengin oranı (R oranı) SpO2 tahminine girer.",
+        without: "Nabız dalgası (PPG: fotopletismografi) okunmaz.", detail: "Kalp her attığında parmaktaki kan hacmi artar ve daha çok ışık emer. İki rengin oranı (R oranı) SpO2 tahminine girer. Kablo: VIN 3V3, GND, SDA D21, SCL D22.",
         warn: "UYARI: Sensör parmaktayken USB kablosu bilgisayara takılı olmaz (B1 kural 2).",
         step: "Sensör kartını parmak klipsinin alt çenesine yapıştır. Pencere yukarı baksın. Kartı klipsin açık ucundan sok.",
         build: () => at(group(board(1.4, 1.4, PCB_PURPLE, []), box(0.55, 0.14, 0.35, mat(0x111111, 0.15), 0, 0.19, 0, 0.02)), 14.3, 0.8, 0) },
-      { id: "clip", name: "Parmak klipsi (3B baskı)", group: "Gövde", color: "#6c757d", mass: 0.02, explode: [6, 0, 7], stage: 2, order: 9,
+      { id: "clip", name: "Parmak klipsi", kod: "M02-P02", group: "Gövde", color: "#6c757d", mass: 0.02, explode: [6, 0, 7], stage: 2, order: 9,
         plain: "Parmağı sensörün üstünde sabit tutar ve dış ışığı keser.", like: "Mandal.",
-        without: "Parmak oynar; dış ışık ölçümü bozar.", detail: "Hareket artefaktı oksimetrenin en büyük hata kaynağıdır.",
-        step: "Klipsin üst çenesini menteşeye tak. Yayı yerleştir.",
+        without: "Parmak oynar; dış ışık ölçümü bozar.", detail: "Hareket artefaktı oksimetrenin en büyük hata kaynağıdır. Klipsin içini siyah bantla kapla (M02-P03). Tahta mandal da olur.",
+        warn: "UYARI: Klips parmağı sıkmaz. Parmak ucu morarırsa veya uyuşursa klipsi hemen çıkar.",
+        step: "Klipsin üst çenesini menteşeye tak. Yayı yerleştir. İç yüzü siyah bantla kapla.",
         build: () => at(group(box(4.0, 0.8, 2.4, PRINT, 0, 0, 0, 0.35), box(4.0, 0.8, 2.4, PRINT, 0, 1.9, 0, 0.35), box(0.6, 2.6, 2.0, PRINT, -1.9, 0.95, 0, 0.2)), 14, 0.4, 0) },
     ] }) });
 

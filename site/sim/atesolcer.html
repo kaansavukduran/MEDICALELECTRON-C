@@ -306,7 +306,7 @@ function plot(canvas, series, { xmin = 0, xmax, xlabel = "", ymin, ymax, ylabel 
 
 // Ateşölçer simülatörü: cisim → görüş konisi → sensör → yayınım düzeltmesi → kalibrasyon → ekran.
 // Hesap: ir.js (notebook ve firmware ile aynı). EĞİTİM MODELİ – TANI İÇİN DEĞİL.
-const ir = { BAND, planck, bandRadiance, bandToTemp, spotDiameter, fillFraction, emissivityCorrect, reading, fitLinear };
+const ir = { planck, bandRadiance, bandToTemp, spotDiameter, fillFraction, emissivityCorrect, reading, fitLinear, BAND };
 
 
 const $ = (s) => document.querySelector(s);

@@ -1,5 +1,16 @@
 # Sürüm geçmişi
 
+## 0.5.0 · 2026-12-10 · MODÜL 2 · Nabız oksimetre
+
+- Rehber: `docs/m02-nabiz-oksimetre/` (a–h bölümleri ve dört ders: PPG fiziği, devre, kod, elle sayılan nabızla karşılaştırma).
+- Firmware: `firmware/m02-nabiz-oksimetre/`. MAX30102 sensörü 100 Hz okunur (FIFO). Nabız, R oranı, SpO2 (eğitim) ve PI hesaplanır. OLED ekranda nabız dalgası çizilir. Seri port ve Bluetooth CSV çıkışı vardır.
+- Atım bulma: zarf eşiği (%50), histerezis, en kısa aralık ve düzen kapısı. Aralıklar düzensizse ekran sayı göstermez, "ZAYIF SİNYAL" yazar.
+- Notebook: `notebooks/m02-nabiz-oksimetre.ipynb`. Beer-Lambert, süzgeç, 36 durumlu kabul sınaması, R oranı hatası, okuyucunun kaydı.
+- Simülatör: `site/sim/oksimetre.html`. Gerçek zamanlı PPG; parmak, nabız, SpO2, PI, gürültü ve hareket ayarı.
+- Yapım atölyesi MODÜL 2 kiti kesinleşti. Parça kodları: M02-P01 … M02-P03.
+- `check-models` MODÜL 2 hesabını da karşılaştırır (Python, JavaScript, C++).
+- Kabul ölçütü: yazılım tarafı geçti (36 sentetik durumda yanlış sayı yok). Donanım tarafı: OKUYUCU DOĞRULAMASI BEKLİYOR.
+
 ## 0.4.0 · 2026-12-10 · MODÜL 1 · Dijital ateşölçer
 
 - Rehber: `docs/m01-atesolcer/` (a–h bölümleri ve dört ders: kızılötesi fizik, devre, kod, su banyosu kalibrasyonu).

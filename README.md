@@ -43,7 +43,7 @@ Tam metin: `PLAN.md` B1.
 |---|---|---|---|
 | 0 | Temel beceriler ve sinyal işleme | Klinik mühendislik atölyesi | Yazıldı |
 | 1 | Dijital ateşölçer | Poliklinik | Yazıldı |
-| 2 | Nabız oksimetre | Poliklinik | Bekliyor |
+| 2 | Nabız oksimetre | Poliklinik | Yazıldı |
 | 3 | EKG | Acil servis | Bekliyor |
 | 4 | Elektronik steteskop | Poliklinik | Bekliyor |
 | 5 | Otomatik tansiyon aleti | Poliklinik | Bekliyor |

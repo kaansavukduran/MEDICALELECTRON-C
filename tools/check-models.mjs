@@ -16,6 +16,8 @@ function expect(name, got, want, tol) {
   count++;
   if (!near(got, want, tol)) { fail++; console.log(`HATA ${name}: ${got} ≠ ${want} (tolerans ${tol})`); }
 }
+// Python sözlük anahtarı (snake_case) → JS parametresi (camelCase).
+const camel = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k.replace(/_(\w)/g, (_, c) => c.toUpperCase()), v]));
 let gpp = null;
 try { execFileSync("g++", ["--version"], { stdio: "ignore" }); gpp = "g++"; } catch { console.log("not: g++ yok; C++ karşılaştırması atlandı"); }
 
@@ -57,6 +59,31 @@ function runCpp(header, body) {
     expect("m01 C++ Window.mean", out[k++], 4, 1e-4); // pencere: 2, 3, 6, 5
     expect("m01 C++ Window.span", out[k++], 4, 1e-4);
     expect("m01 C++ mlxRawToC(0x3AD2)", out[k++], 0x3ad2 * 0.02 - 273.15, 0.01);
+  }
+}
+
+// ---------- MODÜL 2 · nabız oksimetre ----------
+{
+  const ppg = await import(pathToFileURL(join(SIM, "ppg.js")));
+  const ref = JSON.parse(readFileSync(join(SIM, "ppg-ref.json"), "utf8"));
+  const sameList = (name, a, b) => { count++; if (a.length !== b.length || a.some((v, i) => v !== b[i])) { fail++; console.log(`HATA ${name}: [${a.slice(0, 8)}…] ≠ [${b.slice(0, 8)}…]`); } };
+  for (const [i, c] of ref.cases.entries()) {
+    const { red, ir } = ppg.synth({ seconds: 15, ...camel(c.synth) });
+    for (const [k, [r0, i0]] of Object.entries(c.probe)) { expect(`m02 synth[${i}] red[${k}]`, red[k], r0, Math.abs(r0) * 1e-9); expect(`m02 synth[${i}] ir[${k}]`, ir[k], i0, Math.abs(i0) * 1e-9); }
+    const out = ppg.run(red, ir);
+    for (const k of ["hr", "r", "spo2", "pi"]) expect(`m02 run[${i}].${k}`, out[k], c.out[k], 1e-6);
+    sameList(`m02 run[${i}].beats`, out.beats, c.beats);
+  }
+  const st = ref.stream, out = ppg.run(st.red, st.ir);
+  for (const k of ["hr", "r", "spo2", "pi"]) expect(`m02 stream.${k}`, out[k], st.out[k], 1e-6);
+  sameList("m02 stream.beats", out.beats, st.beats);
+  const h = join(ROOT, "firmware", "m02-nabiz-oksimetre", "include", "ppg_math.h");
+  if (gpp && existsSync(h)) {
+    const body = `static const double R[] = {${st.red.join(",")}};\nstatic const double I[] = {${st.ir.join(",")}};\nppg::Ppg p(100);\nfor (int k = 0; k < ${st.red.length}; k++) if (p.push(R[k], I[k])) printf("%d\\n", k);\nprintf("%.9f\\n%.9f\\n%.9f\\n%.9f\\n", p.hr, p.r, p.spo2, p.pi);`;
+    const o = runCpp(h, body);
+    const beats = o.slice(0, o.length - 4);
+    sameList("m02 C++ beats", beats, st.beats);
+    ["hr", "r", "spo2", "pi"].forEach((k, j) => expect(`m02 C++ ${k}`, o[o.length - 4 + j], st.out[k], 1e-6));
   }
 }
 
