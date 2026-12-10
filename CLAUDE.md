@@ -18,7 +18,7 @@ Bölüm B kararlarını ve B1 güvenlik kurallarını değiştirme. Değiştirme
 
 1. Vücuda dokunan her devre sadece pil ile çalışır. Pil en çok 2 adet 18650 veya 4 adet AA olur.
 2. Vücuda bağlıyken USB kablosu bilgisayara takılı olmaz. Veri Bluetooth veya Wi-Fi ile gider. Alternatif: dizüstü bilgisayar prizden çıkarılmış ve pilde olur.
-3. Vücuda elektrik akımı veya enerji veren hiçbir model yapılmaz. Örnek: şok, elektrikle uyarım, ısıtma, lazer. (Yorum K1: sensörün kendi düşük güçlü ölçüm ışığı bu kapsamda değildir.)
+3. Vücuda elektrik akımı veya enerji veren hiçbir model yapılmaz. Örnek: şok, elektrikle uyarım, ısıtma, lazer. (Yorum K1: sensörün kendi düşük güçlü ölçüm ışığı bu kapsamda değildir. Yorum K4: EKG ön ucunun RLD ve elektrot denetim ölçüm akımı bu kapsamda değildir.)
 4. İyonlaştırıcı radyasyon (röntgen, radyoaktif kaynak) kullanılmaz. Bu cihazlar simülasyon veya görünür ışık modeli ile öğrenilir.
 5. Ventilatör ve pompa modelleri sadece test balonu ve su ile çalışır. İnsana bağlanmaz.
 6. Tansiyon modelinde manşon basıncı yazılımla 200 mmHg, mekanik emniyet valfiyle 250 mmHg üstüne çıkamaz. Ölçüm 60 saniyeden uzun sürmez.

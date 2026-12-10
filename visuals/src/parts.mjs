@@ -38,6 +38,11 @@ export const MODULE_PARTS = [
   { kod: "M02-P01", ad: "MAX30102 nabız ve SpO2 sensör kartı (kırmızı + IR LED, fotodiyot)", gorev: "Parmağa kırmızı ve kızılötesi ışık verir. Dönen ışığı ölçer ve I2C ile verir." },
   { kod: "M02-P02", ad: "Parmak klipsi (tahta mandal veya 3B baskı klips)", gorev: "Parmağı sensörün üstünde hafif baskıyla sabit tutar." },
   { kod: "M02-P03", ad: "Siyah elektrik bandı veya siyah kumaş kılıf", gorev: "Dış ışığı keser. Oda ışığı ölçümü bozar." },
+  // MODÜL 3 · EKG
+  { kod: "M03-P01", ad: "AD8232 EKG ön uç kartı (3,5 mm elektrot soketli)", gorev: "Elektrotlar arasındaki milivolt düzeyindeki farkı yükseltir ve süzer. Analog voltaj verir." },
+  { kod: "M03-P02", ad: "3 uçlu EKG elektrot kablosu (3,5 mm fişli, çıtçıtlı)", gorev: "Elektrotları karta bağlar." },
+  { kod: "M03-P03", ad: "Tek kullanımlık jelli EKG elektrodu (çıtçıtlı)", gorev: "Cilde yapışır. Jel, cilt ile metal arasındaki direnci düşürür." },
+  { kod: "M03-P04", ad: "Alkollü pamuk veya temizleme mendili", gorev: "Elektrot yerindeki yağı ve kiri siler. Temas direnci düşer." },
 ];
 export const ALL_PARTS = [...COMMON, ...MODULE_PARTS];
 export const byCode = (kod) => ALL_PARTS.find((p) => p.kod === kod);

@@ -367,12 +367,14 @@ Bu notlar B1 ve B2'yi değiştirmez. Sadece uygulamayı netleştirir.
 - K1 (B1 kural 3): sensörün kendi düşük güçlü ölçüm ışığı "vücuda enerji vermek" sayılmaz. Örnek: MAX30102 LED'i, MLX90614 (bu sensör ışık vermez, sadece ışınım okur). Lazer, ısıtıcı, elektrot akımı ve uyarıcı yine yasaktır.
 - K2 (B2 lehim dersi): `temizrobot` deposundaki lehim dersi henüz yazılmadı. Lehim dersi bu depoda, `docs/m00-temel-beceriler/04-lehim.md` dosyasında yazılır.
 - K3 (B1 kural 2): okuyucu USB ile program yüklerken elektrotlar ve sensörler vücuttan ayrıdır. Her vücut modülünde bu kural adımın başında tekrar yazılır.
+- K4 (B1 kural 3, MODÜL 3): EKG ön ucunun (AD8232) sağ bacak sürücüsü (RLD) ve elektrot çıktı algılama devresi ölçümün parçasıdır. Bu devreler ortak gürültüyü bastırmak ve elektrodu denetlemek için çok küçük, kart üstündeki dirençlerle sınırlı bir akım kullanır (değer: DOĞRULANMADI, kartın şemasına bakılır). K1'deki "elektrot akımı" yasağı uyarım ve tedavi akımı içindir; bu ölçüm devresini kapsamaz. Kartın devresi değiştirilmez; akımı artıran ek devre kurulmaz. Model sadece pil ile çalışır.
 
 ### F9. Karar kaydı
 
 | Tarih | Karar | Neden |
 |---|---|---|
 | 2026-12-10 | Site Vite yerine Node betiğiyle düz HTML olarak üretilir | paket bağımlılığı yok; Pages akışı basit |
+| 2026-12-10 | K4 kabul edildi: EKG ön ucunun RLD ve elektrot denetim akımı ölçümün parçasıdır | MODÜL 3 planı AD8232 ve 3 elektrot ister; K1 metni ile çelişki vardı. Kullanıcı K4'ü seçti |
 | 2026-12-10 | K1, K2, K3 kabul edildi | kullanıcı kararı Claude Code'a bıraktı (E6) |
 | 2026-12-10 | Her cihaz sayfasında simülatör zorunlu (E7) | okuyucu donanımsız da öğrenir |
 | 2026-12-10 | Ana arayüz Three.js 0.187.0 ile 3B sanal hastanedir (`site/app/`). Kütüphane `site/vendor/three/` içinde, MIT lisansı. 2B anatomy figürleri ikinci görünümdür | kullanıcı ibmpc projesindeki gibi her açıdan dönen, parçalara ayrılan 3B model istedi |

@@ -279,17 +279,18 @@ kit({ id: "m02", modul: 2, ad: "Nabız oksimetre modeli", oda: "poliklinik", dur
     ] }) });
 
 // MODÜL 3: EKG (elektrot vücuda: sadece pil, USB yok).
-kit({ id: "m03", modul: 3, ad: "EKG modeli", oda: "acil", durum: "oneri",
-  ozet: "AD8232 EKG kartı, 3 elektrot, ESP32, TFT ekran ve pil. Elektrotlar vücuda değdiği için sadece pil kullanılır.",
-  parts: boxKit({ display: "tft", screen: [{ t: "EKG  HR 72", size: 26, bold: true }, { t: "_/\\_/\\_/\\_", size: 26, color: "#5fe08a" }, WARN, WARN2],
+kit({ id: "m03", modul: 3, ad: "EKG modeli", oda: "acil", durum: "hazir",
+  ozet: "AD8232 EKG kartı, 3 elektrot, ESP32, OLED ekran ve pil. Elektrotlar vücuda değdiği için sadece pil kullanılır.",
+  rehber: "m03-ekg/02-yap-devre.html",
+  parts: boxKit({ screen: [{ t: "KALP HIZI 72", size: 24, bold: true }, { t: "_/\\_/\\_/\\_", size: 26, color: "#5fe08a" }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [5, 3.5, 4], [6.5, 1.0, 5.2]], 0x2a9d8f]],
     extraParts: [
-      { id: "ad8232", name: "AD8232 EKG kartı", group: "Sensör", color: "#4895ef", mass: 0.005, explode: [0, 16, 0], stage: 2, order: 8,
+      { id: "ad8232", name: "AD8232 EKG kartı", kod: "M03-P01", group: "Sensör", color: "#4895ef", mass: 0.005, explode: [0, 16, 0], stage: 2, order: 8,
         plain: "Kalbin cilde ulaşan çok küçük voltajını (milivolt) yükseltir ve süzer.", like: "Fısıltıyı duyulur yapan mikrofon yükselteci.",
-        without: "Kalp sinyali gürültünün içinde kaybolur.", detail: "İçinde enstrümantasyon yükselteci vardır: iki elektrot arasındaki farkı yükseltir, ikisinde ortak olan gürültüyü bastırır.",
+        without: "Kalp sinyali gürültünün içinde kaybolur.", detail: "İçinde enstrümantasyon yükselteci vardır: iki elektrot arasındaki farkı yükseltir, ikisinde ortak olan gürültüyü bastırır. Kablo: 3.3V 3V3, GND, OUTPUT D34, LO+ D32, LO- D33.",
         step: "EKG kartını breadboard'un sağ ucuna bas. Elektrot soketi sağa baksın.",
         build: () => at(group(board(3.5, 2.8, PCB_RED, [[0, 0, 0.5, 0.5]]), rz(cyl(0.35, 0.9, BLACK, 1.9, 0.35, 0), Math.PI / 2)), 6.5, 1.15, 5.0) },
-      { id: "leads", name: "Elektrot kablosu ve 3 elektrot", group: "Sensör", color: "#90e0ef", mass: 0.02, explode: [10, 3, 6], stage: 1, order: 9,
+      { id: "leads", name: "Elektrot kablosu ve 3 elektrot", kod: "M03-P02", group: "Sensör", color: "#90e0ef", mass: 0.02, explode: [10, 3, 6], stage: 1, order: 9,
         plain: "Cildin üstündeki voltajı karta taşır.", like: "Kulaklık kablosu.",
         without: "Kalp sinyali karta ulaşmaz.", detail: "Elektrot jeli cilt ile metal arasındaki direnci düşürür. Renkler derivasyonu (elektrot dizilimini) gösterir.",
         warn: "UYARI: Elektrotlar vücuttayken USB kablosu bilgisayara takılı olmaz. Sadece pil kullanılır (B1 kural 1 ve 2).",

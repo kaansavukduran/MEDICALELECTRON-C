@@ -365,6 +365,7 @@ export const SIMS = [
   { file: "sinyal.html", ad: "Sinyal laboratuvarı", modul: 0, ozet: "Sinyal üret, gürültü ekle, filtrele, spektrumu gör." },
   { file: "atesolcer.html", ad: "Ateşölçer simülatörü", modul: 1, ozet: "Işınım, yayınım katsayısı, görüş alanı ve kalibrasyon." },
   { file: "oksimetre.html", ad: "Nabız oksimetre simülatörü", modul: 2, ozet: "Işık sinyali, süzgeç, atım bulma, R oranı ve SpO2." },
+  { file: "ekg.html", ad: "EKG simülatörü", modul: 3, ozet: "P-QRS-T dalgası, 50 Hz gürültü, çentik süzgeç, Pan-Tompkins QRS bulma." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -455,6 +456,44 @@ function oksimetrePage() {
   const css = `.sim.ox canvas{height:210px;margin-top:10px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono)}.oled .lbl{font-size:12px}.oled .big{font-size:44px;font-weight:700;line-height:1}.oled .amb{font-size:13px;margin-top:6px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}.out b.ok{color:var(--anatomy-green)}.out b.bad{color:var(--anatomy-red)}.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.cap{font-size:13px;color:var(--anatomy-muted);margin:4px 0 0}.cap .k{color:var(--anatomy-strong);font-weight:700}.cap .r{color:var(--anatomy-red);font-weight:700}`;
   written.push(write("sim/oksimetre.html", page({ title: "Nabız oksimetre simülatörü", depth: 1, body, script: bundle(["ppg.js", "plot.js"], "oksimetre-app.js"), module: true, extraCss: css })));
 }
+function ekgPage() {
+  const body = `
+<h1>EKG simülatörü</h1>
+<p class="lead">Kalbin elektrik sinyali cilde ulaşır. Elektrotlar bu çok küçük voltajı alır. Gürültü ekle, süzgeci aç ve kapat. Pan-Tompkins algoritmasının her QRS'i nasıl bulduğunu izle.</p>
+<p>Hesap <code>notebooks/m03-ekg.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m03-ekg/index.html">MODÜL 3</a>. Model ritim yorumu yapmaz.</p>
+<div class="sim ox">
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div class="lbl">KALP HIZI</div><div id="screen-hr" class="big">--</div><div id="screen-l2" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="off"></div>
+</div>
+<canvas id="mon" aria-label="Monitör: süzülmüş EKG, son 5 saniye; kırmızı kesikli çizgi bulunan R tepesi"></canvas>
+<p class="cap"><b>1. Monitör.</b> Yeşil: ekran süzgecinden (0,5–40 Hz) geçen EKG. Gri: ham sinyal (isteğe bağlı). Kırmızı kesikli: bulunan R tepesi.</p>
+<canvas id="pt" aria-label="Pan-Tompkins kayan pencere çıkışı ve eşik"></canvas>
+<p class="cap"><b>2. Pan-Tompkins.</b> Mavi: 5–15 Hz süzgeç, türev, kare ve 150 ms kayan pencere sonrası sinyal. Kırmızı kesikli: EŞİK1. Tümsek eşiği geçince QRS sayılır.</p>
+<div class="ctl">
+<label>Ritim <select id="rhythm"><option value="normal">düzenli (sinüs ritmi)</option><option value="duzensiz">düzensiz aralıklar</option><option value="ves">her 5. atım erken ventrikül atımı (VES)</option></select></label>
+<label>Kalp hızı <output id="v-hr"></output><input id="hr" type="range" min="40" max="200" step="1" value="72"></label>
+<label>50 Hz şebeke gürültüsü <output id="v-mains"></output><input id="mains" type="range" min="0" max="0.5" step="0.01" value="0"></label>
+<label>Taban kayması (solunum) <output id="v-wander"></output><input id="wander" type="range" min="0" max="1" step="0.05" value="0"></label>
+<label>Kas gürültüsü (EMG) <output id="v-emg"></output><input id="emg" type="range" min="0" max="0.4" step="0.01" value="0"></label>
+<label><input id="notch" type="checkbox" checked> 50 Hz çentik süzgeci açık (NOTCH_ON)</label>
+<label><input id="showraw" type="checkbox"> Ham sinyali de göster</label>
+<label><input id="off" type="checkbox"> Elektrot çıktı</label>
+<label>Hız <select id="speed"><option value="1" selected>gerçek zaman</option><option value="0.25">1/4 yavaş</option></select></label>
+<button id="pause" type="button">Durdur</button>
+</div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>Monitörde bir atımın P, QRS ve T dalgasını bul. Hangisi en dik ve en kısa süreli?</li>
+<li>50 Hz gürültüyü 0,30 mV yap. Çentik süzgecini kapat ve aç. Ekranda ne değişir? Kalp hızı değişir mi? Neden?</li>
+<li>Taban kaymasını 0,8 mV yap ve "Ham sinyali de göster" kutusunu işaretle. Ekran süzgeci kaymayı nasıl siler?</li>
+<li>Ritmi "erken ventrikül atımı" yap. Erken atımın QRS'i normal atımdan nasıl farklıdır? Algoritma onu da sayar mı?</li>
+<li>"Elektrot çıktı" kutusunu işaretle ve sonra kaldır. Kalp hızı neden hemen gelmez?</li>
+</ol>`;
+  const css = `.sim.ox canvas{height:220px;margin-top:10px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono)}.oled .lbl{font-size:12px}.oled .big{font-size:44px;font-weight:700;line-height:1;color:#5fe08a}.oled .amb{font-size:13px;margin-top:6px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.cap{font-size:13px;color:var(--anatomy-muted);margin:4px 0 0}`;
+  written.push(write("sim/ekg.html", page({ title: "EKG simülatörü", depth: 1, body, script: bundle(["ecg.js", "plot.js"], "ekg-app.js"), module: true, extraCss: css })));
+}
 function rehberPage() {
   const rows = MODULES.map((m) => `<tr><td>${m.no}</td><td>${m.durum === "hazir" ? `<a href="${m.slug}/index.html">${esc(m.ad)}</a>` : esc(m.ad)}</td><td>${m.durum === "hazir" ? "<b>yazıldı</b>" : "yakında"}</td></tr>`).join("");
   written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` })));
@@ -470,6 +509,7 @@ for (const m of MODULES.filter((x) => x.durum === "hazir")) if (existsSync(join(
 simPage();
 atesolcerPage();
 oksimetrePage();
+ekgPage();
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");

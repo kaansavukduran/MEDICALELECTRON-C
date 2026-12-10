@@ -1,5 +1,15 @@
 # Sürüm geçmişi
 
+## 0.6.0 · 2026-12-10 · MODÜL 3 · EKG
+
+- Rehber: `docs/m03-ekg/` (a–h bölümleri ve dört ders: kalbin elektriği, devre, kod ve elektrotlar, P-QRS-T ve kalp hızı doğrulaması).
+- Firmware: `firmware/m03-ekg/`. AD8232 çıkışı 250 Hz okunur (ayrı FreeRTOS görevi). Çentik ve bant geçiren süzgeç, Pan-Tompkins QRS bulma, kalp hızı, elektrot çıktı uyarısı, OLED kayan dalga, Bluetooth CSV.
+- Notebook: `notebooks/m03-ekg.ipynb`. Dalgalar, gürültü spektrumu, süzgeç yanıtı, Pan-Tompkins adımları, 98 kayıtlı kabul sınaması (Se %100, PPV %100), isteğe bağlı MIT-BIH kaydı.
+- Simülatör: `site/sim/ekg.html`. Ritim, kalp hızı, 50 Hz gürültü, taban kayması, kas gürültüsü, çentik süzgeç ve elektrot çıkması.
+- Güvenlik kararı: PLAN.md F8 K4. AD8232'nin RLD ve elektrot denetim akımı ölçümün parçasıdır; uyarım değildir. Kullanıcı bu yorumu seçti.
+- Yapım atölyesi MODÜL 3 kiti kesinleşti; ekran OLED oldu. Parça kodları: M03-P01 … M03-P04.
+- MIT-BIH lisansı: DOĞRULANMADI (physionet.org bu oturumdan erişilemedi). `data/m03-ekg/LICENSE.md`.
+
 ## 0.5.0 · 2026-12-10 · MODÜL 2 · Nabız oksimetre
 
 - Rehber: `docs/m02-nabiz-oksimetre/` (a–h bölümleri ve dört ders: PPG fiziği, devre, kod, elle sayılan nabızla karşılaştırma).

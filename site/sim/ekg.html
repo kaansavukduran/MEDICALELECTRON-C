@@ -1,0 +1,480 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EKG simülatörü · Tıbbi Cihaz Atölyesi</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--anatomy-strong)}
+.warnbar{position:sticky;top:0;z-index:5;background:var(--anatomy-strong);color:var(--anatomy-page);text-align:center;font:600 12px/1 var(--anatomy-mono);letter-spacing:.08em;padding:8px 12px}
+header.top{display:flex;gap:16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:14px}
+header.top a{text-decoration:none}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--anatomy-strong);line-height:1.25;margin:2em 0 .6em}
+h1{font-size:30px;margin-top:.6em}
+h2{font-size:22px;border-top:1px solid var(--anatomy-faint);padding-top:1.2em}
+h3{font-size:18px}
+p,li{max-width:70ch}
+code{font:13px var(--anatomy-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:3px solid var(--anatomy-red);background:color-mix(in srgb,var(--anatomy-red) 8%,transparent);padding:10px 14px;margin:1em 0;border-radius:0 6px 6px 0;color:var(--anatomy-strong)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 12px/1 var(--anatomy-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:18px;color:var(--anatomy-strong);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--anatomy-strong);color:var(--anatomy-page);text-decoration:none;font-weight:600;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;font-size:13px;color:var(--anatomy-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+.sim.ox canvas{height:220px;margin-top:10px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono)}.oled .lbl{font-size:12px}.oled .big{font-size:44px;font-weight:700;line-height:1;color:#5fe08a}.oled .amb{font-size:13px;margin-top:6px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.cap{font-size:13px;color:var(--anatomy-muted);margin:4px 0 0}</style></head><body class="iso" data-theme="light"><script>document.body.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><div class="warnbar" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</div><header class="top"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a></nav></header><main class="">
+<h1>EKG simülatörü</h1>
+<p class="lead">Kalbin elektrik sinyali cilde ulaşır. Elektrotlar bu çok küçük voltajı alır. Gürültü ekle, süzgeci aç ve kapat. Pan-Tompkins algoritmasının her QRS'i nasıl bulduğunu izle.</p>
+<p>Hesap <code>notebooks/m03-ekg.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m03-ekg/index.html">MODÜL 3</a>. Model ritim yorumu yapmaz.</p>
+<div class="sim ox">
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div class="lbl">KALP HIZI</div><div id="screen-hr" class="big">--</div><div id="screen-l2" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="off"></div>
+</div>
+<canvas id="mon" aria-label="Monitör: süzülmüş EKG, son 5 saniye; kırmızı kesikli çizgi bulunan R tepesi"></canvas>
+<p class="cap"><b>1. Monitör.</b> Yeşil: ekran süzgecinden (0,5–40 Hz) geçen EKG. Gri: ham sinyal (isteğe bağlı). Kırmızı kesikli: bulunan R tepesi.</p>
+<canvas id="pt" aria-label="Pan-Tompkins kayan pencere çıkışı ve eşik"></canvas>
+<p class="cap"><b>2. Pan-Tompkins.</b> Mavi: 5–15 Hz süzgeç, türev, kare ve 150 ms kayan pencere sonrası sinyal. Kırmızı kesikli: EŞİK1. Tümsek eşiği geçince QRS sayılır.</p>
+<div class="ctl">
+<label>Ritim <select id="rhythm"><option value="normal">düzenli (sinüs ritmi)</option><option value="duzensiz">düzensiz aralıklar</option><option value="ves">her 5. atım erken ventrikül atımı (VES)</option></select></label>
+<label>Kalp hızı <output id="v-hr"></output><input id="hr" type="range" min="40" max="200" step="1" value="72"></label>
+<label>50 Hz şebeke gürültüsü <output id="v-mains"></output><input id="mains" type="range" min="0" max="0.5" step="0.01" value="0"></label>
+<label>Taban kayması (solunum) <output id="v-wander"></output><input id="wander" type="range" min="0" max="1" step="0.05" value="0"></label>
+<label>Kas gürültüsü (EMG) <output id="v-emg"></output><input id="emg" type="range" min="0" max="0.4" step="0.01" value="0"></label>
+<label><input id="notch" type="checkbox" checked> 50 Hz çentik süzgeci açık (NOTCH_ON)</label>
+<label><input id="showraw" type="checkbox"> Ham sinyali de göster</label>
+<label><input id="off" type="checkbox"> Elektrot çıktı</label>
+<label>Hız <select id="speed"><option value="1" selected>gerçek zaman</option><option value="0.25">1/4 yavaş</option></select></label>
+<button id="pause" type="button">Durdur</button>
+</div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>Monitörde bir atımın P, QRS ve T dalgasını bul. Hangisi en dik ve en kısa süreli?</li>
+<li>50 Hz gürültüyü 0,30 mV yap. Çentik süzgecini kapat ve aç. Ekranda ne değişir? Kalp hızı değişir mi? Neden?</li>
+<li>Taban kaymasını 0,8 mV yap ve "Ham sinyali de göster" kutusunu işaretle. Ekran süzgeci kaymayı nasıl siler?</li>
+<li>Ritmi "erken ventrikül atımı" yap. Erken atımın QRS'i normal atımdan nasıl farklıdır? Algoritma onu da sayar mı?</li>
+<li>"Elektrot çıktı" kutusunu işaretle ve sonra kaldır. Kalp hızı neden hemen gelmez?</li>
+</ol></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer><script type="module">// MODÜL 3 · EKG hesabı (Pan-Tompkins). Saf JavaScript.
+// Aynı hesap: notebooks/lib/ecg_model.py (Python) ve firmware/m03-ekg/include/ecg_math.h (C++).
+// Denetim: site/sim/ecg-ref.json, node tools/check-models.mjs. Açıklama Python dosyasındadır.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
+const FS = 250, MWI_S = 0.15, LEARN_S = 2.0, REFRACTORY_S = 0.2, TWAVE_S = 0.36, SEARCHBACK = 1.66, RR_N = 8;
+
+class Biquad {
+  constructor(kind, f0, fs, q) {
+    const w = (2 * Math.PI * f0) / fs, c = Math.cos(w), s = Math.sin(w), al = s / (2 * q);
+    const b = kind === "lp" ? [(1 - c) / 2, 1 - c, (1 - c) / 2] : kind === "hp" ? [(1 + c) / 2, -(1 + c), (1 + c) / 2] : [1, -2 * c, 1];
+    const a0 = 1 + al;
+    this.b0 = b[0] / a0; this.b1 = b[1] / a0; this.b2 = b[2] / a0;
+    this.a1 = (-2 * c) / a0; this.a2 = (1 - al) / a0;
+    this.x1 = this.x2 = this.y1 = this.y2 = 0;
+  }
+  step(x) {
+    const y = this.b0 * x + this.b1 * this.x1 + this.b2 * this.x2 - this.a1 * this.y1 - this.a2 * this.y2;
+    this.x2 = this.x1; this.x1 = x; this.y2 = this.y1; this.y1 = y;
+    return y;
+  }
+}
+
+const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+
+class PanTompkins {
+  constructor(fs = FS, notch = true) {
+    this.fs = fs; this.notchOn = notch;
+    this.nMwi = Math.round(MWI_S * fs); this.learn = Math.round(LEARN_S * fs);
+    this.refr = Math.round(REFRACTORY_S * fs); this.twave = Math.round(TWAVE_S * fs);
+    this.notch = new Biquad("notch", 50, fs, 30); this.hp = new Biquad("hp", 5, fs, 0.7071); this.lp = new Biquad("lp", 15, fs, 0.7071);
+    this.dn = new Biquad("notch", 50, fs, 30); this.dhp = new Biquad("hp", 0.5, fs, 0.7071); this.dlp = new Biquad("lp", 40, fs, 0.7071);
+    this.bpHist = [0, 0, 0, 0, 0];
+    this.sq = new Array(this.nMwi).fill(0); this.bpbuf = new Array(this.nMwi).fill(0);
+    this.sum = 0; this.n = 0; this.m1 = 0; this.m2 = 0;
+    this.learnMax = 0; this.learnSum = 0;
+    this.spki = 0; this.npki = 0; this.thr1 = 0;
+    this.lastQrs = -1; this.lastSlope = 0;
+    this.sbVal = 0; this.sbIdx = -1; this.sbSlope = 0;
+    this.rr = []; this.hr = 0;
+    this.disp = 0; this.bp = 0; this.der2 = 0; this.mwi = 0; this.rIndex = -1;
+  }
+  qrs(idx, val, slope, searchback) {
+    this.spki = searchback ? 0.25 * val + 0.75 * this.spki : 0.125 * val + 0.875 * this.spki;
+    let best = -1, bk = 0;
+    for (let j = 0; j < this.nMwi; j++) {
+      const v = Math.abs(this.bpbuf[(((this.n - j) % this.nMwi) + this.nMwi) % this.nMwi]);
+      if (v > best) { best = v; bk = j; }
+    }
+    const r = this.n - bk;
+    if (this.lastQrs >= 0) {
+      this.rr = [...this.rr, r - this.rIndex].slice(-RR_N);
+      this.hr = (60 * this.fs) / mean(this.rr);
+    }
+    this.rIndex = r; this.lastQrs = idx; this.lastSlope = slope;
+    this.sbVal = 0; this.sbIdx = -1; this.sbSlope = 0;
+  }
+  push(x) {
+    const i = this.n;
+    const d = this.notchOn ? this.dn.step(x) : x;
+    this.disp = this.dlp.step(this.dhp.step(d));
+    const y = this.notchOn ? this.notch.step(x) : x;
+    const bp = this.lp.step(this.hp.step(y));
+    this.bp = bp;
+    const h = this.bpHist;
+    h.shift(); h.push(bp);
+    const der = (2 * h[4] + h[3] - h[1] - 2 * h[0]) / 8;
+    const s = der * der;
+    this.der2 = s;
+    const k = i % this.nMwi;
+    this.sum += s - this.sq[k];
+    this.sq[k] = s; this.bpbuf[k] = bp;
+    const mwi = this.sum / this.nMwi;
+    this.mwi = mwi;
+    let beat = false;
+    if (i < this.learn) {
+      this.learnMax = Math.max(this.learnMax, mwi); this.learnSum += mwi;
+    } else if (i === this.learn) {
+      this.spki = 0.25 * this.learnMax; this.npki = (0.5 * this.learnSum) / this.learn;
+      this.thr1 = this.npki + 0.25 * (this.spki - this.npki);
+    } else {
+      if (this.m1 > this.m2 && this.m1 >= mwi) {
+        const idx = i - 1, v = this.m1, slope = Math.max(...this.sq);
+        if (this.lastQrs < 0 || idx - this.lastQrs >= this.refr) {
+          if (v > this.thr1) {
+            if (this.lastQrs >= 0 && idx - this.lastQrs < this.twave && slope < 0.5 * this.lastSlope) this.npki = 0.125 * v + 0.875 * this.npki;
+            else { this.qrs(idx, v, slope, false); beat = true; }
+          } else {
+            this.npki = 0.125 * v + 0.875 * this.npki;
+            if (v > 0.5 * this.thr1 && v > this.sbVal) { this.sbVal = v; this.sbIdx = idx; this.sbSlope = slope; }
+          }
+          this.thr1 = this.npki + 0.25 * (this.spki - this.npki);
+        }
+      }
+      if (!beat && this.rr.length && this.sbIdx > this.lastQrs && i - this.lastQrs > SEARCHBACK * mean(this.rr)) {
+        this.qrs(this.sbIdx, this.sbVal, this.sbSlope, true);
+        this.thr1 = this.npki + 0.25 * (this.spki - this.npki);
+        beat = true;
+      }
+    }
+    this.m2 = this.m1; this.m1 = mwi;
+    this.n++;
+    return beat;
+  }
+}
+
+function run(sig, fs = FS, notch = true) {
+  const p = new PanTompkins(fs, notch), r = [];
+  for (const x of sig) if (p.push(x)) r.push(p.rIndex);
+  return { hr: p.hr, r, spki: p.spki, npki: p.npki };
+}
+
+// ---------- Sentetik EKG (Python synth ile aynı) ----------
+const WAVES = [[-0.2, 0.15, 0.025], [-0.03, -0.1, 0.01], [0, 1, 0.01], [0.03, -0.25, 0.01], [0.3, 0.3, 0.06]];
+const PVC = [[0, 1.2, 0.04], [0.08, -0.4, 0.04], [0.32, -0.4, 0.08]];
+function lcg(seed) {
+  let state = seed & 0x7fffffff;
+  return () => { state = (Math.imul(1103515245, state) + 12345) & 0x7fffffff; return state / 0x7fffffff - 0.5; };
+}
+function beatTimes(seconds, hr = 72, irregular = 0, pvcEvery = 0, seed = 1) {
+  const rnd = lcg(seed + 1000), base = 60 / hr, out = [];
+  let t = 0.5, k = 0;
+  while (t < seconds - 0.4) {
+    k++;
+    if (pvcEvery && out.length && k % pvcEvery === 0) {
+      const prev = out[out.length - 1][0];
+      out.push([prev + 0.65 * base, 1]);
+      t = prev + 2 * base;
+      continue;
+    }
+    out.push([t, 0]);
+    t += base * (1 + 2 * irregular * rnd());
+  }
+  return out;
+}
+// Tek bir anın EKG değeri (mV), gürültüsüz. Simülatör bunu akış hâlinde kullanır.
+function ecgAt(t, beats, hr) {
+  const base = 60 / hr;
+  let v = 0;
+  for (const [tb, kind] of beats) {
+    const dt = t - tb;
+    if (dt < -0.4 || dt > 0.8) continue;
+    if (kind === 0) for (const [c0, a, w] of WAVES) { const c = c0 === 0.3 ? 0.3 * Math.sqrt(base) : c0; v += a * Math.exp(-(((dt - c) / w) ** 2)); }
+    else for (const [c, a, w] of PVC) v += a * Math.exp(-(((dt - c) / w) ** 2));
+  }
+  return v;
+}
+function synth({ seconds = 10, fs = FS, hr = 72, irregular = 0, pvcEvery = 0, mains = 0, wander = 0, emg = 0, seed = 1 } = {}) {
+  const beats = beatTimes(seconds, hr, irregular, pvcEvery, seed), rnd = lcg(seed), n = Math.trunc(seconds * fs), sig = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const t = i / fs;
+    let v = ecgAt(t, beats, hr);
+    v += mains * Math.sin(2 * Math.PI * 50 * t);
+    v += wander * Math.sin(2 * Math.PI * 0.3 * t);
+    v += emg * rnd();
+    sig[i] = v;
+  }
+  return { sig, r: beats.map(([tb]) => Math.round(tb * fs)), kinds: beats.map(([, k]) => k) };
+}
+
+// Ortak çizim aracı: eksen, ızgara, çizgi, dikey işaret ve gölgeli aralık. Canvas 2D.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+const cssVar = (name) => getComputedStyle(document.body).getPropertyValue(name).trim() || name;
+function plot(canvas, series, { xmin = 0, xmax, xlabel = "", ymin, ymax, ylabel = "", marks = [], bands = [], hbands = [], digits = 1 }) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  const g = canvas.getContext("2d");
+  g.scale(dpr, dpr);
+  const pad = { l: 44, r: 16, t: 16, b: 26 };
+  const X = (v) => pad.l + ((v - xmin) / (xmax - xmin)) * (w - pad.l - pad.r);
+  const Y = (v) => pad.t + (1 - (v - ymin) / (ymax - ymin)) * (h - pad.t - pad.b);
+  g.clearRect(0, 0, w, h);
+  g.font = "11px ui-monospace, Menlo, monospace";
+  for (const b of bands) { g.fillStyle = b.color || "rgba(128,128,128,.18)"; g.fillRect(X(b.from), pad.t, X(b.to) - X(b.from), h - pad.t - pad.b); if (b.label) { g.fillStyle = cssVar("--anatomy-muted"); g.fillText(b.label, X(b.from) + 4, pad.t + 12); } }
+  for (const b of hbands) { g.fillStyle = b.color || "rgba(63,174,90,.18)"; g.fillRect(pad.l, Y(b.to), w - pad.l - pad.r, Y(b.from) - Y(b.to)); }
+  g.strokeStyle = cssVar("--anatomy-faint"); g.fillStyle = cssVar("--anatomy-muted"); g.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const xv = xmin + ((xmax - xmin) * i) / 5, yv = ymin + ((ymax - ymin) * i) / 5;
+    g.beginPath(); g.moveTo(X(xv), pad.t); g.lineTo(X(xv), h - pad.b); g.stroke();
+    g.beginPath(); g.moveTo(pad.l, Y(yv)); g.lineTo(w - pad.r, Y(yv)); g.stroke();
+    g.fillText(xv.toFixed(xmax - xmin < 10 ? 1 : 0), X(xv) - 8, h - 8);
+    g.fillText(yv.toFixed(digits), 2, Y(yv) + 4);
+  }
+  g.fillText(xlabel, w - pad.r - g.measureText(xlabel).width, h - pad.b - 4);
+  if (ylabel) g.fillText(ylabel, pad.l + 4, pad.t - 4);
+  for (const m of marks) {
+    g.strokeStyle = cssVar(m.color || "--anatomy-red"); g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(X(m.at), pad.t); g.lineTo(X(m.at), h - pad.b); g.stroke(); g.setLineDash([]);
+    g.fillStyle = cssVar(m.color || "--anatomy-red"); g.fillText(m.label || "", X(m.at) + 3, pad.t + 24);
+  }
+  for (const s of series) {
+    g.strokeStyle = cssVar(s.color); g.lineWidth = s.width || 1.4; g.setLineDash(s.dash || []); g.beginPath();
+    let started = false;
+    for (let i = 0; i < s.x.length; i++) {
+      if (s.x[i] < xmin || s.x[i] > xmax) continue;
+      const yv = Math.max(ymin, Math.min(ymax, s.y[i]));
+      if (!started) { g.moveTo(X(s.x[i]), Y(yv)); started = true; } else g.lineTo(X(s.x[i]), Y(yv));
+    }
+    g.stroke(); g.setLineDash([]);
+    if (s.label) { // etiket eğrinin en yüksek noktasının üstüne yazılır
+      let k = 0; for (let i = 1; i < s.y.length; i++) if (s.y[i] > s.y[k]) k = i;
+      g.fillStyle = cssVar(s.color); g.fillText(s.label, X(s.x[k]) + 6, Y(Math.max(ymin, Math.min(ymax, s.y[k]))) - 6);
+    }
+  }
+}
+
+// EKG simülatörü: kalp → elektrot → gürültü → süzgeç → Pan-Tompkins → kalp hızı.
+// Hesap: ecg.js (notebook ve firmware ile aynı). EĞİTİM MODELİ – TANI İÇİN DEĞİL.
+const ecg = { Biquad, PanTompkins, run, lcg, beatTimes, ecgAt, synth, FS, MWI_S, LEARN_S, REFRACTORY_S, TWAVE_S, SEARCHBACK, RR_N, WAVES, PVC };
+
+
+const $ = (s) => document.querySelector(s);
+const SR = ecg.FS, WIN = 5 * SR, LEN = 600;
+const ids = ["hr", "mains", "wander", "emg"];
+const FMT = { hr: (v) => `${v} atım/dk`, mains: (v) => `${v.toFixed(2)} mV`, wander: (v) => `${v.toFixed(2)} mV`, emg: (v) => `${v.toFixed(2)} mV` };
+
+let beats = [], pos = 0, last = 0, paused = false, rnd = ecg.lcg(1), P = {};
+let proc = new ecg.PanTompkins(SR, true);
+const hist = { t: [], raw: [], disp: [], mwi: [], thr: [], r: [] };
+
+function params() {
+  for (const id of ids) { P[id] = Number($("#" + id).value); $("#v-" + id).textContent = FMT[id](P[id]); }
+  P.rhythm = $("#rhythm").value;
+}
+function regen() {
+  params();
+  beats = ecg.beatTimes(LEN, P.hr, P.rhythm === "duzensiz" ? 0.2 : 0, P.rhythm === "ves" ? 5 : 0, 7);
+}
+
+function step() {
+  if (pos >= LEN * SR) { pos = 0; proc = new ecg.PanTompkins(SR, $("#notch").checked); for (const k in hist) hist[k] = []; }
+  const t = pos / SR, off = $("#off").checked;
+  let x = ecg.ecgAt(t, beats, P.hr) + P.mains * Math.sin(2 * Math.PI * 50 * t) + P.wander * Math.sin(2 * Math.PI * 0.3 * t) + P.emg * rnd();
+  if (off) x = 0; // AD8232 elektrot çıkınca firmware 0 gönderir
+  proc.notchOn = $("#notch").checked;
+  const beat = proc.push(x);
+  hist.t.push(t); hist.raw.push(x); hist.disp.push(proc.disp); hist.mwi.push(proc.mwi); hist.thr.push(proc.thr1);
+  if (beat) hist.r.push(proc.rIndex / SR);
+  if (hist.t.length > WIN) for (const k of ["t", "raw", "disp", "mwi", "thr"]) hist[k].shift();
+  while (hist.r.length && hist.r[0] < hist.t[0]) hist.r.shift();
+  pos++;
+}
+
+function draw() {
+  const off = $("#off").checked, t0 = hist.t[0] ?? 0, t1 = t0 + WIN / SR;
+  $("#screen-hr").textContent = off ? "--" : proc.hr ? Math.round(proc.hr) : "--";
+  $("#screen-l2").textContent = off ? "ELEKTROT ÇIKTI" : proc.n < proc.learn ? "Öğreniyor (2 s)" : proc.hr ? "kalp hızı /dk" : "Ölçülüyor...";
+  const rr = proc.rr.map((v) => (v / SR).toFixed(2)).join(" · ") || "-";
+  $("#out").innerHTML = `
+    <div><span>Son RR aralıkları (s)</span><b>${rr}</b></div>
+    <div><span>SPKI (QRS tepe düzeyi)</span><b>${proc.spki.toExponential(2)}</b></div>
+    <div><span>NPKI (gürültü tepe düzeyi)</span><b>${proc.npki.toExponential(2)}</b></div>
+    <div><span>EŞİK1</span><b>${proc.thr1.toExponential(2)}</b></div>
+    <div><span>Ayarlanan kalp hızı</span><b>${P.hr} atım/dk</b></div>`;
+  if (hist.t.length < 3) return;
+  const series = [{ x: hist.t, y: hist.disp, color: "--anatomy-green", width: 1.8 }];
+  if ($("#showraw").checked) series.unshift({ x: hist.t, y: hist.raw, color: "--anatomy-mid", width: 1 });
+  plot($("#mon"), series, { xmin: t0, xmax: t1, ymin: -1, ymax: 1.6, xlabel: "zaman (s)", ylabel: "mV", marks: hist.r.map((r) => ({ at: r, color: "--anatomy-red" })) });
+  const top = Math.max(1e-6, ...hist.mwi) * 1.15;
+  plot($("#pt"), [
+    { x: hist.t, y: hist.thr, color: "--anatomy-red", dash: [4, 4] },
+    { x: hist.t, y: hist.mwi, color: "--anatomy-blue", width: 1.8 },
+  ], { xmin: t0, xmax: t1, ymin: 0, ymax: top, xlabel: "zaman (s)", ylabel: "kayan pencere (MWI)", digits: 4 });
+}
+
+function loop(now) {
+  if (!paused) {
+    const n = Math.min(60, Math.round(((now - last) / 1000) * SR * Number($("#speed").value)));
+    for (let i = 0; i < n; i++) step();
+    if (n > 0) draw();
+  }
+  last = now;
+  requestAnimationFrame(loop);
+}
+
+for (const id of ids) $("#" + id).addEventListener("input", regen);
+$("#rhythm").addEventListener("change", regen);
+for (const id of ["notch", "off", "showraw"]) $("#" + id).addEventListener("change", draw);
+$("#pause").addEventListener("click", (e) => { paused = !paused; e.target.textContent = paused ? "Sürdür" : "Durdur"; });
+addEventListener("resize", draw);
+regen();
+for (let i = 0; i < WIN; i++) step();
+draw();
+requestAnimationFrame((t) => { last = t; loop(t); });
+</script></body></html>

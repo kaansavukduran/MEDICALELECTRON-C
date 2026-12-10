@@ -87,5 +87,31 @@ function runCpp(header, body) {
   }
 }
 
+// ---------- MODÜL 3 · EKG (Pan-Tompkins) ----------
+{
+  const ecg = await import(pathToFileURL(join(SIM, "ecg.js")));
+  const ref = JSON.parse(readFileSync(join(SIM, "ecg-ref.json"), "utf8"));
+  const sameList = (name, a, b) => { count++; if (a.length !== b.length || a.some((v, i) => v !== b[i])) { fail++; console.log(`HATA ${name}: [${a.slice(0, 8)}…] ≠ [${b.slice(0, 8)}…]`); } };
+  for (const [i, c] of ref.cases.entries()) {
+    const s = ecg.synth({ seconds: 12, ...camel(c.synth) });
+    for (const [k, v] of Object.entries(c.probe)) expect(`m03 synth[${i}] sig[${k}]`, s.sig[k], v, 1e-9);
+    sameList(`m03 synth[${i}].r`, s.r, c.true_r);
+    sameList(`m03 synth[${i}].kinds`, s.kinds, c.kinds);
+    const out = ecg.run(s.sig, 250, c.notch);
+    for (const k of ["hr", "spki", "npki"]) expect(`m03 run[${i}].${k}`, out[k], c.out[k], Math.max(1e-9, Math.abs(c.out[k]) * 1e-6));
+    sameList(`m03 run[${i}].r`, out.r, c.r);
+  }
+  const st = ref.stream, out = ecg.run(st.sig);
+  for (const k of ["hr", "spki", "npki"]) expect(`m03 stream.${k}`, out[k], st.out[k], Math.max(1e-9, Math.abs(st.out[k]) * 1e-6));
+  sameList("m03 stream.r", out.r, st.r);
+  const h = join(ROOT, "firmware", "m03-ekg", "include", "ecg_math.h");
+  if (gpp && existsSync(h)) {
+    const body = `static const double S[] = {${st.sig.join(",")}};\necg::PanTompkins p(250, true);\nfor (int k = 0; k < ${st.sig.length}; k++) if (p.push(S[k])) printf("%ld\\n", p.rIndex);\nprintf("%.12g\\n%.12g\\n%.12g\\n", p.hr, p.spki, p.npki);`;
+    const o = runCpp(h, body);
+    sameList("m03 C++ r", o.slice(0, o.length - 3), st.r);
+    ["hr", "spki", "npki"].forEach((k, j) => expect(`m03 C++ ${k}`, o[o.length - 3 + j], st.out[k], Math.max(1e-9, Math.abs(st.out[k]) * 1e-6)));
+  }
+}
+
 if (fail) { console.error(`model denetimi: ${fail} / ${count} hata`); process.exit(1); }
 console.log(`model denetimi geçti (${count} karşılaştırma)`);
