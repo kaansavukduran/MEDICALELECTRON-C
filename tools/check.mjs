@@ -44,6 +44,19 @@ for (const [name, pin] of cfg.matchAll(/#define (\w+_PIN) (\d+)/g).map((m) => [m
   if (!wiring.includes(`GPIO ${pin}`)) problems.push(`config.h ${name}=${pin}, wiring.md içinde 'GPIO ${pin}' yok`);
 }
 
+// Yapım atölyesi kitleri: parça kodları tanımlı mı, her kitte uyarı yazısı ve birleştirme adımı var mı.
+const kits = readFileSync(join(ROOT, "site/app/kits.js"), "utf8");
+for (const m of kits.matchAll(/kod: "([^"]+)"/g)) if (!codes.has(m[1])) problems.push(`kits.js: tanımsız parça kodu ${m[1]}`);
+if (!kits.includes("EĞİTİM MODELİ") || !kits.includes("TANI İÇİN DEĞİL")) problems.push("kits.js: ekranlarda uyarı yazısı yok");
+const kitIds = [...kits.matchAll(/^kit\(\{ id: "(m\d\d)"/gm)].map((m) => m[1]);
+for (const [, id, body] of kits.matchAll(/^kit\(\{ id: "(m\d\d)"([\s\S]*?)(?=^kit\(|^export const SIM_ONLY)/gm)) {
+  const ids = [...body.matchAll(/\bid: "([a-z0-9]+)"/g)].map((m) => m[1]);
+  const steps = [...body.matchAll(/\bstep: "/g)].length;
+  if (new Set(ids).size !== ids.length) problems.push(`kits.js ${id}: aynı parça id iki kez`);
+  if (steps < ids.length) problems.push(`kits.js ${id}: ${ids.length - steps} parçanın birleştirme adımı yok`);
+}
+console.log(`${kitIds.length} yapım kiti tarandı`);
+
 const s = d.makeSignal();
 const y = d.filtfilt(s.x, d.chain({ fs: s.fs }));
 const before = d.rmsBetween(s.x, s.clean, s.fs, s.x.length - s.fs);

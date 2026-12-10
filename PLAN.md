@@ -376,4 +376,5 @@ Bu notlar B1 ve B2'yi değiştirmez. Sadece uygulamayı netleştirir.
 | 2026-12-10 | K1, K2, K3 kabul edildi | kullanıcı kararı Claude Code'a bıraktı (E6) |
 | 2026-12-10 | Her cihaz sayfasında simülatör zorunlu (E7) | okuyucu donanımsız da öğrenir |
 | 2026-12-10 | Ana arayüz Three.js 0.187.0 ile 3B sanal hastanedir (`site/app/`). Kütüphane `site/vendor/three/` içinde, MIT lisansı. 2B anatomy figürleri ikinci görünümdür | kullanıcı ibmpc projesindeki gibi her açıdan dönen, parçalara ayrılan 3B model istedi |
+| 2026-12-10 | Yapım atölyesi (`site/yap.html`, `site/app/kits.js`, `site/app/yap.js`): her eğitim modeli patlatılmış 3B model olarak gösterilir. Renk kodu, etiket, seçim ve adım adım birleştirme sırası vardır. Yazılmamış modüllerin parça listesi ÖNERİ'dir | kullanıcı modelin hangi parçalarla birleştirildiğini 3B görmek istedi (exploded-3d skill) |
 | 2026-12-10 | Pages akışı `ccr-93646321-ok5b1f` dalında da çalışır; kökteki `index.html` `site/` klasörüne yönlendirir | depoda `main` dalı yok; varsayılan dal çalışma dalıdır |

@@ -19,8 +19,10 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 3. Ön sağdaki "Klinik mühendislik atölyesi" odasına tıkla.
 4. Bir cihaza tıkla. Cihaz döner tabla üstünde tek başına açılır.
 5. "Parçala" kaydırıcısını sağa çek. Parçalar ayrılır. Bir parçaya tıkla. Adı ve görevi görünür.
-6. MODÜL 0 ile başla. Dersleri sırayla izle.
-7. Bir modülün kabul ölçütü geçmeden sonrakine geçme.
+6. Cihaz panelindeki "Eğitim modelini parça parça kur (3B)" bağlantısına tıkla. Yapım atölyesi açılır.
+7. Yapım atölyesinde "Adım adım kur" düğmesine bas. Model sıfırdan, parça parça birleşir. Her adımda ne yapacağın yazar.
+8. MODÜL 0 ile başla. Dersleri sırayla izle.
+9. Bir modülün kabul ölçütü geçmeden sonrakine geçme.
 
 ## Güvenlik kuralları (değişmez)
 

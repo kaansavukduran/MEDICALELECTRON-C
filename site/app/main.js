@@ -240,12 +240,14 @@ function roomHtml(id) {
 <h3>Cihazlar</h3><ul class="list">${r.cihazlar.map((c) => `<li><span>${c.id ? `<a href="#cihaz-${c.id}">${esc(c.ad)}</a>` : esc(c.ad)}<br><span class="tag">${esc(BICIM[c.bicim])}</span></span>${moduleLink(c.modul)}</li>`).join("")}</ul>
 <p class="hint">Cihaza 3B sahnede veya listede tıkla. Cihaz tek başına açılır.</p>`;
 }
+const KIT_OF = { atesolcer: "m01", oksimetre: "m02", ekg: "m03", steteskop: "m04", tansiyon: "m05", spirometre: "m07", pompa: "m08", ventilator: "m09", defibrilator: "m10", ultrason: "m11", bt: "m12", inkubator: "m15", esp32: "m00", breadboard: "m00", multimetre: "m00", havya: "m00" };
 function deviceHtml(id, size) {
   const d = DEVICES[id];
   const room = ROOMS.find((r) => r.cihazlar.some((c) => c.id === id));
   const dims = [size.x, size.y, size.z].map((v) => (v >= 1 ? `${v.toFixed(1)} m` : `${Math.round(v * 100)} cm`)).join(" × ");
   return `<p class="crumb"><a href="#">Hastane</a> / ${room ? `<a href="#oda-${room.id}">${esc(room.ad)}</a> / ` : ""}${esc(d.ad)}</p>
 <h2>${esc(d.ad)}</h2><p>${esc(d.klinikte)}</p><p>${moduleLink(d.modul)}</p>
+${KIT_OF[id] ? `<p><a class="btn" href="yap.html#${KIT_OF[id]}">Eğitim modelini parça parça kur (3B)</a></p>` : `<p class="hint">Bu cihazın yapılacak eğitim modeli yok. Tarayıcı simülasyonu ile öğrenilir.</p>`}
 <p class="dims">Yaklaşık boyut: ${dims}. Model şematiktir.</p>
 <label class="slider">Parçala <input id="explode" type="range" min="0" max="100" value="0"></label>
 <label class="chk"><input id="spin" type="checkbox" ${state.spin ? "checked" : ""}> Kendiliğinden dön</label>
