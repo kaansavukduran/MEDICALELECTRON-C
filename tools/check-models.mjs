@@ -141,5 +141,34 @@ function runCpp(header, body) {
   }
 }
 
+// ---------- MODÜL 5 · osilometrik tansiyon ve güvenlik bekçisi ----------
+{
+  const bp = await import(pathToFileURL(join(SIM, "bp.js")));
+  const ref = JSON.parse(readFileSync(join(SIM, "bp-ref.json"), "utf8"));
+  const same = (name, a, b) => { count++; if (a !== b) { fail++; console.log(`HATA ${name}: ${a} ≠ ${b}`); } };
+  for (const [i, c] of ref.cases.entries()) {
+    const s = bp.synth(c.synth);
+    for (const [k, v] of Object.entries(c.probe)) expect(`m05 synth[${i}] press[${k}]`, s.press[k], v, 1e-9);
+    const r = bp.run(s.press);
+    same(`m05 run[${i}].ok`, r.ok, c.ok); same(`m05 run[${i}].artifact`, r.artifact, c.artifact); same(`m05 run[${i}].beats`, r.beats, c.beats);
+    for (const k of ["sys", "map", "dia"]) expect(`m05 run[${i}].${k}`, r[k], c[k], 1e-6);
+    for (const [j, pr] of c.pairs.entries()) { expect(`m05 run[${i}].pairs[${j}].p`, r.pairs[j]?.[0], pr[0], 1e-6); expect(`m05 run[${i}].pairs[${j}].a`, r.pairs[j]?.[1], pr[1], 1e-6); }
+  }
+  for (const [gi, list] of ref.guard.entries()) {
+    const g = new bp.Guard();
+    for (const [k, [p, t, open, reason]] of list.entries()) { same(`m05 guard[${gi}][${k}].open`, g.step(p, t), open); same(`m05 guard[${gi}][${k}].reason`, g.reason, reason); }
+  }
+  const st = ref.stream, r = bp.run(st.press);
+  for (const k of ["sys", "map", "dia"]) expect(`m05 stream.${k}`, r[k], st[k], 1e-6);
+  same("m05 stream.beats", r.beats, st.beats);
+  const h = join(ROOT, "firmware", "m05-tansiyon", "include", "bp_math.h");
+  if (gpp && existsSync(h)) {
+    const body = `static const double P[] = {${st.press.join(",")}};\nbp::Osc o(40);\nfor (unsigned k = 0; k < sizeof(P) / sizeof(P[0]); k++) o.push(P[k]);\nbp::Result r = o.finish();\nprintf("%.12g\\n%.12g\\n%.12g\\n%d\\n", r.sys, r.map, r.dia, r.beats);\nbp::Guard g; double G[][2] = {${ref.guard[0].map((x) => `{${x[0]},${x[1]}}`).join(",")}};\nfor (auto& q : G) { int op = (int)g.step(q[0], q[1]); printf("%d\\n%d\\n", op, g.reason); }`;
+    const o = runCpp(h, body);
+    expect("m05 C++ sys", o[0], st.sys, 1e-6); expect("m05 C++ map", o[1], st.map, 1e-6); expect("m05 C++ dia", o[2], st.dia, 1e-6); same("m05 C++ beats", o[3], st.beats);
+    ref.guard[0].forEach(([, , open, reason], k) => { same(`m05 C++ guard[${k}].open`, o[4 + 2 * k], open ? 1 : 0); same(`m05 C++ guard[${k}].reason`, o[5 + 2 * k], reason); });
+  }
+}
+
 if (fail) { console.error(`model denetimi: ${fail} / ${count} hata`); process.exit(1); }
 console.log(`model denetimi geçti (${count} karşılaştırma)`);

@@ -367,6 +367,7 @@ export const SIMS = [
   { file: "oksimetre.html", ad: "Nabız oksimetre simülatörü", modul: 2, ozet: "Işık sinyali, süzgeç, atım bulma, R oranı ve SpO2." },
   { file: "ekg.html", ad: "EKG simülatörü", modul: 3, ozet: "P-QRS-T dalgası, 50 Hz gürültü, çentik süzgeç, Pan-Tompkins QRS bulma." },
   { file: "steteskop.html", ad: "Elektronik steteskop simülatörü", modul: 4, ozet: "Kalp sesleri, canlı spektrogram, S1 ve S2 ayırma, üfürüm." },
+  { file: "tansiyon.html", ad: "Tansiyon simülatörü", modul: 5, ozet: "Manşon basıncı, salınım zarfı, SYS/MAP/DIA, 200 mmHg güvenlik bekçisi." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -532,6 +533,47 @@ function steteskopPage() {
   const css = `.sim.ox canvas{height:200px;margin-top:10px}.sim.ox canvas.spec{height:170px;background:#000;border-radius:6px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono)}.oled .lbl{font-size:12px}.oled .big{font-size:44px;font-weight:700;line-height:1}.oled .amb{font-size:13px;margin-top:6px;min-height:16px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.cap{font-size:13px;color:var(--anatomy-muted);margin:4px 0 0}`;
   written.push(write("sim/steteskop.html", page({ title: "Elektronik steteskop simülatörü", depth: 1, body, script: bundle(["pcg.js", "plot.js"], "steteskop-app.js"), module: true, extraCss: css })));
 }
+function tansiyonPage() {
+  const body = `
+<h1>Tansiyon simülatörü</h1>
+<p class="lead">Manşon kolu sıkar, sonra basınç yavaşça düşer. Her kalp atımı manşon basıncında küçük bir salınım oluşturur. Salınımın büyüklüğü ortalama arter basıncında (MAP) en büyüktür. Sistolik ve diyastolik değer, salınım zarfından hesaplanır.</p>
+<p>Hesap <code>notebooks/m05-tansiyon.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m05-tansiyon/index.html">MODÜL 5</a>. Sentetik veri kullanılır. Bu simülatörün sonucu kimsenin kan basıncı değildir.</p>
+<div class="sim ox">
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div class="lbl">SYS/DIA mmHg</div><div id="screen-v" class="big">--/--</div><div id="screen-l2" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="off"></div>
+</div>
+<canvas id="press" aria-label="Manşon basıncı"></canvas>
+<p class="cap"><b>1. Manşon basıncı.</b> Şişirme (12 mmHg/s), sonra kontrollü boşaltma. Kırmızı bant: 200 mmHg üstü; yazılım buraya çıkmaz (B1 kural 6).</p>
+<canvas id="osc" aria-label="Salınım"></canvas>
+<p class="cap"><b>2. Salınım.</b> 0,5–5 Hz süzgeçten sonra her atımın manşondaki izi.</p>
+<canvas id="env" aria-label="Salınım zarfı ve SYS, MAP, DIA"></canvas>
+<p class="cap"><b>3. Salınım zarfı.</b> Her nokta bir atımın genliğidir. MAP en büyük genlikte; SYS en büyüğün %55'inde, DIA %85'inde (sabit oran yöntemi; oranlar modelin seçimidir, ÖNERİ).</p>
+<div class="ctl">
+<label>Sentetik sistolik <output id="v-sys"></output><input id="sys" type="range" min="90" max="190" step="1" value="120"></label>
+<label>Sentetik diyastolik <output id="v-dia"></output><input id="dia" type="range" min="50" max="120" step="1" value="80"></label>
+<label>Nabız <output id="v-hr"></output><input id="hr" type="range" min="45" max="140" step="1" value="72"></label>
+<label>Şişirme hedefi <output id="v-target"></output><input id="target" type="range" min="120" max="260" step="5" value="170"></label>
+<label>Boşaltma hızı <output id="v-rate"></output><input id="rate" type="range" min="1" max="8" step="0.5" value="3"></label>
+<label>Gürültü <output id="v-noise"></output><input id="noise" type="range" min="0" max="0.6" step="0.02" value="0.1"></label>
+<label>Hız <select id="speed"><option value="1">gerçek zaman</option><option value="4" selected>4 kat hızlı</option></select></label>
+<label class="chk"><input id="test" type="checkbox"> Güvenlik testi: 180 mmHg hedef sınırını kaldır</label>
+<button id="go" type="button">Ölçümü başlat</button>
+<button id="move" type="button">Kolu oynat</button>
+<button id="halt" type="button">Durdur (valfi aç)</button>
+</div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>Ölçümü başlat. Salınım hangi manşon basıncında en büyüktür? Bu değer MAP'tir.</li>
+<li>Boşaltma hızını 8 mmHg/s yap. Kaç atım bulunur? Sonuç neden kabalaşır?</li>
+<li>Nabzı 45'e indir. Atımlar arasında basınç ne kadar düşer? Bunun SYS ve DIA hassasiyetine etkisi nedir?</li>
+<li>Ölçüm sırasında "Kolu oynat" düğmesine bas. Ekranda ne yazar? Neden?</li>
+<li>"Güvenlik testi" kutusunu işaretle. Şişirme hedefini 260 yap ve başlat. Basınç nerede durur? Neden?</li>
+</ol>`;
+  const css = `.sim.ox canvas{height:200px;margin-top:10px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono)}.oled .lbl{font-size:12px}.oled .big{font-size:40px;font-weight:700;line-height:1.1}.oled .amb{font-size:13px;margin-top:6px;min-height:16px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.ctl .chk{flex-direction:row;align-items:center;gap:6px}.cap{font-size:13px;color:var(--anatomy-muted);margin:4px 0 0}`;
+  written.push(write("sim/tansiyon.html", page({ title: "Tansiyon simülatörü", depth: 1, body, script: bundle(["bp.js", "plot.js"], "tansiyon-app.js"), module: true, extraCss: css })));
+}
 function rehberPage() {
   const rows = MODULES.map((m) => `<tr><td>${m.no}</td><td>${m.durum === "hazir" ? `<a href="${m.slug}/index.html">${esc(m.ad)}</a>` : esc(m.ad)}</td><td>${m.durum === "hazir" ? "<b>yazıldı</b>" : "yakında"}</td></tr>`).join("");
   written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` })));
@@ -551,6 +593,7 @@ atesolcerPage();
 oksimetrePage();
 ekgPage();
 steteskopPage();
+tansiyonPage();
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");
