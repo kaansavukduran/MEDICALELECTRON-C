@@ -113,4 +113,12 @@ export const MAKE = {
     connects: ["max", "tray"],
     source: { names: ["Tahta mandal", "Siyah PVC elektrik bandı"], search: ["tahta mandal"], where: [HIRDAVAT] },
     safety: "Sıcak silikon yakar; ucuna dokunma. Klips parmağı sıkmaz; parmak ucu morarırsa klipsi çıkar." },
+
+  // ---------- MODÜL 3 ----------
+  "m03.ad8232": buy("Enstrümantasyon yükselteci tek bir çiptir. Evde aynı gürültü bastırmayı elde etmenin pratik yolu yoktur.",
+    { names: ["AD8232 EKG ölçüm kartı (3,5 mm elektrot soketli)", "AD8232 heart rate monitor module"], spec: "Elektrot soketli ve 3 uçlu kablo içeren set al. Kart 3,3 V ile çalışır; 5 V verme.", search: ["AD8232 EKG kartı", "AD8232 ECG module"], where: [ELEK, PAZAR] },
+    { connects: ["bb", "leads", "wires"] }),
+  "m03.leads": buy("Elektrot jeli ve yapışkanı tıbbi üretimdir. Elektrot tek kullanımlıktır.",
+    { names: ["3 uçlu EKG elektrot kablosu (3,5 mm fiş, çıtçıtlı)", "Tek kullanımlık jelli EKG elektrodu"], spec: "Kablonun fişi karttaki 3,5 mm sokete uysun. Elektrot çıtçıt (snap) tipli olsun.", search: ["EKG elektrot çıtçıtlı", "AD8232 elektrot kablosu"], where: [MEDIKAL, ELEK] },
+    { connects: ["ad8232"], qty: "1 kablo + 3 elektrot (her kullanımda yeni)" }),
 };
