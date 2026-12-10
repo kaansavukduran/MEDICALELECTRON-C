@@ -16,7 +16,8 @@ export function build() {
   const g = new THREE.Group();
   // Şasi: x -0.18..0.18, y 0..0.12, z -0.2..0.2. Ön panelin altında iki soket (z 0.2..0.212).
   part(g, "jenerator", grp(tray(0.36, 0.12, 0.4, 0.004, M.white, 0, 0.06, 0), box(0.024, 0.016, 0.012, M.dark, 0.12, 0.02, 0.206), box(0.024, 0.016, 0.012, M.blue, -0.12, 0.02, 0.206)), [0, 0, 0]);
-  part(g, "kapak", box(0.36, 0.02, 0.4, M.white, 0, 0.13, 0, 0.006), [0, 0.15, 0]);
+  // Kapak düz kutudur: alt yüzü şasinin 4 mm duvarlarının üst kenarına tam oturur.
+  part(g, "kapak", box(0.36, 0.02, 0.4, M.white, 0, 0.13, 0), [0, 0.15, 0]);
   // Güç kartı: 4 dikme üstünde (y 0.004..0.038), kart y 0.038..0.042.
   const kart = grp(box(0.3, 0.004, 0.3, M.pcb, 0, 0.04, -0.02));
   for (const [x, z] of [[-0.13, -0.15], [0.13, -0.15], [-0.13, 0.11], [0.13, 0.11]]) kart.add(post(x, 0.004, 0.038, z, M.zinc, 0.003));
