@@ -95,4 +95,8 @@ export const MAKE = {
   "m00.esp32": { connects: ["bb", "wires", "usb"], safety: STATIK + " Bu düzenek vücuda bağlanmaz; USB ile çalışır." },
   "m00.wires": { connects: ["esp32", "pot"] },
 
+  // ---------- MODÜL 1 ----------
+  "m01.mlx": buy("Termopil dedektör ve ölçüm çipi fabrikada üretilir ve kalibre edilir.",
+    { names: ["MLX90614 kızılötesi sıcaklık sensörü kartı", "Örnek: GY-906"], spec: "Kartın 3,3 V ile çalıştığına bak. Dar görüşlü sürüm (örnek: DCI) uzaktan daha doğru okur. I2C adresi 0x5A.", search: ["MLX90614 GY-906", "MLX90614 DCI"], where: [ELEK, PAZAR] },
+    { connects: ["tray", "wires", "esp32"] }),
 };
