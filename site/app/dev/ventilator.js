@@ -24,16 +24,18 @@ export function build() {
   const ys = Y1 + 0.01, yp0 = ys + 0.03;
   part(g, "ekran", grp(box(0.06, 0.03, 0.02, M.zinc, 0, ys + 0.015, 0.02), box(0.36, 0.26, 0.03, M.dark, 0, yp0 + 0.13, 0.02), screen(0.33, 0.22, "vent", 0, yp0 + 0.13, 0.0352)), [0, 0.1, 0.3]);
   // İç parçalar tabana oturur. Valfler ön duvarın iç yüzüne değer.
-  part(g, "turbin", rotX(cyl(0.07, 0.07, 0.05, M.blue, -0.12, YF + 0.0702, 0, 32)), [0, 0.45, 0]);
+  // Türbin düz bir bağlantı levhasına vidalıdır; levha tabana oturur.
+  part(g, "turbin", grp(box(0.1, 0.01, 0.06, M.zinc, -0.12, YF + 0.005, 0), rotX(cyl(0.07, 0.07, 0.05, M.blue, -0.12, YF + 0.0802, 0, 32))), [0, 0.45, 0]);
   const vz = ZW - 0.03, vy = YF + 0.03;
   part(g, "inspirasyon_valfi", box(0.06, 0.06, 0.06, M.zinc, 0.03, vy, vz), [0, 0.45, 0]);
   part(g, "ekspirasyon_valfi", box(0.06, 0.06, 0.06, M.zinc, 0.15, vy, vz), [0, 0.45, 0]);
-  part(g, "akis_sensoru", rotZ(cyl(0.015, 0.015, 0.05, M.clear, 0.085, vy, vz, 16)), [0, 0.6, 0]);
+  // Akış sensörü iki valf arasındadır. Küçük bir tutucu ayak onu tabana bağlar.
+  part(g, "akis_sensoru", grp(box(0.04, vy - 0.015 - YF, 0.02, M.grey, 0.09, (YF + vy - 0.015) / 2, vz), rotZ(cyl(0.015, 0.015, 0.06, M.clear, 0.09, vy, vz, 16))), [0, 0.6, 0]);
   // Test akciğeri: taban levhasında durur. Boğazı üstte.
-  const lx = 0.13, lz = 0.12, ry = 0.08 * 1.4, neckY = PLATE + 2 * ry;
+  const lx = 0.13, lz = 0.12, ry = 0.08 * 1.4, SB = 0.01, neckY = PLATE + SB + 2 * ry; // SB: akciğer altlığının kalınlığı
   const lung = shadow(new THREE.Mesh(new THREE.SphereGeometry(0.08, 32, 16), std(0x3c3f44, 0.6)));
-  lung.scale.set(1, 1.4, 1); lung.position.set(lx, PLATE + ry, lz);
-  part(g, "test_akcigeri", grp(lung, cyl(0.015, 0.015, 0.04, M.blue, lx, neckY + 0.02 - 0.004, lz, 12)), [0.25, 0, 0.2]);
+  lung.scale.set(1, 1.4, 1); lung.position.set(lx, PLATE + SB + ry, lz);
+  part(g, "test_akcigeri", grp(box(0.1, SB, 0.1, M.grey, lx, PLATE + SB / 2, lz), lung, cyl(0.015, 0.015, 0.04, M.blue, lx, neckY + 0.02 - 0.004, lz, 12)), [0.25, 0, 0.2]);
   // Hasta devresi: iki hortum ön duvarın dış yüzünden çıkar ve akciğerin boğazında birleşir.
   const zo = D / 2 + 0.014, ny = neckY + 0.036 + 0.0001;
   part(g, "hasta_devresi", grp(
@@ -80,7 +82,7 @@ export const q = {
     detail: "Türbin çok hızlı döner ve havayı basınçlandırır. Hız arttıkça basınç artar.",
     make: { mode: "buy", difficulty: 2, time: "30 dk takma", qty: 1,
       why: "Medikal türbin yüksek hızda döner ve dengeli olmalıdır. Evde yapılamaz.",
-      joins: "Ana ünitenin tabanına 4 vida ve titreşim lastiğiyle bağlanır. Çıkışı hortumla inspirasyon valfine gider.", connects: ["ana_unite", "inspirasyon_valfi"],
+      joins: "Bir bağlantı levhasına oturur. Levha ana ünitenin tabanına 4 vida ve titreşim lastiğiyle bağlanır. Çıkışı hortumla inspirasyon valfine gider.", connects: ["ana_unite", "inspirasyon_valfi"],
       source: { names: ["Radyal fan (üfleyici)", "Blower fan", "Medikal türbin"], spec: "Basınç ve akış değeri veri sayfasından okunur.", search: ["radyal fan blower 12V", "centrifugal blower"],
         where: ["Elektronik komponent satıcısı", "Medikal cihaz yetkili servisi"], alt: "MODÜL 9 eğitim kiti küçük bir radyal fan (üfleyici) kullanır." },
       safety: "Fan dönerken içine parmak sokma." } },
@@ -103,7 +105,7 @@ export const q = {
     detail: "Sensör bir daralmanın iki yanındaki basınç farkını ölçer. Fark büyüdükçe akış büyüktür.",
     make: { mode: "buy", difficulty: 2, time: "30 dk", qty: 1,
       why: "Akış sensörü kalibre edilmiş bir yarı iletken sensör içerir. Evde yapılamaz.",
-      joins: "İnspirasyon valfinin çıkışına geçer. İnce kabloyla kontrol kartına bağlanır.", connects: ["inspirasyon_valfi"],
+      joins: "İnspirasyon valfinin çıkışına geçer. Küçük bir tutucu ayak onu tabana bağlar. İnce kabloyla kontrol kartına bağlanır.", connects: ["inspirasyon_valfi", "ekspirasyon_valfi", "ana_unite"],
       source: { names: ["Diferansiyel basınç sensörü", "Differential pressure sensor", "Akış sensörü"], spec: "Ölçüm aralığı ve arayüz (I2C veya analog) kartla uyumlu olmalı.",
         search: ["differential pressure sensor I2C", "diferansiyel basınç sensörü"], where: ["Elektronik komponent satıcısı"],
         alt: "MODÜL 9 eğitim kiti bir basınç ve akış sensörü kartı kullanır. Model kodu modülde kesinleşir." },
@@ -123,7 +125,7 @@ export const q = {
       tools: ["Tornavida", "Makas"],
       steps: ["Bağlantı parçasını torbanın boğazına geçir.", "Kelepçeyi boğazın üstüne sık.", "Torbayı arabanın taban levhasına yatır.", "Hasta devresinin Y ucunu bağlantı parçasına tak."],
       check: "Fan çalışınca torba şişer. Fan durunca torba söner.",
-      joins: "Boğazı hasta devresinin Y ucuna geçer. Torba arabanın taban levhasında durur.", connects: ["hasta_devresi", "araba"],
+      joins: "Boğazı hasta devresinin Y ucuna geçer. Torba bir altlığa oturur. Altlık arabanın taban levhasında durur.", connects: ["hasta_devresi", "araba"],
       source: { names: ["Test akciğeri", "Test lung", "Solunum torbası"], search: ["test lung ventilator", "solunum torbası 2 L"], where: ["Medikal sarf malzemesi satıcısı"],
         alt: "MODÜL 9 eğitim kiti test balonu kullanır." },
       safety: SAFE_B1_5 } },
