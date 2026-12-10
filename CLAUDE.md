@@ -49,12 +49,12 @@ Bölüm B kararlarını ve B1 güvenlik kurallarını değiştirme. Değiştirme
 - Yapım atölyesi: `site/yap.html` (motor `site/app/yap.js`, veri `site/app/kits.js`). Her modül yazılınca o modülün kiti kesinleşir: parça, kod, `step` (birleştirme adımı), `warn` (güvenlik uyarısı). `durum: "oneri"` kaldırılır.
 - Parça kodu: `M<NN>-P<NN>` (modül parçası), `C-P<NN>` (ortak parça). Tek kaynak: `visuals/src/parts.mjs`.
 - Site: `node tools/build-site.mjs` komutu `site/` klasörünü üretir. Sayfalar düz HTML'dir. Simülatörler `site/sim/` içinde saf JavaScript'tir.
-- Denetim: `node tools/check.mjs` (kod tutarlılığı, bağlantılar), `node tools/smoke.mjs` (Playwright: her sayfa açılır, konsol hatası yok) ve `node tools/physics.mjs` (exploded-3d fizik denetimi: iç içe geçme, havada kalan parça, zemin, denge, ayrılma yolu; `three-mesh-bvh` gerekir). Fizik denetimi hatasız geçmeyen model yayınlanmaz. Denetimi susturmak için `floating` veya `allowOverlap` kullanma; gerçek delik veya esnek kablo için nedeniyle yaz.
+- Denetim: `node tools/check.mjs` (kod tutarlılığı, bağlantılar), `node tools/smoke.mjs` (Playwright: her sayfa açılır, konsol hatası yok) ve `node tools/physics.mjs` (exploded-3d fizik denetimi: iç içe geçme, havada kalan parça, zemin, denge, ayrılma yolu; `three-mesh-bvh` gerekir). Fizik denetimi hatasız geçmeyen model yayınlanmaz. Denetimi susturmak için `floating` veya `allowOverlap` kullanma; gerçek delik veya esnek kablo için nedeniyle yaz. `node tools/camera.mjs` kamera sınırlarını dener: kamera modelin içine girmez, dönme merkezi modelden kaçmaz, uzun dokunmatik ekran tek sütunlu düzeni alır.
 
 ## 6. Modül bitirme listesi
 
 1. Değişen dosyaları listele.
 2. Kabul ölçütlerini tek tek kontrol et.
-3. `node tools/build-site.mjs`, `node tools/check.mjs`, `node tools/smoke.mjs`, `node tools/physics.mjs` çalıştır.
+3. `node tools/build-site.mjs`, `node tools/check.mjs`, `node tools/smoke.mjs`, `node tools/physics.mjs`, `node tools/camera.mjs` çalıştır.
 4. README.md modül tablosunda durumu güncelle.
 5. Commit at.

@@ -248,11 +248,11 @@ kit({ id: "m01", modul: 1, ad: "Dijital ateşölçer modeli", oda: "poliklinik",
   ozet: "MLX90614 kızılötesi sensör, ESP32, OLED ekran ve pil. Sensör cilde değmez; yüzeyin yaydığı ısıyı uzaktan okur.",
   parts: boxKit({ screen: [{ t: "36.4 °C", size: 30, bold: true }, WARN, WARN2],
     wires: [[[[ -1, 2.4, 1.0], [6, 4, 0], [11.5, 2.2, 0]], 0x2a9d8f]],
-    extraParts: [{ id: "mlx", name: "MLX90614 kızılötesi sensör", group: "Sensör", color: "#4895ef", mass: 0.003, allowOverlap: { tray: "sensör kartı kutu duvarındaki deliğe oturur" }, explode: [9, 2, 0], stage: 2, order: 8,
+    extraParts: [{ id: "mlx", name: "MLX90614 kızılötesi sensör", group: "Sensör", color: "#4895ef", mass: 0.003, allowOverlap: { tray: "sensörün metal gözü duvardaki delikten dışarı çıkar" }, explode: [9, 2, 0], stage: 2, order: 8,
       plain: "Cismin yaydığı kızılötesi ışınımı ölçer ve sıcaklığa çevirir.", like: "Güneşi görmeden sıcaklığını yüzünde hissetmek.",
       without: "Sıcaklık ölçülemez.", detail: "Metal kılıfın içinde termopil dedektör vardır. Yayınım katsayısı (emisivite) sonucu değiştirir; deri için yaklaşık 0,98 kullanılır.",
-      step: "Sensör kartını kutunun sağ duvarındaki deliğe tak. Metal göz dışarı baksın.",
-      build: () => at(group(rz(board(1.7, 1.7, PCB_BLUE, []), Math.PI / 2), rz(cyl(0.48, 0.5, CAN, 0.3, 0, 0), Math.PI / 2), rz(cyl(0.28, 0.06, mat(0x222222, 0.2), 0.56, 0, 0), Math.PI / 2)), 11.0, 1.9, 0) }],
+      step: "Sensör kartını sağ duvarın iç yüzüne vidala. Metal gözü duvardaki delikten dışarı çıkar.",
+      build: () => at(group(rz(board(1.7, 1.7, PCB_BLUE, []), -Math.PI / 2), rz(cyl(0.48, 0.9, CAN, 0.45, 0, 0), Math.PI / 2), rz(cyl(0.28, 0.06, mat(0x222222, 0.2), 0.93, 0, 0), Math.PI / 2)), 10.58, 1.9, 0) }],
   }) });
 
 // MODÜL 2: nabız oksimetre (parmağa dokunur: sadece pil).

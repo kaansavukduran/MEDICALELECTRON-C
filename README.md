@@ -87,6 +87,7 @@ node tools/build-site.mjs                   site/ klasörünü üretir
 node tools/check.mjs                        tutarlılık denetimi
 node tools/smoke.mjs                        her sayfayı tarayıcıda açar (Playwright gerekir)
 node tools/physics.mjs                      yapım modellerinin fizik denetimi (Playwright ve three-mesh-bvh gerekir)
+node tools/camera.mjs                       kamera testi: çok yakınlaştırma ve kaydırmadan sonra model görünür kalır
 ```
 
 ## Lisanslar

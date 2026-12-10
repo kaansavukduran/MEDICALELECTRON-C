@@ -54,6 +54,8 @@ pedestal.position.y = -0.04; pedestal.receiveShadow = true;
 stage.add(pedestal, turntable);
 scene.add(stage);
 
+const VIEW_LIMIT = { hastane: new THREE.Box3(new THREE.Vector3(-10, 0, -8.5), new THREE.Vector3(10, 3, 8.5)), cihaz: new THREE.Box3(new THREE.Vector3(-1.2, 0, -1.2), new THREE.Vector3(1.2, 1.8, 1.2)) };
+const limTmp = new THREE.Vector3();
 // ---------- durum ----------
 const state = { mode: "hastane", room: null, device: null, inspect: null, explode: 0, explodeGoal: 0, spin: !reduced, hover: null, selPart: null };
 
@@ -299,6 +301,10 @@ renderer.setAnimationLoop(() => {
   }
   tickScreens(t);
   controls.update();
+  // Dönme merkezi sahnenin dışına kaymaz: kaydırınca model kaybolmaz.
+  const lim = state.mode === "cihaz" ? VIEW_LIMIT.cihaz : VIEW_LIMIT.hastane;
+  limTmp.copy(controls.target).clamp(lim.min, lim.max).sub(controls.target);
+  if (limTmp.lengthSq() > 0) { controls.target.add(limTmp); camera.position.add(limTmp); }
   renderer.render(scene, camera);
 });
-window.__hastane = { state, go };
+window.__hastane = { state, go, camera, controls, VIEW_LIMIT };

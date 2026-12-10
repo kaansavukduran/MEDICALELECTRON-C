@@ -35,6 +35,9 @@ controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarA
 // ---------- durum ----------
 const S = { kit: null, explode: 0, explodeGoal: 0, color: false, labels: true, isolate: false, sel: null, hover: null, build: 0, buildT: 1 };
 const P = new Map();
+const limitBox = new THREE.Box3(), boxIn = new THREE.Box3(), boxOut = new THREE.Box3();
+// En yakın kamera uzaklığı ekranın en/boy oranına göre değişir: dar ekranda kamera modelin içine girmez.
+const baseMin = () => fitDist(radius) * 0.45;
 let root = null, order = [], center = new THREE.Vector3(), radius = 10, centerOut = new THREE.Vector3(), radiusOut = 10, maxStage = 0, camGoal = null;
 const follow = (c, g, r, dt) => c + (g - c) * (1 - Math.exp(-r * dt));
 const ease = (t) => t * t * (3 - 2 * t);
@@ -78,7 +81,9 @@ function loadKit(id) {
   for (const [, p] of P) p.obj.position.copy(p.home).add(p.dir);
   const out = boundsOf(root); centerOut = out.getCenter(new THREE.Vector3()); radiusOut = out.getSize(new THREE.Vector3()).length() * 0.5;
   for (const [, p] of P) p.obj.position.copy(p.home);
-  controls.minDistance = radius * 0.35; controls.maxDistance = radiusOut * 6;
+  // Kamera sınırları: kamera modelin içine girmez; dönme merkezi modelin dışına kaymaz.
+  boxIn.copy(all); boxOut.copy(all).union(out);
+  controls.minDistance = baseMin(); controls.maxDistance = radiusOut * 4;
   camera.position.copy(center).addScaledVector(VIEW_DIR, fitDist(radius)); controls.target.copy(center); camGoal = null; userMoved = false;
   buildLegend(); buildLabels(); select(null); renderKitHead(); renderSteps();
   document.querySelectorAll("#kits a").forEach((a) => a.setAttribute("aria-current", a.dataset.kit === kit.id ? "page" : "false"));
@@ -122,7 +127,7 @@ function select(id, focus = false) {
   S.sel = id;
   for (const [k, p] of P) p.btn?.setAttribute("aria-current", k === id ? "true" : "false");
   const info = $("#info");
-  if (!id) { info.innerHTML = `<h3>Bir parça seç</h3><p class="like">Modele tıkla veya listeden bir ad seç.</p>`; return; }
+  if (!id) { controls.minDistance = baseMin(); info.innerHTML = `<h3>Bir parça seç</h3><p class="like">Modele tıkla veya listeden bir ad seç.</p>`; return; }
   const d = P.get(id).def;
   const step = order.indexOf(id) + 1;
   info.innerHTML = `<h3><span class="sw" style="background:${d.color}"></span>${esc(d.name)}${d.kod ? ` <span class="tag">${d.kod}</span>` : ""}</h3>
@@ -133,8 +138,9 @@ function select(id, focus = false) {
     ${d.detail ? `<details><summary>Ayrıntı</summary><p>${esc(d.detail)}</p></details>` : ""}`;
   if (focus) {
     const b = boundsOf(P.get(id).obj), c = b.getCenter(new THREE.Vector3()), r = Math.max(b.getSize(new THREE.Vector3()).length(), radius * 0.4);
+    controls.minDistance = Math.max(fitDist(r * 0.5) * 0.6, radius * 0.25);
     const dir = camera.position.clone().sub(controls.target).normalize();
-    camGoal = { pos: c.clone().addScaledVector(dir, fitDist(r * 0.5) * 1.4), target: c, t0: performance.now() };
+    camGoal = { pos: c.clone().addScaledVector(dir, Math.max(fitDist(r * 0.5) * 1.4, controls.minDistance * 1.1)), target: c, t0: performance.now() };
   }
 }
 
@@ -225,6 +231,7 @@ addEventListener("hashchange", route);
 function resize() {
   const r = canvas.parentElement.getBoundingClientRect();
   renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
+  if (root && !S.sel) controls.minDistance = baseMin();
   if (root && !userMoved && !S.sel) { camera.position.copy(center).addScaledVector(VIEW_DIR, fitDist(S.explodeGoal > 0.5 ? radiusOut : radius)); controls.target.copy(S.explodeGoal > 0.5 ? centerOut : center); }
 }
 new ResizeObserver(resize).observe(canvas.parentElement); resize();
@@ -239,6 +246,17 @@ function placeExploded(p, t) {
   const local = Math.min(Math.max(t * (span * 0.5 + 0.5) - (p.def.stage || 0) * 0.5, 0), 1);
   p.obj.position.copy(p.home).addScaledVector(p.dir, ease(local));
 }
+const clampTmp = new THREE.Vector3();
+function clampView() {
+  if (boxIn.isEmpty()) return;
+  // Sınır kutusu: toplu modelden ayrılmış modele, ayırma oranıyla büyür.
+  const k = Math.min(Math.max(S.explode, 0), 1), m = radius * 0.15;
+  limitBox.min.lerpVectors(boxIn.min, boxOut.min, k).subScalar(m);
+  limitBox.max.lerpVectors(boxIn.max, boxOut.max, k).addScalar(m);
+  clampTmp.copy(controls.target).clamp(limitBox.min, limitBox.max).sub(controls.target);
+  if (clampTmp.lengthSq() > 0) { controls.target.add(clampTmp); camera.position.add(clampTmp); }
+  if (camera.position.y < 1) camera.position.y = 1;
+}
 function frame(now) {
   if (S.audit) { requestAnimationFrame(frame); return; }
   const dt = Math.min((now - last) / 1000, 0.05); last = now;
@@ -251,6 +269,7 @@ function frame(now) {
     if (camera.position.distanceTo(camGoal.pos) < 0.2 || now - camGoal.t0 > 2200) camGoal = null;
   }
   controls.update();
+  clampView();
   const span = maxStage + 1;
   const r = canvas.getBoundingClientRect();
   for (const [id, p] of P) {

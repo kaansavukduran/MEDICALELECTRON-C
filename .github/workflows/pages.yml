@@ -33,6 +33,8 @@ jobs:
           node tools/smoke.mjs
       - name: Fizik denetimi (yapım atölyesi modelleri)
         run: node tools/physics.mjs
+      - name: Kamera testi (yakınlaştırma ve kaydırma sınırları)
+        run: node tools/camera.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

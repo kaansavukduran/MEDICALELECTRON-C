@@ -1,5 +1,21 @@
 # Sürüm geçmişi
 
+## 0.3.1 · 2026-12-10
+
+Hata: telefonda yapım atölyesi görünümü bozuluyordu. Kamera modelin içine giriyordu. Mavi sensör kartı titreşen desenle görünüyordu.
+
+- Nedenler:
+  1. En yakın kamera uzaklığı çok küçüktü (model yarıçapının 0,35 katı). Dar ve uzun ekranda kamera modelin içine giriyordu.
+  2. Kaydırma, dönme merkezini sınırsız taşıyordu. Model ekrandan çıkıyordu.
+  3. MLX90614 sensör kartı kutu duvarının içine gömülüydü. Kart ile duvar aynı düzlemdeydi. Bu durum titreşen desen (z-fighting) verir.
+  4. Masaüstü görünümündeki telefon, üç sütunlu düzeni alıyordu. 3B alan çok dar ve uzun kalıyordu.
+- Düzeltmeler:
+  - En yakın kamera uzaklığı ekranın en/boy oranına göre hesaplanır.
+  - Dönme merkezi modelin sınır kutusunda kalır. Kutu, ayırma oranıyla büyür. Sanal hastanede de aynı sınır vardır.
+  - Sensör kartı duvarın iç yüzüne oturur. Metal göz duvardaki delikten dışarı çıkar.
+  - Dikey dokunmatik ekran tek sütunlu düzeni alır.
+  - Yeni test: `node tools/camera.mjs`. Test eski kodda 3 hata buldu, yeni kodda geçti.
+
 ## 0.3.0 · 2026-12-10
 
 - Yapım atölyesi modelleri exploded-3d skill'in yeni sürümüne yükseltildi.
