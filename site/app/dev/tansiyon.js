@@ -14,6 +14,17 @@ export const info = { ad: "Otomatik tansiyon aleti", modul: 5, klinikte: "Kol ma
   hortum: ["Hortum", "Gövdeyi manşona bağlar."], manset: ["Manşon", "Kolu sararak atardamarı sıkıştırır."] } };
 
 const T = 0.002, F = T; // duvar kalınlığı; iç taban yüksekliği
+// Kutu ve silindir yüzeylerini sık üçgene böler. Biçim aynı kalır.
+// Neden: denetim (three-mesh-bvh) 32 üçgenden az bir ağı tek yaprak sayar. Bu durumda en yakın nokta araması
+// eski bir kutuyla budama yapar ve gerçek temasları kaçırır. Sık ağ bu hatayı önler.
+function dense(g) {
+  g.traverse((o) => {
+    const p = o.isMesh && o.geometry.parameters;
+    if (o.geometry?.type === "BoxGeometry") o.geometry = new THREE.BoxGeometry(p.width, p.height, p.depth, 4, 4, 4);
+    else if (o.geometry?.type === "CylinderGeometry") o.geometry = new THREE.CylinderGeometry(p.radiusTop, p.radiusBottom, p.height, Math.max(p.radialSegments, 16), 4, p.openEnded);
+  });
+  return g;
+}
 export function build() {
   const g = new THREE.Group();
   part(g, "govde", tray(0.14, 0.03, 0.11, T, M.white, 0, 0.015, 0), [0, 0, 0]);
@@ -30,10 +41,10 @@ export function build() {
   const cuff = shadow(new THREE.Mesh(new THREE.LatheGeometry(prof, 48), std(0x2d4f7a, 0.85)));
   cuff.rotation.set(0, 0, Math.PI / 2); cuff.position.set(MX, MR, MZ);
   part(g, "manset", cuff, [-0.06, 0, 0.06]);
-  // Hortum: gövdenin sol duvarından manşonun yüzüne.
+  // Hortum: gövdenin sol duvarından manşonun yüzüne. İlk 6 mm duvara dik çıkar; ucu duvara 0,1 mm girer (rakor).
   const hz = MZ - MR - 0.003;
-  part(g, "hortum", tube([[-0.07, 0.02, 0], [-0.09, 0.02, 0.02], [-0.11, 0.035, hz - 0.01], [-0.12, MR, hz]], 0.003, M.cableGrey, 40), [-0.03, 0, -0.03]);
-  return g;
+  part(g, "hortum", tube([[-0.0699, 0.02, 0], [-0.076, 0.02, 0], [-0.09, 0.021, 0.02], [-0.11, 0.035, hz - 0.01], [-0.12, MR, hz]], 0.003, M.cableGrey, 40), [-0.03, 0, -0.03]);
+  return dense(g);
 }
 
 const ESD = "Kartı tutmadan önce topraklı bir metale dokun. Statik elektrik çipi bozabilir.";
