@@ -87,5 +87,5 @@ Cevap anahtarı
 | Ölçüt | Durum | Kanıt |
 |---|---|---|
 | Okuyucu bir sinüs sinyalini Python'da üretir, gürültü ekler, filtreler ve grafiğini çizer | GEÇTİ (Claude Code çalıştırdı, 2026-12-10) | `notebooks/m00-sinyal.ipynb` son hücre: `KABUL ÖLÇÜTÜ GEÇTİ` |
-| ESP32 ilk programı derlenir | DOĞRULANMADI: PlatformIO paket sunucusu bu oturumun ağında kapalıydı | `firmware/m00-ilk-program/` |
+| ESP32 ilk programı derlenir | GEÇTİ (Claude Code derledi, 2026-12-10): RAM %7,1, Flash %22,6 | `pio run` → SUCCESS |
 | LED yanar, multimetre ölçümü, lehim noktaları | OKUYUCU DOĞRULAMASI BEKLİYOR | ders 0.1–0.4 BAŞARI KONTROLÜ |
