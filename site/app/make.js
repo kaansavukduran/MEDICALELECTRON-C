@@ -99,4 +99,18 @@ export const MAKE = {
   "m01.mlx": buy("Termopil dedektör ve ölçüm çipi fabrikada üretilir ve kalibre edilir.",
     { names: ["MLX90614 kızılötesi sıcaklık sensörü kartı", "Örnek: GY-906"], spec: "Kartın 3,3 V ile çalıştığına bak. Dar görüşlü sürüm (örnek: DCI) uzaktan daha doğru okur. I2C adresi 0x5A.", search: ["MLX90614 GY-906", "MLX90614 DCI"], where: [ELEK, PAZAR] },
     { connects: ["tray", "wires", "esp32"] }),
+
+  // ---------- MODÜL 2 ----------
+  "m02.max": buy("LED'ler, fotodiyot ve ölçüm çipi tek pakettedir. Evde üretilemez.",
+    { names: ["MAX30102 nabız ve SpO2 sensör kartı"], spec: "I2C sürümü olsun. Kartın 3,3 V ile çalıştığına bak. I2C adresi 0x57.", search: ["MAX30102 sensör kartı"], where: [ELEK, PAZAR] },
+    { connects: ["clip", "wires", "esp32"] }),
+  "m02.clip": { mode: "diy", difficulty: 2, time: "2–3 saat (baskı dahil)",
+    why: "Klips basit bir mekanik parçadır. 3B baskıyla veya tahta mandaldan yapılır.",
+    materials: ["PLA filament (yaklaşık 15 g) veya tahta mandal", "Siyah elektrik bandı (M02-P03)", "Küçük yay (mandal yayı)"],
+    tools: ["3B yazıcı veya 3B baskı hizmeti", "Makas", "Sıcak silikon tabancası"],
+    steps: ["Klipsin alt ve üst çenesini bas veya mandalın iki kolunu kullan.", "Alt çeneye sensör penceresi kadar delik aç.", "İki çeneyi menteşe ve yayla birleştir.", "Çenelerin iç yüzünü siyah bantla kapla.", "Sensör kartını alt çeneye pencere yukarı bakacak şekilde yapıştır."],
+    check: "Parmak klipsin içine girer, sıkışmaz. Klips kapalıyken içeri ışık girmez.",
+    connects: ["max", "tray"],
+    source: { names: ["Tahta mandal", "Siyah PVC elektrik bandı"], search: ["tahta mandal"], where: [HIRDAVAT] },
+    safety: "Sıcak silikon yakar; ucuna dokunma. Klips parmağı sıkmaz; parmak ucu morarırsa klipsi çıkar." },
 };
