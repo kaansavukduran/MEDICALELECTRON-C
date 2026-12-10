@@ -3,6 +3,7 @@
 // Her parça: id, name, kod (varsa), group, color, explode [x,y,z] (sökme yönü, cm), stage (sökme sırası, 0 önce),
 // order (birleştirme sırası, 1 ilk), plain, like, without, step (birleştirme talimatı), warn (güvenlik), build().
 // Modül rehberi yazılmamış modellerin parça seçimi ÖNERİ'dir. Modül yazılınca kesinleşir.
+// mass (kg) değerleri tahminidir; sadece denge denetimi içindir. Fizik denetimi: node tools/physics.mjs
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -35,7 +36,9 @@ export function group(...kids) { const g = new THREE.Group(); kids.flat().forEac
 const at = (o, x, y, z) => { o.position.set(x, y, z); return o; };
 export function wire(pts, color, r = 0.09) {
   const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
-  return sh(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, r, 8), mat(color, 0.6)));
+  const o = sh(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, r, 8), mat(color, 0.6)));
+  o.userData.noCollide = true; // esnek kablo ve hortum: katı cisim sayılmaz (exploded-3d physics.md §9)
+  return o;
 }
 // Canvas dokusu: ekran, etiket.
 function textTex(lines, { w = 256, h = 128, bg = "#05080c", fg = "#e8f0f4", size = 22 } = {}) {
@@ -90,33 +93,33 @@ function cells18650(x, z) {
   const g = group(box(7.7, 1.1, 4.1, BLACK, 0, 0.55, 0, 0.1));
   for (const zz of [-1.0, 1.0]) g.add(rz(cyl(0.93, 6.5, mat(0x2f6fd6, 0.35), 0, 1.15, zz)));
   g.add(rz(cyl(0.4, 0.2, STEEL, 3.3, 1.15, -1.0)), rz(cyl(0.4, 0.2, STEEL, 3.3, 1.15, 1.0)));
-  return at(g, x, 0, z);
+  return at(g, x, 0.3, z);
 }
 // 4'lü AA yuvası (anahtarlı): 6,3 × 1,6 × 5,8 cm.
 function cellsAA(x, z) {
   const g = group(box(6.3, 0.9, 5.8, BLACK, 0, 0.45, 0, 0.1));
   for (let i = 0; i < 4; i++) g.add(rz(cyl(0.72, 5.0, mat(0xd8d2b8, 0.4, 0.3), 0, 1.0, -2.1 + i * 1.4)));
   g.add(box(0.8, 0.3, 0.5, mat(0xd23b32, 0.5), -2.4, 0.95, 2.6, 0.05));
-  return at(g, x, 0, z);
+  return at(g, x, 0.3, z);
 }
 function bms(x, z) {
-  return at(group(box(4.5, 0.12, 1.6, PCB_BLUE, 0, 0.06, 0, 0.02), box(0.5, 0.15, 0.5, CHIP, -1, 0.19, 0, 0.02), box(0.4, 0.15, 0.3, CHIP, 0.6, 0.19, 0.3, 0.02), box(0.4, 0.15, 0.3, CHIP, 0.6, 0.19, -0.3, 0.02)), x, 0, z);
+  return at(group(box(4.5, 0.12, 1.6, PCB_BLUE, 0, 0.06, 0, 0.02), box(0.5, 0.15, 0.5, CHIP, -1, 0.19, 0, 0.02), box(0.4, 0.15, 0.3, CHIP, 0.6, 0.19, 0.3, 0.02), box(0.4, 0.15, 0.3, CHIP, 0.6, 0.19, -0.3, 0.02)), x, 0.3, z);
 }
 function buck(x, z) {
-  return at(group(box(2.2, 0.12, 1.7, PCB_BLUE, 0, 0.06, 0, 0.02), box(0.8, 0.45, 0.8, mat(0x3a3d42, 0.5), 0.4, 0.34, 0, 0.08), box(0.4, 0.15, 0.4, CHIP, -0.5, 0.19, 0.3, 0.02), cyl(0.18, 0.4, mat(0x2f6fd6, 0.4), -0.6, 0.3, -0.35)), x, 0, z);
+  return at(group(box(2.2, 0.12, 1.7, PCB_BLUE, 0, 0.06, 0, 0.02), box(0.8, 0.45, 0.8, mat(0x3a3d42, 0.5), 0.4, 0.34, 0, 0.08), box(0.4, 0.15, 0.4, CHIP, -0.5, 0.19, 0.3, 0.02), cyl(0.18, 0.4, mat(0x2f6fd6, 0.4), -0.6, 0.3, -0.35)), x, 0.3, z);
 }
 function rocker(x, y, z) {
   return at(group(box(1.3, 0.9, 0.9, BLACK, 0, 0, 0, 0.08), ry(box(1.0, 0.5, 0.3, mat(0xd23b32, 0.5), 0, 0, 0.55, 0.05), 0)), x, y, z);
 }
 // 1,3" OLED modülü: 3,5 × 3,3 cm kart, ekran yazılı.
-function oled(x, y, z, lines, tilt = -0.5) {
+function oled(x, y, z, lines, tilt = 0) {
   const g = group(box(3.5, 0.14, 3.4, PCB_BLUE, 0, 0, 0, 0.03), box(3.3, 0.18, 2.0, BLACK, 0, 0.15, 0.25, 0.02));
   const s = screenFace(3.1, 1.8, lines || [{ t: "SICAKLIK 36.4", size: 22 }, WARN, WARN2], { w: 256, h: 150 });
   s.position.set(0, 0.25, 0.25); g.add(s);
   const o = group(g); g.rotation.x = tilt; return at(o, x, y, z);
 }
 // 2,8" TFT: 8,6 × 5,0 cm kart.
-function tft(x, y, z, lines, tilt = -0.6) {
+function tft(x, y, z, lines, tilt = 0) {
   const g = group(box(8.6, 0.16, 5.0, PCB_RED, 0, 0, 0, 0.03), box(7.0, 0.2, 4.6, BLACK, -0.4, 0.15, 0, 0.03));
   const s = screenFace(6.8, 4.4, lines || [{ t: "MONİTÖR", size: 28 }, WARN, WARN2], { w: 340, h: 220 });
   s.position.set(-0.4, 0.27, 0); g.add(s);
@@ -177,36 +180,40 @@ const P = (base, o) => ({ ...base, ...o });
 
 // Standart kutu düzeni: tabanda pil, koruma, buck; ortada breadboard ve ESP32; kapakta ekran.
 // W × D kutu iç ölçüsü. Sensör parçaları kite özeldir.
-function boxKit({ W = 22, D = 15, power = "18650", display = "oled", screen, wires = [], extraParts = [] }) {
+function boxKit({ W = 22, D = 15, power = "18650", display = "oled", screen, wires = [], extraParts = [], shift = 0 }) {
+  // shift: kapağın üstüne takılı parça varsa onlar önce sökülür; kutu parçaları bu kadar aşama sonra gider.
   const H = 3.2, bbZ = 2.6, espX = -3.5;
   const parts = [
-    P(C.tray, { id: "tray", explode: [0, 0, 0], stage: 9, order: 1, step: "Kutu tabanını masaya koy. Delikli yüz yukarı baksın.", build: () => tray(W, D, H) }),
+    P(C.tray, { id: "tray", mass: 0.15, explode: [0, 0, 0], stage: 9, order: 1, step: "Kutu tabanını masaya koy. Delikli yüz yukarı baksın.", build: () => tray(W, D, H) }),
   ];
   if (power === "18650") parts.push(
-    P(C.cells, { id: "cells", explode: [-5, 6, -12], stage: 3, order: 2, step: "Pil yuvasını tabanın sol arkasına yapıştır. Hücreleri + işaretine göre tak.", build: () => cells18650(-W / 2 + 5, -D / 2 + 3.2) }),
-    P(C.bms, { id: "bms", explode: [0, 7, -12], stage: 3, order: 3, step: "Koruma kartını pil yuvasının yanına koy. Pil kablolarını B+, B- ve BM uçlarına lehimle.", build: () => bms(1.2, -D / 2 + 2.0) }),
-    P(C.buck, { id: "buck", explode: [6, 7, -12], stage: 3, order: 4, step: "Buck dönüştürücüyü koruma kartının yanına koy. Girişini koruma kartının P+ ve P- uçlarına bağla.", build: () => buck(5.8, -D / 2 + 2.2) }),
+    P(C.cells, { id: "cells", mass: 0.11, explode: [-2, 10, -2], stage: 3, order: 2, step: "Pil yuvasını tabanın sol arkasına yapıştır. Hücreleri + işaretine göre tak.", build: () => cells18650(-W / 2 + 5, -D / 2 + 3.2) }),
+    P(C.bms, { id: "bms", mass: 0.005, explode: [0, 11, -2], stage: 3, order: 3, step: "Koruma kartını pil yuvasının yanına koy. Pil kablolarını B+, B- ve BM uçlarına lehimle.", build: () => bms(1.2, -D / 2 + 2.0) }),
+    P(C.buck, { id: "buck", mass: 0.005, explode: [2, 12, -2], stage: 3, order: 4, step: "Buck dönüştürücüyü koruma kartının yanına koy. Girişini koruma kartının P+ ve P- uçlarına bağla.", build: () => buck(5.8, -D / 2 + 2.2) }),
   );
-  else parts.push(P(C.cells, { id: "cells", name: "4'lü AA pil yuvası", kod: "C-P19", explode: [-5, 6, -12], stage: 3, order: 2,
+  else parts.push(P(C.cells, { id: "cells", name: "4'lü AA pil yuvası", kod: "C-P19", mass: 0.12, explode: [-2, 10, -2], stage: 3, order: 2,
     plain: "Modelin tek güç kaynağı: 4 × 1,5 V = 6 V. Prizle bağlantı yoktur.", warn: "UYARI: Pilleri yuvadaki + işaretine göre tak. Şarj edilmeyen pili şarj etme.",
     detail: "AA pil lityum hücreden daha güvenlidir. Koruma kartı gerekmez.", step: "Pil yuvasını tabanın sol arkasına yapıştır. Pilleri takma; en son takılır.", build: () => cellsAA(-W / 2 + 4.3, -D / 2 + 3.4) }),
-    P(C.buck, { id: "buck", explode: [6, 7, -12], stage: 3, order: 3, step: "Buck dönüştürücüyü pil yuvasının yanına koy. Girişini pil yuvası kablolarına bağla.", build: () => buck(1.0, -D / 2 + 2.2) }));
+    P(C.buck, { id: "buck", mass: 0.005, explode: [2, 12, -2], stage: 3, order: 3, step: "Buck dönüştürücüyü pil yuvasının yanına koy. Girişini pil yuvası kablolarına bağla.", build: () => buck(1.0, -D / 2 + 2.2) }));
   parts.push(
-    P(C.sw, { id: "sw", explode: [9, 0, 0], stage: 2, order: 5, step: "Anahtarı kutunun sağ duvarındaki deliğe tak. Pilin artı kablosunu anahtardan geçir.", build: () => ry(rocker(W / 2 - 0.1, H / 2 + 0.2, -D / 2 + 3), Math.PI / 2) }),
-    P(C.bb, { id: "bb", explode: [0, 2, 12], stage: 4, order: 6, step: "Breadboard'un arkasındaki bandı soy. Breadboard'u tabanın önüne yapıştır.", build: () => at(breadboard(-1.5, bbZ), -1.5, 0.3, bbZ) }),
-    P(C.esp32, { id: "esp32", explode: [-2, 10, 5], stage: 2, order: 7, step: "ESP32'yi breadboard'un ortasına, oluğun iki yanına bas. USB soketi sola baksın.", warn: "UYARI: Kartı takarken pil anahtarı kapalı olsun.", build: () => esp32(espX, 1.15, bbZ) }),
+    P(C.sw, { id: "sw", mass: 0.005, allowOverlap: { tray: "anahtar kutu duvarındaki deliğe takılır" }, explode: [9, 0, 0], stage: 2, order: 5, step: "Anahtarı kutunun sağ duvarındaki deliğe tak. Pilin artı kablosunu anahtardan geçir.", build: () => ry(rocker(W / 2 - 0.1, H / 2 + 0.2, -D / 2 + 3), Math.PI / 2) }),
+    P(C.bb, { id: "bb", mass: 0.06, explode: [0, 10, 3], stage: 4, order: 6, step: "Breadboard'un arkasındaki bandı soy. Breadboard'u tabanın önüne yapıştır.", build: () => at(breadboard(0, bbZ), 0, 0.3, bbZ) }),
+    P(C.esp32, { id: "esp32", mass: 0.01, explode: [-2, 10, 5], stage: 2, order: 7, step: "ESP32'yi breadboard'un ortasına, oluğun iki yanına bas. USB soketi sola baksın.", warn: "UYARI: Kartı takarken pil anahtarı kapalı olsun.", build: () => esp32(espX, 1.15, bbZ) }),
     ...extraParts,
   );
-  if (display === "oled") parts.push(P(C.oled, { id: "oled", explode: [2, 17, 3], stage: 1, order: 20, step: "OLED ekranı kapağın penceresine yapıştır. Dört kablosunu breadboard'a bağla.", build: () => oled(5.5, H - 0.6, 3.2, screen) }));
-  if (display === "tft") parts.push(P(C.oled, { id: "oled", name: "2,8\" TFT ekran", kod: undefined, explode: [2, 18, 2], stage: 1, order: 20,
+  if (display === "oled") parts.push(P(C.oled, { id: "oled", mass: 0.01, explode: [2, 17, 3], stage: 1, order: 20, step: "OLED ekranı kapağın alt yüzüne, pencerenin altına vidala. Dört kablosunu breadboard'a bağla.", build: () => oled(5.5, H - 0.24, 3.2, screen) }));
+  if (display === "tft") parts.push(P(C.oled, { id: "oled", name: "2,8\" TFT ekran", kod: undefined, mass: 0.04, explode: [2, 18, 2], stage: 1, order: 20,
     plain: "Eğrileri ve sayıları renkli gösterir. Her ekranda \"EĞİTİM MODELİ – TANI İÇİN DEĞİL\" yazar.", detail: "SPI hattıyla bağlanır. Kart seçimi modülde kesinleşir (ÖNERİ).",
-    step: "TFT ekranı kapağın penceresine vidala. Kablolarını breadboard'a bağla.", build: () => tft(4.5, H - 0.6, 1.0, screen) }));
+    step: "TFT ekranı kapağın penceresine vidala. Kablolarını breadboard'a bağla.", build: () => tft(4.5, H - 0.25, 1.0, screen) }));
   parts.push(
-    P(C.wires, { id: "wires", explode: [0, 13, 0], stage: 1, order: 21, step: "Kabloları kablo tablosuna göre tak. Her kabloyu taktıktan sonra tabloda işaretle.",
+    P(C.wires, { id: "wires", mass: 0.01, floating: true, explode: [0, 13, 0], stage: 1, order: 21, step: "Kabloları kablo tablosuna göre tak. Her kabloyu taktıktan sonra tabloda işaretle.",
       warn: "UYARI: Kabloları takarken pil anahtarı kapalı olsun. USB kablosu takılı olmasın.",
       build: () => group(...wires.map(([pts, c]) => wire(pts, c)), wire([[espX - 1.5, 2.4, bbZ - 1.6], [-W / 2 + 7, 3.0, -2], [1.2, 1.2, -D / 2 + 2.0]], 0xd62828), wire([[espX - 1.0, 2.4, bbZ - 1.6], [-1, 3.0, -2], [5.8, 1.2, -D / 2 + 2.2]], 0x222222)) }),
-    P(C.lid, { id: "lid", explode: [0, 25, 0], stage: 0, order: 22, step: "Kapağı kapat ve dört vidayı tak. Anahtarı aç; ekranda uyarı yazısını gör.", build: () => lid(W, D, H) }),
+    P(C.lid, { id: "lid", mass: 0.06, explode: [0, 25, 0], stage: 0, order: 22, step: "Kapağı kapat ve dört vidayı tak. Anahtarı aç; ekranda uyarı yazısını gör.", build: () => lid(W, D, H) }),
   );
+  // Kablolar esnektir: uçları konnektörlere takılıdır, katı cisim gibi bir yere dayanmaz.
+  const base = new Set(["tray", "cells", "bms", "buck", "sw", "bb", "esp32", "oled", "wires", "lid"]);
+  if (shift) for (const p of parts) if (base.has(p.id) && p.id !== "tray") p.stage += shift;
   return parts;
 }
 
@@ -219,21 +226,21 @@ kit({ id: "m00", modul: 0, ad: "İlk deney düzeneği", oda: "atolye", durum: "h
   ozet: "Breadboard, ESP32, potansiyometre ve USB kablosu. Bu düzenek vücuda bağlanmaz; USB ile çalışır.",
   rehber: "m00-temel-beceriler/04-esp32-ilk-program.html",
   parts: [
-    P(C.bb, { id: "bb", explode: [0, 0, 0], stage: 9, order: 1, step: "Breadboard'u masaya koy. Kırmızı şerit arkada kalsın.", build: () => breadboard(0, 0) }),
-    P(C.esp32, { id: "esp32", explode: [0, 7, 0], stage: 1, order: 2, step: "ESP32'yi breadboard'un sol yarısına, oluğun iki yanına bas. USB soketi sola baksın.", build: () => esp32(-4, 0.85, 0) }),
-    { id: "pot", name: "10 kΩ potansiyometre", kod: "C-P13", group: "Sensör", color: "#4895ef", explode: [4, 6, 3], stage: 1, order: 3,
+    P(C.bb, { id: "bb", mass: 0.06, explode: [0, 0, 0], stage: 9, order: 1, step: "Breadboard'u masaya koy. Kırmızı şerit arkada kalsın.", build: () => breadboard(0, 0) }),
+    P(C.esp32, { id: "esp32", mass: 0.01, explode: [0, 7, 0], stage: 1, order: 2, step: "ESP32'yi breadboard'un sol yarısına, oluğun iki yanına bas. USB soketi sola baksın.", build: () => esp32(-4, 0.85, 0) }),
+    { id: "pot", name: "10 kΩ potansiyometre", kod: "C-P13", group: "Sensör", color: "#4895ef", mass: 0.005, explode: [4, 6, 3], stage: 1, order: 3,
       plain: "Düğmeyi çevirince orta bacaktaki voltaj 0 ile 3,3 V arasında değişir.", like: "Musluk: çevirdikçe akış değişir.",
       without: "Ölçülecek bir analog sinyal olmaz.", detail: "Bu senin ilk sensörün gibidir. Gerçek sensörler de voltaj üretir; ESP32 bu voltajı sayıya çevirir.",
       step: "Potansiyometrenin üç bacağını breadboard'un sağ yarısında üç ayrı sıraya bas.",
       build: () => at(group(box(1.0, 0.7, 1.0, mat(0x2f6fd6, 0.5), 0, 0.35, 0, 0.08), cyl(0.35, 0.9, WHITE, 0, 1.1, 0), box(0.1, 0.12, 0.5, BLACK, 0, 1.6, 0, 0.02)), 4, 0.85, 1.3) },
-    P(C.wires, { id: "wires", explode: [0, 5, 4], stage: 0, order: 4, step: "Üç kabloyu tabloya göre tak: kırmızı 3V3, siyah GND, sarı D34.",
+    P(C.wires, { id: "wires", mass: 0.005, floating: true, explode: [0, 5, 4], stage: 0, order: 4, step: "Üç kabloyu tabloya göre tak: kırmızı 3V3, siyah GND, sarı D34.",
       warn: "UYARI: Kabloları takarken USB kablosu takılı olmasın.", detail: "Kablo tablosu: hardware/m00-temel-beceriler/wiring.md.",
       build: () => group(wire([[-5.5, 1.9, 1.4], [-2, 2.2, 2.2], [3.6, 1.0, 1.8]], 0xd62828), wire([[-5.0, 1.9, 1.4], [-1, 2.6, 2.6], [4.0, 1.0, 1.9]], 0x222222), wire([[-4.5, 1.9, 1.4], [0, 3.0, 3.0], [4.4, 1.0, 2.0]], 0xe9c46a)) }),
-    { id: "usb", name: "USB veri kablosu", kod: "C-P02", group: "Güç", color: "#e63946", explode: [-8, 3, 0], stage: 0, order: 5,
+    { id: "usb", name: "USB veri kablosu", kod: "C-P02", group: "Güç", color: "#e63946", mass: 0.02, explode: [-8, 3, 0], stage: 0, order: 5,
       plain: "Programı bilgisayardan karta yükler ve kartı besler.", like: "Göbek bağı: hem besin hem bilgi taşır.",
       without: "Program yüklenmez; kart enerji almaz.", warn: "UYARI: Bu kablo takılıyken hiçbir sensör vücuda bağlanmaz (B1 kural 2).",
       detail: "Sadece şarj eden kablo veri taşımaz. Kablo veri taşımalıdır.", step: "USB kablosunu en son tak: önce karta, sonra bilgisayara.",
-      build: () => group(box(1.6, 0.6, 0.9, BLACK, -7.6, 2.0, 0, 0.1), wire([[-8.4, 2.0, 0], [-11, 1.0, 0.5], [-13, 0.4, 2.5]], 0x30343a, 0.2)) },
+      build: () => group(box(1.6, 0.6, 0.9, BLACK, -7.8, 2.05, 0, 0.1), wire([[-8.6, 2.05, 0], [-11, 1.0, 0.5], [-13, 0.4, 2.5]], 0x30343a, 0.2)) },
   ] });
 
 // MODÜL 1: dijital ateşölçer (temassız).
@@ -241,7 +248,7 @@ kit({ id: "m01", modul: 1, ad: "Dijital ateşölçer modeli", oda: "poliklinik",
   ozet: "MLX90614 kızılötesi sensör, ESP32, OLED ekran ve pil. Sensör cilde değmez; yüzeyin yaydığı ısıyı uzaktan okur.",
   parts: boxKit({ screen: [{ t: "36.4 °C", size: 30, bold: true }, WARN, WARN2],
     wires: [[[[ -1, 2.4, 1.0], [6, 4, 0], [11.5, 2.2, 0]], 0x2a9d8f]],
-    extraParts: [{ id: "mlx", name: "MLX90614 kızılötesi sensör", group: "Sensör", color: "#4895ef", explode: [9, 2, 0], stage: 2, order: 8,
+    extraParts: [{ id: "mlx", name: "MLX90614 kızılötesi sensör", group: "Sensör", color: "#4895ef", mass: 0.003, allowOverlap: { tray: "sensör kartı kutu duvarındaki deliğe oturur" }, explode: [9, 2, 0], stage: 2, order: 8,
       plain: "Cismin yaydığı kızılötesi ışınımı ölçer ve sıcaklığa çevirir.", like: "Güneşi görmeden sıcaklığını yüzünde hissetmek.",
       without: "Sıcaklık ölçülemez.", detail: "Metal kılıfın içinde termopil dedektör vardır. Yayınım katsayısı (emisivite) sonucu değiştirir; deri için yaklaşık 0,98 kullanılır.",
       step: "Sensör kartını kutunun sağ duvarındaki deliğe tak. Metal göz dışarı baksın.",
@@ -254,17 +261,17 @@ kit({ id: "m02", modul: 2, ad: "Nabız oksimetre modeli", oda: "poliklinik", dur
   parts: boxKit({ screen: [{ t: "NABIZ 72", size: 26, bold: true }, { t: "SpO2 98 (eğitim)", size: 16 }, WARN],
     wires: [[[[-1, 2.4, 1.0], [7, 4, 2], [13.5, 2.3, 0.2]], 0x2a9d8f]],
     extraParts: [
-      { id: "max", name: "MAX30102 sensör", group: "Sensör", color: "#4895ef", explode: [10, 4, 0], stage: 2, order: 8,
+      { id: "max", name: "MAX30102 sensör", group: "Sensör", color: "#4895ef", mass: 0.002, explode: [7, 0, 0], stage: 1, order: 8,
         plain: "Kırmızı ve kızılötesi ışık yakar. Parmaktan dönen ışığı ölçer.", like: "Fenerle eli arkadan aydınlatıp damarları görmek.",
         without: "Nabız dalgası (PPG: fotopletismografi) okunmaz.", detail: "Kalp her attığında parmaktaki kan hacmi artar ve daha çok ışık emer. İki rengin oranı (R oranı) SpO2 tahminine girer.",
         warn: "UYARI: Sensör parmaktayken USB kablosu bilgisayara takılı olmaz (B1 kural 2).",
-        step: "Sensör kartını parmak klipsinin alt çenesine yapıştır. Pencere yukarı baksın.",
-        build: () => at(group(board(1.4, 1.4, PCB_PURPLE, []), box(0.55, 0.14, 0.35, mat(0x111, 0.15), 0, 0.19, 0, 0.02)), 14, 1.6, 0) },
-      { id: "clip", name: "Parmak klipsi (3B baskı)", group: "Gövde", color: "#6c757d", explode: [12, 8, 0], stage: 1, order: 9,
+        step: "Sensör kartını parmak klipsinin alt çenesine yapıştır. Pencere yukarı baksın. Kartı klipsin açık ucundan sok.",
+        build: () => at(group(board(1.4, 1.4, PCB_PURPLE, []), box(0.55, 0.14, 0.35, mat(0x111111, 0.15), 0, 0.19, 0, 0.02)), 14.3, 0.8, 0) },
+      { id: "clip", name: "Parmak klipsi (3B baskı)", group: "Gövde", color: "#6c757d", mass: 0.02, explode: [6, 0, 7], stage: 2, order: 9,
         plain: "Parmağı sensörün üstünde sabit tutar ve dış ışığı keser.", like: "Mandal.",
         without: "Parmak oynar; dış ışık ölçümü bozar.", detail: "Hareket artefaktı oksimetrenin en büyük hata kaynağıdır.",
         step: "Klipsin üst çenesini menteşeye tak. Yayı yerleştir.",
-        build: () => at(group(box(4.0, 0.8, 2.4, PRINT, 0, 0, 0, 0.35), box(4.0, 0.8, 2.4, PRINT, 0, 1.9, 0, 0.35), box(0.6, 2.6, 2.0, PRINT, -1.9, 0.95, 0, 0.2)), 14, 1.0, 0) },
+        build: () => at(group(box(4.0, 0.8, 2.4, PRINT, 0, 0, 0, 0.35), box(4.0, 0.8, 2.4, PRINT, 0, 1.9, 0, 0.35), box(0.6, 2.6, 2.0, PRINT, -1.9, 0.95, 0, 0.2)), 14, 0.4, 0) },
     ] }) });
 
 // MODÜL 3: EKG (elektrot vücuda: sadece pil, USB yok).
@@ -273,12 +280,12 @@ kit({ id: "m03", modul: 3, ad: "EKG modeli", oda: "acil", durum: "oneri",
   parts: boxKit({ display: "tft", screen: [{ t: "EKG  HR 72", size: 26, bold: true }, { t: "_/\\_/\\_/\\_", size: 26, color: "#5fe08a" }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [5, 3.5, 4], [6.5, 1.0, 5.2]], 0x2a9d8f]],
     extraParts: [
-      { id: "ad8232", name: "AD8232 EKG kartı", group: "Sensör", color: "#4895ef", explode: [6, 6, 6], stage: 2, order: 8,
+      { id: "ad8232", name: "AD8232 EKG kartı", group: "Sensör", color: "#4895ef", mass: 0.005, explode: [0, 16, 0], stage: 2, order: 8,
         plain: "Kalbin cilde ulaşan çok küçük voltajını (milivolt) yükseltir ve süzer.", like: "Fısıltıyı duyulur yapan mikrofon yükselteci.",
         without: "Kalp sinyali gürültünün içinde kaybolur.", detail: "İçinde enstrümantasyon yükselteci vardır: iki elektrot arasındaki farkı yükseltir, ikisinde ortak olan gürültüyü bastırır.",
         step: "EKG kartını breadboard'un sağ ucuna bas. Elektrot soketi sağa baksın.",
         build: () => at(group(board(3.5, 2.8, PCB_RED, [[0, 0, 0.5, 0.5]]), rz(cyl(0.35, 0.9, BLACK, 1.9, 0.35, 0), Math.PI / 2)), 6.5, 1.15, 5.0) },
-      { id: "leads", name: "Elektrot kablosu ve 3 elektrot", group: "Sensör", color: "#90e0ef", explode: [10, 3, 6], stage: 1, order: 9,
+      { id: "leads", name: "Elektrot kablosu ve 3 elektrot", group: "Sensör", color: "#90e0ef", mass: 0.02, explode: [10, 3, 6], stage: 1, order: 9,
         plain: "Cildin üstündeki voltajı karta taşır.", like: "Kulaklık kablosu.",
         without: "Kalp sinyali karta ulaşmaz.", detail: "Elektrot jeli cilt ile metal arasındaki direnci düşürür. Renkler derivasyonu (elektrot dizilimini) gösterir.",
         warn: "UYARI: Elektrotlar vücuttayken USB kablosu bilgisayara takılı olmaz. Sadece pil kullanılır (B1 kural 1 ve 2).",
@@ -293,16 +300,16 @@ kit({ id: "m04", modul: 4, ad: "Elektronik steteskop modeli", oda: "poliklinik",
   parts: boxKit({ screen: [{ t: "S1  S2", size: 28, bold: true }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [8, 4, 1], [13, 1.4, 0]], 0x2a9d8f]],
     extraParts: [
-      { id: "mic", name: "INMP441 MEMS mikrofon", group: "Sensör", color: "#4895ef", explode: [8, 5, 0], stage: 2, order: 8,
+      { id: "mic", name: "INMP441 MEMS mikrofon", group: "Sensör", color: "#4895ef", mass: 0.002, explode: [8, 5, 0], stage: 2, order: 8,
         plain: "Sesi sayısal veriye çevirir ve doğrudan ESP32'ye gönderir.", like: "Telefonun mikrofonu.",
         without: "Ses kaydedilmez.", detail: "I2S hattıyla bağlanır: sayısal ses için üç sinyal kablosu.",
         step: "Mikrofon kartını steteskop başlığının arkasındaki yuvaya yapıştır. Delik başlığa baksın.",
-        build: () => at(rz(group(cyl(0.7, 0.12, PCB_BLUE, 0, 0, 0), box(0.4, 0.12, 0.4, CHIP, 0, 0.1, 0, 0.02)), Math.PI / 2), 13.2, 1.4, 0) },
-      { id: "head", name: "Steteskop başlığı", group: "Sensör", color: "#90e0ef", explode: [12, 3, 0], stage: 1, order: 9,
+        build: () => at(rz(group(cyl(0.7, 0.12, PCB_BLUE, 0, 0, 0), box(0.4, 0.12, 0.4, CHIP, 0, 0.1, 0, 0.02)), Math.PI / 2), 13.79, 2.3, 0) },
+      { id: "head", name: "Steteskop başlığı", group: "Sensör", color: "#90e0ef", mass: 0.08, explode: [12, 3, 0], stage: 1, order: 9,
         plain: "Diyafram göğüs titreşimini toplar. Kapalı hava odası sesi mikrofona iletir.", like: "Kulağa tutulan bardak.",
         without: "Mikrofon ortam gürültüsünü de duyar; kalp sesi kaybolur.", detail: "Akustik tasarım ses kalitesini belirler. Gerçek cihazda ortam gürültüsü bastırma da vardır.",
         step: "Başlığı mikrofon yuvasına vidala. Arada hava kaçağı kalmasın.",
-        build: () => at(rz(group(cyl(2.3, 0.9, STEEL, 0, 0, 0, 40), cyl(2.1, 0.08, mat(0xeeeeee, 0.4), 0, -0.48, 0, 40)), -Math.PI / 2), 14.3, 2.3, 0) },
+        build: () => at(rz(group(cyl(2.3, 0.9, STEEL, 0, 0, 0, 40), cyl(2.1, 0.08, mat(0xeeeeee, 0.4), 0, -0.48, 0, 40)), Math.PI / 2), 14.3, 2.3, 0) },
     ] }) });
 
 // MODÜL 5: otomatik tansiyon aleti (önce şişe üstünde test).
@@ -311,28 +318,28 @@ kit({ id: "m05", modul: 5, ad: "Otomatik tansiyon aleti modeli", oda: "poliklini
   parts: boxKit({ W: 24, D: 16, screen: [{ t: "120/80 (eğitim)", size: 22, bold: true }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [3, 4, -2], [4.5, 1.2, -3.2]], 0x2a9d8f]],
     extraParts: [
-      { id: "pump", name: "Mini hava pompası", group: "Pnömatik", color: "#2a9d8f", explode: [0, 6, -4], stage: 2, order: 8,
+      { id: "pump", name: "Mini hava pompası", group: "Pnömatik", color: "#2a9d8f", mass: 0.05, explode: [0, 10, 0], stage: 2, order: 8,
         plain: "Manşonu havayla şişirir.", like: "Bisiklet pompası.",
         without: "Manşon şişmez; ölçüm başlamaz.", warn: "UYARI: Yazılım basıncı 200 mmHg'de keser (B1 kural 6).",
         step: "Pompayı kutunun sağ arkasına kelepçeyle bağla.",
         build: () => at(rz(group(cyl(1.35, 4.5, mat(0x3a3d42, 0.4, 0.5), 0, 0, 0), cyl(0.25, 0.8, WHITE, 0, 2.6, 0))), 8.5, 1.7, -3.2) },
-      { id: "valve", name: "Solenoid boşaltma valfi", group: "Pnömatik", color: "#52b788", explode: [3, 7, -2], stage: 2, order: 9,
+      { id: "valve", name: "Solenoid boşaltma valfi", group: "Pnömatik", color: "#52b788", mass: 0.02, explode: [0, 8, 0], stage: 2, order: 9,
         plain: "Ölçüm sırasında havayı yavaşça, ölçüm sonunda hızla boşaltır.", like: "Balonun ağzını yavaşça açmak.",
         without: "Basınç düşmez; manşon kolda sıkılı kalır.", detail: "Osilometrik yöntem, basınç yavaş düşerken damar titreşimlerini dinler.",
         step: "Valfi pompanın yanına koy. Hava hortumunu T parçasına bağla.",
-        build: () => at(group(box(1.8, 2.0, 1.6, mat(0x2b2d31, 0.5), 0, 1.0, 0, 0.12), cyl(0.2, 0.8, WHITE, 0, 2.3, 0)), 4.5, 0.3, -4.4) },
-      { id: "psensor", name: "Basınç sensörü kartı", group: "Sensör", color: "#4895ef", explode: [2, 6, 2], stage: 2, order: 10,
+        build: () => at(group(box(1.8, 2.0, 1.6, mat(0x2b2d31, 0.5), 0, 1.0, 0, 0.12), cyl(0.2, 0.8, WHITE, 0, 2.3, 0)), 3.0, 0.3, -3.6) },
+      { id: "psensor", name: "Basınç sensörü kartı", group: "Sensör", color: "#4895ef", mass: 0.003, explode: [0, 16, 0], stage: 2, order: 10,
         plain: "Hortumdaki hava basıncını ölçer.", like: "Lastik basınç göstergesi.",
         without: "Basınç bilinmez; emniyet sınırı uygulanamaz.", detail: "Sensör seçimi modülde kesinleşir (ÖNERİ). Sensör 0–300 mmHg aralığını kapsamalıdır.",
         step: "Sensör kartını breadboard'un sağ ucuna bas. İnce hortumu sensör ağzına tak.",
         build: () => at(group(board(2.0, 1.5, PCB_BLUE, [[0.3, 0, 0.5, 0.5]]), cyl(0.15, 0.6, WHITE, -0.5, 0.4, 0)), 6.6, 1.15, 2.6) },
-      { id: "relief", name: "Mekanik emniyet valfi", group: "Pnömatik", color: "#40916c", explode: [6, 5, 0], stage: 2, order: 11,
+      { id: "relief", name: "Mekanik emniyet valfi", group: "Pnömatik", color: "#40916c", mass: 0.01, explode: [0, 8, 0], stage: 2, order: 11,
         plain: "Basınç 250 mmHg'yi geçerse yazılımdan bağımsız olarak havayı kendisi boşaltır.", like: "Düdüklü tencerenin emniyet supabı.",
         without: "Yazılım hata yaparsa basınç tehlikeli düzeye çıkabilir.", warn: "UYARI: Bu valf olmadan manşonu hiçbir kola takma (B1 kural 6).",
         detail: "Mekanik emniyet, yazılım arızasına karşı ikinci bağımsız korumadır. Valf seçimi modülde doğrulanır (DOĞRULANMADI).",
         step: "Emniyet valfini T parçasının üçüncü ağzına tak.",
         build: () => at(group(cyl(0.6, 1.4, GOLD, 0, 0.7, 0), cyl(0.3, 0.5, GOLD, 0, 1.6, 0)), 10.6, 0.3, -0.5) },
-      { id: "cuff", name: "Manşon ve hortum (şişe üstünde)", group: "Pnömatik", color: "#74c69d", explode: [9, 3, 6], stage: 1, order: 12,
+      { id: "cuff", name: "Manşon ve hortum (şişe üstünde)", group: "Pnömatik", color: "#74c69d", mass: 0.15, explode: [9, 3, 6], stage: 1, order: 12,
         plain: "Şişince atardamarı sıkar; boşalırken damar titreşimini hortuma iletir.", like: "Kan basıncını dinleyen kulak.",
         without: "Ölçülecek titreşim oluşmaz.", warn: "UYARI: İlk testleri manşon bir plastik şişeye sarılıyken yap. Ölçüm 60 saniyeyi geçmez.",
         step: "Manşonu bir plastik şişeye sar. Hortumunu kutunun sağ duvarındaki rakora tak.",
@@ -342,21 +349,21 @@ kit({ id: "m05", modul: 5, ad: "Otomatik tansiyon aleti modeli", oda: "poliklini
 // MODÜL 7: spirometre.
 kit({ id: "m07", modul: 7, ad: "Spirometre modeli", oda: "solunum", durum: "oneri",
   ozet: "3B baskı akış borusu, diferansiyel basınç sensörü, tek kullanımlık ağızlık filtresi, ESP32 ve pil.",
-  parts: boxKit({ screen: [{ t: "FEV1 3.1 L", size: 24, bold: true }, { t: "FVC 3.9 L", size: 20 }, WARN],
+  parts: boxKit({ shift: 2, screen: [{ t: "FEV1 3.1 L", size: 24, bold: true }, { t: "FVC 3.9 L", size: 20 }, WARN],
     wires: [[[[-1, 2.4, 1.0], [5, 3.5, 3], [6.5, 1.3, 2.6]], 0x2a9d8f]],
     extraParts: [
-      { id: "tube", name: "Akış borusu (3B baskı)", group: "Hava yolu", color: "#2a9d8f", explode: [0, 8, 9], stage: 1, order: 8,
+      { id: "tube", name: "Akış borusu (3B baskı)", group: "Hava yolu", color: "#2a9d8f", mass: 0.04, allowOverlap: { lid: "kelepçe ayakları kapaktaki vida deliklerine girer" }, explode: [0, 4, 14], stage: 0, order: 8,
         plain: "Ortasındaki ince elek havaya küçük bir direnç verir. Direnç iki yanda basınç farkı oluşturur.", like: "Musluktaki süzgeç.",
         without: "Basınç farkı oluşmaz; akış ölçülemez.", detail: "Basınç farkı akışla orantılıdır (pnömotakograf ilkesi). Akışın zamanla toplamı hacmi verir.",
         step: "Akış borusunu kapağın üstündeki iki kelepçeye oturt.",
-        build: () => group(rz(cyl(1.6, 16, PRINT2, 0, 6.2, 0, 36)), rz(cyl(1.62, 0.15, mat(0x888888, 0.5, 0.6), 0, 6.2, 0, 36)), cyl(0.2, 1.4, PRINT2, -1.2, 4.6, 0), cyl(0.2, 1.4, PRINT2, 1.2, 4.6, 0)) },
-      { id: "dp", name: "Diferansiyel basınç sensörü", group: "Sensör", color: "#4895ef", explode: [4, 7, 3], stage: 2, order: 9,
+        build: () => group(box(1.2, 1.1, 2.4, PRINT2, -5, 4.05, 0, 0.1), box(1.2, 1.1, 2.4, PRINT2, 5, 4.05, 0, 0.1), rz(cyl(1.6, 16, PRINT2, 0, 6.2, 0, 36)), rz(cyl(1.62, 0.15, mat(0x888888, 0.5, 0.6), 0, 6.2, 0, 36)), cyl(0.2, 0.8, PRINT2, -1.2, 4.4, 0), cyl(0.2, 0.8, PRINT2, 1.2, 4.4, 0)) },
+      { id: "dp", name: "Diferansiyel basınç sensörü", group: "Sensör", color: "#4895ef", mass: 0.003, explode: [0, 8, 0], stage: 4, order: 9,
         plain: "Eleğin iki yanındaki basınç farkını ölçer.", like: "İki kefeli terazi.",
         without: "Akış ve hacim hesaplanamaz.", detail: "Sensör seçimi modülde kesinleşir (ÖNERİ). İki ince hortum borunun iki ağzına gider.",
         step: "Sensör kartını breadboard'un sağına bas. İki ince hortumu borunun ağızlarına tak.",
         build: () => group(at(group(board(2.0, 1.6, PCB_BLUE, [[0, 0, 0.8, 0.8]]), cyl(0.15, 0.5, WHITE, -0.4, 0.4, 0), cyl(0.15, 0.5, WHITE, 0.4, 0.4, 0)), 6.5, 1.15, 2.6),
           wire([[6.1, 1.8, 2.6], [-1.2, 3.6, 1.5], [-1.2, 3.9, 0]], 0xdddddd, 0.12), wire([[6.9, 1.8, 2.6], [1.2, 3.6, 1.5], [1.2, 3.9, 0]], 0xdddddd, 0.12)) },
-      { id: "filter", name: "Ağızlık filtresi (tek kullanımlık)", group: "Hava yolu", color: "#90e0ef", explode: [-9, 6, 0], stage: 0, order: 10,
+      { id: "filter", name: "Ağızlık filtresi (tek kullanımlık)", group: "Hava yolu", color: "#90e0ef", mass: 0.01, allowOverlap: { tube: "filtre borunun ucuna geçirilir (sıkı geçme)" }, explode: [-6, 0, 0], stage: 0, order: 10,
         plain: "Borunun ağza değen ucudur. Her kişi için yenisi takılır.", like: "Pipetin kâğıt kılıfı.",
         without: "Mikrop bir kişiden diğerine geçebilir.", warn: "UYARI: Filtreyi başka biriyle paylaşma. Her kişi yeni filtre kullanır.",
         step: "Filtreyi borunun sol ucuna tak. Kullanımdan sonra at.",
@@ -369,31 +376,31 @@ kit({ id: "m08", modul: 8, ad: "Şırınga pompası modeli", oda: "yogun-bakim",
   parts: (() => {
     const base = boxKit({ W: 20, D: 14, screen: [{ t: "10.0 mL/sa", size: 24, bold: true }, WARN, WARN2], wires: [[[[-1, 2.4, 1.0], [2, 4, -8], [0, 2, -10]], 0x2a9d8f]] });
     return base.concat([
-      { id: "frame", name: "Pompa gövdesi (3B baskı)", group: "Mekanik", color: "#6c757d", explode: [0, 0, -12], stage: 3, order: 8,
+      { id: "frame", name: "Pompa gövdesi (3B baskı)", group: "Mekanik", color: "#6c757d", mass: 0.12, explode: [0, 0, -12], stage: 3, order: 8,
         plain: "Motoru, mili ve şırıngayı aynı eksende tutar.", like: "Mengene gövdesi.",
         without: "Mil eğilir; itme düzensiz olur.", step: "Gövdeyi kutunun arkasına iki vidayla bağla.",
-        build: () => group(box(26, 0.6, 5, PRINT2, 0, 0.3, -11, 0.15), box(0.8, 5, 5, PRINT2, -12.6, 2.8, -11, 0.15), box(0.8, 5, 5, PRINT2, 9.6, 2.8, -11, 0.15)) },
-      { id: "motor", name: "Step motor", group: "Mekanik", color: "#457b9d", explode: [-8, 0, 0], stage: 2, order: 9,
+        build: () => group(box(26, 0.6, 5, PRINT2, 0, 0.3, -11, 0.15), box(0.8, 5, 5, PRINT2, -12.6, 2.8, -11, 0.15), box(0.8, 5, 5, PRINT2, 9.6, 2.8, -11, 0.15), box(1.2, 3.0, 2.0, PRINT2, 5, 2.1, -11, 0.1), box(1.2, 3.0, 2.0, PRINT2, 8.2, 2.1, -11, 0.1)) },
+      { id: "motor", name: "Step motor", group: "Mekanik", color: "#457b9d", mass: 0.28, allowOverlap: { frame: "motor mili gövde duvarındaki delikten geçer" }, explode: [-8, 0, 0], stage: 2, order: 9,
         plain: "Her elektrik darbesinde küçük ve eşit bir adım döner.", like: "Saatin saniye ibresi.",
         without: "Mil dönmez; şırınga itilmez.", detail: "Adım sayısı, mil adımı ve şırınga çapı birlikte akışı (mL/saat) belirler.",
         step: "Step motoru gövdenin sol duvarına dört vidayla bağla.",
         build: () => group(box(4.2, 4.2, 4.2, mat(0x2b2d31, 0.4, 0.5), -15.1, 3.0, -11, 0.2), rz(cyl(1.1, 0.4, STEEL, -12.9, 3.0, -11))) },
-      { id: "screw", name: "Vidalı mil ve kaplin", group: "Mekanik", color: "#a8dadc", explode: [0, 5, 0], stage: 2, order: 10,
+      { id: "screw", name: "Vidalı mil ve kaplin", group: "Mekanik", color: "#a8dadc", mass: 0.08, allowOverlap: { frame: "mil ve kılavuz çubuklar gövde duvarındaki yataklardan geçer", pusher: "mil itici bloğun somunundan, çubuklar bloğun deliklerinden geçer", motor: "kaplin motor miline geçer" }, explode: [0, 7, 0], stage: 2, order: 10,
         plain: "Dönme hareketini düz itme hareketine çevirir.", like: "Mengene vidası.",
         without: "Motor döner ama şırınga ilerlemez.", step: "Kaplini motor miline sık. Vidalı mili kaplinden geçirip sağ yatağa oturt.",
         build: () => group(rz(cyl(0.4, 22, STEEL, -1.5, 3.0, -11)), rz(cyl(0.7, 1.6, mat(0x9aa0a6, 0.3, 0.8), -11.8, 3.0, -11)), rz(cyl(0.3, 22, STEEL, -1.5, 1.4, -12.8)), rz(cyl(0.3, 22, STEEL, -1.5, 1.4, -9.2))) },
-      { id: "pusher", name: "İtici blok", group: "Mekanik", color: "#e76f51", explode: [0, 7, 3], stage: 1, order: 11,
+      { id: "pusher", name: "İtici blok", group: "Mekanik", color: "#e76f51", mass: 0.03, explode: [0, 7, -3], stage: 1, order: 11,
         plain: "Mil üstünde kayar ve şırınganın pistonunu iter.", like: "Mengenenin hareketli çenesi.",
         without: "Piston itilmez; akış olmaz.", detail: "Tıkanma (oklüzyon) algılama yöntemi modülde seçilir: motor akımı veya kuvvet sensörü (ÖNERİ).",
         step: "İtici bloğu mile ve iki kılavuz çubuğa geçir.",
         build: () => box(1.8, 4.6, 5, PRINT, -4, 2.9, -11, 0.2) },
-      { id: "syringe", name: "Şırınga (su dolu)", group: "Sıvı yolu", color: "#48cae4", explode: [0, 9, 6], stage: 0, order: 12,
+      { id: "syringe", name: "Şırınga (su dolu)", group: "Sıvı yolu", color: "#48cae4", mass: 0.03, explode: [0, 9, 6], stage: 0, order: 12,
         plain: "İtilen piston suyu hortumdan çıkarır.", like: "Diş macunu tüpü.",
         without: "Pompalanacak sıvı olmaz.", warn: "UYARI: Şırıngada sadece su olur. Hortum insana bağlanmaz (B1 kural 5).",
         detail: "Kabul ölçütü: 10 mL/saat ayarında 30 dakikada hacim hatası %5'ten az. Çıkan su terazide tartılır.",
         step: "Şırıngayı suyla doldur. Gövdeyi sağ yatağa, pistonu itici bloğa oturt.",
-        build: () => group(rz(cyl(0.95, 8, mat(0xe8f6fb, 0.1, 0, { transparent: true, opacity: 0.55 }), 4.8, 4.2, -11)), rz(cyl(0.88, 6, mat(0x9fd3ea, 0.1, 0, { transparent: true, opacity: 0.7 }), 5.5, 4.2, -11)), rz(cyl(0.3, 3.4, WHITE, -1.4, 4.2, -11)), rz(cyl(1.1, 0.25, WHITE, -3.0, 4.2, -11)), wire([[8.9, 4.2, -11], [12, 3.5, -10], [14, 0.5, -7]], 0xdddddd, 0.12)) },
-      { id: "driver", name: "Step motor sürücüsü", group: "Beyin", color: "#f4a261", explode: [0, 6, 4], stage: 2, order: 13,
+        build: () => group(rz(cyl(0.95, 8, mat(0xe8f6fb, 0.1, 0, { transparent: true, opacity: 0.55 }), 4.8, 4.55, -11)), rz(cyl(0.88, 6, mat(0x9fd3ea, 0.1, 0, { transparent: true, opacity: 0.7 }), 5.5, 4.55, -11)), rz(cyl(0.3, 3.4, WHITE, -1.4, 4.55, -11)), rz(cyl(1.1, 0.25, WHITE, -3.0, 4.55, -11)), wire([[8.9, 4.55, -11], [12, 3.5, -10], [14, 0.5, -7]], 0xdddddd, 0.12)) },
+      { id: "driver", name: "Step motor sürücüsü", group: "Beyin", color: "#f4a261", mass: 0.005, explode: [0, 16, 0], stage: 2, order: 13,
         plain: "ESP32'nin küçük adım sinyalini motoru döndürecek akıma çevirir.", like: "Arabadaki direksiyon güçlendiricisi.",
         without: "ESP32 motoru tek başına süremez; motor durur.", detail: "Sürücü kartı seçimi modülde kesinleşir (ÖNERİ).",
         step: "Sürücüyü breadboard'un sağına bas. Motorun dört kablosunu sürücüye bağla.",
@@ -407,39 +414,39 @@ kit({ id: "m09", modul: 9, ad: "Ventilatör modeli", oda: "yogun-bakim", durum: 
   parts: boxKit({ W: 24, D: 16, display: "tft", screen: [{ t: "PEEP 5  VT 450", size: 22, bold: true }, { t: "~~~~~~", size: 26, color: "#f4d35e" }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [4, 4, -2], [7.5, 2.4, -4]], 0x2a9d8f]],
     extraParts: [
-      { id: "fan", name: "Radyal fan (üfleyici)", group: "Hava yolu", color: "#2a9d8f", explode: [3, 7, -6], stage: 2, order: 8,
+      { id: "fan", name: "Radyal fan (üfleyici)", group: "Hava yolu", color: "#2a9d8f", mass: 0.03, allowOverlap: { tray: "fanın çıkış ağzı kutu duvarındaki delikten çıkar" }, explode: [-3, 10, 0], stage: 2, order: 8,
         plain: "Havayı basınçla hortuma iter. Hız arttıkça basınç artar.", like: "Saç kurutma makinesi.",
-        without: "Balon şişmez; soluk verilmez.", step: "Fanı kutunun sağ arkasına vidala. Çıkış ağzı sağa baksın.",
-        build: () => at(group(cyl(2.6, 2.2, mat(0x2b2d31, 0.5), 0, 1.1, 0, 36), box(2.0, 1.8, 1.6, mat(0x2b2d31, 0.5), 2.6, 1.0, -1.2, 0.1)), 7.5, 0.3, -3.8) },
-      { id: "sensors", name: "Basınç ve akış sensörü", group: "Sensör", color: "#4895ef", explode: [6, 6, 2], stage: 2, order: 9,
+        without: "Balon şişmez; soluk verilmez.", step: "Fanı kutunun sağ arkasına vidala. Çıkış ağzını sağ duvardaki delikten geçir.",
+        build: () => at(group(cyl(2.2, 1.5, mat(0x2b2d31, 0.5), 0, 0.75, 0, 36), box(2.2, 1.2, 1.4, mat(0x2b2d31, 0.5), 2.9, 0.75, 0, 0.1)), 9.2, 0.3, -3.0) },
+      { id: "sensors", name: "Basınç ve akış sensörü", group: "Sensör", color: "#4895ef", mass: 0.003, explode: [0, 16, 0], stage: 2, order: 9,
         plain: "Hortumdaki basıncı ve akışı ölçer. Yazılım bu değerlerle fanı ayarlar.", like: "Arabanın hız göstergesi.",
         without: "Basınç sınırı ve alarm çalışmaz.", detail: "Sensör seçimi modülde kesinleşir (ÖNERİ). Basınç-zaman ve akış-zaman eğrileri ekranda çizilir.",
         step: "Sensör kartını breadboard'un sağ ucuna bas. İnce hortumları ana hortumun ölçüm ağzına bağla.",
         build: () => at(group(board(2.2, 1.6, PCB_BLUE, [[0, 0, 0.7, 0.7]]), cyl(0.15, 0.5, WHITE, 0.6, 0.4, 0)), 6.8, 1.15, 2.6) },
-      { id: "circuit", name: "Hasta devresi hortumu", group: "Hava yolu", color: "#90e0ef", explode: [8, 4, 4], stage: 1, order: 10,
+      { id: "circuit", name: "Hasta devresi hortumu", group: "Hava yolu", color: "#90e0ef", mass: 0.03, floating: true, explode: [8, 4, 4], stage: 1, order: 10,
         plain: "Havayı fandan test balonuna taşır.", like: "Bahçe hortumu.",
         without: "Hava balona ulaşmaz.", step: "Hortumu fanın çıkış ağzına ve balonun boğazına geçir. Kelepçeyle sık.",
-        build: () => wire([[11.4, 1.3, -5], [15, 2.5, -2], [17, 3.2, 3]], 0xcfd8dc, 0.55) },
-      { id: "lung", name: "Test balonu (yapay akciğer)", group: "Hava yolu", color: "#ef476f", explode: [7, 2, 6], stage: 0, order: 11,
+        build: () => wire([[13.2, 1.05, -3], [14.5, 2.5, 0], [12.4, 3.4, 3]], 0xcfd8dc, 0.55) },
+      { id: "lung", name: "Test balonu (yapay akciğer)", group: "Hava yolu", color: "#ef476f", mass: 0.08, explode: [7, 2, 6], stage: 0, order: 11,
         plain: "Akciğerin yerine geçer. Esnekliği (kompliyans) akciğer gibi davranır.", like: "Şişirilen balon.",
         without: "Model neyi şişirdiğini ölçemez.", warn: "UYARI: Model sadece test balonuna bağlanır. Hiçbir zaman bir insana bağlanmaz (B1 kural 5).",
         detail: "Balona küçük bir delik açınca kaçak alarmı çalışmalıdır. Bu, kabul ölçütüdür.",
-        step: "Balonu hortumun ucuna tak. Balonun boğazını kelepçeyle sık.",
-        build: () => group(cyl(0.7, 2.0, mat(0x2b2d31, 0.6), 17.5, 4.0, 4.2), (() => { const m = new THREE.Mesh(new THREE.SphereGeometry(3.4, 32, 20), mat(0x2b2d31, 0.85)); m.scale.set(1, 1.3, 1); m.position.set(17.5, 9.0, 4.2); m.castShadow = true; return m; })()) },
+        step: "Balonu masaya yatır. Boğazını hortumun ucuna tak ve kelepçeyle sık.",
+        build: () => group(rz(cyl(0.7, 2.0, mat(0x2b2d31, 0.6), 13.1, 3.4, 3)), (() => { const m = new THREE.Mesh(new THREE.SphereGeometry(3.4, 32, 20), mat(0x2b2d31, 0.85)); m.scale.set(1.3, 1, 1); m.position.set(18.5, 3.4, 3); m.castShadow = true; return m; })()) },
     ] }) });
 
 // MODÜL 10: defibrilatör (sadece yazılım ve düşük voltaj).
 kit({ id: "m10", modul: 10, ad: "Defibrilatör modeli (yüksek voltaj yok)", oda: "acil", durum: "oneri",
   ozet: "ESP32, TFT ekran, LED şarj göstergesi ve düğmeler. Kalp ritmi kayıtlı veriden okunur. Vücuda hiçbir enerji verilmez.",
-  parts: boxKit({ display: "tft", screen: [{ t: "RİTİM: VF (veri)", size: 22, bold: true }, { t: "ŞOK ÖNERİLİR", size: 20, color: "#ff6b6b" }, WARN, WARN2],
+  parts: boxKit({ shift: 2, display: "tft", screen: [{ t: "RİTİM: VF (veri)", size: 22, bold: true }, { t: "ŞOK ÖNERİLİR", size: 20, color: "#ff6b6b" }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [3, 3.5, 4], [5.0, 1.4, 5.3]], 0x2a9d8f]],
     extraParts: [
-      { id: "leds", name: "LED şarj göstergesi", kod: "C-P11", group: "Ekran", color: "#c77dff", explode: [0, 6, 6], stage: 2, order: 8,
+      { id: "leds", name: "LED şarj göstergesi", kod: "C-P11", group: "Ekran", color: "#c77dff", mass: 0.002, explode: [0, 16, 0], stage: 4, order: 8,
         plain: "Kondansatörün şarj olmasını LED'lerle taklit eder. Gerçek şarj yoktur.", like: "Telefonun şarj çubuğu.",
         without: "Şarj aşaması görünmez.", detail: "Gerçek cihaz kondansatörü yüksek voltajla doldurur. Bu model sadece LED yakar (B1 kural 3).",
         step: "Beş LED'i ve dirençlerini breadboard'un sağ yarısına sırayla bas.",
         build: () => group(...[0, 1, 2, 3, 4].map((i) => group(cyl(0.25, 0.6, mat(0xff3b30, 0.3, 0, { emissive: 0xff2010, emissiveIntensity: i < 3 ? 0.9 : 0.1 }), 2.2 + i * 1.0, 1.45, 4.3), cyl(0.25, 0.25, mat(0xff3b30, 0.3), 2.2 + i * 1.0, 1.85, 4.3)))) },
-      { id: "buttons", name: "ŞARJ ve ŞOK düğmeleri", group: "Ekran", color: "#e0aaff", explode: [0, 7, 9], stage: 1, order: 9,
+      { id: "buttons", name: "ŞARJ ve ŞOK düğmeleri", group: "Ekran", color: "#e0aaff", mass: 0.005, allowOverlap: { lid: "düğme kapaktaki deliğe takılır" }, explode: [0, 2, 12], stage: 0, order: 9,
         plain: "Kullanıcı adımlarını taklit eder. ŞOK düğmesi sadece ekranda bir olay yazar.", like: "Oyun kumandası düğmesi.",
         without: "Kullanım sırası öğrenilmez.", step: "İki düğmeyi kapağın ön deliklerine tak. Kablolarını breadboard'a bağla.",
         build: () => group(cyl(0.6, 0.6, mat(0xf4d35e, 0.5), -2, 3.5, 6.2), cyl(0.6, 0.6, mat(0xd62828, 0.5), 1, 3.5, 6.2)) },
@@ -448,45 +455,45 @@ kit({ id: "m10", modul: 10, ad: "Defibrilatör modeli (yüksek voltaj yok)", oda
 // MODÜL 11: Ultrason I (havada 40 kHz sonar + servo).
 kit({ id: "m11", modul: 11, ad: "Ultrason I modeli (havada sonar)", oda: "goruntuleme", durum: "oneri",
   ozet: "40 kHz sonar modülü, servo motor, ESP32 ve pil. Servo döndükçe yankı süreleri 2B bir harita çizer (B-mod).",
-  parts: boxKit({ screen: [{ t: "B-MOD 42 cm", size: 22, bold: true }, WARN, WARN2],
+  parts: boxKit({ shift: 2, screen: [{ t: "B-MOD 42 cm", size: 22, bold: true }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [4, 6, 0], [7, 5.6, -2]], 0x2a9d8f]],
     extraParts: [
-      { id: "servo", name: "Servo motor", group: "Mekanik", color: "#457b9d", explode: [0, 8, -4], stage: 1, order: 8,
+      { id: "servo", name: "Servo motor", group: "Mekanik", color: "#457b9d", mass: 0.009, allowOverlap: { lid: "servo kapaktaki dikdörtgen yuvaya oturur" }, explode: [0, 2, 14], stage: 1, order: 8,
         plain: "Sonarı adım adım sağa sola çevirir.", like: "Deniz fenerinin dönen başı.",
         without: "Tek yöne ölçülür: sadece A-mod (tek çizgi).", step: "Servoyu kapağın arkasındaki yuvaya vidala. Mili yukarı baksın.",
         build: () => group(box(2.3, 2.2, 1.2, mat(0x2f6fd6, 0.5), 7, 4.4, -2, 0.08), cyl(0.3, 0.6, WHITE, 7.5, 5.8, -2)) },
-      { id: "sonar", name: "40 kHz sonar modülü", group: "Sensör", color: "#4895ef", explode: [0, 11, -2], stage: 0, order: 9,
+      { id: "sonar", name: "40 kHz sonar modülü", group: "Sensör", color: "#4895ef", mass: 0.009, explode: [0, 6, 14], stage: 0, order: 9,
         plain: "Bir dönüştürücü ses darbesi yollar, diğeri yankıyı dinler. Gidip dönme süresi uzaklığı verir.", like: "Yarasanın sesle yön bulması.",
         without: "Yankı ölçülmez; görüntü oluşmaz.", detail: "Havada ses hızı yaklaşık 343 m/s'dir. Tıbbi ultrason dokuda yaklaşık 1540 m/s ve megahertz frekansı kullanır.",
-        step: "Sonar kartını servo koluna yapıştır. Dönüştürücüler öne baksın.",
-        build: () => group(box(4.5, 2.0, 0.15, PCB_BLUE, 7.5, 7.5, -1.6, 0.03), rx(cyl(0.8, 1.2, CAN, 6.2, 7.5, -0.9)), rx(cyl(0.8, 1.2, CAN, 8.8, 7.5, -0.9))) },
+        step: "Sonar kartını tutucusuyla servo koluna vidala. Dönüştürücüler öne baksın.",
+        build: () => group(box(1.2, 0.2, 0.5, PRINT2, 7.5, 6.2, -1.95, 0.05), box(4.5, 2.0, 0.15, PCB_BLUE, 7.5, 7.1, -1.6, 0.03), rx(cyl(0.8, 1.2, CAN, 6.2, 7.1, -0.9)), rx(cyl(0.8, 1.2, CAN, 8.8, 7.1, -0.9))) },
     ] }) });
 
 // MODÜL 12: BT modeli (görünür ışık, radyasyon yok).
 kit({ id: "m12", modul: 12, ad: "BT modeli (görünür ışık)", oda: "goruntuleme", durum: "oneri",
   ozet: "LED, ışık sensörü dizisi, step motorlu döner tabla ve yarı saydam nesne. Radyasyon yoktur; görünür ışık kullanılır.",
-  parts: boxKit({ W: 24, D: 16, screen: [{ t: "SİNOGRAM 64/180", size: 20, bold: true }, WARN, WARN2],
+  parts: boxKit({ shift: 2, W: 24, D: 16, screen: [{ t: "SİNOGRAM 64/180", size: 20, bold: true }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [3, 6, -3], [0, 4, -5]], 0x2a9d8f]],
     extraParts: [
-      { id: "table", name: "Döner tabla ve step motor", group: "Mekanik", color: "#457b9d", explode: [0, 5, -6], stage: 2, order: 8,
+      { id: "table", name: "Döner tabla ve step motor", group: "Mekanik", color: "#457b9d", mass: 0.05, allowOverlap: { lid: "motor gövdesi kapaktaki delikten geçer" }, explode: [0, 3, 15], stage: 1, order: 8,
         plain: "Nesneyi küçük eşit açılarla döndürür. Her açıda bir projeksiyon alınır.", like: "Pastanenin döner vitrini.",
         without: "Tek açıdan bakılır; kesit hesaplanamaz.", detail: "Motor seçimi modülde kesinleşir (ÖNERİ).",
         step: "Motoru kapağın ortasındaki deliğe vidala. Tablayı mile geçir.",
         build: () => group(cyl(1.4, 1.9, mat(0xc4c8cc, 0.35, 0.6), 0, 4.3, -3.2), cyl(3.2, 0.3, PRINT2, 0, 5.4, -3.2, 40)) },
-      { id: "object", name: "Yarı saydam nesne", group: "Örnek", color: "#ffb703", explode: [0, 10, 0], stage: 0, order: 9,
+      { id: "object", name: "Yarı saydam nesne", group: "Örnek", color: "#ffb703", mass: 0.03, explode: [0, 6, 14], stage: 0, order: 9,
         plain: "İçinde daha koyu bir bölge olan nesne. Model bu bölgenin kesit görüntüsünü çizer.", like: "Jöle içinde üzüm.",
         without: "Görüntülenecek bir şey olmaz.", step: "Nesneyi tablanın tam ortasına koy.",
         build: () => group(cyl(1.6, 3.2, mat(0xf6e7b4, 0.2, 0, { transparent: true, opacity: 0.6 }), 0, 7.2, -3.2), cyl(0.5, 2.0, mat(0x8a5a00, 0.5), 0.5, 7.2, -3.0)) },
-      { id: "led", name: "LED ışık kaynağı", group: "Işık yolu", color: "#fb8500", explode: [-6, 4, 0], stage: 1, order: 10,
+      { id: "led", name: "LED ışık kaynağı", group: "Işık yolu", color: "#fb8500", mass: 0.01, explode: [-14, 2, 0], stage: 1, order: 10,
         plain: "Nesneye ışık gönderir. Gerçek BT'de bunun yerine X-ışını tüpü vardır.", like: "El feneri.",
         without: "Işık olmaz; ölçüm olmaz.", detail: "Bu model iyonlaştırıcı radyasyon kullanmaz (B1 kural 4).",
         step: "LED tutucusunu tablanın soluna, nesneyle aynı yüksekliğe vidala.",
-        build: () => group(box(1.2, 4.0, 1.2, PRINT2, -6, 5.2, -3.2, 0.1), rz(cyl(0.3, 0.6, mat(0xffffff, 0.2, 0, { emissive: 0xfff2c0, emissiveIntensity: 1 }), -5.2, 7.2, -3.2))) },
-      { id: "array", name: "Işık sensörü dizisi", group: "Sensör", color: "#4895ef", explode: [6, 4, 0], stage: 1, order: 11,
+        build: () => group(box(1.2, 4.0, 1.2, PRINT2, -6, 5.5, -3.2, 0.1), rz(cyl(0.3, 0.6, mat(0xffffff, 0.2, 0, { emissive: 0xfff2c0, emissiveIntensity: 1 }), -5.2, 7.2, -3.2))) },
+      { id: "array", name: "Işık sensörü dizisi", group: "Sensör", color: "#4895ef", mass: 0.01, explode: [14, 2, 0], stage: 1, order: 11,
         plain: "Nesneden geçen ışığın her noktadaki şiddetini ölçer. Bir satır ölçüm, bir projeksiyondur.", like: "Bir sıra göz.",
         without: "Sinogram oluşmaz.", detail: "Sensör sayısı ve tipi modülde kesinleşir (ÖNERİ). Görüntü, filtrelenmiş geri izdüşüm ile hesaplanır.",
         step: "Sensör dizisini tablanın sağına, LED'in tam karşısına vidala.",
-        build: () => group(box(0.4, 4.0, 6.0, PCB, 6, 7.0, -3.2, 0.05), ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => box(0.2, 0.4, 0.4, CHIP, 5.75, 7.0, -5.8 + i * 0.75, 0.02)), box(1.0, 4.0, 1.0, PRINT2, 6.5, 5.0, -3.2, 0.1)) },
+        build: () => group(box(0.4, 4.0, 6.0, PCB, 6, 7.0, -3.2, 0.05), ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => box(0.2, 0.4, 0.4, CHIP, 5.75, 7.0, -5.8 + i * 0.75, 0.02)), box(1.0, 4.0, 1.0, PRINT2, 6.7, 5.5, -3.2, 0.1)) },
     ] }) });
 
 // MODÜL 15: sıcaklık kontrollü inkübatör (PID dersi).
@@ -495,26 +502,26 @@ kit({ id: "m15", modul: 15, ad: "İnkübatör modeli (PID kontrol)", oda: "labor
   parts: (() => {
     const base = boxKit({ W: 20, D: 14, screen: [{ t: "37.0 °C  PID", size: 22, bold: true }, WARN, WARN2], wires: [[[[-1, 2.4, 1.0], [6, 5, -6], [10, 6, -11]], 0x2a9d8f]] });
     return base.concat([
-      { id: "chamber", name: "Yalıtımlı hazne", group: "Gövde", color: "#6c757d", explode: [0, 0, -16], stage: 3, order: 8,
+      { id: "chamber", name: "Yalıtımlı hazne", group: "Gövde", color: "#6c757d", mass: 0.25, explode: [0, 0, -16], stage: 3, order: 8,
         plain: "Isıyı içeride tutar. Duvarlar köpük levhadır.", like: "Termos.",
         without: "Isı kaçar; sıcaklık sabit kalmaz.", step: "Köpük levhaları birleştirip hazneyi kur. Hazneyi kutunun arkasına koy.",
         build: () => group(box(16, 1, 12, FOAM, 0, 0.5, -15, 0.2), box(16, 12, 1, FOAM, 0, 6, -20.5, 0.2), box(1, 12, 12, FOAM, -7.5, 6, -15, 0.2), box(1, 12, 12, FOAM, 7.5, 6, -15, 0.2), box(16, 12, 0.4, mat(0xcfe3f0, 0.08, 0, { transparent: true, opacity: 0.3 }), 0, 6, -9.2, 0.1)) },
-      { id: "heater", name: "Isıtıcı ve soğutucu plaka", group: "Isı", color: "#e85d04", explode: [0, 5, 0], stage: 1, order: 9,
+      { id: "heater", name: "Isıtıcı ve soğutucu plaka", group: "Isı", color: "#e85d04", mass: 0.1, explode: [0, 14, 0], stage: 1, order: 9,
         plain: "Elektrik akımını ısıya çevirir. Plaka ısıyı yayar.", like: "Kalorifer peteği.",
         without: "Hazne ısınmaz.", warn: "UYARI: Isıtıcı sadece haznenin içinde çalışır. Vücuda ısı veren model yapılmaz (B1 kural 3).",
         detail: "Isıtıcı tipi ve gücü modülde kesinleşir (ÖNERİ). Aşırı ısı koruması gerekir.",
         step: "Isıtıcıyı alüminyum plakaya vidala. Plakayı haznenin tabanına koy.",
         build: () => group(box(6, 0.4, 4, mat(0xb8bec4, 0.35, 0.8), 0, 1.2, -15, 0.05), ...[0, 1, 2, 3, 4].map((i) => box(0.2, 1.2, 4, mat(0xb8bec4, 0.35, 0.8), -2.4 + i * 1.2, 2.0, -15, 0.02)), box(2.5, 0.8, 1.0, mat(0x2b6e3f, 0.5), 0, 2.9, -15, 0.05)) },
-      { id: "fanI", name: "Karıştırma fanı", group: "Isı", color: "#f48c06", explode: [0, 7, 0], stage: 1, order: 10,
+      { id: "fanI", name: "Karıştırma fanı", group: "Isı", color: "#f48c06", mass: 0.02, explode: [0, 14, 0], stage: 1, order: 10,
         plain: "Haznedeki havayı karıştırır. Her köşe aynı sıcaklıkta kalır.", like: "Fırının fanı.",
         without: "Hazne katmanlaşır: üst sıcak, alt soğuk kalır.", step: "Fanı haznenin üst duvarına vidala.",
         build: () => group(box(4, 4, 1, mat(0x2b2d31, 0.5), 0, 9, -19.4, 0.15), rx(cyl(1.6, 0.3, mat(0x444444, 0.5), 0, 9, -18.8))) },
-      { id: "temp", name: "Sıcaklık sensörü", group: "Sensör", color: "#4895ef", explode: [4, 6, 0], stage: 1, order: 11,
+      { id: "temp", name: "Sıcaklık sensörü", group: "Sensör", color: "#4895ef", mass: 0.005, explode: [0, 14, 0], stage: 1, order: 11,
         plain: "Hazne havasının sıcaklığını ölçer. PID bu değere bakarak ısıtıcıyı ayarlar.", like: "Termostat.",
         without: "Kontrol kör kalır; ısıtıcı ya hep açık ya hep kapalı olur.", detail: "Sensör tipi modülde kesinleşir (ÖNERİ). Kalibrasyon referans termometreyle yapılır.",
-        step: "Sensörün ucunu haznenin ortasına as. Kablosunu breadboard'a bağla.",
-        build: () => group(cyl(0.3, 2.5, STEEL, 3, 6, -15), wire([[3, 7.3, -15], [5, 10, -12], [6, 4, -6], [4, 1.6, 2.6]], 0x222222, 0.08)) },
-      { id: "mosfet", name: "MOSFET güç kartı", group: "Güç", color: "#d00000", explode: [5, 6, 3], stage: 2, order: 12,
+        step: "Sensörü haznenin arka duvarına kelepçeyle tuttur. Kablosunu breadboard'a bağla.",
+        build: () => group(cyl(0.3, 2.5, STEEL, 3, 6, -19.7), wire([[3, 7.3, -19.7], [5, 12.5, -15], [6, 4, -6], [4, 1.6, 2.6]], 0x222222, 0.08)) },
+      { id: "mosfet", name: "MOSFET güç kartı", group: "Güç", color: "#d00000", mass: 0.01, explode: [0, 16, 0], stage: 2, order: 12,
         plain: "ESP32'nin küçük sinyaliyle ısıtıcının büyük akımını açıp kapatır.", like: "Barajın kapağı.",
         without: "ESP32 ısıtıcıyı süremez.", detail: "PWM ile saniyede çok kez açıp kapatır. Açık kalma oranı ısı gücünü belirler.",
         step: "MOSFET kartını breadboard'un sağına bas. Isıtıcı kablolarını kartın çıkışına bağla.",

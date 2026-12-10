@@ -233,7 +233,14 @@ route();
 // ---------- kare döngüsü ----------
 const tmp = new THREE.Vector3(), HL = new THREE.Color(), cand = [];
 let last = performance.now();
+// Kademeli ayırma: stage 0 önce gider, sonraki aşama öncekinin yarısında başlar.
+function placeExploded(p, t) {
+  const span = maxStage + 1;
+  const local = Math.min(Math.max(t * (span * 0.5 + 0.5) - (p.def.stage || 0) * 0.5, 0), 1);
+  p.obj.position.copy(p.home).addScaledVector(p.dir, ease(local));
+}
 function frame(now) {
+  if (S.audit) { requestAnimationFrame(frame); return; }
   const dt = Math.min((now - last) / 1000, 0.05); last = now;
   const rate = reduced ? 1e3 : 1;
   S.explode = follow(S.explode, S.explodeGoal, 3.2 * rate, dt);
@@ -256,8 +263,7 @@ function frame(now) {
       const lift = p.dir.lengthSq() > 0 ? p.dir.clone().normalize().multiplyScalar(Math.max(8, p.dir.length())) : new THREE.Vector3(0, 8, 0);
       p.obj.position.copy(p.home).addScaledVector(lift, off);
     } else {
-      const local = Math.min(Math.max(S.explode * (span * 0.5 + 0.5) - (p.def.stage || 0) * 0.5, 0), 1);
-      p.obj.position.copy(p.home).addScaledVector(p.dir, ease(local));
+      placeExploded(p, S.explode);
     }
     const fadeGoal = !p.vis || !buildVis ? 0 : S.sel && S.sel !== id && !S.build ? (S.isolate ? 0 : 0.28) : 1;
     p.fade = follow(p.fade, fadeGoal, 8 * rate, dt);
@@ -298,4 +304,6 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+// Fizik denetimi bağlantısı (tools/physics.mjs, exploded-3d audit sözleşmesi).
+window.__exploded = { S, get P() { return P; }, get root() { return root; }, MOTIONS: [], ctx: {}, applyExplode(t) { for (const [, p] of P) placeExploded(p, t); } };
 window.__yap = { S, P, select, setBuild, loadKit, KITS, camera, controls, get center() { return center; }, get radius() { return radius; } };

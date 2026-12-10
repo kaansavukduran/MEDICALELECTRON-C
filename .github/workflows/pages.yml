@@ -28,9 +28,11 @@ jobs:
         run: node tools/check.mjs
       - name: Duman testi (her sayfa açılır, konsol hatası yok)
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright three-mesh-bvh
           npx playwright install --with-deps chromium
           node tools/smoke.mjs
+      - name: Fizik denetimi (yapım atölyesi modelleri)
+        run: node tools/physics.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
