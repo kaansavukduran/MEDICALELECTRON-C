@@ -13,7 +13,9 @@ export const info = { ad: "Dijital ateşölçer (alın tipi)", modul: 1, klinikt
   pil: ["Pil", "Cihazın tek güç kaynağıdır."], tetik: ["Ölçüm tetiği", "Basınca ölçüm başlar."] } };
 
 // Kabuk ölçüleri (dik koordinat). Sap: x -0.016..0.016, y 0..0.11. Baş: x -0.016..0.07, y 0.11..0.15. Kalınlık z -0.012..0.012.
-const T = 0.0015, Z = 0.012, XB = -0.016, XG = 0.016, XF = 0.07, YH = 0.11, YT = 0.15;
+// G: oturma payı (0,1 mm). Dayanan parça dayandığı yüze 0,1 mm girer. Denetimin iç içe geçme payı 0,5 mm'dir.
+// Neden: aralık veya tam teğet temasta denetimin en yakın nokta araması teması kaçırabilir.
+const G = 0.0001, T = 0.0015, Z = 0.012, XB = -0.016, XG = 0.016, XF = 0.07, YH = 0.11, YT = 0.15;
 // Yarım kabuk: yan levha + kenar duvarları. s = -1 sol (z < 0), +1 sağ (z > 0). Burun ucu (x = XF) açıktır; ölçüm başı oraya oturur.
 // Tetik için sap ön duvarında y 0.084..0.106 arasında boşluk vardır.
 // Sağ kabuğun levhasında ekran penceresi vardır: x -0.012..0.026, y 0.118..0.142.
@@ -43,13 +45,24 @@ export function build() {
   const kart = grp(box(0.074, 0.032, kz1 - kz0, M.pcb, 0.031, 0.13, (kz0 + kz1) / 2));
   for (const [x, y] of [[-0.004, 0.117], [-0.004, 0.143], [0.064, 0.117], [0.064, 0.143]]) kart.add(rotX90(post(x, -(Z - T), kz0, y)));
   part(g, "kart", kart, [0, 0, 0.035]);
-  part(g, "termopil", rotZ(cyl(0.0045, 0.0045, 0.007, M.steel, 0.0645, 0.13, kz1 + 0.0045, 16)), [0, 0, 0.06]);
+  part(g, "termopil", rotZ(cyl(0.0045, 0.0045, 0.007, M.steel, 0.0645, 0.13, kz1 + 0.0045 - G, 16)), [0, 0, 0.06]);
   // Ekran modülü kartın üstünde, sağ kabuğun penceresine kadar yükselir.
   const ez0 = kz1, ez1 = Z - 0.0003;
   part(g, "ekran", grp(box(0.036, 0.022, ez1 - ez0 - 0.001, M.dark, 0.007, 0.13, (ez0 + ez1 - 0.001) / 2), screen(0.032, 0.018, "temp", 0.007, 0.13, ez1 - 0.0008)), [0, 0, 0.09]);
-  part(g, "pil", cyl(0.0052, 0.0052, 0.044, M.blue, 0, 0.045, -(Z - T) + 0.0052, 16), [0, 0, 0.04]);
-  part(g, "tetik", box(0.012, 0.02, 0.016, M.blue, XG + 0.001, 0.095, -(Z - T) + 0.008, 0.002), [0, 0, 0.035]);
-  return turnDevice(g, [1, 0, 0], -Math.PI / 2, [0, Z, 0]);
+  part(g, "pil", cyl(0.0052, 0.0052, 0.044, M.blue, 0, 0.045, -(Z - T) + 0.0052 - G, 16), [0, 0, 0.04]);
+  part(g, "tetik", box(0.012, 0.02, 0.016, M.blue, XG + 0.001, 0.095, -(Z - T) + 0.008 - G, 0.002), [0, 0, 0.035]);
+  return dense(turnDevice(g, [1, 0, 0], -Math.PI / 2, [0, Z, 0]));
+}
+// Kutu ve silindir yüzeylerini sık üçgene böler. Biçim aynı kalır.
+// Neden: denetim (three-mesh-bvh) 32 üçgenden az bir ağı tek yaprak sayar. Bu durumda en yakın nokta araması
+// eski bir kutuyla budama yapar ve gerçek temasları kaçırır. Sık ağ bu hatayı önler.
+function dense(g) {
+  g.traverse((o) => {
+    const p = o.isMesh && o.geometry.parameters;
+    if (o.geometry?.type === "BoxGeometry") o.geometry = new THREE.BoxGeometry(p.width, p.height, p.depth, 4, 4, 4);
+    else if (o.geometry?.type === "CylinderGeometry") o.geometry = new THREE.CylinderGeometry(p.radiusTop, p.radiusBottom, p.height, Math.max(p.radialSegments, 16), 4, p.openEnded);
+  });
+  return g;
 }
 // Dikme y yönünde kurulur; kartın dikmesi z yönünde olmalı: (x, y0, y1, z) → z ekseni boyunca.
 function rotX90(m) { const y = m.position.y, z = m.position.z; m.rotation.x = Math.PI / 2; m.position.set(m.position.x, z, y); return m; }
