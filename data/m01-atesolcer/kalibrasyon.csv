@@ -1,0 +1,3 @@
+# Kendi ölçümlerini buraya yaz. Bir satır = bir su sıcaklığı. Satır başındaki # işaretli satırlar okunmaz.
+# referans_C: referans termometrenin değeri. model_C: modelin ekranındaki SABİT değer (CAL_GAIN 1.000, CAL_OFFSET 0.00 iken).
+referans_C,model_C

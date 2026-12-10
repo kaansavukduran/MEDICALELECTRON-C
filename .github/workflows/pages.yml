@@ -26,6 +26,8 @@ jobs:
         run: node tools/build-site.mjs
       - name: Tutarlılık denetimi
         run: node tools/check.mjs
+      - name: Model hesap denetimi (simülatör = firmware = notebook)
+        run: node tools/check-models.mjs
       - name: Duman testi (her sayfa açılır, konsol hatası yok)
         run: |
           npm install --no-save playwright three-mesh-bvh
@@ -39,8 +41,29 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+  firmware-notebook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/*/platformio.ini') }}
+      - name: Araçları kur
+        run: pip install platformio numpy scipy matplotlib nbclient nbformat ipykernel
+      - name: Her firmware derlenir
+        run: for d in firmware/*/; do echo "== $d"; pio run -d "$d" || exit 1; done
+      - name: Her notebook baştan sona hatasız çalışır
+        run: |
+          for nb in notebooks/*.ipynb; do
+            echo "== $nb"
+            python -c "import nbformat,sys; from nbclient import NotebookClient as C; nb=nbformat.read(sys.argv[1],4); C(nb,timeout=600,kernel_name='python3',resources={'metadata':{'path':'notebooks'}}).execute()" "$nb" || exit 1
+          done
   deploy:
-    needs: build
+    needs: [build, firmware-notebook]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

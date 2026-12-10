@@ -4,7 +4,7 @@
 
 export const MODULES = [
   { no: 0, slug: "m00-temel-beceriler", ad: "Temel beceriler ve sinyal işleme", durum: "hazir" },
-  { no: 1, slug: "m01-atesolcer", ad: "Dijital ateşölçer", durum: "yakinda" },
+  { no: 1, slug: "m01-atesolcer", ad: "Dijital ateşölçer", durum: "hazir" },
   { no: 2, slug: "m02-nabiz-oksimetre", ad: "Nabız oksimetre", durum: "yakinda" },
   { no: 3, slug: "m03-ekg", ad: "EKG", durum: "yakinda" },
   { no: 4, slug: "m04-steteskop", ad: "Elektronik steteskop", durum: "yakinda" },

@@ -1,5 +1,17 @@
 # Sürüm geçmişi
 
+## 0.4.0 · 2026-12-10 · MODÜL 1 · Dijital ateşölçer
+
+- Rehber: `docs/m01-atesolcer/` (a–h bölümleri ve dört ders: kızılötesi fizik, devre, kod, su banyosu kalibrasyonu).
+- Firmware: `firmware/m01-atesolcer/`. MLX90614 okuma (PEC denetimli), yayınım düzeltmesi, kalibrasyon, OLED ekran, seri port ve Bluetooth CSV çıkışı.
+- Notebook: `notebooks/m01-atesolcer.ipynb`. Planck eğrileri, ε hatası, görüş alanı hatası, kalibrasyon doğrusu ve kabul ölçütü.
+- Simülatör: `site/sim/atesolcer.html`. Hesap notebook ve firmware ile aynıdır.
+- Yeni denetim: `node tools/check-models.mjs` (JS, C++ ve Python aynı referans tablosunu verir).
+- CI: her firmware derlenir, her notebook çalışır.
+- Site: "Rehber" ve "Simülatörler" sayfaları eklendi. 3B cihaz panelinde "Simülatörü aç" düğmesi var.
+- Yapım atölyesi MODÜL 1 kiti kesinleşti (ÖNERİ etiketi kalktı). Parça kodları: M01-P01 … M01-P05.
+- Kabul ölçütü: yazılım tarafı geçti (sentetik veriyle). Donanım tarafı: OKUYUCU DOĞRULAMASI BEKLİYOR.
+
 ## 0.3.1 · 2026-12-10
 
 Hata: telefonda yapım atölyesi görünümü bozuluyordu. Kamera modelin içine giriyordu. Mavi sensör kartı titreşen desenle görünüyordu.

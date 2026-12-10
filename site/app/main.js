@@ -242,6 +242,8 @@ function roomHtml(id) {
 <h3>Cihazlar</h3><ul class="list">${r.cihazlar.map((c) => `<li><span>${c.id ? `<a href="#cihaz-${c.id}">${esc(c.ad)}</a>` : esc(c.ad)}<br><span class="tag">${esc(BICIM[c.bicim])}</span></span>${moduleLink(c.modul)}</li>`).join("")}</ul>
 <p class="hint">Cihaza 3B sahnede veya listede tıkla. Cihaz tek başına açılır.</p>`;
 }
+// Cihazın tarayıcı simülatörü (site/sim/). Her modül yazılınca buraya eklenir.
+const SIM_OF = { atesolcer: "atesolcer.html", esp32: "sinyal.html", multimetre: "sinyal.html" };
 const KIT_OF = { atesolcer: "m01", oksimetre: "m02", ekg: "m03", steteskop: "m04", tansiyon: "m05", spirometre: "m07", pompa: "m08", ventilator: "m09", defibrilator: "m10", ultrason: "m11", bt: "m12", inkubator: "m15", esp32: "m00", breadboard: "m00", multimetre: "m00", havya: "m00" };
 function deviceHtml(id, size) {
   const d = DEVICES[id];
@@ -250,6 +252,7 @@ function deviceHtml(id, size) {
   return `<p class="crumb"><a href="#">Hastane</a> / ${room ? `<a href="#oda-${room.id}">${esc(room.ad)}</a> / ` : ""}${esc(d.ad)}</p>
 <h2>${esc(d.ad)}</h2><p>${esc(d.klinikte)}</p><p>${moduleLink(d.modul)}</p>
 ${KIT_OF[id] ? `<p><a class="btn" href="yap.html#${KIT_OF[id]}">Eğitim modelini parça parça kur (3B)</a></p>` : `<p class="hint">Bu cihazın yapılacak eğitim modeli yok. Tarayıcı simülasyonu ile öğrenilir.</p>`}
+${SIM_OF[id] ? `<p><a class="btn" href="sim/${SIM_OF[id]}">Simülatörü aç</a></p>` : ""}
 <p class="dims">Yaklaşık boyut: ${dims}. Model şematiktir.</p>
 <label class="slider">Parçala <input id="explode" type="range" min="0" max="100" value="0"></label>
 <label class="chk"><input id="spin" type="checkbox" ${state.spin ? "checked" : ""}> Kendiliğinden dön</label>

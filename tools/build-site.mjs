@@ -118,6 +118,7 @@ p,li{max-width:70ch}
 code{font:13px var(--anatomy-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
 pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
 pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;font-size:14px;margin:1em 0;min-width:60%}
 th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
@@ -157,7 +158,7 @@ const THEME_JS = `document.body.dataset.theme=matchMedia("(prefers-color-scheme:
 
 function page({ title, depth = 0, body, script = "", module = false, extraCss = "", wide = true }) {
   const up = "../".repeat(depth);
-  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Tıbbi Cihaz Atölyesi</title><style>${ISO_CSS}${PAGE_CSS}${extraCss}</style></head><body class="iso" data-theme="light"><script>${THEME_JS}</script><div class="warnbar" role="note">${WARN}</div><header class="top"><a href="${up}index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="${up}index.html">Sanal hastane (3B)</a><a href="${up}m00-temel-beceriler/index.html">Başla: MODÜL 0</a><a href="${up}sim/sinyal.html">Sinyal laboratuvarı</a><a href="${REPO}">GitHub</a></nav></header><main class="${wide ? "" : "doc"}">${body}</main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</footer>${script ? `<script type="${module ? "module" : "text/javascript"}">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
+  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Tıbbi Cihaz Atölyesi</title><style>${ISO_CSS}${PAGE_CSS}${extraCss}</style></head><body class="iso" data-theme="light"><script>${THEME_JS}</script><div class="warnbar" role="note">${WARN}</div><header class="top"><a href="${up}index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="${up}index.html">Sanal hastane (3B)</a><a href="${up}rehber.html">Rehber</a><a href="${up}sim/index.html">Simülatörler</a><a href="${REPO}">GitHub</a></nav></header><main class="${wide ? "" : "doc"}">${body}</main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</footer>${script ? `<script type="${module ? "module" : "text/javascript"}">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
 }
 
 function write(rel, html) {
@@ -260,7 +261,7 @@ function yapPage() {
 <style>${ISO_CSS}${PAGE_CSS}${APP_CSS}${YAP_CSS}</style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script></head>
 <body class="iso" data-theme="light"><div class="warnbar" role="note">${WARN}</div>
-<div class="app"><div class="bar"><strong>Tıbbi Cihaz Atölyesi · Yapım atölyesi</strong><nav><a href="index.html">Sanal hastane (3B)</a><a href="m00-temel-beceriler/index.html">Rehber: MODÜL 0</a><a href="sim/sinyal.html">Sinyal laboratuvarı</a><a href="${REPO}">GitHub</a></nav></div>
+<div class="app"><div class="bar"><strong>Tıbbi Cihaz Atölyesi · Yapım atölyesi</strong><nav><a href="index.html">Sanal hastane (3B)</a><a href="rehber.html">Rehber</a><a href="sim/index.html">Simülatörler</a><a href="${REPO}">GitHub</a></nav></div>
 <nav id="kits" aria-label="Modeller"></nav>
 <div id="stage"><canvas id="c" aria-label="Döndürülebilir 3B eğitim modeli. Parçaları sağdaki listeden de seçebilirsin."></canvas>
 <p id="hint">Sürükle: döndür · Tekerlek: yakınlaştır · Tıkla: parça bilgisi · Klavye: E ayır, C renk, L etiket, R sıfırla</p>
@@ -281,7 +282,7 @@ function indexPage() {
 <style>${ISO_CSS}${PAGE_CSS}${APP_CSS}</style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script></head>
 <body class="iso" data-theme="light"><div class="warnbar" role="note">${WARN}</div>
-<div class="app"><div class="bar"><strong>Tıbbi Cihaz Atölyesi · Sanal hastane</strong><nav><button id="btn-home" type="button">Hastane</button><a href="m00-temel-beceriler/index.html">Rehber: MODÜL 0</a><a href="yap.html">Yapım atölyesi (3B)</a><a href="sim/sinyal.html">Sinyal laboratuvarı</a><a href="harita.html">Kat planı (2B)</a><button id="btn-panel" type="button">Paneli aç/kapat</button><a href="${REPO}">GitHub</a></nav></div>
+<div class="app"><div class="bar"><strong>Tıbbi Cihaz Atölyesi · Sanal hastane</strong><nav><button id="btn-home" type="button">Hastane</button><a href="rehber.html">Rehber</a><a href="yap.html">Yapım atölyesi (3B)</a><a href="sim/index.html">Simülatörler</a><a href="harita.html">Kat planı (2B)</a><button id="btn-panel" type="button">Paneli aç/kapat</button><a href="${REPO}">GitHub</a></nav></div>
 <div class="view"><canvas id="scene" tabindex="0" aria-label="3B sanal hastane. Sürükleyerek döndür, tekerlekle yakınlaştır, odaya ve cihaza tıkla."></canvas><div class="legend"><span class="dsk">Sürükle: döndür · Tekerlek: yakınlaştır · Sağ tuş: kaydır · Tıkla: aç</span><span class="mob">Bir parmak: döndür · İki parmak: yakınlaştır · Dokun: aç</span></div></div>
 <aside id="panel"><div id="panel-body"><p>3B sahne yükleniyor…</p><noscript>Bu sayfa JavaScript ve WebGL ister. Rehbere geç: <a href="m00-temel-beceriler/index.html">MODÜL 0</a>.</noscript></div></aside></div>
 <div id="tip" hidden></div>
@@ -293,8 +294,12 @@ function indexPage() {
   written.push(write("harita.html", page({ title: "Kat planı", body, script: kitScript() + plate.live.replace(/location\.hash = "oda-" \+ current/, 'location.href = "index.html#oda-" + current'), module: true, extraCss: plate.css })));
 }
 
+// Yapım atölyesindeki kit kimlikleri (kits.js metninden okunur; dosya Three.js ister, Node'da çalışmaz).
+const KIT_IDS = new Set([...readFileSync(join(SITE, "app", "kits.js"), "utf8").matchAll(/kit\(\{ id: "(m\d\d)"/g)].map((m) => m[1]));
 function docPages(slug) {
   const dir = join(ROOT, "docs", slug);
+  const no = MODULES.find((m) => m.slug === slug).no, kitId = "m" + String(no).padStart(2, "0");
+  const room = no === 0 ? "atolye" : (ROOMS.find((r) => r.cihazlar.some((c) => c.modul === no)) || { id: "atolye" }).id;
   const files = readdirSync(dir).filter((f) => f.endsWith(".md"));
   const link = (href) => {
     if (/^https?:/.test(href)) return href;
@@ -310,9 +315,11 @@ function docPages(slug) {
         const t = (readFileSync(join(dir, x), "utf8").match(/^#\s+(.*)$/m) || [, x])[1];
         return `<a href="${x.replace(/\.md$/, ".html")}"><b>${esc(t.split("·")[0].trim())}</b><span>${esc(t.split("·").slice(1).join("·").trim())}</span></a>`;
       });
-      body = body.replace(/<h2 id="a-klinikte">/, `<div class="cards">${lessons.join("")}<a href="../sim/sinyal.html"><b>Simülatör</b><span>Sinyal laboratuvarı (tarayıcıda)</span></a></div>$&`);
+      const sims = SIMS.filter((x) => x.modul === no).map((x) => `<a href="../sim/${x.file}"><b>Simülatör</b><span>${esc(x.ad)} (tarayıcıda)</span></a>`);
+      const kitCard = KIT_IDS.has(kitId) ? [`<a href="../yap.html#${kitId}"><b>Yapım atölyesi (3B)</b><span>Modeli parça parça kur</span></a>`] : [];
+      body = body.replace(/<h2 id="a-klinikte">/, `<div class="cards">${[...lessons, ...sims, ...kitCard].join("")}</div>$&`);
     }
-    const nav = `<p><a href="index.html">MODÜL 0 ana sayfası</a> · <a href="../index.html#oda-atolye">Atölye odası (3B)</a> · <a href="../yap.html#m00">Deney düzeneğini parça parça kur (3B)</a></p>`;
+    const nav = `<p><a href="index.html">MODÜL ${no} ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-${room}">Hastanedeki odası (3B)</a>${KIT_IDS.has(kitId) ? ` · <a href="../yap.html#${kitId}">Modeli parça parça kur (3B)</a>` : ""}</p>`;
     written.push(write(`${slug}/${f === "README.md" ? "index.html" : f.replace(/\.md$/, ".html")}`, page({ title, depth: 1, body: nav + body, wide: false })));
   }
 }
@@ -353,10 +360,75 @@ function simPage() {
   written.push(write("sim/sinyal.html", page({ title: "Sinyal laboratuvarı", depth: 1, body, script, module: true })));
 }
 
+// Simülatörler: her biri bir modüle bağlıdır. Sayfa düz HTML, betik tek dosyada (ES modülleri birleştirilir).
+export const SIMS = [
+  { file: "sinyal.html", ad: "Sinyal laboratuvarı", modul: 0, ozet: "Sinyal üret, gürültü ekle, filtrele, spektrumu gör." },
+  { file: "atesolcer.html", ad: "Ateşölçer simülatörü", modul: 1, ozet: "Işınım, yayınım katsayısı, görüş alanı ve kalibrasyon." },
+];
+// ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
+function bundle(files, app) {
+  let out = "";
+  const names = {};
+  for (const f of files) {
+    const src = readFileSync(join(SITE, "sim", f), "utf8");
+    names[f] = [...src.matchAll(/^export (?:async )?(?:function|const|let|class) (\w+)/gm)].map((m) => m[1]);
+    out += src.replace(/^import .*$/gm, "").replace(/^export /gm, "") + "\n";
+  }
+  const appSrc = readFileSync(join(SITE, "sim", app), "utf8").replace(/^import \* as (\w+) from "\.\/([\w-]+\.js)";$/gm, (_, ns, f) => `const ${ns} = { ${names[f].join(", ")} };`).replace(/^import .*$/gm, "");
+  return out + appSrc;
+}
+function atesolcerPage() {
+  const body = `
+<h1>Ateşölçer simülatörü</h1>
+<p class="lead">Temassız ateşölçer cismin yaydığı kızılötesi ışınımı ölçer. Ayarları değiştir. Ekranın gösterdiği değer ile gerçek sıcaklık arasındaki farkı izle.</p>
+<p>Hesap <code>notebooks/m01-atesolcer.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m01-atesolcer/index.html">MODÜL 1</a>.</p>
+<div class="sim ir">
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div id="screen-t" class="big">--</div><div class="unit">°C</div><div id="screen-a" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="polite"></div>
+</div>
+<canvas id="spec" aria-label="Planck eğrileri: cisim ve ortam ışınımı, sensör bandı gölgeli"></canvas>
+<canvas id="dist-plot" aria-label="Hata ile uzaklık ilişkisi. Yeşil bant ±0,3 °C"></canvas>
+<div class="ctl">
+<label>Cismin gerçek sıcaklığı <output id="v-tObj"></output><input id="tObj" type="range" min="25" max="45" step="0.1" value="37"></label>
+<label>Ortam sıcaklığı <output id="v-tAmb"></output><input id="tAmb" type="range" min="5" max="40" step="0.5" value="22"></label>
+<label>Yüzey türü <select id="surface"><option value="">seç…</option><option value="deri">insan derisi (0,98)</option><option value="kap">siyah boyalı kap içi (0,99)</option><option value="su">su yüzeyi (0,96)</option><option value="kagit">mat kâğıt (0,93)</option><option value="metal">parlak metal (0,10)</option></select></label>
+<label>Yüzeyin gerçek ε değeri <output id="v-epsTrue"></output><input id="epsTrue" type="range" min="0.05" max="1" step="0.01" value="0.98"></label>
+<label>Programa yazılan ε (config.h EMISSIVITY) <output id="v-epsSet"></output><input id="epsSet" type="range" min="0.5" max="1" step="0.01" value="0.98"></label>
+<label>Sensör ile yüzey arası uzaklık <output id="v-dist"></output><input id="dist" type="range" min="0.5" max="30" step="0.5" value="2"></label>
+<label>Hedefin çapı <output id="v-target"></output><input id="target" type="range" min="1" max="12" step="0.5" value="5"></label>
+<label>Görüş alanı (FOV) <select id="fov"><option value="5">5° (dar, örnek DCI)</option><option value="35">35°</option><option value="90" selected>90° (yaygın GY-906 BAA)</option></select></label>
+<label>Kalibrasyon kazancı (CAL_GAIN) <output id="v-gain"></output><input id="gain" type="range" min="0.95" max="1.05" step="0.001" value="1"></label>
+<label>Kalibrasyon kayması (CAL_OFFSET) <output id="v-offset"></output><input id="offset" type="range" min="-2" max="2" step="0.01" value="0"></label>
+</div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>Uzaklığı 2 cm'den 15 cm'ye çıkar. FOV 90° iken hata neden büyür? FOV 5° seç ve tekrar dene.</li>
+<li>Yüzey türünü "parlak metal" yap. Sensör neden ortam sıcaklığına yakın bir değer okur?</li>
+<li>Gerçek ε 0,98 iken programa 1,00 yaz. Ortamı 10 °C ve 35 °C yap. Hangisinde hata büyük?</li>
+<li>Planck grafiğinde cisim sıcaklığını 25 °C'den 45 °C'ye çıkar. Tepe dalga boyu hangi yöne kayar?</li>
+<li>Kayma (CAL_OFFSET) değerini +0,40 yap. Bu hata su banyosu kalibrasyonunda nasıl görünür?</li>
+</ol>`;
+  const css = `.sim.ir canvas{height:240px;margin-top:10px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono);position:relative}.oled .big{font-size:44px;font-weight:700;line-height:1}.oled .unit{position:absolute;left:150px;top:12px}.oled .amb{font-size:13px;margin-top:6px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong)}.out b.ok{color:var(--anatomy-green)}.out b.bad{color:var(--anatomy-red)}.ctl select{font:inherit;padding:4px}`;
+  written.push(write("sim/atesolcer.html", page({ title: "Ateşölçer simülatörü", depth: 1, body, script: bundle(["ir.js", "plot.js"], "atesolcer-app.js"), module: true, extraCss: css })));
+}
+function rehberPage() {
+  const rows = MODULES.map((m) => `<tr><td>${m.no}</td><td>${m.durum === "hazir" ? `<a href="${m.slug}/index.html">${esc(m.ad)}</a>` : esc(m.ad)}</td><td>${m.durum === "hazir" ? "<b>yazıldı</b>" : "yakında"}</td></tr>`).join("");
+  written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` })));
+}
+function simIndexPage() {
+  const cards = SIMS.map((s) => `<a href="${s.file}"><b>${esc(s.ad)}</b><span>MODÜL ${s.modul} · ${esc(s.ozet)}</span></a>`).join("");
+  written.push(write("sim/index.html", page({ title: "Simülatörler", depth: 1, body: `<h1>Simülatörler</h1><p class="lead">Donanım almadan öğren. Her simülatör, notebook ve firmware ile aynı hesabı yapar.</p><div class="cards">${cards}</div>` })));
+}
+
 indexPage();
 yapPage();
 for (const m of MODULES.filter((x) => x.durum === "hazir")) if (existsSync(join(ROOT, "docs", m.slug))) docPages(m.slug);
 simPage();
+atesolcerPage();
+simIndexPage();
+rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");
 console.log(`site: ${written.length} sayfa yazıldı`);
 for (const w of written) console.log("  site/" + w);

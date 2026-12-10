@@ -244,13 +244,15 @@ kit({ id: "m00", modul: 0, ad: "İlk deney düzeneği", oda: "atolye", durum: "h
   ] });
 
 // MODÜL 1: dijital ateşölçer (temassız).
-kit({ id: "m01", modul: 1, ad: "Dijital ateşölçer modeli", oda: "poliklinik", durum: "oneri",
+kit({ id: "m01", modul: 1, ad: "Dijital ateşölçer modeli", oda: "poliklinik", durum: "hazir",
   ozet: "MLX90614 kızılötesi sensör, ESP32, OLED ekran ve pil. Sensör cilde değmez; yüzeyin yaydığı ısıyı uzaktan okur.",
+  rehber: "m01-atesolcer/02-yap-devre.html",
   parts: boxKit({ screen: [{ t: "36.4 °C", size: 30, bold: true }, WARN, WARN2],
     wires: [[[[ -1, 2.4, 1.0], [6, 4, 0], [11.5, 2.2, 0]], 0x2a9d8f]],
-    extraParts: [{ id: "mlx", name: "MLX90614 kızılötesi sensör", group: "Sensör", color: "#4895ef", mass: 0.003, allowOverlap: { tray: "sensörün metal gözü duvardaki delikten dışarı çıkar" }, explode: [9, 2, 0], stage: 2, order: 8,
+    extraParts: [{ id: "mlx", name: "MLX90614 kızılötesi sensör", kod: "M01-P01", group: "Sensör", color: "#4895ef", mass: 0.003, allowOverlap: { tray: "sensörün metal gözü duvardaki delikten dışarı çıkar" }, explode: [9, 2, 0], stage: 2, order: 8,
       plain: "Cismin yaydığı kızılötesi ışınımı ölçer ve sıcaklığa çevirir.", like: "Güneşi görmeden sıcaklığını yüzünde hissetmek.",
-      without: "Sıcaklık ölçülemez.", detail: "Metal kılıfın içinde termopil dedektör vardır. Yayınım katsayısı (emisivite) sonucu değiştirir; deri için yaklaşık 0,98 kullanılır.",
+      without: "Sıcaklık ölçülemez.", detail: "Metal kılıfın içinde termopil dedektör vardır. Kablo: VIN 3V3, GND, SDA D21, SCL D22. Dar görüşlü sürüm (örnek: DCI, 5°) uzaktan daha doğru okur. Yayınım katsayısı (ε) deri için yaklaşık 0,98.",
+      warn: "UYARI: Sensörü güneşe veya sıcak ocağa yöneltme. Ölçüm penceresine dokunma; yağ ve toz sonucu düşürür.",
       step: "Sensör kartını sağ duvarın iç yüzüne vidala. Metal gözü duvardaki delikten dışarı çıkar.",
       build: () => at(group(rz(board(1.7, 1.7, PCB_BLUE, []), -Math.PI / 2), rz(cyl(0.48, 0.9, CAN, 0.45, 0, 0), Math.PI / 2), rz(cyl(0.28, 0.06, mat(0x222222, 0.2), 0.93, 0, 0), Math.PI / 2)), 10.58, 1.9, 0) }],
   }) });

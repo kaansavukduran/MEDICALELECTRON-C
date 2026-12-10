@@ -7,19 +7,19 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { COMMON } from "../visuals/src/parts.mjs";
+import { COMMON, ALL_PARTS } from "../visuals/src/parts.mjs";
 import { MODULES, ROOMS } from "../visuals/src/hastane.mjs";
 import * as d from "../site/sim/dsp.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const codes = new Set(COMMON.map((p) => p.kod));
+const codes = new Set(ALL_PARTS.map((p) => p.kod));
 const problems = [];
 const files = [];
 (function walk(dir) { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(md|csv)$/.test(f)) files.push(p); } })(join(ROOT, "docs"));
 (function walk(dir) { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(md|csv)$/.test(f)) files.push(p); } })(join(ROOT, "hardware"));
 
 for (const f of files) {
-  for (const m of readFileSync(f, "utf8").matchAll(/\bC-P\d{2}\b/g)) if (!codes.has(m[0])) problems.push(`${f.replace(ROOT + "/", "")}: tanımsız parça kodu ${m[0]}`);
+  for (const m of readFileSync(f, "utf8").matchAll(/\b(?:C|M\d{2})-P\d{2}\b/g)) if (!codes.has(m[0])) problems.push(`${f.replace(ROOT + "/", "")}: tanımsız parça kodu ${m[0]}`);
 }
 
 for (const m of MODULES.filter((x) => x.durum === "hazir")) {
@@ -38,10 +38,23 @@ for (const m of MODULES.filter((x) => x.durum === "hazir")) {
 }
 for (const r of ROOMS) for (const c of r.cihazlar) if (!MODULES.some((m) => m.no === c.modul)) problems.push(`oda ${r.id}: modül ${c.modul} yok`);
 
-const cfg = readFileSync(join(ROOT, "firmware/m00-ilk-program/include/config.h"), "utf8");
-const wiring = readFileSync(join(ROOT, "hardware/m00-temel-beceriler/wiring.md"), "utf8");
-for (const [name, pin] of cfg.matchAll(/#define (\w+_PIN) (\d+)/g).map((m) => [m[1], m[2]])) {
-  if (!wiring.includes(`GPIO ${pin}`)) problems.push(`config.h ${name}=${pin}, wiring.md içinde 'GPIO ${pin}' yok`);
+// Her firmware projesinin config.h pinleri, aynı modülün wiring.md tablosunda geçer.
+for (const fw of readdirSync(join(ROOT, "firmware"))) {
+  const no = fw.slice(0, 3), mod = MODULES.find((m) => m.slug.startsWith(no));
+  const cfgPath = join(ROOT, "firmware", fw, "include", "config.h"), wPath = mod && join(ROOT, "hardware", mod.slug, "wiring.md");
+  if (!existsSync(cfgPath)) continue;
+  if (!wPath || !existsSync(wPath)) { problems.push(`firmware/${fw}: hardware/${mod ? mod.slug : no}/wiring.md yok`); continue; }
+  const cfg = readFileSync(cfgPath, "utf8"), wiring = readFileSync(wPath, "utf8");
+  if (!/EĞİTİM MODELİ/.test(readFileSync(join(ROOT, "firmware", fw, "src", "main.cpp"), "utf8"))) problems.push(`firmware/${fw}: main.cpp uyarı yazısı yok`);
+  for (const [name, pin] of cfg.matchAll(/#define (\w+_PIN) (\d+)/g).map((m) => [m[1], m[2]])) {
+    if (!wiring.includes(`GPIO ${pin}`)) problems.push(`firmware/${fw} config.h ${name}=${pin}, wiring.md içinde 'GPIO ${pin}' yok`);
+  }
+}
+// Hazır modülün kiti "oneri" durumunda kalmaz (CLAUDE.md 5).
+for (const m of MODULES.filter((x) => x.durum === "hazir")) {
+  const id = "m" + String(m.no).padStart(2, "0");
+  const k = readFileSync(join(ROOT, "site/app/kits.js"), "utf8").match(new RegExp(`^kit\\(\\{ id: "${id}"[^\\n]*`, "m"));
+  if (k && /durum: "oneri"/.test(k[0])) problems.push(`kits.js ${id}: modül yazıldı ama kit hâlâ ÖNERİ`);
 }
 
 // Yapım atölyesi kitleri: parça kodları tanımlı mı, her kitte uyarı yazısı ve birleştirme adımı var mı.

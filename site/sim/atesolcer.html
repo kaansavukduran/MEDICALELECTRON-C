@@ -1,0 +1,361 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ateşölçer simülatörü · Tıbbi Cihaz Atölyesi</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--anatomy-strong)}
+.warnbar{position:sticky;top:0;z-index:5;background:var(--anatomy-strong);color:var(--anatomy-page);text-align:center;font:600 12px/1 var(--anatomy-mono);letter-spacing:.08em;padding:8px 12px}
+header.top{display:flex;gap:16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:14px}
+header.top a{text-decoration:none}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--anatomy-strong);line-height:1.25;margin:2em 0 .6em}
+h1{font-size:30px;margin-top:.6em}
+h2{font-size:22px;border-top:1px solid var(--anatomy-faint);padding-top:1.2em}
+h3{font-size:18px}
+p,li{max-width:70ch}
+code{font:13px var(--anatomy-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:3px solid var(--anatomy-red);background:color-mix(in srgb,var(--anatomy-red) 8%,transparent);padding:10px 14px;margin:1em 0;border-radius:0 6px 6px 0;color:var(--anatomy-strong)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 12px/1 var(--anatomy-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:18px;color:var(--anatomy-strong);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--anatomy-strong);color:var(--anatomy-page);text-decoration:none;font-weight:600;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;font-size:13px;color:var(--anatomy-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+.sim.ir canvas{height:240px;margin-top:10px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono);position:relative}.oled .big{font-size:44px;font-weight:700;line-height:1}.oled .unit{position:absolute;left:150px;top:12px}.oled .amb{font-size:13px;margin-top:6px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong)}.out b.ok{color:var(--anatomy-green)}.out b.bad{color:var(--anatomy-red)}.ctl select{font:inherit;padding:4px}</style></head><body class="iso" data-theme="light"><script>document.body.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><div class="warnbar" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</div><header class="top"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a></nav></header><main class="">
+<h1>Ateşölçer simülatörü</h1>
+<p class="lead">Temassız ateşölçer cismin yaydığı kızılötesi ışınımı ölçer. Ayarları değiştir. Ekranın gösterdiği değer ile gerçek sıcaklık arasındaki farkı izle.</p>
+<p>Hesap <code>notebooks/m01-atesolcer.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m01-atesolcer/index.html">MODÜL 1</a>.</p>
+<div class="sim ir">
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div id="screen-t" class="big">--</div><div class="unit">°C</div><div id="screen-a" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="polite"></div>
+</div>
+<canvas id="spec" aria-label="Planck eğrileri: cisim ve ortam ışınımı, sensör bandı gölgeli"></canvas>
+<canvas id="dist-plot" aria-label="Hata ile uzaklık ilişkisi. Yeşil bant ±0,3 °C"></canvas>
+<div class="ctl">
+<label>Cismin gerçek sıcaklığı <output id="v-tObj"></output><input id="tObj" type="range" min="25" max="45" step="0.1" value="37"></label>
+<label>Ortam sıcaklığı <output id="v-tAmb"></output><input id="tAmb" type="range" min="5" max="40" step="0.5" value="22"></label>
+<label>Yüzey türü <select id="surface"><option value="">seç…</option><option value="deri">insan derisi (0,98)</option><option value="kap">siyah boyalı kap içi (0,99)</option><option value="su">su yüzeyi (0,96)</option><option value="kagit">mat kâğıt (0,93)</option><option value="metal">parlak metal (0,10)</option></select></label>
+<label>Yüzeyin gerçek ε değeri <output id="v-epsTrue"></output><input id="epsTrue" type="range" min="0.05" max="1" step="0.01" value="0.98"></label>
+<label>Programa yazılan ε (config.h EMISSIVITY) <output id="v-epsSet"></output><input id="epsSet" type="range" min="0.5" max="1" step="0.01" value="0.98"></label>
+<label>Sensör ile yüzey arası uzaklık <output id="v-dist"></output><input id="dist" type="range" min="0.5" max="30" step="0.5" value="2"></label>
+<label>Hedefin çapı <output id="v-target"></output><input id="target" type="range" min="1" max="12" step="0.5" value="5"></label>
+<label>Görüş alanı (FOV) <select id="fov"><option value="5">5° (dar, örnek DCI)</option><option value="35">35°</option><option value="90" selected>90° (yaygın GY-906 BAA)</option></select></label>
+<label>Kalibrasyon kazancı (CAL_GAIN) <output id="v-gain"></output><input id="gain" type="range" min="0.95" max="1.05" step="0.001" value="1"></label>
+<label>Kalibrasyon kayması (CAL_OFFSET) <output id="v-offset"></output><input id="offset" type="range" min="-2" max="2" step="0.01" value="0"></label>
+</div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>Uzaklığı 2 cm'den 15 cm'ye çıkar. FOV 90° iken hata neden büyür? FOV 5° seç ve tekrar dene.</li>
+<li>Yüzey türünü "parlak metal" yap. Sensör neden ortam sıcaklığına yakın bir değer okur?</li>
+<li>Gerçek ε 0,98 iken programa 1,00 yaz. Ortamı 10 °C ve 35 °C yap. Hangisinde hata büyük?</li>
+<li>Planck grafiğinde cisim sıcaklığını 25 °C'den 45 °C'ye çıkar. Tepe dalga boyu hangi yöne kayar?</li>
+<li>Kayma (CAL_OFFSET) değerini +0,40 yap. Bu hata su banyosu kalibrasyonunda nasıl görünür?</li>
+</ol></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer><script type="module">// MODÜL 1 · Kızılötesi ölçüm modeli. Saf JavaScript, tarayıcı ve Node'da çalışır.
+// Aynı hesap: notebooks/m01-atesolcer.ipynb (Python) ve firmware/m01-atesolcer/include/ir_math.h (C++).
+// Üçü aynı referans tablosuyla denetlenir: site/sim/ir-ref.json, node tools/check-m01.mjs.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
+const H = 6.62607015e-34, C0 = 2.99792458e8, KB = 1.380649e-23;
+const BAND = [5.5, 14]; // sensör filtresinin geçirdiği dalga boyu aralığı, mikrometre (µm). Kaynak: MLX90614 veri sayfası.
+
+// Planck yasası: siyah cismin bir dalga boyundaki ışınımı (W·m⁻²·sr⁻¹·m⁻¹).
+function planck(lambdaUm, tC) {
+  const l = lambdaUm * 1e-6, t = tC + 273.15;
+  return (2 * H * C0 * C0) / l ** 5 / Math.expm1((H * C0) / (l * KB * t));
+}
+
+// Sensör bandındaki toplam ışınım (Simpson kuralı, 200 aralık).
+function bandRadiance(tC, lo = BAND[0], hi = BAND[1]) {
+  const n = 200, h = (hi - lo) / n;
+  let s = planck(lo, tC) + planck(hi, tC);
+  for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * planck(lo + i * h, tC);
+  return (s * h * 1e-6) / 3;
+}
+
+// Ters işlem: banttaki ışınımdan sıcaklık (ikiye bölme yöntemi, -60..200 °C).
+function bandToTemp(L) {
+  let a = -60, b = 200;
+  for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (bandRadiance(m) < L) a = m; else b = m; }
+  return (a + b) / 2;
+}
+
+// Görüş alanı (FOV): sensör bir koni içini görür. d uzaklıkta lekenin çapı = 2·d·tan(FOV/2).
+function spotDiameter(distCm, fovDeg) { return 2 * distCm * Math.tan((fovDeg * Math.PI) / 360); }
+// Hedef lekenin ne kadarını doldurur (0..1). Kalan kısım arka planı (ortamı) görür.
+function fillFraction(distCm, targetCm, fovDeg) {
+  const s = spotDiameter(distCm, fovDeg);
+  return s <= targetCm ? 1 : (targetCm / s) ** 2;
+}
+
+// Firmware ile aynı düzeltme (Stefan-Boltzmann yaklaşımı). ir_math.h: emissivityCorrect.
+function emissivityCorrect(tmC, taC, eps) {
+  if (eps >= 0.999) return tmC;
+  eps = Math.max(eps, 0.1);
+  const tm = tmC + 273.15, ta = taC + 273.15;
+  const t4 = Math.max(0, (tm ** 4 - (1 - eps) * ta ** 4) / eps);
+  return t4 ** 0.25 - 273.15;
+}
+
+// Tam ölçüm zinciri: cisim → koni → sensör (eps = 1) → firmware düzeltmesi → kalibrasyon.
+// p: { tObj, tAmb, epsTrue, epsSet, dist, target, fov, gain, offset }
+function reading(p) {
+  const f = fillFraction(p.dist, p.target, p.fov);
+  const surf = p.epsTrue * bandRadiance(p.tObj) + (1 - p.epsTrue) * bandRadiance(p.tAmb);
+  const L = f * surf + (1 - f) * bandRadiance(p.tAmb);
+  const tSensor = bandToTemp(L);
+  const tEps = emissivityCorrect(tSensor, p.tAmb, p.epsSet);
+  const tCal = (p.gain ?? 1) * tEps + (p.offset ?? 0);
+  return { fill: f, tSensor, tEps, tCal, error: tCal - p.tObj };
+}
+
+// En küçük kareler doğrusu: ref = gain · olcum + offset.
+function fitLinear(xs, ys) {
+  const n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0;
+  for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; }
+  const gain = sxx > 0 ? sxy / sxx : 1;
+  return { gain, offset: my - gain * mx };
+}
+
+// Ortak çizim aracı: eksen, ızgara, çizgi, dikey işaret ve gölgeli aralık. Canvas 2D.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+const cssVar = (name) => getComputedStyle(document.body).getPropertyValue(name).trim() || name;
+function plot(canvas, series, { xmin = 0, xmax, xlabel = "", ymin, ymax, ylabel = "", marks = [], bands = [], hbands = [], digits = 1 }) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  const g = canvas.getContext("2d");
+  g.scale(dpr, dpr);
+  const pad = { l: 44, r: 16, t: 16, b: 26 };
+  const X = (v) => pad.l + ((v - xmin) / (xmax - xmin)) * (w - pad.l - pad.r);
+  const Y = (v) => pad.t + (1 - (v - ymin) / (ymax - ymin)) * (h - pad.t - pad.b);
+  g.clearRect(0, 0, w, h);
+  g.font = "11px ui-monospace, Menlo, monospace";
+  for (const b of bands) { g.fillStyle = b.color || "rgba(128,128,128,.18)"; g.fillRect(X(b.from), pad.t, X(b.to) - X(b.from), h - pad.t - pad.b); if (b.label) { g.fillStyle = cssVar("--anatomy-muted"); g.fillText(b.label, X(b.from) + 4, pad.t + 12); } }
+  for (const b of hbands) { g.fillStyle = b.color || "rgba(63,174,90,.18)"; g.fillRect(pad.l, Y(b.to), w - pad.l - pad.r, Y(b.from) - Y(b.to)); }
+  g.strokeStyle = cssVar("--anatomy-faint"); g.fillStyle = cssVar("--anatomy-muted"); g.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const xv = xmin + ((xmax - xmin) * i) / 5, yv = ymin + ((ymax - ymin) * i) / 5;
+    g.beginPath(); g.moveTo(X(xv), pad.t); g.lineTo(X(xv), h - pad.b); g.stroke();
+    g.beginPath(); g.moveTo(pad.l, Y(yv)); g.lineTo(w - pad.r, Y(yv)); g.stroke();
+    g.fillText(xv.toFixed(xmax - xmin < 10 ? 1 : 0), X(xv) - 8, h - 8);
+    g.fillText(yv.toFixed(digits), 2, Y(yv) + 4);
+  }
+  g.fillText(xlabel, w - pad.r - g.measureText(xlabel).width, h - pad.b - 4);
+  if (ylabel) g.fillText(ylabel, pad.l + 4, pad.t - 4);
+  for (const m of marks) {
+    g.strokeStyle = cssVar(m.color || "--anatomy-red"); g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(X(m.at), pad.t); g.lineTo(X(m.at), h - pad.b); g.stroke(); g.setLineDash([]);
+    g.fillStyle = cssVar(m.color || "--anatomy-red"); g.fillText(m.label || "", X(m.at) + 3, pad.t + 24);
+  }
+  for (const s of series) {
+    g.strokeStyle = cssVar(s.color); g.lineWidth = s.width || 1.4; g.setLineDash(s.dash || []); g.beginPath();
+    let started = false;
+    for (let i = 0; i < s.x.length; i++) {
+      if (s.x[i] < xmin || s.x[i] > xmax) continue;
+      const yv = Math.max(ymin, Math.min(ymax, s.y[i]));
+      if (!started) { g.moveTo(X(s.x[i]), Y(yv)); started = true; } else g.lineTo(X(s.x[i]), Y(yv));
+    }
+    g.stroke(); g.setLineDash([]);
+    if (s.label) { // etiket eğrinin en yüksek noktasının üstüne yazılır
+      let k = 0; for (let i = 1; i < s.y.length; i++) if (s.y[i] > s.y[k]) k = i;
+      g.fillStyle = cssVar(s.color); g.fillText(s.label, X(s.x[k]) + 6, Y(Math.max(ymin, Math.min(ymax, s.y[k]))) - 6);
+    }
+  }
+}
+
+// Ateşölçer simülatörü: cisim → görüş konisi → sensör → yayınım düzeltmesi → kalibrasyon → ekran.
+// Hesap: ir.js (notebook ve firmware ile aynı). EĞİTİM MODELİ – TANI İÇİN DEĞİL.
+const ir = { BAND, planck, bandRadiance, bandToTemp, spotDiameter, fillFraction, emissivityCorrect, reading, fitLinear };
+
+
+const $ = (s) => document.querySelector(s);
+const ids = ["tObj", "tAmb", "epsTrue", "epsSet", "dist", "target", "gain", "offset"];
+const FMT = {
+  tObj: (v) => `${v.toFixed(1)} °C`, tAmb: (v) => `${v.toFixed(1)} °C`, epsTrue: (v) => v.toFixed(2), epsSet: (v) => v.toFixed(2),
+  dist: (v) => `${v.toFixed(1)} cm`, target: (v) => `${v.toFixed(1)} cm`, gain: (v) => v.toFixed(3), offset: (v) => `${v >= 0 ? "+" : ""}${v.toFixed(2)} °C`,
+};
+const SURFACES = { deri: 0.98, kap: 0.99, su: 0.96, kagit: 0.93, metal: 0.1 };
+
+function read() {
+  const p = {};
+  for (const id of ids) { p[id] = Number($("#" + id).value); $("#v-" + id).textContent = FMT[id](p[id]); }
+  p.fov = Number($("#fov").value);
+  return p;
+}
+
+function run() {
+  const p = read();
+  const r = ir.reading(p);
+  const spot = ir.spotDiameter(p.dist, p.fov);
+  $("#screen-t").textContent = r.tCal.toFixed(1);
+  $("#screen-a").textContent = `Ortam ${p.tAmb.toFixed(1)} °C`;
+  const ok = Math.abs(r.error) <= 0.3;
+  $("#out").innerHTML = `
+    <div><span>Gerçek cisim sıcaklığı</span><b>${p.tObj.toFixed(2)} °C</b></div>
+    <div><span>Sensörün ham değeri (ε = 1)</span><b>${r.tSensor.toFixed(2)} °C</b></div>
+    <div><span>Yayınım düzeltmesinden sonra</span><b>${r.tEps.toFixed(2)} °C</b></div>
+    <div><span>Kalibrasyondan sonra (ekran)</span><b>${r.tCal.toFixed(2)} °C</b></div>
+    <div><span>Hata</span><b class="${ok ? "ok" : "bad"}">${r.error >= 0 ? "+" : ""}${r.error.toFixed(2)} °C ${ok ? "(±0,3 içinde)" : "(±0,3 dışında)"}</b></div>
+    <div><span>Leke çapı · hedefin doldurduğu oran</span><b>${spot.toFixed(1)} cm · %${Math.round(r.fill * 100)}</b></div>`;
+
+  // Grafik 1: Planck eğrileri ve sensör bandı.
+  const lam = Array.from({ length: 240 }, (_, i) => 2 + i * 0.1);
+  const peak = 2897.77 / (p.tObj + 273.15);
+  plot($("#spec"), [
+    { x: lam, y: lam.map((l) => ir.planck(l, p.tAmb) * 1e-6), color: "--anatomy-mid", label: "ortam" },
+    { x: lam, y: lam.map((l) => ir.planck(l, p.tObj) * 1e-6), color: "--anatomy-red", width: 2, label: "cisim" },
+  ], { xmin: 2, xmax: 26, ymin: 0, ymax: 14, xlabel: "dalga boyu (µm)", ylabel: "ışınım (W·m⁻²·sr⁻¹·µm⁻¹)", bands: [{ from: ir.BAND[0], to: ir.BAND[1], label: "sensör bandı 5,5–14 µm" }], marks: [{ at: peak, label: `tepe ${peak.toFixed(1)} µm` }] });
+
+  // Grafik 2: hata - uzaklık eğrisi (şu anki ayarlarla).
+  const ds = Array.from({ length: 120 }, (_, i) => 0.25 + i * 0.25);
+  plot($("#dist-plot"), [
+    { x: ds, y: ds.map((d) => ir.reading({ ...p, dist: d }).error), color: "--anatomy-blue", width: 2 },
+  ], { xmin: 0, xmax: 30, ymin: -6, ymax: 1.5, xlabel: "uzaklık (cm)", ylabel: "hata (°C)", hbands: [{ from: -0.3, to: 0.3 }], marks: [{ at: p.dist, label: "şu an" }] });
+}
+
+$("#surface").addEventListener("change", (e) => { const v = SURFACES[e.target.value]; if (v) { $("#epsTrue").value = v; run(); } });
+for (const id of [...ids, "fov"]) $("#" + id).addEventListener("input", run);
+addEventListener("resize", run);
+run();
+</script></body></html>

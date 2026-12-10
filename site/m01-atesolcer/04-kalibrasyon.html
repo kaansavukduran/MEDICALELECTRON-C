@@ -1,0 +1,222 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1.4 · Su banyosu kalibrasyonu (kabul ölçütü) · Tıbbi Cihaz Atölyesi</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--anatomy-strong)}
+.warnbar{position:sticky;top:0;z-index:5;background:var(--anatomy-strong);color:var(--anatomy-page);text-align:center;font:600 12px/1 var(--anatomy-mono);letter-spacing:.08em;padding:8px 12px}
+header.top{display:flex;gap:16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:14px}
+header.top a{text-decoration:none}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--anatomy-strong);line-height:1.25;margin:2em 0 .6em}
+h1{font-size:30px;margin-top:.6em}
+h2{font-size:22px;border-top:1px solid var(--anatomy-faint);padding-top:1.2em}
+h3{font-size:18px}
+p,li{max-width:70ch}
+code{font:13px var(--anatomy-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:3px solid var(--anatomy-red);background:color-mix(in srgb,var(--anatomy-red) 8%,transparent);padding:10px 14px;margin:1em 0;border-radius:0 6px 6px 0;color:var(--anatomy-strong)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 12px/1 var(--anatomy-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:18px;color:var(--anatomy-strong);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--anatomy-strong);color:var(--anatomy-page);text-decoration:none;font-weight:600;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;font-size:13px;color:var(--anatomy-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+</style></head><body class="iso" data-theme="light"><script>document.body.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><div class="warnbar" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</div><header class="top"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a></nav></header><main class="doc"><p><a href="index.html">MODÜL 1 ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-poliklinik">Hastanedeki odası (3B)</a> · <a href="../yap.html#m01">Modeli parça parça kur (3B)</a></p><h1 id="1-4-su-banyosu-kalibrasyonu-kabul-olcutu">1.4 · Su banyosu kalibrasyonu (kabul ölçütü)</h1>
+<p>EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>
+<p>Bu derste modelin hatasını ölçer ve düzeltirsin. Kabul ölçütü (PLAN.md MODÜL 1): model, referans termometreye göre su banyosunda ±0,3 °C içinde ölçer.</p>
+<h2 id="kavramlar">Kavramlar</h2>
+<ul><li><strong>Kalibrasyon</strong>: bir ölçüm aletini, doğruluğu bilinen bir referansla karşılaştırmak ve farkı düzeltmek.</li><li><strong>Referans termometre</strong>: doğruluğu modelden daha iyi olan termometre (M01-P02).</li><li><strong>Siyah cisim kabı</strong>: içi mat siyah boyalı metal kap (M01-P03). Kabın içi bir boşluk gibi davranır: ε ≈ 1.</li><li><strong>Kazanç</strong> (gain) ve <strong>kayma</strong> (offset): düzeltme doğrusunun iki sayısı. Düzeltilmiş = kazanç × ölçülen + kayma.</li><li><strong>Sınama noktası</strong>: doğruyu bulurken kullanılmayan ölçüm. Doğrunun gerçekten işe yaradığını gösterir.</li></ul>
+<h2 id="yap-1-siyah-cisim-kabini-hazirla">YAP 1: siyah cisim kabını hazırla</h2>
+<div class="warn">UYARI: Sprey boyayı açık havada veya açık pencere önünde kullan. Koruyucu gözlük (C-P17) tak.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>M01-P03 ince duvarlı metal kap, M01-P04 mat siyah sprey boya</li><li>gazete veya karton, C-P17 koruyucu gözlük</li><li>süre: 15 dakika ve 24 saat kuruma</li></ul>
+<ol><li>Kabın içini sabunlu suyla yıka ve kurula.</li><li>Kabı gazetenin üstüne ağzı sana bakacak biçimde yatır.</li><li>Spreyi 20–30 cm uzaktan kabın içine kısa basışlarla sık.</li><li>İç yüzün tamamı mat siyah olunca dur.</li><li>Kabı 24 saat kurumaya bırak.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Kabın içinde parlak nokta yoktur.</li><li>Boya kokusu gitmiştir.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Parlak nokta kalırsa ikinci kat sık. Boyayı akıtma.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Kabın içi çok sayıda yansımayla ışınımı hapseder. Bu yüzden ε değeri boyanın kendi ε değerinden daha yüksek olur. Su kabın duvarını su sıcaklığına getirir.</li></ul>
+<h2 id="yap-2-su-banyosunu-kur">YAP 2: su banyosunu kur</h2>
+<div class="warn">UYARI: Su 45 °C'yi geçmesin. Önce referans termometreyle ölç, sonra elini sok. Kaynamış suyu doğrudan banyoya dökme.</div>
+<div class="warn">UYARI: Model ve elektronik parçalar suya değmez. Modeli suyun yanına değil, kabın üstüne bir destekle tut. Model pil ile çalışır; USB kablosu takılı değildir.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>M01-P05 yalıtımlı su kabı, M01-P02 referans termometre, siyah cisim kabı</li><li>musluk suyu, su ısıtıcısı (kettle), karıştırma kaşığı</li><li>kitap veya kutu (modeli kabın üstünde tutmak için destek)</li><li>kâğıt ve kalem veya <code>data/m01-atesolcer/kalibrasyon.csv</code> dosyası</li><li>süre: 60–90 dakika</li></ul>
+<ol><li>Modeli ve referans termometreyi ölçüm odasında 30 dakika beklet.</li><li>Yalıtımlı kaba ılık musluk suyu koy. Kabı yarıya kadar doldur.</li><li>Siyah cisim kabını suyun içine koy. Kabın ağzı suyun 2–3 cm üstünde kalsın. Kabın içine su girmesin.</li><li>Referans termometrenin ucunu, siyah kabın yanında suya sok.</li><li>Modeli desteğin üstüne yerleştir. Sensör gözü kabın ağzına, 1–2 cm uzaktan baksın.</li><li>Modelin pil anahtarını aç.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Sensör gözü kabın içini görür; kabın kenarını görmez.</li><li>Referans termometre değeri bir dakikada 0,1 °C'den az değişir.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Kap yüzer ve devrilirse içine birkaç küçük metal ağırlık koy. Ağırlıkları kabın dibine yerleştir.</li><li>Su hızlı soğursa kabın üstünü bir havluyla kısmen ört.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>90° görüş alanlı kartta leke çapı 1 cm uzaklıkta 2 cm, 2 cm uzaklıkta 4 cm'dir. Kabın ağzı lekeden büyük olmalıdır (ders 1.1).</li></ul>
+<h2 id="yap-3-sekiz-noktada-olc">YAP 3: sekiz noktada ölç</h2>
+<div class="warn">UYARI: Sıcak su eklerken modeli kabın üstünden çek. Buhar sensör penceresinde yoğuşur.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 2'deki düzenek</li><li>config.h içinde <code>CAL_GAIN 1.000f</code> ve <code>CAL_OFFSET 0.00f</code> (fabrika değeri)</li><li>süre: her nokta için 5–10 dakika</li></ul>
+<ol><li>Suyu karıştır.</li><li>Referans termometrenin değerini oku. Değer yaklaşık 35 °C olsun.</li><li>Modelin ekranında &quot;SABİT&quot; yazısını bekle.</li><li>İki değeri tabloya yaz: referans ve model.</li><li>Modeli kabın üstünden çek.</li><li>Su ısıtıcısından az miktar sıcak su ekle. Suyu karıştır.</li><li>Suyun yaklaşık 1 °C ısınmasını bekle. Modeli yerine koy.</li><li>Adım 2–7'yi 36, 37, 38, 39, 40, 41 ve 42 °C için tekrarla.</li></ol>
+<p>Ölçüm tablosu (yazdır):</p>
+<div class="tw"><table><thead><tr><th>No</th><th>Referans (°C)</th><th>Model (°C)</th><th>Fark (model − referans)</th></tr></thead><tbody><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td></tr><tr><td>7</td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td></tr></tbody></table></div>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Tabloda 35–42 °C arasında sekiz satır vardır.</li><li>Fark sütunu düzgün değişir; bir satır diğerlerinden çok farklı değildir.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Bir satır çok farklıysa o noktayı tekrar ölç. Suyu karıştırmayı unutmuş olabilirsin.</li><li>Bütün farklar birkaç derece eksiyse sensör kabın kenarını veya buharı görüyor olabilir. Modeli kaba yaklaştır.</li><li>Ekranda &quot;SABİT&quot; hiç yazmazsa su sıcaklığı hızlı değişiyordur. Kapağı havluyla ört ve bekle.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>35–42 °C aralığı vücut sıcaklığı aralığını kapsar. Kalibrasyon sadece ölçtüğün aralıkta geçerlidir.</li></ul>
+<h2 id="yap-4-kalibrasyon-sayilarini-hesapla-ve-yukle">YAP 4: kalibrasyon sayılarını hesapla ve yükle</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 3'teki tablo</li><li>bilgisayarda depo, JupyterLab, VS Code</li><li>süre: 20 dakika</li></ul>
+<ol><li><code>data/m01-atesolcer/kalibrasyon.csv</code> dosyasını aç.</li><li>Her ölçümü yeni bir satıra yaz. Örnek: <code>37.00,37.35</code>.</li><li>Dosyayı kaydet.</li><li><code>notebooks/m01-atesolcer.ipynb</code> dosyasını aç. &quot;Run &gt; Run All Cells&quot; seç.</li><li>Bölüm 5'in çıktısındaki iki <code>#define</code> satırını kopyala.</li><li>VS Code'da <code>firmware/m01-atesolcer/include/config.h</code> dosyasını aç.</li><li><code>CAL_GAIN</code> ve <code>CAL_OFFSET</code> satırlarını kopyaladığın satırlarla değiştir.</li><li>Pil anahtarını kapat. USB kablosunu tak. Programı yükle (ders 1.3, YAP 1).</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Notebook &quot;Veri: senin ölçümün&quot; yazar.</li><li>Son hücre <code>Kabul ölçütü (yazılım): GEÇTİ</code> yazar.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Notebook hâlâ &quot;SENTETİK örnek veri&quot; yazarsa CSV dosyasında en az 4 satır olduğunu kontrol et. Ondalık ayırıcı nokta olmalıdır.</li><li>Kabul ölçütü geçmezse YAP 3'ü tekrarla. En sık neden: model kabın kenarını görür veya ortam sıcaklığı ölçüm sırasında değişir.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Notebook doğruyu tek numaralı noktalarla bulur. Çift numaralı noktalarla sınar. Doğru, görmediği noktalarda da ±0,3 °C içindeyse gerçekten işe yarar.</li></ul>
+<h2 id="yap-5-kabul-olcumu">YAP 5: kabul ölçümü</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>yeni kalibrasyonla yüklenmiş model</li><li>YAP 2'deki düzenek</li><li>süre: 30 dakika</li></ul>
+<ol><li>Su banyosunu yaklaşık 36,5 °C'ye getir.</li><li>Referans ve model değerini yaz.</li><li>Su banyosunu yaklaşık 38,5 °C'ye getir.</li><li>Referans ve model değerini yaz.</li><li>Su banyosunu yaklaşık 40,5 °C'ye getir.</li><li>Referans ve model değerini yaz.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Üç noktada da |model − referans| ≤ 0,3 °C.</li><li>Sonucu README'deki kabul ölçütü tablosuna &quot;GEÇTİ (okuyucu ölçtü, tarih)&quot; olarak yaz.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Bir nokta 0,3 °C'yi geçerse ortam sıcaklığını kontrol et. Kalibrasyon günü ile bugün arasında oda sıcaklığı çok farklıysa kalibrasyonu bugün tekrarla.</li><li>Referans termometrenin kendi doğruluğunu kutusundan oku. Referans ±0,3 °C'den kötüyse bu ölçüt sınanamaz.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Bu üç nokta kalibrasyonda kullanılmadı. Kabul ölçümü, doğrunun yeni koşulda da çalıştığını gösterir.</li><li>Gerçek üretimde bu ölçüm izlenebilir bir siyah cisim ve kalibre referansla yapılır (README, bölüm f).</li></ul></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>

@@ -26,4 +26,14 @@ export const COMMON = [
   { kod: "C-P22", ad: "Yan keski", gorev: "Bacak ve kablo keser." },
 ];
 
-export const byCode = (kod) => COMMON.find((p) => p.kod === kod);
+// Modül parçaları. Kod biçimi: M<NN>-P<NN>.
+export const MODULE_PARTS = [
+  // MODÜL 1 · Dijital ateşölçer
+  { kod: "M01-P01", ad: "MLX90614 kızılötesi sıcaklık sensörü kartı (GY-906)", gorev: "Cismin yaydığı kızılötesi ışınımı ölçer. Ortam ve cisim sıcaklığını I2C ile verir." },
+  { kod: "M01-P02", ad: "Referans termometre (dijital, prob uçlu, 0,1 °C çözünürlük)", gorev: "Su banyosunun gerçek sıcaklığını ölçer. Kalibrasyonun ölçütüdür." },
+  { kod: "M01-P03", ad: "Siyah cisim kabı (ince metal bardak, içi mat siyah)", gorev: "Su banyosunda yüzer. İçi ε ≈ 1 olan bir yüzey gibi davranır." },
+  { kod: "M01-P04", ad: "Mat siyah sprey boya", gorev: "Kabın içini mat siyah yapar. Parlak yüzey ışınımı yansıtır." },
+  { kod: "M01-P05", ad: "Yalıtımlı su kabı (strafor kutu veya geniş ağızlı termos, 2–3 L)", gorev: "Su banyosunun sıcaklığını ölçüm boyunca sabit tutar." },
+];
+export const ALL_PARTS = [...COMMON, ...MODULE_PARTS];
+export const byCode = (kod) => ALL_PARTS.find((p) => p.kod === kod);

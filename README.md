@@ -42,7 +42,7 @@ Tam metin: `PLAN.md` B1.
 | No | Modül | Oda | Durum |
 |---|---|---|---|
 | 0 | Temel beceriler ve sinyal işleme | Klinik mühendislik atölyesi | Yazıldı |
-| 1 | Dijital ateşölçer | Poliklinik | Bekliyor |
+| 1 | Dijital ateşölçer | Poliklinik | Yazıldı |
 | 2 | Nabız oksimetre | Poliklinik | Bekliyor |
 | 3 | EKG | Acil servis | Bekliyor |
 | 4 | Elektronik steteskop | Poliklinik | Bekliyor |
@@ -88,6 +88,7 @@ node tools/check.mjs                        tutarlılık denetimi
 node tools/smoke.mjs                        her sayfayı tarayıcıda açar (Playwright gerekir)
 node tools/physics.mjs                      yapım modellerinin fizik denetimi (Playwright ve three-mesh-bvh gerekir)
 node tools/camera.mjs                       kamera testi: çok yakınlaştırma ve kaydırmadan sonra model görünür kalır
+node tools/check-models.mjs                 hesap denetimi: simülatör, firmware ve notebook aynı sonucu verir
 ```
 
 ## Lisanslar
