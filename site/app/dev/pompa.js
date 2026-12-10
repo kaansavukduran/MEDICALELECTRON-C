@@ -1,10 +1,10 @@
 // MODÜL 8 · Şırınga pompası.
 // Geometri birimi metre (sayfada cm'ye büyütülür). Parça bilgisi: info.parts. exploded-3d-q alanları: q.
 // Gövde üstü açık bir kasadır; üstüne yarıklı üst kapak oturur. Step motor bir braketle tabana, vidalı mil motora ve sol duvara dayanır.
-// İtici blok kapağın üstündedir. Kolu kapaktaki yarıktan geçer ve milin üstündeki yarım somuna oturur.
+// İtici blok kapağın üstündedir (0,2 mm pay), önü kuvvet sensörüne dayanır. Kolu kapaktaki yarıktan geçer ve milin üstündeki yarım somuna oturur.
 // Şırınga kapağın üstünde yatar; kelepçe onu yukarıdan tutar. Kütleler tahminidir.
 import * as THREE from "three";
-import { M, box, cyl, rotZ, shadow, screen, part, grp, tray } from "./lib.js";
+import { M, box, cyl, rotZ, shadow, screen, part, grp } from "./lib.js";
 
 export const info = { ad: "Şırınga (infüzyon) pompası", modul: 8, klinikte: "İlacı damar yoluna saatte birkaç mililitre gibi küçük ve sabit hızla verir.", parts: {
   govde: ["Gövde", "Motoru ve kartı taşır."], kapak: ["Üst kapak", "Gövdeyi kapatır. Şırınga bunun üstünde yatar. İtici kol yarıktan geçer."],
@@ -21,22 +21,28 @@ function pipe(rIn, rOut, x0, x1, y, z, mat) {
   return m;
 }
 const bx = (x0, x1, y0, y1, z0, z1, mat) => box(x1 - x0, y1 - y0, z1 - z0, mat, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+// Bölünmüş yüzlü kutu (köşe koordinatlarıyla). Yüzler 4×4 bölünür (192 üçgen).
+// Neden: 12 üçgenli kutuda denetimin BVH ağacı tek yapraktır ve temas ölçümü bazen boş döner.
+const sbox = (x0, x1, y0, y1, z0, z1, mat) => { const m = bx(x0, x1, y0, y1, z0, z1, mat); m.geometry.dispose(); m.geometry = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0, 4, 4, 4); return m; };
 const xcyl = (r, x0, x1, y, z, mat, seg = 20) => rotZ(cyl(r, r, x1 - x0, mat, (x0 + x1) / 2, y, z, seg));
 
 const YK = 0.117, YT = 0.12, YS = 0.134, ZS = 0.03; // kapak altı ve üstü; şırınga ekseni (y, z)
 export function build() {
   const g = new THREE.Group();
-  part(g, "govde", tray(0.32, YK, 0.14, 0.003, M.white, 0, YK / 2, 0), [0, 0, 0]);
+  // Gövde: üstü açık kutu (taban + 4 duvar, 3 mm), tray() ile aynı ölçü; yüzler bölünmüş kutudur.
+  const T = 0.003, W = M.white;
+  part(g, "govde", grp(sbox(-0.16, 0.16, 0, T, -0.07, 0.07, W), sbox(-0.16, -0.16 + T, T, YK, -0.07, 0.07, W), sbox(0.16 - T, 0.16, T, YK, -0.07, 0.07, W),
+    sbox(-0.16 + T, 0.16 - T, T, YK, -0.07, -0.07 + T, W), sbox(-0.16 + T, 0.16 - T, T, YK, 0.07 - T, 0.07, W)), [0, 0, 0]);
   // Üst kapak: z -0.04..-0.02 arasında, x -0.155..0 boyunca itici kol yarığı.
-  part(g, "kapak", grp(bx(-0.16, 0.16, YK, YT, -0.07, -0.04, M.white), bx(-0.16, 0.16, YK, YT, -0.02, 0.07, M.white), bx(-0.16, -0.155, YK, YT, -0.04, -0.02, M.white), bx(0, 0.16, YK, YT, -0.04, -0.02, M.white)), [0, 0.03, -0.2]);
+  part(g, "kapak", grp(sbox(-0.16, 0.16, YK, YT, -0.07, -0.04, M.white), sbox(-0.16, 0.16, YK, YT, -0.02, 0.07, M.white), sbox(-0.16, -0.155, YK, YT, -0.04, -0.02, M.white), sbox(0, 0.16, YK, YT, -0.04, -0.02, M.white)), [0, 0.03, -0.2]);
   part(g, "ekran", grp(box(0.09, 0.05, 0.006, M.dark, -0.09, 0.08, 0.073), screen(0.084, 0.044, "pump", -0.09, 0.08, 0.0765)), [0, 0, 0.06]);
   // Şırınga: gövde borusu x -0.05..0.11, uç kapağı, iğne ucu, su ve arka kanat (ortası açık çerçeve).
   part(g, "siringa", grp(pipe(0.0125, 0.014, -0.05, 0.11, YS, ZS, M.clear), xcyl(0.014, 0.11, 0.113, YS, ZS, M.clear, 28), xcyl(0.003, 0.113, 0.14, YS, ZS, M.clear, 10),
     xcyl(0.012, -0.045, 0.105, YS, ZS, M.water, 24),
     bx(-0.054, -0.05, 0.148, 0.162, 0.001, 0.059, M.clear), bx(-0.054, -0.05, YT, 0.148, 0.001, 0.016, M.clear), bx(-0.054, -0.05, YT, 0.148, 0.044, 0.059, M.clear)), [0, 0.07, 0.04]);
   part(g, "piston", grp(xcyl(0.0124, -0.049, -0.045, YS, ZS, M.rubber), xcyl(0.004, -0.115, -0.049, YS, ZS, M.white, 10), xcyl(0.011, -0.119, -0.115, YS, ZS, M.white)), [-0.13, 0, 0]);
-  part(g, "kuvvet_sensoru", bx(-0.125, -0.119, 0.128, 0.14, 0.024, 0.036, M.yellow), [0, 0.04, -0.06]);
-  part(g, "itici_blok", grp(box(0.029, 0.044, 0.095, M.grey, -0.1405, 0.143, 0.0075, 0.006), bx(-0.148, -0.132, 0.0945, 0.121, -0.036, -0.024, M.grey)), [0, 0.1, 0]);
+  part(g, "kuvvet_sensoru", sbox(-0.125, -0.119, 0.128, 0.14, 0.024, 0.036, M.yellow), [0, 0.04, -0.06]);
+  part(g, "itici_blok", grp(sbox(-0.155, -0.1252, 0.1202, 0.165, -0.04, 0.055, M.grey), sbox(-0.148, -0.132, 0.0942, 0.1202, -0.036, -0.024, M.grey)), [0, 0.1, 0]);
   part(g, "mil", xcyl(0.004, -0.157, 0.079, 0.09, -0.03, M.steel, 12), [0, 0.06, 0]);
   part(g, "step_motor", grp(box(0.042, 0.042, 0.042, M.dark, 0.1, 0.09, -0.03, 0.004), bx(0.08, 0.12, 0.003, 0.069, -0.045, -0.015, M.zinc)), [0, 0.12, 0]);
   part(g, "kelepce", grp(bx(0.02, 0.05, 0.148, 0.156, 0.01, 0.05, M.blue), bx(0.03, 0.04, YT, 0.156, 0.05, 0.056, M.blue)), [0, 0.05, 0.08]);
