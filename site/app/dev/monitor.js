@@ -36,19 +36,19 @@ export function build() {
     box(0.12, 0.14, ZB - plateZ0, M.zinc, 0, 1.3, (plateZ0 + ZB) / 2)), [0, 0, 0]);
   part(g, "kasa", kasaShell(M.white), [0, 0, 0]);
   // Ekran: ön çerçeve kasanın ön kenarına oturur.
-  part(g, "ekran", grp(box(0.38, 0.28, 0.01, M.dark, 0, (Y0 + Y1) / 2, ZF + 0.005), screen(0.36, 0.26, "monitor", 0, (Y0 + Y1) / 2, ZF + 0.0105)), [0, 0, 0.25]);
-  part(g, "alarm_isigi", box(0.16, 0.02, 0.05, M.ledRed, 0, Y1 + 0.01, 0, 0.008), [0, 0.1, 0.12]);
-  part(g, "hoparlor", box(0.06, 0.03, 0.04, M.black, 0.12, Y0 + T + 0.015, 0.01, 0.006), [0, 0, 0.12]);
+  part(g, "ekran", grp(box(KW, KH, 0.01, M.dark, 0, (Y0 + Y1) / 2, ZF + 0.005), screen(0.36, 0.26, "monitor", 0, (Y0 + Y1) / 2, ZF + 0.0105)), [0, 0, 0.25]);
+  part(g, "alarm_isigi", box(0.16, 0.02, 0.05, M.ledRed, 0, Y1 + 0.01, 0), [0, 0.1, 0.12]);
+  part(g, "hoparlor", box(0.06, 0.03, 0.04, M.black, 0.12, Y0 + T + 0.015, 0.01), [0, 0, 0.12]);
   part(g, "guc_ve_pil", box(0.14, 0.06, 0.06, M.dark, -KW / 2 + T + 0.07, Y0 + T + 0.03, -0.01), [0, 0, 0.15]);
   // Ölçüm modülleri kasanın sağ duvarına dışarıdan takılır (modül rafı).
   const mx = KW / 2 + 0.03;
-  part(g, "olcum_modulleri", grp(box(0.06, 0.22, 0.08, M.grey, mx, 1.35, -0.005, 0.008),
+  part(g, "olcum_modulleri", grp(box(0.06, 0.22, 0.08, M.grey, mx, 1.35, -0.005),
     box(0.02, 0.04, 0.02, M.blue, mx + 0.015, 1.41, 0.045), box(0.02, 0.04, 0.02, M.red, mx + 0.015, 1.35, 0.045), box(0.02, 0.04, 0.02, M.yellow, mx + 0.015, 1.29, 0.045)), [0.18, 0, 0]);
   // Hasta kabloları: soketten öne çıkar, aşağı sarkar, ucu taban levhasının üstünde yatar.
-  const cy = BY + 0.0055, sx = mx + 0.015, sz = 0.055;
+  const cy = BY + 0.0064, sx = mx + 0.015, sz = 0.055;
   part(g, "hasta_kablolari", grp(
-    tube([[sx, 1.41, sz], [sx, 1.41, sz + 0.03], [sx + 0.03, 1.1, 0.12], [sx, 0.6, 0.14], [0.18, 0.25, 0.12], [0.14, cy, 0.1], [0.04, cy, 0.1]], 0.005, M.blue, 96),
-    tube([[sx, 1.29, sz], [sx, 1.29, sz + 0.03], [sx + 0.05, 1.0, 0.1], [sx + 0.02, 0.55, 0.1], [0.2, 0.25, 0.08], [0.15, cy, 0.06], [0.05, cy, 0.06]], 0.005, M.red, 96)), [0.12, 0, 0.12]);
+    tube([[sx, 1.41, sz], [sx, 1.41, sz + 0.03], [sx + 0.03, 1.1, 0.12], [sx, 0.6, 0.14], [0.2, 0.3, 0.12], [0.16, 0.18, 0.105], [0.12, cy, 0.1], [0.08, cy, 0.1], [0.04, cy, 0.1]], 0.005, M.blue, 96),
+    tube([[sx, 1.29, sz], [sx, 1.29, sz + 0.03], [sx + 0.05, 1.0, 0.1], [sx + 0.02, 0.55, 0.1], [0.22, 0.3, 0.08], [0.17, 0.18, 0.065], [0.13, cy, 0.06], [0.09, cy, 0.06], [0.05, cy, 0.06]], 0.005, M.red, 96)), [0.12, 0, 0.12]);
   return g;
 }
 
