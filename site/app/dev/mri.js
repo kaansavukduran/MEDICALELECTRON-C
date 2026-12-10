@@ -53,8 +53,6 @@ export function build() {
   const g = new THREE.Group();
   const cz = 1.15;
   const G = { W: 2.3, yb: 0, yt: 2.3, r: 0.5, t: 0.03, D: 1.7, R: 0.4, cy: cz };
-  part(g, "dis_kapak", gantryHalf(1, G, M.white), [0, 0, 1.8]);
-  part(g, "arka_kapak", gantryHalf(-1, G, M.white, { x0: -0.15, x1: 0.15, z0: -0.48, z1: -0.12 }), [0, 0, -1.0]);
   // Mıknatıs (kriyostat): r 0.60..1.00, iki ayak üstünde. Alt yüzü y = 0.15.
   part(g, "superiletken_miknatis", grp(tubeZ(1.0, 0.6, -0.75, 0.75, cz, M.steel), box(0.7, 0.15, 0.2, M.zinc, 0, 0.075, -0.5), box(0.7, 0.15, 0.2, M.zinc, 0, 0.075, 0.5)), [0, 0, 0]);
   part(g, "gradyan_bobini", tubeZ(0.5992, 0.5008, -0.725, 0.725, cz, M.copper), [0, 0, 0.75]);
@@ -65,6 +63,9 @@ export function build() {
   part(g, "rf_bobini", rf, [0, 0, 1.1]);
   // Soğuk kafa mıknatısın tepesine oturur; arka kapağın üst deliğinden dışarı çıkar.
   part(g, "soguk_kafa", grp(cyl(0.12, 0.12, 0.35, M.zinc, 0, cz + 1.0 + 0.175, -0.3, 32), cyl(0.06, 0.06, 0.2, M.steel, 0, cz + 1.35 + 0.1, -0.3, 16)), [0, 0.6, 0]);
+  // Kapaklar en son eklenir: denetim sonraki parçayı kendi merkezine doğru küçültür; iç içe borularda dıştaki önce gelmelidir.
+  part(g, "dis_kapak", gantryHalf(1, G, M.white), [0, 0, 1.8]);
+  part(g, "arka_kapak", gantryHalf(-1, G, M.white, { x0: -0.15, x1: 0.15, z0: -0.48, z1: -0.12 }), [0, 0, -1.0]);
   part(g, "masa", grp(box(0.5, 0.65, 1.1, M.white, 0, 0.325, 2.1, 0.05), box(0.5, 0.06, 2.14, M.shell, 0, 0.68, 1.93, 0.03), box(0.42, 0.03, 2.0, M.mattress, 0, 0.725, 1.93, 0.015)), [0, 0, 2.2]);
   return g;
 }
