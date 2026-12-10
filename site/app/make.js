@@ -121,4 +121,18 @@ export const MAKE = {
   "m03.leads": buy("Elektrot jeli ve yapışkanı tıbbi üretimdir. Elektrot tek kullanımlıktır.",
     { names: ["3 uçlu EKG elektrot kablosu (3,5 mm fiş, çıtçıtlı)", "Tek kullanımlık jelli EKG elektrodu"], spec: "Kablonun fişi karttaki 3,5 mm sokete uysun. Elektrot çıtçıt (snap) tipli olsun.", search: ["EKG elektrot çıtçıtlı", "AD8232 elektrot kablosu"], where: [MEDIKAL, ELEK] },
     { connects: ["ad8232"], qty: "1 kablo + 3 elektrot (her kullanımda yeni)" }),
+
+  // ---------- MODÜL 4 ----------
+  "m04.mic": buy("MEMS mikrofonun zarı ve çevirici çipi tek pakettedir. Evde üretilemez.",
+    { names: ["INMP441 I2S MEMS mikrofon kartı"], spec: "Kartta VDD, GND, SCK, WS, SD ve L/R pinleri olsun. Kart 3,3 V ile çalışır.", search: ["INMP441 mikrofon"], where: [ELEK, PAZAR] },
+    { connects: ["head", "wires", "esp32"] }),
+  "m04.head": { mode: "mod", difficulty: 2, time: "30 dk (yapıştırıcının kuruma süresi hariç)",
+    why: "Göğüs başlığı hazır alınır. Hortumu kesip mikrofona sen bağlarsın.",
+    materials: ["Ucuz eğitim steteskobu (M04-P02)", "5 cm silikon hortum (M04-P03)", "Sıcak silikon veya hamur yapıştırıcı (M04-P04)"],
+    tools: ["Makas", "Sıcak silikon tabancası", "Bant"],
+    steps: ["Steteskobun hortumunu başlıktan 5 cm uzakta kes.", "Hortumun kesik ucunu mikrofon kartının ses deliğine getir.", "Hortumun çevresini yapıştırıcıyla boşluksuz kapat.", "Yapıştırıcı deliğe girmesin; kurumasını bekle.", "Kabloları başlığın sapına bantla."],
+    check: "Diyaframa parmakla hafifçe vurunca ekrandaki zarf yükselir. Hortum çevresinde ışık geçen boşluk yoktur.",
+    connects: ["mic"],
+    source: { names: ["Steteskop (tek taraflı, eğitim)", "Stethoscope chest piece"], spec: "Ucuz, diyaframlı bir başlık yeter. Kulaklık kısmı kullanılmaz.", search: ["eğitim steteskobu"], where: [MEDIKAL, PAZAR] },
+    safety: "Sıcak silikon yakar. Başlık göğüsteyken USB kablosu bilgisayara takılı olmaz (B1 kural 2)." },
 };
