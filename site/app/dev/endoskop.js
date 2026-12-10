@@ -13,10 +13,18 @@ export const info = { ad: "Video endoskop sistemi", modul: 15, klinikte: "Ucunda
 
 const PL = 0.14, S1 = 0.44, S2 = 0.6, S3 = 0.76; // taban levhası üstü ve raf üst yüzleri
 const HX = 0.32, HZ = 0.15;                       // kontrol gövdesinin ekseni
+// Düz levha, yüzü 4x4 bölmeli. Şekil box() ile aynıdır. Neden: denetimdeki BVH yakınlık sorgusu tek düğümlü (12 üçgenli)
+// bir kutuyu, üstüne oturan silindir veya boruyla değmiyor sayabiliyor. Bölmeli yüz bu yanlış "havada" sonucunu önler.
+function slab(w, h, d, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d, 4, 1, 4), mat);
+  m.castShadow = true; m.receiveShadow = true; m.position.set(x, y, z);
+  return m;
+}
+
 export function build() {
   const g = new THREE.Group();
   const shelf = (yTop) => box(0.44, 0.02, 0.44, M.grey, 0, yTop - 0.01, -0.01);
-  part(g, "kule", grp(wheels(0.4, 0.4), box(0.46, 0.04, 0.46, M.grey, 0, PL - 0.02, 0),
+  part(g, "kule", grp(wheels(0.4, 0.4), slab(0.46, 0.04, 0.46, M.grey, 0, PL - 0.02, 0),
     box(0.03, S3 - PL, 0.03, M.zinc, -0.2, (PL + S3) / 2, -0.22), box(0.03, S3 - PL, 0.03, M.zinc, 0.2, (PL + S3) / 2, -0.22),
     shelf(S1), shelf(S2), shelf(S3),
     // Çatal tutucu: üst raftan sağa uzanan kol ve iki yan çubuk. Önü açıktır.
@@ -26,8 +34,8 @@ export function build() {
   part(g, "ekran", grp(box(0.04, 0.3, 0.04, M.zinc, 0, S3 + 0.15, -0.15), box(0.5, 0.32, 0.04, M.dark, 0, S3 + 0.28 + 0.16, -0.15, 0.01), screen(0.46, 0.28, "us", 0, S3 + 0.44, -0.1295)), [0, 0.25, 0]);
   part(g, "kontrol_govdesi", grp(box(0.05, 0.16, 0.05, M.dark, HX, S3 + 0.08, HZ), rotZ(cyl(0.025, 0.025, 0.012, M.grey, HX - 0.031, S3 + 0.11, HZ, 18))), [0, 0.25, 0]);
   // Esnek tüp: kontrol gövdesinin altından çatalın açıklığından geçer, aşağı sarkar ve taban levhasında yatar.
-  const ty = PL + 0.0061;
-  part(g, "esnek_tup", tube([[HX, S3, HZ], [HX, S3 - 0.04, HZ], [HX + 0.01, 0.55, 0.2], [0.31, 0.35, 0.22], [0.24, 0.2, 0.2], [0.15, ty, 0.18], [0.08, ty, 0.18], [0.0, ty, 0.18]], 0.006, M.black, 96), [0, 0, 0.3]);
+  const ty = PL + 0.0068; // eğri düz kısma inerken 0,6 mm sarkar; bu pay tüpü levhanın üstünde tutar.
+  part(g, "esnek_tup", tube([[HX, S3, HZ], [HX, S3 - 0.04, HZ], [HX + 0.01, 0.55, 0.2], [0.31, 0.35, 0.22], [0.27, 0.22, 0.2], [0.21, ty + 0.01, 0.185], [0.15, ty, 0.18], [0.08, ty, 0.18], [0.0, ty, 0.18]], 0.006, M.black, 96), [0, 0, 0.3]);
   part(g, "uc_kamera_isik", grp(rotZ(cyl(0.0065, 0.0065, 0.02, M.steel, -0.0102, PL + 0.0066, 0.18, 12)), box(0.004, 0.006, 0.004, M.ledBlue, -0.0222, PL + 0.0066, 0.18)), [0, 0, 0.45]);
   return g;
 }
