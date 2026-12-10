@@ -13,12 +13,20 @@ export const info = { ad: "Anestezi makinesi", modul: 15, klinikte: "Ameliyatta 
 const YB0 = 0.125, YB1 = 0.875, YS = YB1 + 0.04; // gövde altı, gövde üstü, üst raf üstü
 const YL = 0.53, ZL = 0.4;                         // ön raf üstü ve ortası
 const YR = 0.25, ZR = -0.3503;                     // arka raf üstü, tüp ekseni
+// Düz levha, yüzü 4x4 bölmeli. Şekil box() ile aynıdır. Neden: denetimdeki BVH yakınlık sorgusu tek düğümlü (12 üçgenli)
+// bir kutuyu, üstüne oturan silindir veya boruyla değmiyor sayabiliyor. Bölmeli yüz bu yanlış "havada" sonucunu önler.
+function slab(w, h, d, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d, 4, 1, 4), mat);
+  m.castShadow = true; m.receiveShadow = true; m.position.set(x, y, z);
+  return m;
+}
+
 export function build() {
   const g = new THREE.Group();
   part(g, "araba", grp(wheels(0.6, 0.55), box(0.7, YB1 - YB0, 0.6, M.white, 0, (YB0 + YB1) / 2, 0),
     box(0.75, 0.04, 0.65, M.grey, 0, YB1 + 0.02, 0),
-    box(0.7, 0.03, 0.2, M.grey, 0, YL - 0.015, 0.3 + 0.1),
-    box(0.7, 0.03, 0.12, M.grey, 0, YR - 0.015, -0.3 - 0.06)), [0, 0, 0]);
+    slab(0.7, 0.03, 0.2, M.grey, 0, YL - 0.015, 0.3 + 0.1),
+    slab(0.7, 0.03, 0.12, M.grey, 0, YR - 0.015, -0.3 - 0.06)), [0, 0, 0]);
   // Ekran: ayak üst rafa oturur.
   const ym0 = 1.31;
   part(g, "ekran", grp(box(0.04, ym0 + 0.01 - YS, 0.04, M.zinc, 0, (YS + ym0 + 0.01) / 2, -0.2), box(0.4, 0.28, 0.03, M.dark, 0, ym0 + 0.14, -0.18, 0.01), screen(0.37, 0.24, "monitor", 0, ym0 + 0.14, -0.1645)), [0, 0.3, 0]);
