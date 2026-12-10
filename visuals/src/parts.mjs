@@ -48,6 +48,15 @@ export const MODULE_PARTS = [
   { kod: "M04-P02", ad: "Steteskop göğüs başlığı (diyaframlı, ucuz eğitim steteskobu)", gorev: "Göğüs duvarının titreşimini toplar ve hava odasına iletir." },
   { kod: "M04-P03", ad: "Silikon hortum parçası (yaklaşık 5 cm, başlığın borusuna uyan)", gorev: "Başlığın ses çıkışını mikrofona hava kaçırmadan bağlar." },
   { kod: "M04-P04", ad: "Sıcak silikon veya hamur yapıştırıcı", gorev: "Mikrofonu hortumun ucuna hava sızdırmaz biçimde yapıştırır." },
+  // MODÜL 5 · Otomatik tansiyon aleti
+  { kod: "M05-P01", ad: "Mini diyafram hava pompası (pil hattına uyan gerilim)", gorev: "Manşonu havayla şişirir." },
+  { kod: "M05-P02", ad: "Mini solenoid hava valfi, normalde açık (NO)", gorev: "Ölçümde havayı yavaşça boşaltır. Enerji kesilince kendiliğinden açılır." },
+  { kod: "M05-P03", ad: "Basınç sensörü kartı (MPS20N0040D + HX710B, 0–40 kPa)", gorev: "Manşon basıncını 24 bit sayıya çevirir." },
+  { kod: "M05-P04", ad: "Mekanik emniyet (tahliye) valfi, 250 mmHg (yaklaşık 33 kPa)", gorev: "Yazılım arızasında basıncı kendisi boşaltır." },
+  { kod: "M05-P05", ad: "Yedek tansiyon manşonu (yetişkin, tek hortumlu)", gorev: "Şişince sarıldığı yüzeyi sıkar. Basınç salınımını hortuma iletir." },
+  { kod: "M05-P06", ad: "2 kanallı MOSFET sürücü kartı (mantık düzeyli, flyback diyotlu)", gorev: "ESP32'nin 3,3 V sinyaliyle pompa ve valf akımını açıp kapatır." },
+  { kod: "M05-P07", ad: "T bağlantı parçası ve ince silikon hortum seti", gorev: "Pompa, valf, sensör, emniyet valfi ve manşonu tek hava hattında birleştirir." },
+  { kod: "M05-P08", ad: "Basmalı düğme (başlat/durdur)", gorev: "Ölçümü başlatır. Ölçüm sırasında basılırsa valfi hemen açar." },
 ];
 export const ALL_PARTS = [...COMMON, ...MODULE_PARTS];
 export const byCode = (kod) => ALL_PARTS.find((p) => p.kod === kod);
