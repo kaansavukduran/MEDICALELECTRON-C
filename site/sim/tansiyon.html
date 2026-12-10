@@ -1,0 +1,465 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tansiyon simülatörü · Tıbbi Cihaz Atölyesi</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--anatomy-strong)}
+.warnbar{position:sticky;top:0;z-index:5;background:var(--anatomy-strong);color:var(--anatomy-page);text-align:center;font:600 12px/1 var(--anatomy-mono);letter-spacing:.08em;padding:8px 12px}
+header.top{display:flex;gap:16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:14px}
+header.top a{text-decoration:none}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--anatomy-strong);line-height:1.25;margin:2em 0 .6em}
+h1{font-size:30px;margin-top:.6em}
+h2{font-size:22px;border-top:1px solid var(--anatomy-faint);padding-top:1.2em}
+h3{font-size:18px}
+p,li{max-width:70ch}
+code{font:13px var(--anatomy-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:3px solid var(--anatomy-red);background:color-mix(in srgb,var(--anatomy-red) 8%,transparent);padding:10px 14px;margin:1em 0;border-radius:0 6px 6px 0;color:var(--anatomy-strong)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 12px/1 var(--anatomy-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:18px;color:var(--anatomy-strong);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--anatomy-strong);color:var(--anatomy-page);text-decoration:none;font-weight:600;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;font-size:13px;color:var(--anatomy-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+.sim.ox canvas{height:200px;margin-top:10px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono)}.oled .lbl{font-size:12px}.oled .big{font-size:40px;font-weight:700;line-height:1.1}.oled .amb{font-size:13px;margin-top:6px;min-height:16px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.ctl .chk{flex-direction:row;align-items:center;gap:6px}.cap{font-size:13px;color:var(--anatomy-muted);margin:4px 0 0}</style></head><body class="iso" data-theme="light"><script>document.body.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><div class="warnbar" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</div><header class="top"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a></nav></header><main class="">
+<h1>Tansiyon simülatörü</h1>
+<p class="lead">Manşon kolu sıkar, sonra basınç yavaşça düşer. Her kalp atımı manşon basıncında küçük bir salınım oluşturur. Salınımın büyüklüğü ortalama arter basıncında (MAP) en büyüktür. Sistolik ve diyastolik değer, salınım zarfından hesaplanır.</p>
+<p>Hesap <code>notebooks/m05-tansiyon.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m05-tansiyon/index.html">MODÜL 5</a>. Sentetik veri kullanılır. Bu simülatörün sonucu kimsenin kan basıncı değildir.</p>
+<div class="sim ox">
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div class="lbl">SYS/DIA mmHg</div><div id="screen-v" class="big">--/--</div><div id="screen-l2" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="off"></div>
+</div>
+<canvas id="press" aria-label="Manşon basıncı"></canvas>
+<p class="cap"><b>1. Manşon basıncı.</b> Şişirme (12 mmHg/s), sonra kontrollü boşaltma. Kırmızı bant: 200 mmHg üstü; yazılım buraya çıkmaz (B1 kural 6).</p>
+<canvas id="osc" aria-label="Salınım"></canvas>
+<p class="cap"><b>2. Salınım.</b> 0,5–5 Hz süzgeçten sonra her atımın manşondaki izi.</p>
+<canvas id="env" aria-label="Salınım zarfı ve SYS, MAP, DIA"></canvas>
+<p class="cap"><b>3. Salınım zarfı.</b> Her nokta bir atımın genliğidir. MAP en büyük genlikte; SYS en büyüğün %55'inde, DIA %85'inde (sabit oran yöntemi; oranlar modelin seçimidir, ÖNERİ).</p>
+<div class="ctl">
+<label>Sentetik sistolik <output id="v-sys"></output><input id="sys" type="range" min="90" max="190" step="1" value="120"></label>
+<label>Sentetik diyastolik <output id="v-dia"></output><input id="dia" type="range" min="50" max="120" step="1" value="80"></label>
+<label>Nabız <output id="v-hr"></output><input id="hr" type="range" min="45" max="140" step="1" value="72"></label>
+<label>Şişirme hedefi <output id="v-target"></output><input id="target" type="range" min="120" max="260" step="5" value="170"></label>
+<label>Boşaltma hızı <output id="v-rate"></output><input id="rate" type="range" min="1" max="8" step="0.5" value="3"></label>
+<label>Gürültü <output id="v-noise"></output><input id="noise" type="range" min="0" max="0.6" step="0.02" value="0.1"></label>
+<label>Hız <select id="speed"><option value="1">gerçek zaman</option><option value="4" selected>4 kat hızlı</option></select></label>
+<label class="chk"><input id="test" type="checkbox"> Güvenlik testi: 180 mmHg hedef sınırını kaldır</label>
+<button id="go" type="button">Ölçümü başlat</button>
+<button id="move" type="button">Kolu oynat</button>
+<button id="halt" type="button">Durdur (valfi aç)</button>
+</div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>Ölçümü başlat. Salınım hangi manşon basıncında en büyüktür? Bu değer MAP'tir.</li>
+<li>Boşaltma hızını 8 mmHg/s yap. Kaç atım bulunur? Sonuç neden kabalaşır?</li>
+<li>Nabzı 45'e indir. Atımlar arasında basınç ne kadar düşer? Bunun SYS ve DIA hassasiyetine etkisi nedir?</li>
+<li>Ölçüm sırasında "Kolu oynat" düğmesine bas. Ekranda ne yazar? Neden?</li>
+<li>"Güvenlik testi" kutusunu işaretle. Şişirme hedefini 260 yap ve başlat. Basınç nerede durur? Neden?</li>
+</ol></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer><script type="module">// MODÜL 5 · Osilometrik tansiyon hesabı ve güvenlik bekçisi. Saf JavaScript.
+// Aynı hesap: notebooks/lib/bp_model.py (Python) ve firmware/m05-tansiyon/include/bp_math.h (C++).
+// Denetim: site/sim/bp-ref.json, node tools/check-models.mjs. Adımların açıklaması Python dosyasındadır.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
+const FS = 40, HP_HZ = 0.5, LP_HZ = 5.0, REFRACTORY_S = 0.33, LEARN_S = 1.0, THRESHOLD = 0.35, TRACK_DECAY = 0.995;
+const SYS_RATIO = 0.55, DIA_RATIO = 0.85, MIN_BEATS = 8, ARTIFACT_RATIO = 2.0, P_LIMIT = 200.0, T_LIMIT = 60.0;
+// Python round(): yarıda çifte yuvarlar. Burada kullanılan sayılarda yarım değer çıkmaz; Math.round yeterlidir.
+
+class Biquad {
+  constructor(kind, f0, fs, q) {
+    const w = (2 * Math.PI * f0) / fs, c = Math.cos(w), s = Math.sin(w), al = s / (2 * q);
+    const b = kind === "lp" ? [(1 - c) / 2, 1 - c, (1 - c) / 2] : [(1 + c) / 2, -(1 + c), (1 + c) / 2];
+    const a0 = 1 + al;
+    this.b0 = b[0] / a0; this.b1 = b[1] / a0; this.b2 = b[2] / a0;
+    this.a1 = (-2 * c) / a0; this.a2 = (1 - al) / a0;
+    this.x1 = this.x2 = this.y1 = this.y2 = 0;
+  }
+  step(x) {
+    const y = this.b0 * x + this.b1 * this.x1 + this.b2 * this.x2 - this.a1 * this.y1 - this.a2 * this.y2;
+    this.x2 = this.x1; this.x1 = x; this.y2 = this.y1; this.y1 = y;
+    return y;
+  }
+}
+
+class Osc {
+  constructor(fs = FS) {
+    this.fs = fs;
+    this.hp = new Biquad("hp", HP_HZ, fs, 0.7071);
+    this.lp = new Biquad("lp", LP_HZ, fs, 0.7071);
+    this.refr = Math.round(REFRACTORY_S * fs); this.learn = Math.round(LEARN_S * fs);
+    this.n = 0; this.o1 = 0; this.o2 = 0; this.p1 = 0; this.p0 = 0; this.low = 0; this.last = -1000000;
+    this.osc = 0; this.amp = 0; this.beats = [];
+  }
+  push(p) {
+    if (this.n === 0) this.p0 = p;
+    const o = this.lp.step(this.hp.step(p - this.p0));
+    this.osc = o;
+    if (this.n > this.learn) this.amp = Math.max(this.amp * TRACK_DECAY, o);
+    const k = this.n - 1;
+    let found = false;
+    if (this.n >= 2 && k > this.learn && this.o1 > this.o2 && this.o1 >= o && this.o1 > THRESHOLD * this.amp && this.o1 > 0 && k - this.last >= this.refr) {
+      if (this.last > -1000000) this.beats.push([this.p1, this.o1 - this.low]);
+      this.last = k; this.low = this.o1; found = true;
+    }
+    if (o < this.low) this.low = o;
+    this.o2 = this.o1; this.o1 = o; this.p1 = p;
+    this.n++;
+    return found;
+  }
+  finish() { return estimate(this.beats); }
+}
+
+function estimate(beats) {
+  const n = beats.length;
+  const out = { ok: false, sys: 0, map: 0, dia: 0, beats: n, artifact: false };
+  if (n < MIN_BEATS) return out;
+  const p = beats.map((b) => b[0]), a = beats.map((b) => b[1]);
+  const s = [];
+  for (let i = 0; i < n; i++) {
+    const w = a.slice(Math.max(0, i - 2), Math.min(n, i + 3)).sort((x, y) => x - y), k = w.length;
+    s.push(k % 2 ? w[(k - 1) / 2] : (w[k / 2 - 1] + w[k / 2]) / 2);
+  }
+  const top = Math.max(...s);
+  for (let i = 0; i < n; i++) if (a[i] > ARTIFACT_RATIO * s[i] && a[i] > 0.5 * top) { out.artifact = true; return out; }
+  let m = 0;
+  for (let i = 1; i < n; i++) if (s[i] > s[m]) m = i;
+  const amax = s[m];
+  out.map = p[m];
+  let th = SYS_RATIO * amax, sys = null;
+  for (let i = m - 1; i >= 0; i--) if (s[i] < th) { sys = p[i] + ((th - s[i]) * (p[i + 1] - p[i])) / (s[i + 1] - s[i]); break; }
+  th = DIA_RATIO * amax;
+  let dia = null;
+  for (let i = m + 1; i < n; i++) if (s[i] < th) { dia = p[i] + ((th - s[i]) * (p[i - 1] - p[i])) / (s[i - 1] - s[i]); break; }
+  if (sys === null || dia === null) return out;
+  out.sys = sys; out.dia = dia;
+  out.ok = sys > out.map && out.map > dia;
+  return out;
+}
+
+class Guard {
+  constructor(pLimit = P_LIMIT, tLimit = T_LIMIT) { this.pLimit = pLimit; this.tLimit = tLimit; this.tripped = false; this.reason = 0; }
+  step(p, t) {
+    if (!this.tripped) {
+      if (p >= this.pLimit) { this.tripped = true; this.reason = 1; }
+      else if (t >= this.tLimit) { this.tripped = true; this.reason = 2; }
+    }
+    return this.tripped;
+  }
+}
+
+function run(press, fs = FS) {
+  const o = new Osc(fs);
+  for (const x of press) o.push(x);
+  const r = o.finish();
+  r.pairs = o.beats.map((b) => [b[0], b[1]]);
+  return r;
+}
+
+function lcg(seed) {
+  let st = seed & 0x7fffffff;
+  return () => { st = Number((1103515245n * BigInt(st) + 12345n) & 0x7fffffffn); return st / 0x7fffffff - 0.5; };
+}
+function envelopeWidths(sys, dia, map) {
+  return [(sys - map) / Math.sqrt(-Math.log(SYS_RATIO)), (map - dia) / Math.sqrt(-Math.log(DIA_RATIO))];
+}
+// Boşaltma sırasında manşon basıncı (mmHg). Açıklama: bp_model.synth.
+function synth({ sys = 120, dia = 80, hr = 72, start = 170, end = 40, rate = 3, amp = 2, noise = 0, artifact = 0, fs = FS, seed = 1 } = {}) {
+  const map = dia + (sys - dia) / 3;
+  const [wh, wl] = envelopeWidths(sys, dia, map);
+  const rnd = lcg(seed);
+  const secs = (start - end) / rate, n = Math.trunc(secs * fs), base = 60 / hr;
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / fs;
+    let v = start - rate * t;
+    const k = t >= 0.4 ? Math.floor((t - 0.4) / base) : -1;
+    if (k >= 0) {
+      const d = t - 0.4 - k * base;
+      if (d < 0.3) {
+        const pk = start - rate * (0.4 + k * base), w = pk > map ? wh : wl;
+        v += amp * Math.exp(-(((pk - map) / w) ** 2)) * Math.sin((Math.PI * d) / 0.3);
+      }
+    }
+    if (artifact && Math.abs(t - secs / 2) < 0.4) v += artifact * Math.sin((Math.PI * (t - secs / 2 + 0.4)) / 0.8);
+    v += noise * rnd();
+    out.push(v);
+  }
+  return { press: out, map };
+}
+
+// Ortak çizim aracı: eksen, ızgara, çizgi, dikey işaret ve gölgeli aralık. Canvas 2D.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+const cssVar = (name) => getComputedStyle(document.body).getPropertyValue(name).trim() || name;
+function plot(canvas, series, { xmin = 0, xmax, xlabel = "", ymin, ymax, ylabel = "", marks = [], bands = [], hbands = [], digits = 1 }) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  const g = canvas.getContext("2d");
+  g.scale(dpr, dpr);
+  const pad = { l: 44, r: 16, t: 16, b: 26 };
+  const X = (v) => pad.l + ((v - xmin) / (xmax - xmin)) * (w - pad.l - pad.r);
+  const Y = (v) => pad.t + (1 - (v - ymin) / (ymax - ymin)) * (h - pad.t - pad.b);
+  g.clearRect(0, 0, w, h);
+  g.font = "11px ui-monospace, Menlo, monospace";
+  for (const b of bands) { g.fillStyle = b.color || "rgba(128,128,128,.18)"; g.fillRect(X(b.from), pad.t, X(b.to) - X(b.from), h - pad.t - pad.b); if (b.label) { g.fillStyle = cssVar("--anatomy-muted"); g.fillText(b.label, X(b.from) + 4, pad.t + 12); } }
+  for (const b of hbands) { g.fillStyle = b.color || "rgba(63,174,90,.18)"; g.fillRect(pad.l, Y(b.to), w - pad.l - pad.r, Y(b.from) - Y(b.to)); }
+  g.strokeStyle = cssVar("--anatomy-faint"); g.fillStyle = cssVar("--anatomy-muted"); g.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const xv = xmin + ((xmax - xmin) * i) / 5, yv = ymin + ((ymax - ymin) * i) / 5;
+    g.beginPath(); g.moveTo(X(xv), pad.t); g.lineTo(X(xv), h - pad.b); g.stroke();
+    g.beginPath(); g.moveTo(pad.l, Y(yv)); g.lineTo(w - pad.r, Y(yv)); g.stroke();
+    g.fillText(xv.toFixed(xmax - xmin < 10 ? 1 : 0), X(xv) - 8, h - 8);
+    g.fillText(yv.toFixed(digits), 2, Y(yv) + 4);
+  }
+  g.fillText(xlabel, w - pad.r - g.measureText(xlabel).width, h - pad.b - 4);
+  if (ylabel) g.fillText(ylabel, pad.l + 4, pad.t - 4);
+  for (const m of marks) {
+    g.strokeStyle = cssVar(m.color || "--anatomy-red"); g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(X(m.at), pad.t); g.lineTo(X(m.at), h - pad.b); g.stroke(); g.setLineDash([]);
+    g.fillStyle = cssVar(m.color || "--anatomy-red"); g.fillText(m.label || "", X(m.at) + 3, pad.t + 24);
+  }
+  for (const s of series) {
+    g.strokeStyle = cssVar(s.color); g.lineWidth = s.width || 1.4; g.setLineDash(s.dash || []); g.beginPath();
+    let started = false;
+    for (let i = 0; i < s.x.length; i++) {
+      if (s.x[i] < xmin || s.x[i] > xmax) continue;
+      const yv = Math.max(ymin, Math.min(ymax, s.y[i]));
+      if (!started) { g.moveTo(X(s.x[i]), Y(yv)); started = true; } else g.lineTo(X(s.x[i]), Y(yv));
+    }
+    g.stroke(); g.setLineDash([]);
+    if (s.label) { // etiket eğrinin en yüksek noktasının üstüne yazılır
+      let k = 0; for (let i = 1; i < s.y.length; i++) if (s.y[i] > s.y[k]) k = i;
+      g.fillStyle = cssVar(s.color); g.fillText(s.label, X(s.x[k]) + 6, Y(Math.max(ymin, Math.min(ymax, s.y[k]))) - 6);
+    }
+  }
+}
+
+// Tansiyon simülatörü: şişirme → kontrollü boşaltma → salınım → zarf → SYS, MAP, DIA. Güvenlik bekçisi her örnekte çalışır.
+// Hesap: bp.js (notebook ve firmware ile aynı). EĞİTİM MODELİ – TANI İÇİN DEĞİL.
+const bp = { Biquad, Osc, estimate, Guard, run, envelopeWidths, synth, FS, HP_HZ, LP_HZ, REFRACTORY_S, LEARN_S, THRESHOLD, TRACK_DECAY, SYS_RATIO, DIA_RATIO, MIN_BEATS, ARTIFACT_RATIO, P_LIMIT, T_LIMIT };
+
+
+const $ = (s) => document.querySelector(s);
+const FS = bp.FS, INFLATE_RATE = 12, END = 40;
+const ids = ["sys", "dia", "hr", "target", "rate", "noise"];
+const FMT = { sys: (v) => `${v} mmHg`, dia: (v) => `${v} mmHg`, hr: (v) => `${v} atım/dk`, target: (v) => `${v} mmHg`, rate: (v) => `${v.toFixed(1)} mmHg/s`, noise: (v) => `${v.toFixed(2)} mmHg` };
+let P = {}, S = null, timer = 0, speed = 1;
+
+function params() {
+  for (const id of ids) { P[id] = Number($("#" + id).value); $("#v-" + id).textContent = FMT[id](P[id]); }
+  if (P.dia >= P.sys - 10) { P.dia = P.sys - 10; $("#dia").value = P.dia; $("#v-dia").textContent = FMT.dia(P.dia); }
+}
+function reset() {
+  params();
+  const map = P.dia + (P.sys - P.dia) / 3, [wh, wl] = bp.envelopeWidths(P.sys, P.dia, map);
+  S = { state: "ŞİŞİRME", n: 0, p: 0, osc: new bp.Osc(FS), guard: new bp.Guard(), map, wh, wl, artifactAt: -1,
+    t: [], press: [], o: [], beatP: 0, nextBeat: 0.4, beatStart: -1, result: null, maxP: 0, cap: $("#test").checked ? 999 : 180 };
+  draw();
+}
+// Bir örnek (1/40 s) ilerler. Gerçek cihazda pompa, valf ve kol bunu fiziksel olarak yapar.
+function step() {
+  const t = S.n / FS;
+  if (S.state === "ŞİŞİRME" || S.state === "ÖLÇÜM") {
+    if (S.guard.step(S.p, t)) { S.state = S.guard.reason === 1 ? "GÜVENLİK: BASINÇ" : "GÜVENLİK: SÜRE"; }
+  }
+  let pulse = 0;
+  if (S.state === "ŞİŞİRME") {
+    const target = Math.min(P.target, S.cap);
+    if (S.p < target) S.p += INFLATE_RATE / FS; else { S.state = "ÖLÇÜM"; S.dStart = t; S.pStart = S.p; }
+  } else if (S.state === "ÖLÇÜM") {
+    S.p -= P.rate / FS;
+    if (t >= S.nextBeat) { S.beatStart = t; S.beatP = S.p; S.nextBeat += 60 / P.hr; }
+    const d = t - S.beatStart;
+    if (S.beatStart >= 0 && d < 0.3) {
+      const w = S.beatP > S.map ? S.wh : S.wl;
+      pulse = 2 * Math.exp(-(((S.beatP - S.map) / w) ** 2)) * Math.sin((Math.PI * d) / 0.3);
+    }
+    if (S.artifactAt >= 0 && Math.abs(t - S.artifactAt - 0.4) < 0.4) pulse += 8 * Math.sin((Math.PI * (t - S.artifactAt)) / 0.8);
+    const meas = S.p + pulse + P.noise * (Math.random() - 0.5);
+    S.osc.push(meas);
+    if (S.p < END) { S.state = "BİTTİ"; S.result = S.osc.finish(); }
+  } else if (S.state.startsWith("GÜVENLİK") || S.state === "BİTTİ") {
+    S.p = Math.max(0, S.p - 40 / FS); // valf tamamen açık: manşon hızla boşalır
+  }
+  S.maxP = Math.max(S.maxP, S.p);
+  S.t.push(t); S.press.push(S.p + pulse); S.o.push(S.state === "ÖLÇÜM" ? S.osc.osc : 0);
+  S.n++;
+}
+function line(k, v) { return `<div><span>${k}</span><b>${v}</b></div>`; }
+function draw() {
+  const t1 = Math.max(10, S.t.length ? S.t[S.t.length - 1] : 0);
+  plot($("#press"), [{ x: S.t, y: S.press, color: "--anatomy-blue" }], { xmin: 0, xmax: t1, ymin: 0, ymax: 260, xlabel: "zaman (s)", ylabel: "manşon basıncı (mmHg)", digits: 0,
+    hbands: [{ from: 200, to: 260, color: "rgba(210,59,50,.15)" }] });
+  plot($("#osc"), [{ x: S.t, y: S.o, color: "--anatomy-orange" }], { xmin: 0, xmax: t1, ymin: -2.5, ymax: 2.5, xlabel: "zaman (s)", ylabel: "salınım (mmHg)" });
+  const pr = S.osc.beats.map((b) => b[0]), am = S.osc.beats.map((b) => b[1]);
+  const marks = [];
+  const r = S.result;
+  if (r && r.ok) marks.push({ at: r.sys, label: `SYS ${r.sys.toFixed(0)}`, color: "--anatomy-red" }, { at: r.map, label: `MAP ${r.map.toFixed(0)}`, color: "--anatomy-green" }, { at: r.dia, label: `DIA ${r.dia.toFixed(0)}`, color: "--anatomy-blue" });
+  plot($("#env"), [{ x: pr, y: am, color: "--anatomy-green", width: 2 }], { xmin: 30, xmax: 200, ymin: 0, ymax: 4.5, xlabel: "manşon basıncı (mmHg)", ylabel: "atım genliği (mmHg)", marks });
+  let scr = "--/--", l2 = S.state;
+  if (r) { scr = r.ok ? `${r.sys.toFixed(0)}/${r.dia.toFixed(0)}` : "---"; l2 = r.ok ? `OAB ${r.map.toFixed(0)} mmHg` : r.artifact ? "HAREKET – TEKRARLA" : "GEÇERSİZ – TEKRARLA"; }
+  $("#screen-v").textContent = scr; $("#screen-l2").textContent = l2;
+  const tt = S.t.length ? S.t[S.t.length - 1] : 0;
+  $("#out").innerHTML = line("Durum", S.state) + line("Manşon basıncı", `${S.p.toFixed(1)} mmHg`) + line("En yüksek basınç", `${S.maxP.toFixed(1)} mmHg`)
+    + line("Süre", `${tt.toFixed(1)} s`) + line("Bulunan atım", S.osc.beats.length) + line("Sentetik değer (gizli olmayan)", `${P.sys}/${P.dia}, MAP ${S.map.toFixed(0)}`);
+}
+function tick() {
+  const steps = Math.round((FS / 10) * speed);
+  for (let i = 0; i < steps && S.state !== "DUR"; i++) {
+    step();
+    if ((S.state === "BİTTİ" || S.state.startsWith("GÜVENLİK")) && S.p <= 0) { draw(); stop(); return; }
+  }
+  draw();
+}
+function start() { stop(); reset(); timer = setInterval(tick, 100); }
+function stop() { clearInterval(timer); timer = 0; }
+
+for (const id of ids) $("#" + id).addEventListener("input", () => { params(); if (!timer) reset(); });
+$("#speed").addEventListener("change", (e) => { speed = Number(e.target.value); });
+$("#go").addEventListener("click", start);
+$("#halt").addEventListener("click", () => { if (S && (S.state === "ŞİŞİRME" || S.state === "ÖLÇÜM")) S.state = "BİTTİ"; });
+$("#move").addEventListener("click", () => { if (S && S.state === "ÖLÇÜM") S.artifactAt = S.n / FS; });
+$("#test").addEventListener("change", () => { if (!timer) reset(); });
+speed = Number($("#speed").value);
+reset();
+window.addEventListener("resize", draw);
+</script></body></html>
