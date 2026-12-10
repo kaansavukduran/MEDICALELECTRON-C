@@ -20,23 +20,27 @@ function holedPlate(w, yb, yt, holeR, cy, z0, z1, mat) {
   geo.translate(0, 0, z0);
   return shadow(new THREE.Mesh(geo, mat));
 }
+// Bölünmüş yüzlü kutu: dış ölçü box() ile aynıdır. Yüzler 4×4 bölünür (192 üçgen).
+// Neden: 12 üçgenli kutuda denetimin BVH ağacı tek yapraktır ve temas ölçümü bazen boş döner.
+function sbox(w, h, d, mat, x = 0, y = 0, z = 0) { const m = box(w, h, d, mat, x, y, z); m.geometry.dispose(); m.geometry = new THREE.BoxGeometry(w, h, d, 4, 4, 4); return m; }
 function tubeZ(rO, rI, z0, z1, y, mat) { const m = shell(rO, rI, z1 - z0, mat, 64); m.position.set(0, y, (z0 + z1) / 2); return m; }
 
 export function build() {
   const g = new THREE.Group();
   const cy = 0.3; // hazne ekseninin yüksekliği
   // Çerçeve: taban levhası (y 0..0.02), arka panel (z -0.3..-0.28), iki semer (y 0.02..0.08).
-  part(g, "cerceve", grp(box(0.7, 0.02, 0.6, M.grey, 0, 0.01, 0), box(0.66, 0.58, 0.02, M.grey, 0, 0.31, -0.29), box(0.2, 0.06, 0.08, M.zinc, 0, 0.05, -0.15), box(0.2, 0.06, 0.08, M.zinc, 0, 0.05, 0.15)), [0, 0, 0]);
+  part(g, "cerceve", grp(sbox(0.7, 0.02, 0.6, M.grey, 0, 0.01, 0), sbox(0.66, 0.58, 0.02, M.grey, 0, 0.31, -0.29), sbox(0.2, 0.0598, 0.08, M.zinc, 0, 0.0499, -0.15), sbox(0.2, 0.0598, 0.08, M.zinc, 0, 0.0499, 0.15)), [0, 0, 0]);
   // Dış kasa: üst levha, iki yan duvar ve delikli ön levha. Arkası açıktır; öne doğru kayarak çıkar.
   // Denetim sırası: kasa hazneden önce eklenir (denetim sonraki parçayı kendi merkezine doğru küçültür).
-  part(g, "dis_kasa", grp(box(0.7, 0.02, 0.6, M.white, 0, 0.61, 0), box(0.02, 0.58, 0.58, M.white, -0.34, 0.31, -0.01), box(0.02, 0.58, 0.58, M.white, 0.34, 0.31, -0.01),
+  part(g, "dis_kasa", grp(sbox(0.7, 0.02, 0.6, M.white, 0, 0.61, 0), sbox(0.02, 0.58, 0.58, M.white, -0.34, 0.31, -0.01), sbox(0.02, 0.58, 0.58, M.white, 0.34, 0.31, -0.01),
     holedPlate(0.7, 0.02, 0.6, 0.255, cy, 0.28, 0.3, M.white)), [0, 0, 0.5]);
+  // Dayanan yüzler arasında 0,2 mm pay vardır: tam çakışan düz yüzler temas denetiminde yanlış sonuç verir.
   // Hazne: çelik boru (r 0.21..0.22, z -0.27..0.27), arka kapalı uç ve ön flanş (r 0.21..0.25, z 0.27..0.29).
-  part(g, "basinc_haznesi", grp(tubeZ(0.22, 0.21, -0.27, 0.27, cy, M.steel), rotX(cyl(0.22, 0.22, 0.01, M.steel, 0, cy, -0.275, 64)), tubeZ(0.25, 0.21, 0.27, 0.29, cy, M.steel)), [0, 0, 0.4]);
-  part(g, "kapak", grp(rotX(cyl(0.25, 0.25, 0.04, M.steel, 0, cy, 0.31, 48)), rotX(cyl(0.03, 0.03, 0.06, M.dark, 0, cy, 0.36, 16))), [0, 0, 0.7]);
+  part(g, "basinc_haznesi", grp(tubeZ(0.22, 0.21, -0.27, 0.27, cy, M.steel), rotX(cyl(0.22, 0.22, 0.0098, M.steel, 0, cy, -0.2749, 64)), tubeZ(0.25, 0.21, 0.27, 0.29, cy, M.steel)), [0, 0, 0.4]);
+  part(g, "kapak", grp(rotX(cyl(0.25, 0.25, 0.04, M.steel, 0, cy, 0.3102, 48)), rotX(cyl(0.03, 0.03, 0.06, M.dark, 0, cy, 0.3602, 16))), [0, 0, 0.7]);
   part(g, "basinc_gostergesi", grp(rotX(cyl(0.04, 0.04, 0.02, M.steel, 0.29, 0.5, 0.31, 24)), rotX(cyl(0.035, 0.035, 0.002, M.white, 0.29, 0.5, 0.321, 24))), [0, 0, 0.55]);
-  part(g, "emniyet_valfi", cyl(0.015, 0.015, 0.06, M.red, 0, 0.55, 0.1, 16), [0, 0.35, 0]);
-  part(g, "su_tanki", box(0.5, 0.1, 0.4, M.clear, 0, 0.67, -0.05, 0.02), [0, 0.4, 0]);
+  part(g, "emniyet_valfi", cyl(0.015, 0.015, 0.06, M.red, 0, 0.5502, 0.1, 16), [0, 0.35, 0]);
+  part(g, "su_tanki", box(0.5, 0.1, 0.4, M.clear, 0, 0.6702, -0.05, 0.02), [0, 0.4, 0]);
   return g;
 }
 
