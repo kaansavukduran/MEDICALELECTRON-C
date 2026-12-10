@@ -366,6 +366,7 @@ export const SIMS = [
   { file: "atesolcer.html", ad: "Ateşölçer simülatörü", modul: 1, ozet: "Işınım, yayınım katsayısı, görüş alanı ve kalibrasyon." },
   { file: "oksimetre.html", ad: "Nabız oksimetre simülatörü", modul: 2, ozet: "Işık sinyali, süzgeç, atım bulma, R oranı ve SpO2." },
   { file: "ekg.html", ad: "EKG simülatörü", modul: 3, ozet: "P-QRS-T dalgası, 50 Hz gürültü, çentik süzgeç, Pan-Tompkins QRS bulma." },
+  { file: "steteskop.html", ad: "Elektronik steteskop simülatörü", modul: 4, ozet: "Kalp sesleri, canlı spektrogram, S1 ve S2 ayırma, üfürüm." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -494,6 +495,43 @@ function ekgPage() {
   const css = `.sim.ox canvas{height:220px;margin-top:10px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono)}.oled .lbl{font-size:12px}.oled .big{font-size:44px;font-weight:700;line-height:1;color:#5fe08a}.oled .amb{font-size:13px;margin-top:6px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.cap{font-size:13px;color:var(--anatomy-muted);margin:4px 0 0}`;
   written.push(write("sim/ekg.html", page({ title: "EKG simülatörü", depth: 1, body, script: bundle(["ecg.js", "plot.js"], "ekg-app.js"), module: true, extraCss: css })));
 }
+function steteskopPage() {
+  const body = `
+<h1>Elektronik steteskop simülatörü</h1>
+<p class="lead">Steteskop kalbin kapakçıklarının kapanma seslerini toplar. Mikrofon bu sesi sayıya çevirir. Spektrogramda S1 ve S2'yi ayrı lekeler olarak gör. Sesi dinle.</p>
+<p>Hesap <code>notebooks/m04-steteskop.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m04-steteskop/index.html">MODÜL 4</a>. Model üfürüm veya hastalık yorumu yapmaz.</p>
+<div class="sim ox">
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div class="lbl">KALP HIZI</div><div id="screen-hr" class="big">--</div><div id="screen-l2" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="off"></div>
+</div>
+<canvas id="wave" aria-label="Ham kalp sesi, son 4 saniye"></canvas>
+<p class="cap"><b>1. Ham ses.</b> Mikrofonun duyduğu ses: kalp sesleri, solunum ve gürültü birlikte.</p>
+<canvas id="spec" class="spec" aria-label="Canlı spektrogram, 0–300 Hz, son 4 saniye"></canvas>
+<p class="cap"><b>2. Spektrogram (0–300 Hz).</b> Yatay: zaman. Dikey: frekans. Parlaklık: güç. S1 (yaklaşık 50 Hz) ve S2 (yaklaşık 80 Hz) ayrı lekelerdir.</p>
+<canvas id="env" aria-label="Zarf ve adlandırılan S1, S2 sesleri"></canvas>
+<p class="cap"><b>3. Zarf.</b> 25–150 Hz süzgeçten sonra sesin büyüklüğü. Kırmızı: S1. Yeşil: S2. Ad, bir sonraki ses gelince belli olur.</p>
+<div class="ctl">
+<label>Kalp hızı <output id="v-hr"></output><input id="hr" type="range" min="40" max="150" step="1" value="72"></label>
+<label>Sistolik üfürüm (sentetik) <output id="v-murmur"></output><input id="murmur" type="range" min="0" max="0.5" step="0.01" value="0"></label>
+<label>Solunum sesi <output id="v-breath"></output><input id="breath" type="range" min="0" max="1" step="0.05" value="0.2"></label>
+<label>Ortam gürültüsü <output id="v-noise"></output><input id="noise" type="range" min="0" max="0.6" step="0.02" value="0.05"></label>
+<label>Hız <select id="speed"><option value="1" selected>gerçek zaman</option><option value="0.25">1/4 yavaş</option></select></label>
+<button id="play" type="button">Sesi dinle (4 s, kulaklık)</button>
+<button id="pause" type="button">Durdur</button>
+</div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>Spektrogramda bir atımın S1 ve S2 lekesini bul. Hangisi daha alçak frekanslıdır?</li>
+<li>Kalp hızını 60'tan 140'a çıkar. Sistol ve diyastol nasıl değişir? Hangisi daha çok kısalır?</li>
+<li>Üfürümü 0,30 yap. Spektrogramda S1 ile S2 arası ne olur? Algoritma S1 ve S2'yi hâlâ ayırır mı?</li>
+<li>Solunum sesini 1,00 yap. Ham seste ne değişir? Zarf neden az değişir?</li>
+<li>"Sesi dinle" düğmesine bas. Kulaklıkla iki sesi ("lub-dub") duy.</li>
+</ol>`;
+  const css = `.sim.ox canvas{height:200px;margin-top:10px}.sim.ox canvas.spec{height:170px;background:#000;border-radius:6px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono)}.oled .lbl{font-size:12px}.oled .big{font-size:44px;font-weight:700;line-height:1}.oled .amb{font-size:13px;margin-top:6px;min-height:16px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.cap{font-size:13px;color:var(--anatomy-muted);margin:4px 0 0}`;
+  written.push(write("sim/steteskop.html", page({ title: "Elektronik steteskop simülatörü", depth: 1, body, script: bundle(["pcg.js", "plot.js"], "steteskop-app.js"), module: true, extraCss: css })));
+}
 function rehberPage() {
   const rows = MODULES.map((m) => `<tr><td>${m.no}</td><td>${m.durum === "hazir" ? `<a href="${m.slug}/index.html">${esc(m.ad)}</a>` : esc(m.ad)}</td><td>${m.durum === "hazir" ? "<b>yazıldı</b>" : "yakında"}</td></tr>`).join("");
   written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` })));
@@ -510,6 +548,7 @@ simPage();
 atesolcerPage();
 oksimetrePage();
 ekgPage();
+steteskopPage();
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");

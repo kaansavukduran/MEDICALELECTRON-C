@@ -43,6 +43,11 @@ export const MODULE_PARTS = [
   { kod: "M03-P02", ad: "3 uçlu EKG elektrot kablosu (3,5 mm fişli, çıtçıtlı)", gorev: "Elektrotları karta bağlar." },
   { kod: "M03-P03", ad: "Tek kullanımlık jelli EKG elektrodu (çıtçıtlı)", gorev: "Cilde yapışır. Jel, cilt ile metal arasındaki direnci düşürür." },
   { kod: "M03-P04", ad: "Alkollü pamuk veya temizleme mendili", gorev: "Elektrot yerindeki yağı ve kiri siler. Temas direnci düşer." },
+  // MODÜL 4 · Elektronik steteskop
+  { kod: "M04-P01", ad: "INMP441 MEMS mikrofon kartı (I2S, sayısal çıkış)", gorev: "Sesi 24 bit sayıya çevirir ve I2S hattıyla ESP32'ye gönderir." },
+  { kod: "M04-P02", ad: "Steteskop göğüs başlığı (diyaframlı, ucuz eğitim steteskobu)", gorev: "Göğüs duvarının titreşimini toplar ve hava odasına iletir." },
+  { kod: "M04-P03", ad: "Silikon hortum parçası (yaklaşık 5 cm, başlığın borusuna uyan)", gorev: "Başlığın ses çıkışını mikrofona hava kaçırmadan bağlar." },
+  { kod: "M04-P04", ad: "Sıcak silikon veya hamur yapıştırıcı", gorev: "Mikrofonu hortumun ucuna hava sızdırmaz biçimde yapıştırır." },
 ];
 export const ALL_PARTS = [...COMMON, ...MODULE_PARTS];
 export const byCode = (kod) => ALL_PARTS.find((p) => p.kod === kod);

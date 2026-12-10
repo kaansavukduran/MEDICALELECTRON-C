@@ -113,5 +113,33 @@ function runCpp(header, body) {
   }
 }
 
+// ---------- MODÜL 4 · elektronik steteskop (kalp sesi) ----------
+{
+  const pcg = await import(pathToFileURL(join(SIM, "pcg.js")));
+  const ref = JSON.parse(readFileSync(join(SIM, "pcg-ref.json"), "utf8"));
+  const sameList = (name, a, b) => { count++; const A = JSON.stringify(a), B = JSON.stringify(b); if (A !== B) { fail++; console.log(`HATA ${name}: ${A.slice(0, 80)} ≠ ${B.slice(0, 80)}`); } };
+  for (const [i, c] of ref.cases.entries()) {
+    const s = pcg.synth({ seconds: 8, ...camel(c.synth) });
+    for (const [k, v] of Object.entries(c.probe)) expect(`m04 synth[${i}] sig[${k}]`, s.sig[k], v, 1e-9);
+    sameList(`m04 synth[${i}].s1`, s.s1, c.s1);
+    sameList(`m04 synth[${i}].s2`, s.s2, c.s2);
+    const out = pcg.run(s.sig);
+    expect(`m04 run[${i}].hr`, out.hr, c.hr, 1e-6);
+    sameList(`m04 run[${i}].events`, out.events, c.events);
+  }
+  const st = ref.stream, out = pcg.run(st.sig);
+  expect("m04 stream.hr", out.hr, st.hr, 1e-6);
+  sameList("m04 stream.events", out.events, st.events);
+  const h = join(ROOT, "firmware", "m04-steteskop", "include", "pcg_math.h");
+  if (gpp && existsSync(h)) {
+    const body = `static const double S[] = {${st.sig.join(",")}};\npcg::Pcg p(2000);\nfor (int k = 0; k < ${st.sig.length}; k++) if (p.push(S[k])) printf("%ld\\n%d\\n", p.labelIdx, p.label);\nprintf("%.12g\\n", p.hr);`;
+    const o = runCpp(h, body);
+    const ev = [];
+    for (let k = 0; k + 1 < o.length - 1; k += 2) ev.push([o[k], o[k + 1]]);
+    sameList("m04 C++ events", ev, st.events);
+    expect("m04 C++ hr", o[o.length - 1], st.hr, 1e-6);
+  }
+}
+
 if (fail) { console.error(`model denetimi: ${fail} / ${count} hata`); process.exit(1); }
 console.log(`model denetimi geçti (${count} karşılaştırma)`);

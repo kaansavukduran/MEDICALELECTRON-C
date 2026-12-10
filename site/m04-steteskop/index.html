@@ -1,0 +1,201 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MODÜL 4 · Elektronik steteskop · Tıbbi Cihaz Atölyesi</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--anatomy-strong)}
+.warnbar{position:sticky;top:0;z-index:5;background:var(--anatomy-strong);color:var(--anatomy-page);text-align:center;font:600 12px/1 var(--anatomy-mono);letter-spacing:.08em;padding:8px 12px}
+header.top{display:flex;gap:16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:14px}
+header.top a{text-decoration:none}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--anatomy-strong);line-height:1.25;margin:2em 0 .6em}
+h1{font-size:30px;margin-top:.6em}
+h2{font-size:22px;border-top:1px solid var(--anatomy-faint);padding-top:1.2em}
+h3{font-size:18px}
+p,li{max-width:70ch}
+code{font:13px var(--anatomy-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:3px solid var(--anatomy-red);background:color-mix(in srgb,var(--anatomy-red) 8%,transparent);padding:10px 14px;margin:1em 0;border-radius:0 6px 6px 0;color:var(--anatomy-strong)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 12px/1 var(--anatomy-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:18px;color:var(--anatomy-strong);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--anatomy-strong);color:var(--anatomy-page);text-decoration:none;font-weight:600;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;font-size:13px;color:var(--anatomy-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+</style></head><body class="iso" data-theme="light"><script>document.body.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><div class="warnbar" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</div><header class="top"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a></nav></header><main class="doc"><p><a href="index.html">MODÜL 4 ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-poliklinik">Hastanedeki odası (3B)</a> · <a href="../yap.html#m04">Modeli parça parça kur (3B)</a></p><h1 id="modul-4-elektronik-steteskop">MODÜL 4 · Elektronik steteskop</h1>
+<p>EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>
+<p>Bu modülde elektronik steteskop modeli yaparsın. Model göğüsteki kalp sesini bir MEMS mikrofonla sayıya çevirir. Sesi süzer, zarfını çıkarır, S1 ve S2 seslerini bulur ve kalp hızını hesaplar. Spektrogramda S1 ve S2'yi ayrı görürsün.</p>
+<p>Hastanedeki yeri: poliklinik ve triyaj (sanal hastane haritasında poliklinik odası). Steteskop muayenenin en temel aracıdır.</p>
+<p>Önkoşul: MODÜL 0 (özellikle ders 0.6: sinyal işleme), MODÜL 1, MODÜL 2 ve MODÜL 3. Devre iskeleti aynıdır: ESP32, OLED ekran ve pil.</p>
+<div class="warn">UYARI: Steteskop başlığı göğse değer. Model sadece pil ile çalışır. Başlık göğüsteyken USB kablosu bilgisayara takılı olmaz (B1 kural 1 ve 2). Veri Bluetooth ile gider.</div>
+<div class="warn">UYARI: Model üfürüm veya hastalık yorumu yapmaz. Duyduğun veya gördüğün sesle kendine veya başkasına tanı koyma (B1 kural 7). Göğüs ağrısı, çarpıntı, baygınlık veya nefes darlığı varsa acil yardım (112) ara.</div>
+<div class="warn">UYARI: Kulaklıkla dinlersen sesi düşük düzeyde başlat. Başlığa vurma ve başlığı sürtme; bu sesler kulaklıkta çok yüksek olur.</div>
+<p>Bu model vücuda enerji vermez. Mikrofon sadece dinler.</p>
+<h2 id="dersler-sirayla">Dersler (sırayla)</h2>
+<div class="tw"><table><thead><tr><th>No</th><th>Ders</th><th>Dosya</th><th>Donanım gerekir mi</th></tr></thead><tbody><tr><td>4.1</td><td>Kalp sesleri ve spektrogram</td><td><a href="01-kalp-sesleri.html">01-kalp-sesleri.md</a></td><td>hayır</td></tr><tr><td>4.2</td><td>Devreyi kur</td><td><a href="02-yap-devre.html">02-yap-devre.md</a></td><td>evet</td></tr><tr><td>4.3</td><td>Programı yükle ve ilk sesi dinle</td><td><a href="03-yap-kod.html">03-yap-kod.md</a></td><td>evet</td></tr><tr><td>4.4</td><td>S1 ve S2'yi spektrogramda ayır (kabul ölçütü)</td><td><a href="04-dogrulama.html">04-dogrulama.md</a></td><td>evet</td></tr></tbody></table></div>
+<p>Donanım almadan da öğrenebilirsin. Ders 4.1'i oku. Sitedeki &quot;Steteskop simülatörü&quot; sayfasını kullan. Notebook'u çalıştır.</p>
+<p>Alışveriş listesi: <code>hardware/m04-steteskop/bom.csv</code>. Kablo tablosu: <code>hardware/m04-steteskop/wiring.md</code>.</p>
+<div class="cards"><a href="01-kalp-sesleri.html"><b>4.1</b><span>Kalp sesleri ve spektrogram</span></a><a href="02-yap-devre.html"><b>4.2</b><span>Devreyi kur</span></a><a href="03-yap-kod.html"><b>4.3</b><span>Programı yükle ve ilk sesi dinle</span></a><a href="04-dogrulama.html"><b>4.4</b><span>S1 ve S2'yi spektrogramda ayır (kabul ölçütü)</span></a><a href="../sim/steteskop.html"><b>Simülatör</b><span>Elektronik steteskop simülatörü (tarayıcıda)</span></a><a href="../yap.html#m04"><b>Yapım atölyesi (3B)</b><span>Modeli parça parça kur</span></a></div><h2 id="a-klinikte">a. KLİNİKTE</h2>
+<p>Oskültasyon, vücudun içindeki sesleri dinleyerek muayene etmektir. Hekim kalbi, akciğeri ve bağırsağı dinler.</p>
+<div class="tw"><table><thead><tr><th>Cihaz</th><th>Nasıl çalışır</th><th>Kullanım</th></tr></thead><tbody><tr><td>Akustik steteskop</td><td>diyafram ve hortum sesi kulağa taşır</td><td>her muayene</td></tr><tr><td>Elektronik steteskop</td><td>mikrofon sesi sayıya çevirir, yükseltir, süzer</td><td>kalın göğüs duvarı, gürültülü ortam, kayıt ve uzaktan muayene</td></tr><tr><td>Fonokardiyograf (PCG)</td><td>kalp sesini kâğıda veya ekrana çizer</td><td>eğitim, araştırma; EKG ile birlikte</td></tr><tr><td>Ekokardiyografi (ultrason)</td><td>kapakları ve akımı görüntüler</td><td>üfürümün nedenini bulur (MODÜL 12, 13)</td></tr></tbody></table></div>
+<p>Bu model bir elektronik steteskoptur. Ek olarak sesi bir zarf ve spektrogram olarak çizer.</p>
+<h2 id="b-fizik-ve-fizyoloji">b. FİZİK VE FİZYOLOJİ</h2>
+<p>Ayrıntı ders 4.1'dedir. Özet:</p>
+<ul><li><strong>S1</strong> (birinci kalp sesi): mitral ve triküspit kapakların kapanması. Sistolün (karıncık kasılması) başıdır. Düşük frekanslıdır.</li><li><strong>S2</strong> (ikinci kalp sesi): aort ve pulmoner kapakların kapanması. Diyastolün (karıncık gevşemesi) başıdır. S1'den kısa ve daha tizdir.</li><li><strong>Sistol diyastolden kısadır.</strong> Dinlenirken sistol yaklaşık 0,3 s, diyastol yaklaşık 0,5 s sürer. Bu fark S1 ile S2'yi ayırmanın temelidir.</li><li><strong>Üfürüm</strong>: kanın daralmış veya sızdıran bir kapaktan geçerken çıkardığı türbülans sesi.</li><li><strong>Frekans</strong>: kalp sesleri çoğunlukla 25–150 Hz arasındadır. Konuşma ve ortam sesleri daha tizdir.</li><li><strong>Spektrogram</strong>: sesin zamanla değişen frekans içeriğini gösteren resim. Yatay eksen zaman, dikey eksen frekans, renk güçtür.</li><li><strong>Diyafram ve çan</strong>: diyafram tiz sesleri, çan pes sesleri daha iyi toplar.</li></ul>
+<h2 id="c-gercek-cihazin-anatomisi">c. GERÇEK CİHAZIN ANATOMİSİ</h2>
+<p>Gerçek elektronik steteskobun 3B modeli sanal hastanede, poliklinik odasındadır. Modeli döndür ve &quot;Parçala&quot; kaydırıcısını kullan. Her parçaya tıkla: adı ve görevi görünür.</p>
+<div class="tw"><table><thead><tr><th>Parça</th><th>Görev</th></tr></thead><tbody><tr><td>Diyafram</td><td>göğüs titreşimini toplar</td></tr><tr><td>Göğüs başlığı ve hava odası</td><td>titreşimi mikrofona iletir</td></tr><tr><td>Mikrofon veya piezo sensör</td><td>sesi elektrik sinyaline çevirir</td></tr><tr><td>Ses işlemcisi</td><td>yükseltir, süzer, ortam gürültüsünü bastırır</td></tr><tr><td>Kulaklık hortumu ve hoparlör</td><td>sesi kulağa verir</td></tr><tr><td>Ses ayar ve mod düğmeleri</td><td>düzey ve süzgeç (çan veya diyafram) seçimi</td></tr><tr><td>Pil</td><td>taşınabilir kullanım</td></tr><tr><td>Kablosuz bağlantı</td><td>kaydı bilgisayara veya telefona gönderir</td></tr></tbody></table></div>
+<h2 id="d-yap">d. YAP</h2>
+<p>Her dersin YAP bölümü ders dosyasındadır. Sıra: 4.1 → 4.4. Modeli parça parça 3B görmek için: yapım atölyesi, MODÜL 4.</p>
+<h2 id="e-kod">e. KOD</h2>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar</th></tr></thead><tbody><tr><td><code>firmware/m04-steteskop/</code></td><td>ESP32: INMP441 mikrofonu I2S ile 8000 Hz okur, 2000 Hz'e indirir, S1 ve S2'yi bulur, kalp hızını hesaplar, zarfı ekrana çizer, CSV satırı gönderir.</td></tr><tr><td><code>firmware/m04-steteskop/include/config.h</code></td><td>Değiştireceğin tek dosya: pinler, mikrofon kazancı, gönderme modu, Bluetooth adı.</td></tr><tr><td><code>firmware/m04-steteskop/include/pcg_math.h</code></td><td>Süzgeç, zarf ve S1/S2 bulma. Bilgisayarda da test edilir.</td></tr><tr><td><code>notebooks/m04-steteskop.ipynb</code></td><td>Python: kalp sesleri, spektrogram, süzgeç ve zarf, 90 kayıtlı kabul sınaması, üfürüm görünümü, senin kaydın.</td></tr><tr><td><code>notebooks/lib/pcg_model.py</code></td><td>Python hesap kütüphanesi. Algoritmanın açıklaması bu dosyanın başındadır.</td></tr><tr><td><code>site/sim/steteskop.html</code></td><td>Tarayıcı simülatörü: canlı spektrogram ve sesi dinleme. Hesap <code>site/sim/pcg.js</code> dosyasındadır.</td></tr></tbody></table></div>
+<p>Algoritma kısaca:</p>
+<ol><li>25–150 Hz bant geçiren süzgeç: kalp seslerini ayırır.</li><li>Mutlak değer ve 8 Hz alçak geçiren süzgeç: zarf. Her kalp sesi tek tümsek olur.</li><li>Zarfta tepe: olay. Eşik, zarf izleyicisinin %30'udur. İki olay arası en az 120 ms.</li><li>Ad: bir olaydan sonraki aralık öncekinden kısaysa olay S1'dir. Uzunsa S2'dir.</li><li>Kalp hızı: son 4 S1 → S1 aralığının ortalaması.</li></ol>
+<h2 id="f-gercek-cihazla-fark">f. GERÇEK CİHAZLA FARK</h2>
+<div class="tw"><table><thead><tr><th>Bu modelde</th><th>Gerçek tıbbi cihazda</th></tr></thead><tbody><tr><td>Ucuz başlık, elle yapıştırılan mikrofon</td><td>ölçülmüş akustik tasarım; diyafram ve hava odası sese göre ayarlı</td></tr><tr><td>Ortam gürültüsü bastırma yok</td><td>ikinci mikrofon veya uyarlamalı süzgeçle gürültü bastırma</td></tr><tr><td>Tek süzgeç (25–150 Hz)</td><td>çan ve diyafram modları, ayarlı süzgeçler</td></tr><tr><td>Kulaklık çıkışı yok; ses Bluetooth ile kaydedilir</td><td>kulaklığa düşük gecikmeli ses; ses düzeyi sınırı</td></tr><tr><td>S1/S2 ayrımı sadece aralık süresine bakar</td><td>bazı cihazlar EKG ile eşleme yapar; yazılımla üfürüm işaretleme (sınıf ve onay: DOĞRULANMADI)</td></tr><tr><td>Yaklaşık 120 atım/dk üstünde ayrım zorlaşır</td><td>daha gelişmiş ayrım yöntemleri</td></tr><tr><td>Kalibrasyon yok</td><td>frekans yanıtı ölçülür</td></tr></tbody></table></div>
+<h2 id="g-standart-ve-mevzuat">g. STANDART VE MEVZUAT</h2>
+<ul><li><strong>IEC 60601-1</strong>: tıbbi elektrikli cihazların genel güvenlik standardı. Hastaya değen parçalar için kurallar içerir. Güncel sürüm: DOĞRULANMADI.</li><li><strong>Steteskoba özel standart</strong>: akustik veya elektronik steteskop için ayrı bir uluslararası standart olup olmadığı DOĞRULANMADI.</li><li><strong>IEC 60601-1-2</strong>: elektromanyetik uyumluluk (Bluetooth ve diğer cihazlarla etkileşim). Güncel sürüm: DOĞRULANMADI.</li><li><strong>AB MDR</strong> ve Türkiye'de <strong>TİTCK</strong>: elektronik steteskop bir tıbbi cihazdır. Sınıf ve süreç: DOĞRULANMADI (MODÜL 16'da anlatılır).</li></ul>
+<p>Bu model bu standartları karşılamaz. Model tıbbi cihaz değildir.</p>
+<h2 id="h-kendini-sina">h. KENDİNİ SINA</h2>
+<ol><li>S1 ve S2 hangi kapakların kapanmasıyla oluşur?</li><li>Algoritma S1 ile S2'yi neden aralık süresine bakarak ayırabilir?</li><li>Kalp hızı 150 atım/dk olunca ayrım neden zorlaşır?</li><li>Süzgeç neden 25 Hz'den başlar ve 150 Hz'de biter?</li><li>Sistolik üfürüm spektrogramda nasıl görünür?</li></ol>
+<div class="step-label" data-k="key">Cevap anahtarı</div>
+<ol><li>S1: mitral ve triküspit kapaklar. S2: aort ve pulmoner kapaklar.</li><li>Sistol (S1 → S2) diyastolden (S2 → S1) kısadır. Kısa aralıktan önceki ses S1'dir.</li><li>Kalp hızlanınca diyastol çok kısalır. Sistol ve diyastol birbirine yaklaşır. Aralık farkı küçülür.</li><li>Kalp seslerinin gücü çoğunlukla bu banttadır. 25 Hz altında hareket ve solunum, 150 Hz üstünde konuşma ve ortam gürültüsü vardır.</li><li>S1 ile S2 arasındaki çukur dolar. İki leke arasında sürekli bir renk bandı görünür.</li></ol>
+<h2 id="kabul-olcutu-durumu">Kabul ölçütü durumu</h2>
+<div class="tw"><table><thead><tr><th>Ölçüt</th><th>Durum</th><th>Kanıt</th></tr></thead><tbody><tr><td>S1 ve S2 spektrogramda ayrılır (yazılım tarafı: 40–150 atım/dk; çukur en az 10 dB)</td><td>GEÇTİ (Claude Code çalıştırdı, 2026-12-10): en küçük çukur 21,8 dB</td><td><code>notebooks/m04-steteskop.ipynb</code> bölüm 4</td></tr><tr><td>S1/S2 adlandırma (yazılım tarafı: 90 sentetik kayıt; yanlış ad yok, doğru oranı en az %99)</td><td>GEÇTİ (2026-12-10): doğru 4579, yanlış 0, kaçırılan 1, fazla 1 → %99,98; kalp hızı en büyük hata 0,43 atım/dk</td><td><code>notebooks/m04-steteskop.ipynb</code> bölüm 4: <code>Kabul ölçütü (yazılım): GEÇTİ</code></td></tr><tr><td>Kendi kaydında S1 ve S2 spektrogramda ayrı görünür</td><td>OKUYUCU DOĞRULAMASI BEKLİYOR</td><td>ders 4.4, <code>data/m04-steteskop/kayit.csv</code></td></tr><tr><td>Model kalp hızı, elle sayılan nabızla ±5 atım/dk içinde (ÖNERİ: ek ölçüt)</td><td>OKUYUCU DOĞRULAMASI BEKLİYOR</td><td>ders 4.4</td></tr><tr><td>Firmware derlenir</td><td>GEÇTİ (Claude Code derledi, 2026-12-10): RAM %14,4, Flash %36,5</td><td><code>pio run</code> → SUCCESS</td></tr><tr><td>Simülatör, firmware ve notebook aynı hesabı yapar</td><td>GEÇTİ (2026-12-10)</td><td><code>node tools/check-models.mjs</code></td></tr></tbody></table></div></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>

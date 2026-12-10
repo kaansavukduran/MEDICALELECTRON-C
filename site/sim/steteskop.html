@@ -1,0 +1,477 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Elektronik steteskop simülatörü · Tıbbi Cihaz Atölyesi</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--anatomy-strong)}
+.warnbar{position:sticky;top:0;z-index:5;background:var(--anatomy-strong);color:var(--anatomy-page);text-align:center;font:600 12px/1 var(--anatomy-mono);letter-spacing:.08em;padding:8px 12px}
+header.top{display:flex;gap:16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:14px}
+header.top a{text-decoration:none}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--anatomy-strong);line-height:1.25;margin:2em 0 .6em}
+h1{font-size:30px;margin-top:.6em}
+h2{font-size:22px;border-top:1px solid var(--anatomy-faint);padding-top:1.2em}
+h3{font-size:18px}
+p,li{max-width:70ch}
+code{font:13px var(--anatomy-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:3px solid var(--anatomy-red);background:color-mix(in srgb,var(--anatomy-red) 8%,transparent);padding:10px 14px;margin:1em 0;border-radius:0 6px 6px 0;color:var(--anatomy-strong)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 12px/1 var(--anatomy-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:18px;color:var(--anatomy-strong);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--anatomy-strong);color:var(--anatomy-page);text-decoration:none;font-weight:600;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;font-size:13px;color:var(--anatomy-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+.sim.ox canvas{height:200px;margin-top:10px}.sim.ox canvas.spec{height:170px;background:#000;border-radius:6px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono)}.oled .lbl{font-size:12px}.oled .big{font-size:44px;font-weight:700;line-height:1}.oled .amb{font-size:13px;margin-top:6px;min-height:16px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.cap{font-size:13px;color:var(--anatomy-muted);margin:4px 0 0}</style></head><body class="iso" data-theme="light"><script>document.body.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><div class="warnbar" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</div><header class="top"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a></nav></header><main class="">
+<h1>Elektronik steteskop simülatörü</h1>
+<p class="lead">Steteskop kalbin kapakçıklarının kapanma seslerini toplar. Mikrofon bu sesi sayıya çevirir. Spektrogramda S1 ve S2'yi ayrı lekeler olarak gör. Sesi dinle.</p>
+<p>Hesap <code>notebooks/m04-steteskop.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m04-steteskop/index.html">MODÜL 4</a>. Model üfürüm veya hastalık yorumu yapmaz.</p>
+<div class="sim ox">
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div class="lbl">KALP HIZI</div><div id="screen-hr" class="big">--</div><div id="screen-l2" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="off"></div>
+</div>
+<canvas id="wave" aria-label="Ham kalp sesi, son 4 saniye"></canvas>
+<p class="cap"><b>1. Ham ses.</b> Mikrofonun duyduğu ses: kalp sesleri, solunum ve gürültü birlikte.</p>
+<canvas id="spec" class="spec" aria-label="Canlı spektrogram, 0–300 Hz, son 4 saniye"></canvas>
+<p class="cap"><b>2. Spektrogram (0–300 Hz).</b> Yatay: zaman. Dikey: frekans. Parlaklık: güç. S1 (yaklaşık 50 Hz) ve S2 (yaklaşık 80 Hz) ayrı lekelerdir.</p>
+<canvas id="env" aria-label="Zarf ve adlandırılan S1, S2 sesleri"></canvas>
+<p class="cap"><b>3. Zarf.</b> 25–150 Hz süzgeçten sonra sesin büyüklüğü. Kırmızı: S1. Yeşil: S2. Ad, bir sonraki ses gelince belli olur.</p>
+<div class="ctl">
+<label>Kalp hızı <output id="v-hr"></output><input id="hr" type="range" min="40" max="150" step="1" value="72"></label>
+<label>Sistolik üfürüm (sentetik) <output id="v-murmur"></output><input id="murmur" type="range" min="0" max="0.5" step="0.01" value="0"></label>
+<label>Solunum sesi <output id="v-breath"></output><input id="breath" type="range" min="0" max="1" step="0.05" value="0.2"></label>
+<label>Ortam gürültüsü <output id="v-noise"></output><input id="noise" type="range" min="0" max="0.6" step="0.02" value="0.05"></label>
+<label>Hız <select id="speed"><option value="1" selected>gerçek zaman</option><option value="0.25">1/4 yavaş</option></select></label>
+<button id="play" type="button">Sesi dinle (4 s, kulaklık)</button>
+<button id="pause" type="button">Durdur</button>
+</div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>Spektrogramda bir atımın S1 ve S2 lekesini bul. Hangisi daha alçak frekanslıdır?</li>
+<li>Kalp hızını 60'tan 140'a çıkar. Sistol ve diyastol nasıl değişir? Hangisi daha çok kısalır?</li>
+<li>Üfürümü 0,30 yap. Spektrogramda S1 ile S2 arası ne olur? Algoritma S1 ve S2'yi hâlâ ayırır mı?</li>
+<li>Solunum sesini 1,00 yap. Ham seste ne değişir? Zarf neden az değişir?</li>
+<li>"Sesi dinle" düğmesine bas. Kulaklıkla iki sesi ("lub-dub") duy.</li>
+</ol></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer><script type="module">// MODÜL 4 · Elektronik steteskop hesabı (kalp sesi, PCG). Saf JavaScript.
+// Aynı hesap: notebooks/lib/pcg_model.py (Python) ve firmware/m04-steteskop/include/pcg_math.h (C++).
+// Denetim: site/sim/pcg-ref.json, node tools/check-models.mjs. Açıklama Python dosyasındadır.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
+const FS = 2000, DECIM = 20, ENV_DECAY = 0.995, THRESHOLD = 0.3, REFRACTORY_S = 0.12, LEARN_S = 1.0, ENV_DELAY_S = 0.055;
+
+class Biquad {
+  constructor(kind, f0, fs, q) {
+    const w = (2 * Math.PI * f0) / fs, c = Math.cos(w), s = Math.sin(w), al = s / (2 * q);
+    const b = kind === "lp" ? [(1 - c) / 2, 1 - c, (1 - c) / 2] : [(1 + c) / 2, -(1 + c), (1 + c) / 2];
+    const a0 = 1 + al;
+    this.b0 = b[0] / a0; this.b1 = b[1] / a0; this.b2 = b[2] / a0;
+    this.a1 = (-2 * c) / a0; this.a2 = (1 - al) / a0;
+    this.x1 = this.x2 = this.y1 = this.y2 = 0;
+  }
+  step(x) {
+    const y = this.b0 * x + this.b1 * this.x1 + this.b2 * this.x2 - this.a1 * this.y1 - this.a2 * this.y2;
+    this.x2 = this.x1; this.x1 = x; this.y2 = this.y1; this.y1 = y;
+    return y;
+  }
+}
+
+class Pcg {
+  constructor(fs = FS) {
+    this.fs = fs; this.efs = fs / DECIM;
+    this.f = [new Biquad("hp", 25, fs, 0.7071), new Biquad("hp", 25, fs, 0.7071), new Biquad("lp", 150, fs, 0.7071), new Biquad("lp", 150, fs, 0.7071)];
+    this.e = [new Biquad("lp", 8, fs, 0.7071), new Biquad("lp", 8, fs, 0.7071)];
+    this.refr = Math.round(REFRACTORY_S * this.efs); this.learn = Math.round(LEARN_S * this.efs); this.delay = Math.round(ENV_DELAY_S * fs);
+    this.n = 0; this.j = 0; this.bp = 0; this.env = 0; this.e1 = 0; this.e2 = 0; this.amp = 0; this.armed = true;
+    this.lastEv = -1000000; this.ev = []; this.s1 = []; this.hr = 0; this.label = 0; this.labelIdx = -1;
+  }
+  push(x) {
+    let y = x;
+    for (const b of this.f) y = b.step(y);
+    this.bp = y;
+    let v = Math.abs(y);
+    for (const b of this.e) v = b.step(v);
+    this.env = v;
+    this.n++;
+    if (this.n % DECIM) return false;
+    const e0 = this.env, j = this.j;
+    let out = false;
+    this.amp = Math.max(this.amp * ENV_DECAY, e0);
+    if (e0 < 0.5 * THRESHOLD * this.amp) this.armed = true;
+    if (j > this.learn && this.armed && this.e1 > this.e2 && this.e1 >= e0 && this.e1 > THRESHOLD * this.amp && j - 1 - this.lastEv >= this.refr) {
+      const k = j - 1;
+      this.lastEv = k; this.armed = false;
+      this.ev = [...this.ev, k].slice(-3);
+      if (this.ev.length === 3) {
+        const [a, b, c] = this.ev;
+        this.label = c - b < b - a ? 1 : 2;
+        this.labelIdx = b * DECIM - this.delay;
+        if (this.label === 1) {
+          this.s1 = [...this.s1, b].slice(-5);
+          if (this.s1.length >= 2) {
+            let sum = 0;
+            for (let i = 0; i < this.s1.length - 1; i++) sum += this.s1[i + 1] - this.s1[i];
+            this.hr = (60 * this.efs) / (sum / (this.s1.length - 1));
+          }
+        }
+        out = true;
+      }
+    }
+    this.e2 = this.e1; this.e1 = e0;
+    this.j++;
+    return out;
+  }
+}
+
+function run(sig, fs = FS) {
+  const p = new Pcg(fs), events = [];
+  for (const x of sig) if (p.push(x)) events.push([p.labelIdx, p.label]);
+  return { hr: p.hr, events };
+}
+
+function lcg(seed) {
+  let state = seed & 0x7fffffff;
+  return () => { state = (Math.imul(1103515245, state) + 12345) & 0x7fffffff; return state / 0x7fffffff - 0.5; };
+}
+const systole = (hr) => 0.3 * Math.sqrt(60 / hr);
+
+// Tek bir anın kalp sesi değeri (gürültüsüz kısım + üfürüm). r3: üfürüm için rastgele sayı.
+function heartAt(t, hr, murmur, r3) {
+  const base = 60 / hr, sys = systole(hr), t0 = 0.3;
+  const kk = t >= t0 ? Math.floor((t - t0) / base) : -1;
+  let v = 0;
+  for (const b of [kk - 1, kk, kk + 1]) {
+    if (b < 0) continue;
+    const tb = t0 + b * base, d1 = t - tb - 0.05, d2 = t - tb - sys;
+    if (Math.abs(d1) < 0.1) v += 1.0 * Math.exp(-((d1 / 0.025) ** 2)) * Math.sin(2 * Math.PI * 50 * d1);
+    if (Math.abs(d2) < 0.08) v += 0.7 * Math.exp(-((d2 / 0.018) ** 2)) * Math.sin(2 * Math.PI * 80 * d2);
+    if (murmur && t - tb > 0.1 && t - tb < sys - 0.04) v += murmur * r3;
+  }
+  return v;
+}
+
+function synth({ seconds = 10, fs = FS, hr = 72, murmur = 0, breath = 0, noise = 0, seed = 1 } = {}) {
+  const rnd = lcg(seed), base = 60 / hr, sys = systole(hr), n = Math.trunc(seconds * fs), sig = new Array(n), s1 = [], s2 = [];
+  for (let k = 0; 0.3 + k * base < seconds; k++) { s1.push(Math.floor((0.3 + k * base + 0.05) * fs + 0.5)); s2.push(Math.floor((0.3 + k * base + sys) * fs + 0.5)); }
+  for (let i = 0; i < n; i++) {
+    const t = i / fs, r1 = rnd(), r2 = rnd(), r3 = rnd();
+    let v = heartAt(t, hr, murmur, r3);
+    v += breath * r2 * (0.5 + 0.5 * Math.sin(2 * Math.PI * 0.25 * t));
+    v += noise * r1;
+    sig[i] = v;
+  }
+  return { sig, s1, s2 };
+}
+
+// Ortak çizim aracı: eksen, ızgara, çizgi, dikey işaret ve gölgeli aralık. Canvas 2D.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+const cssVar = (name) => getComputedStyle(document.body).getPropertyValue(name).trim() || name;
+function plot(canvas, series, { xmin = 0, xmax, xlabel = "", ymin, ymax, ylabel = "", marks = [], bands = [], hbands = [], digits = 1 }) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  const g = canvas.getContext("2d");
+  g.scale(dpr, dpr);
+  const pad = { l: 44, r: 16, t: 16, b: 26 };
+  const X = (v) => pad.l + ((v - xmin) / (xmax - xmin)) * (w - pad.l - pad.r);
+  const Y = (v) => pad.t + (1 - (v - ymin) / (ymax - ymin)) * (h - pad.t - pad.b);
+  g.clearRect(0, 0, w, h);
+  g.font = "11px ui-monospace, Menlo, monospace";
+  for (const b of bands) { g.fillStyle = b.color || "rgba(128,128,128,.18)"; g.fillRect(X(b.from), pad.t, X(b.to) - X(b.from), h - pad.t - pad.b); if (b.label) { g.fillStyle = cssVar("--anatomy-muted"); g.fillText(b.label, X(b.from) + 4, pad.t + 12); } }
+  for (const b of hbands) { g.fillStyle = b.color || "rgba(63,174,90,.18)"; g.fillRect(pad.l, Y(b.to), w - pad.l - pad.r, Y(b.from) - Y(b.to)); }
+  g.strokeStyle = cssVar("--anatomy-faint"); g.fillStyle = cssVar("--anatomy-muted"); g.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const xv = xmin + ((xmax - xmin) * i) / 5, yv = ymin + ((ymax - ymin) * i) / 5;
+    g.beginPath(); g.moveTo(X(xv), pad.t); g.lineTo(X(xv), h - pad.b); g.stroke();
+    g.beginPath(); g.moveTo(pad.l, Y(yv)); g.lineTo(w - pad.r, Y(yv)); g.stroke();
+    g.fillText(xv.toFixed(xmax - xmin < 10 ? 1 : 0), X(xv) - 8, h - 8);
+    g.fillText(yv.toFixed(digits), 2, Y(yv) + 4);
+  }
+  g.fillText(xlabel, w - pad.r - g.measureText(xlabel).width, h - pad.b - 4);
+  if (ylabel) g.fillText(ylabel, pad.l + 4, pad.t - 4);
+  for (const m of marks) {
+    g.strokeStyle = cssVar(m.color || "--anatomy-red"); g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(X(m.at), pad.t); g.lineTo(X(m.at), h - pad.b); g.stroke(); g.setLineDash([]);
+    g.fillStyle = cssVar(m.color || "--anatomy-red"); g.fillText(m.label || "", X(m.at) + 3, pad.t + 24);
+  }
+  for (const s of series) {
+    g.strokeStyle = cssVar(s.color); g.lineWidth = s.width || 1.4; g.setLineDash(s.dash || []); g.beginPath();
+    let started = false;
+    for (let i = 0; i < s.x.length; i++) {
+      if (s.x[i] < xmin || s.x[i] > xmax) continue;
+      const yv = Math.max(ymin, Math.min(ymax, s.y[i]));
+      if (!started) { g.moveTo(X(s.x[i]), Y(yv)); started = true; } else g.lineTo(X(s.x[i]), Y(yv));
+    }
+    g.stroke(); g.setLineDash([]);
+    if (s.label) { // etiket eğrinin en yüksek noktasının üstüne yazılır
+      let k = 0; for (let i = 1; i < s.y.length; i++) if (s.y[i] > s.y[k]) k = i;
+      g.fillStyle = cssVar(s.color); g.fillText(s.label, X(s.x[k]) + 6, Y(Math.max(ymin, Math.min(ymax, s.y[k]))) - 6);
+    }
+  }
+}
+
+// Elektronik steteskop simülatörü: kalp sesi → süzgeç → zarf → S1/S2 → kalp hızı; canlı spektrogram.
+// Hesap: pcg.js (notebook ve firmware ile aynı). EĞİTİM MODELİ – TANI İÇİN DEĞİL.
+const pcg = { Biquad, Pcg, run, lcg, heartAt, synth, FS, DECIM, ENV_DECAY, THRESHOLD, REFRACTORY_S, LEARN_S, ENV_DELAY_S, systole };
+
+
+const $ = (s) => document.querySelector(s);
+const SR = pcg.FS, WIN = 4 * SR, NFFT = 256, HOP = 32, FMAX = 300;
+const ids = ["hr", "murmur", "breath", "noise"];
+const FMT = { hr: (v) => `${v} atım/dk`, murmur: (v) => v.toFixed(2), breath: (v) => v.toFixed(2), noise: (v) => v.toFixed(2) };
+
+let pos = 0, last = 0, paused = false, rnd = pcg.lcg(5), P = {};
+let proc = new pcg.Pcg(SR);
+const hist = { t: [], x: [], et: [], env: [], ev: [] };
+const ring = new Float64Array(NFFT);
+let ringN = 0;
+
+function params() { for (const id of ids) { P[id] = Number($("#" + id).value); $("#v-" + id).textContent = FMT[id](P[id]); } }
+
+// Basit FFT (radix-2, yerinde). Spektrogram için.
+function fft(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const a = (-2 * Math.PI) / len;
+    for (let i = 0; i < n; i += len)
+      for (let k = 0; k < len / 2; k++) {
+        const c = Math.cos(a * k), s = Math.sin(a * k), ur = re[i + k], ui = im[i + k];
+        const vr = re[i + k + len / 2] * c - im[i + k + len / 2] * s, vi = re[i + k + len / 2] * s + im[i + k + len / 2] * c;
+        re[i + k] = ur + vr; im[i + k] = ui + vi; re[i + k + len / 2] = ur - vr; im[i + k + len / 2] = ui - vi;
+      }
+  }
+}
+const hann = Float64Array.from({ length: NFFT }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (NFFT - 1)));
+const BINS = Math.ceil((FMAX * NFFT) / SR);
+
+// Spektrogram: her HOP örnekte bir sütun. Canvas sola kayar.
+const sp = $("#spec"), sg = sp.getContext("2d");
+function specColumn() {
+  const re = new Float64Array(NFFT), im = new Float64Array(NFFT);
+  for (let i = 0; i < NFFT; i++) re[i] = ring[(ringN + i) % NFFT] * hann[i];
+  fft(re, im);
+  const w = sp.width, h = sp.height, cw = Math.max(1, Math.round(w / (WIN / HOP)));
+  sg.drawImage(sp, -cw, 0);
+  for (let b = 0; b < BINS; b++) {
+    const db = 10 * Math.log10(re[b] * re[b] + im[b] * im[b] + 1e-9);
+    const v = Math.max(0, Math.min(1, (db + 6) / 42));
+    sg.fillStyle = `hsl(${30 + 30 * v},90%,${4 + 60 * v}%)`;
+    const y0 = h - ((b + 1) * h) / BINS;
+    sg.fillRect(w - cw, y0, cw, h / BINS + 1);
+  }
+}
+function sizeSpec() {
+  if (sp.width === sp.clientWidth && sp.height === sp.clientHeight) return; // boyut aynıysa çizim korunur
+  sp.width = sp.clientWidth; sp.height = sp.clientHeight; sg.fillStyle = "#000"; sg.fillRect(0, 0, sp.width, sp.height);
+}
+
+function sample(t, r) {
+  const [r1, r2, r3] = r;
+  return pcg.heartAt(t, P.hr, P.murmur, r3) + P.breath * r2 * (0.5 + 0.5 * Math.sin(2 * Math.PI * 0.25 * t)) + P.noise * r1;
+}
+function step() {
+  const t = pos / SR, r = [rnd(), rnd(), rnd()];
+  const x = sample(t, r);
+  const ev = proc.push(x);
+  hist.t.push(t); hist.x.push(x);
+  if (proc.n % pcg.DECIM === 0) { hist.et.push(t); hist.env.push(proc.env); }
+  if (ev) hist.ev.push([(proc.labelIdx + proc.delay) / SR, proc.label]); // ekranda zarfın tepesine konur
+  if (hist.t.length > WIN) { hist.t.shift(); hist.x.shift(); }
+  while (hist.et.length && hist.et[0] < hist.t[0]) { hist.et.shift(); hist.env.shift(); }
+  while (hist.ev.length && hist.ev[0][0] < hist.t[0]) hist.ev.shift();
+  ring[ringN] = x; ringN = (ringN + 1) % NFFT;
+  if (pos % HOP === 0) specColumn();
+  pos++;
+}
+
+function draw() {
+  const t0 = hist.t[0] ?? 0, t1 = t0 + WIN / SR;
+  const lastEv = hist.ev[hist.ev.length - 1];
+  $("#screen-hr").textContent = proc.hr ? Math.round(proc.hr) : "--";
+  $("#screen-l2").textContent = proc.j < proc.learn ? "Öğreniyor (1 s)" : lastEv && pos / SR - lastEv[0] < 0.4 ? (lastEv[1] === 1 ? "S1" : "S2") : "";
+  const sys = pcg.systole(P.hr);
+  $("#out").innerHTML = `
+    <div><span>Sistol (S1 → S2)</span><b>${sys.toFixed(2)} s</b></div>
+    <div><span>Diyastol (S2 → S1)</span><b>${(60 / P.hr - sys).toFixed(2)} s</b></div>
+    <div><span>Diyastol / sistol</span><b>${((60 / P.hr - sys) / sys).toFixed(2)}</b></div>
+    <div><span>Ayarlanan kalp hızı</span><b>${P.hr} atım/dk</b></div>`;
+  if (hist.t.length < 3) return;
+  plot($("#wave"), [{ x: hist.t, y: hist.x, color: "--anatomy-mid", width: 0.8 }], { xmin: t0, xmax: t1, ymin: -1.6, ymax: 1.6, xlabel: "zaman (s)", ylabel: "ses (ham)" });
+  const top = Math.max(1e-6, ...hist.env) * 1.2;
+  plot($("#env"), [{ x: hist.et, y: hist.env, color: "--anatomy-blue", width: 2 }], { xmin: t0, xmax: t1, ymin: 0, ymax: top, xlabel: "zaman (s)", ylabel: "zarf (25–150 Hz)", digits: 2,
+    marks: hist.ev.map(([at, l]) => ({ at, label: l === 1 ? "S1" : "S2", color: l === 1 ? "--anatomy-red" : "--anatomy-green" })) });
+}
+
+function loop(now) {
+  if (!paused) {
+    const n = Math.min(600, Math.round(((now - last) / 1000) * SR * Number($("#speed").value)));
+    for (let i = 0; i < n; i++) step();
+    if (n > 0) draw();
+  }
+  last = now;
+  requestAnimationFrame(loop);
+}
+
+// Sesi dinle: şu anki ayarlarla 4 saniye. Kalp sesi kalındır (50–80 Hz): kulaklık kullan.
+$("#play").addEventListener("click", () => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  const ac = new AC(), rate = 8000, n = 4 * rate, buf = ac.createBuffer(1, n, rate), d = buf.getChannelData(0), r = pcg.lcg(11);
+  for (let i = 0; i < n; i++) d[i] = 0.5 * sample(i / rate, [r(), r(), r()]);
+  const src = ac.createBufferSource();
+  src.buffer = buf; src.connect(ac.destination); src.start();
+  src.onended = () => ac.close();
+});
+for (const id of ids) $("#" + id).addEventListener("input", params);
+$("#pause").addEventListener("click", (e) => { paused = !paused; e.target.textContent = paused ? "Sürdür" : "Durdur"; });
+addEventListener("resize", () => { sizeSpec(); draw(); });
+params();
+sizeSpec();
+for (let i = 0; i < WIN; i++) step();
+draw();
+requestAnimationFrame((t) => { last = t; loop(t); });
+</script></body></html>

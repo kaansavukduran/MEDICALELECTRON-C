@@ -300,19 +300,21 @@ kit({ id: "m03", modul: 3, ad: "EKG modeli", oda: "acil", durum: "hazir",
     ] }) });
 
 // MODÜL 4: elektronik steteskop.
-kit({ id: "m04", modul: 4, ad: "Elektronik steteskop modeli", oda: "poliklinik", durum: "oneri",
-  ozet: "Steteskop başlığı, INMP441 MEMS mikrofon, ESP32 ve pil. Kalp seslerini dijitale çevirir.",
+kit({ id: "m04", modul: 4, ad: "Elektronik steteskop modeli", oda: "poliklinik", durum: "hazir",
+  ozet: "Steteskop başlığı, INMP441 MEMS mikrofon, ESP32, OLED ve pil. Kalp seslerini sayıya çevirir. Başlık göğse değdiği için sadece pil kullanılır.",
+  rehber: "m04-steteskop/02-yap-devre.html",
   parts: boxKit({ screen: [{ t: "S1  S2", size: 28, bold: true }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [8, 4, 1], [13, 1.4, 0]], 0x2a9d8f]],
     extraParts: [
-      { id: "mic", name: "INMP441 MEMS mikrofon", group: "Sensör", color: "#4895ef", mass: 0.002, explode: [8, 5, 0], stage: 2, order: 8,
+      { id: "mic", name: "INMP441 MEMS mikrofon", kod: "M04-P01", group: "Sensör", color: "#4895ef", mass: 0.002, explode: [8, 5, 0], stage: 2, order: 8,
         plain: "Sesi sayısal veriye çevirir ve doğrudan ESP32'ye gönderir.", like: "Telefonun mikrofonu.",
-        without: "Ses kaydedilmez.", detail: "I2S hattıyla bağlanır: sayısal ses için üç sinyal kablosu.",
+        without: "Ses kaydedilmez.", detail: "I2S hattıyla bağlanır: sayısal ses için üç sinyal kablosu. Kablo: VDD 3V3, GND, SCK D26, WS D25, SD D32, L/R GND.",
         step: "Mikrofon kartını steteskop başlığının arkasındaki yuvaya yapıştır. Delik başlığa baksın.",
         build: () => at(rz(group(cyl(0.7, 0.12, PCB_BLUE, 0, 0, 0), box(0.4, 0.12, 0.4, CHIP, 0, 0.1, 0, 0.02)), Math.PI / 2), 13.79, 2.3, 0) },
-      { id: "head", name: "Steteskop başlığı", group: "Sensör", color: "#90e0ef", mass: 0.08, explode: [12, 3, 0], stage: 1, order: 9,
+      { id: "head", name: "Steteskop başlığı", kod: "M04-P02", group: "Sensör", color: "#90e0ef", mass: 0.08, explode: [12, 3, 0], stage: 1, order: 9,
         plain: "Diyafram göğüs titreşimini toplar. Kapalı hava odası sesi mikrofona iletir.", like: "Kulağa tutulan bardak.",
         without: "Mikrofon ortam gürültüsünü de duyar; kalp sesi kaybolur.", detail: "Akustik tasarım ses kalitesini belirler. Gerçek cihazda ortam gürültüsü bastırma da vardır.",
+        warn: "UYARI: Başlık göğüsteyken USB kablosu bilgisayara takılı olmaz (B1 kural 2).",
         step: "Başlığı mikrofon yuvasına vidala. Arada hava kaçağı kalmasın.",
         build: () => at(rz(group(cyl(2.3, 0.9, STEEL, 0, 0, 0, 40), cyl(2.1, 0.08, mat(0xeeeeee, 0.4), 0, -0.48, 0, 40)), Math.PI / 2), 14.3, 2.3, 0) },
     ] }) });
