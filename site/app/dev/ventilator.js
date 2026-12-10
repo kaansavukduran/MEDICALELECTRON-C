@@ -24,11 +24,11 @@ export function build() {
   const ys = Y1 + 0.01, yp0 = ys + 0.03;
   part(g, "ekran", grp(box(0.06, 0.03, 0.02, M.zinc, 0, ys + 0.015, 0.02), box(0.36, 0.26, 0.03, M.dark, 0, yp0 + 0.13, 0.02), screen(0.33, 0.22, "vent", 0, yp0 + 0.13, 0.0352)), [0, 0.1, 0.3]);
   // İç parçalar tabana oturur. Valfler ön duvarın iç yüzüne değer.
-  part(g, "turbin", rotX(cyl(0.07, 0.07, 0.05, M.blue, -0.12, YF + 0.0702, 0, 32)), [0, 0.3, 0]);
+  part(g, "turbin", rotX(cyl(0.07, 0.07, 0.05, M.blue, -0.12, YF + 0.0702, 0, 32)), [0, 0.45, 0]);
   const vz = ZW - 0.03, vy = YF + 0.03;
-  part(g, "inspirasyon_valfi", box(0.06, 0.06, 0.06, M.zinc, 0.03, vy, vz), [0, 0.3, 0]);
-  part(g, "akis_sensoru", rotZ(cyl(0.015, 0.015, 0.05, M.clear, 0.085, vy, vz, 16)), [0, 0.45, 0]);
-  part(g, "ekspirasyon_valfi", box(0.06, 0.06, 0.06, M.zinc, 0.15, vy, vz), [0, 0.3, 0]);
+  part(g, "inspirasyon_valfi", box(0.06, 0.06, 0.06, M.zinc, 0.03, vy, vz), [0, 0.45, 0]);
+  part(g, "ekspirasyon_valfi", box(0.06, 0.06, 0.06, M.zinc, 0.15, vy, vz), [0, 0.45, 0]);
+  part(g, "akis_sensoru", rotZ(cyl(0.015, 0.015, 0.05, M.clear, 0.085, vy, vz, 16)), [0, 0.6, 0]);
   // Test akciğeri: taban levhasında durur. Boğazı üstte.
   const lx = 0.13, lz = 0.12, ry = 0.08 * 1.4, neckY = PLATE + 2 * ry;
   const lung = shadow(new THREE.Mesh(new THREE.SphereGeometry(0.08, 32, 16), std(0x3c3f44, 0.6)));
