@@ -251,12 +251,14 @@ Bu bölüm, ilk konuşmadaki ek istekleri kayda alır. Bölüm B kararlarını d
 - E3. Rehber GitHub Pages ile yayınlanır. Site etkileşimlidir. Okuyucu hastanenin bölümlerini ve her cihazın parçalarını sitede gezer.
 - E4. Gerçek cihaz kesitleri `anatomy` skill ile izometrik, etkileşimli SVG olarak üretilir. Fare bir parçanın üstüne gelince parçanın adı ve görevi görünür. Yöntem `temizrobot` ve `ibmpc` depolarındaki figürlerle aynıdır.
 - E5. Hastanedeki tüm cihaz grupları sitede yer alır. Yapılabilir olan cihazın modeli yapılır. Yapılamayan cihaz kesit figürü ve tarayıcı simülasyonu ile öğretilir.
+- E6. Kullanıcı kararları Claude Code'a bıraktı (2026-12-10): "sen karar ver". Okuyucunun yanında bir öğretmen veya denetçi yoktur. Bu yüzden rehber tek başına yeterli olur: her adım sıfır bilgiyle izlenebilir, her güvenlik kuralı adımın içinde tekrar yazılır.
+- E7. Okuyucu donanım almasa bile site öğretir. Her cihaz sayfasında tarayıcı simülatörü zorunludur. Donanım yolu ek bir yoldur.
 
 ---
 
-## BÖLÜM F · Uygulama planı (Claude Code önerisi, onay bekliyor)
+## BÖLÜM F · Uygulama planı (Claude Code kararı, 2026-12-10)
 
-Bu bölüm, Bölüm C modüllerinin nasıl üretileceğini anlatır. Bölüm F'deki her madde ÖNERİ niteliğindedir. Kullanıcı onaylayınca F1–F4 sabitlenir.
+Bu bölüm, Bölüm C modüllerinin nasıl üretileceğini anlatır. Kullanıcı kararları Claude Code'a bıraktı (E6). F1–F7 sabittir. Değişiklik F9 karar kaydına yazılır.
 
 ### F1. Sonuç
 
@@ -291,11 +293,11 @@ Elektrokoter ve defibrilatörün enerji veren kısmı sadece figür ve simülasy
 |---|---|---|
 | Figür | `anatomy` kit (`visuals/kit/`, MIT lisansı) + `visuals/src/build-*.mjs` | `temizrobot` ile aynı yöntem; Node betiği SVG üretir |
 | Parça kaydı | `visuals/src/parts/<modül>.mjs` | Tek kaynak: kod, ad, görev. Site, rehber ve BOM buradan okur |
-| Site | Vite + saf JavaScript, `site/` içinde | Çerçeve yok; `ibmpc` deposuyla aynı araç |
+| Site | Node betiği (`tools/build-site.mjs`) düz HTML üretir, `site/` içine yazar | Paket kurulumu yok; okuyucu sadece tarayıcı kullanır |
 | Simülatör | `site/src/sim/<cihaz>.js`, Canvas 2D | Notebook algoritmasının JS kopyası; aynı test verisiyle karşılaştırılır |
 | Firmware | PlatformIO, `board = esp32doit-devkit-v1`, `firmware/m<NN>-<ad>/` | Bölüm A kural 6 |
 | Analiz | `notebooks/m<NN>-*.ipynb` (numpy, scipy, matplotlib) | Bölüm A kural 6 |
-| Yayın | `.github/workflows/pages.yml`: `main` dalına push → build → Pages | `ibmpc` deposundaki akış |
+| Yayın | `.github/workflows/pages.yml`: `main` dalına push → `site/` klasörü Pages'e yüklenir | `ibmpc` deposundaki akış |
 | Denetim | `tools/check-codes.mjs`, `tools/smoke.mjs` (Playwright: her sayfa açılır, konsol hatası yok) | Kod tutarlılığı ve kırık sayfa kontrolü |
 
 Parça kodu biçimi: `M<modül>-P<NN>`. Örnek: `M03-P02` = AD8232 modülü. Ortak parçalar `C-P<NN>` alır. Örnek: `C-P01` = ESP32 DevKit V1.
@@ -321,7 +323,7 @@ Modül kabulü: (1) PLAN.md Bölüm C kabul ölçütünün yazılım tarafı ge�
 
 | Sıra | İş paketi | Çıktı | Önkoşul |
 |---|---|---|---|
-| 1 | MODÜL 0a · iskelet | B3 klasörleri, `CLAUDE.md`, `README.md`, kit kopyası, Vite site iskeleti, Pages akışı | plan onayı |
+| 1 | MODÜL 0a · iskelet | B3 klasörleri, `CLAUDE.md`, `README.md`, kit kopyası, site üretim betiği, Pages akışı | plan onayı |
 | 2 | MODÜL 0b · sanal hastane haritası | `site/index.html`: izometrik kat planı, 9 oda, odalarda "yakında" kartları | 1 |
 | 3 | MODÜL 0c · temel dersler | elektrik, multimetre, lehim (aşağıdaki not), ESP32 blink, Python kurulumu | 1 |
 | 4 | MODÜL 0d · sinyal işleme | `notebooks/m00-sinyal.ipynb` + site simülatörü: sinüs, gürültü, filtre, FFT | 1 |
@@ -354,11 +356,22 @@ Her veri seti indirilmeden önce PhysioNet sayfasındaki lisans okunur ve `data/
 |---|---|---|
 | Claude Code donanımı ölçemez | donanım kabul ölçütleri doğrulanamaz | ölçütü "OKUYUCU DOĞRULAMASI BEKLİYOR" olarak işaretle; ölçüm tablosu şablonu ver |
 | Standart sürümleri değişir | yanlış sürüm numarası | sürüm yanına erişim tarihi yaz; doğrulanmazsa DOĞRULANMADI |
-| Pages `main` dalından yayınlar | çalışma dalı canlıda görünmez | çalışma dalı birleşince yayın; önizleme için yerel `npm run dev` |
+| Pages `main` dalından yayınlar | çalışma dalı canlıda görünmez | çalışma dalı birleşince yayın; önizleme için `site/index.html` dosyasını tarayıcıda aç |
 | Simülatör ile notebook ayrışır | farklı sonuç | aynı test sinyaliyle iki çıktıyı karşılaştıran test |
 | Kesit figürü gerçek cihazdan sapar | yanlış anatomi | figür "şematik, ölçeksiz" etiketi taşır; kaynak belge listesi |
 
-### F8. Bölüm B ile ilgili sorular (cevap gelene kadar B değişmez)
+### F8. Bölüm B yorumları (karar verildi, 2026-12-10)
 
-- S1. B1 kural 3 "ışık" (lazer) yasaklar. MODÜL 2 (MAX30102) ve MODÜL 1 kızılötesi ölçüm yapar. ÖNERİ: sensörün kendi düşük güçlü LED'i "enerji vermek" sayılmaz. Bu yorum B1'e açıklama notu olarak eklensin mi?
-- S2. B2 lehim dersini `temizrobot` deposuna bağlar. O ders henüz yok. ÖNERİ: lehim dersi bu depoda MODÜL 0c içinde yazılsın.
+Bu notlar B1 ve B2'yi değiştirmez. Sadece uygulamayı netleştirir.
+
+- K1 (B1 kural 3): sensörün kendi düşük güçlü ölçüm ışığı "vücuda enerji vermek" sayılmaz. Örnek: MAX30102 LED'i, MLX90614 (bu sensör ışık vermez, sadece ışınım okur). Lazer, ısıtıcı, elektrot akımı ve uyarıcı yine yasaktır.
+- K2 (B2 lehim dersi): `temizrobot` deposundaki lehim dersi henüz yazılmadı. Lehim dersi bu depoda, `docs/m00-temel-beceriler/04-lehim.md` dosyasında yazılır.
+- K3 (B1 kural 2): okuyucu USB ile program yüklerken elektrotlar ve sensörler vücuttan ayrıdır. Her vücut modülünde bu kural adımın başında tekrar yazılır.
+
+### F9. Karar kaydı
+
+| Tarih | Karar | Neden |
+|---|---|---|
+| 2026-12-10 | Site Vite yerine Node betiğiyle düz HTML olarak üretilir | paket bağımlılığı yok; Pages akışı basit |
+| 2026-12-10 | K1, K2, K3 kabul edildi | kullanıcı kararı Claude Code'a bıraktı (E6) |
+| 2026-12-10 | Her cihaz sayfasında simülatör zorunlu (E7) | okuyucu donanımsız da öğrenir |

@@ -1,0 +1,5 @@
+# Notebook'lar için Python paketleri. Kurulum: python -m pip install -r notebooks/requirements.txt
+numpy
+scipy
+matplotlib
+jupyterlab

@@ -1,0 +1,56 @@
+// Tutarlılık denetimi. Çalıştır: node tools/check.mjs
+// 1. docs/ ve hardware/ içindeki her parça kodu visuals/src/parts.mjs içinde tanımlıdır.
+// 2. Her BOM satırının kodu tanımlıdır.
+// 3. config.h pin numaraları wiring.md tablosunda geçer.
+// 4. Tarayıcı DSP çekirdeği MODÜL 0 kabul ölçütünü geçer (notebook ile aynı eşik).
+// 5. Her hazır modülün docs klasörü vardır ve README'de a–h bölümleri bulunur.
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { COMMON } from "../visuals/src/parts.mjs";
+import { MODULES, ROOMS } from "../visuals/src/hastane.mjs";
+import * as d from "../site/sim/dsp.js";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const codes = new Set(COMMON.map((p) => p.kod));
+const problems = [];
+const files = [];
+(function walk(dir) { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(md|csv)$/.test(f)) files.push(p); } })(join(ROOT, "docs"));
+(function walk(dir) { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(md|csv)$/.test(f)) files.push(p); } })(join(ROOT, "hardware"));
+
+for (const f of files) {
+  for (const m of readFileSync(f, "utf8").matchAll(/\bC-P\d{2}\b/g)) if (!codes.has(m[0])) problems.push(`${f.replace(ROOT + "/", "")}: tanımsız parça kodu ${m[0]}`);
+}
+
+for (const m of MODULES.filter((x) => x.durum === "hazir")) {
+  const readme = join(ROOT, "docs", m.slug, "README.md");
+  if (!existsSync(readme)) { problems.push(`MODÜL ${m.no}: ${readme} yok`); continue; }
+  const src = readFileSync(readme, "utf8");
+  for (const h of ["a. KLİNİKTE", "b. FİZİK VE FİZYOLOJİ", "c. GERÇEK CİHAZIN ANATOMİSİ", "d. YAP", "e. KOD", "f. GERÇEK CİHAZLA FARK", "g. STANDART VE MEVZUAT", "h. KENDİNİ SINA"])
+    if (!src.includes("## " + h)) problems.push(`MODÜL ${m.no}: README'de '${h}' bölümü yok`);
+  const bom = join(ROOT, "hardware", m.slug, "bom.csv");
+  if (existsSync(bom)) {
+    for (const line of readFileSync(bom, "utf8").trim().split("\n").slice(1)) {
+      const code = line.split(",")[0];
+      if (!codes.has(code)) problems.push(`${m.slug}/bom.csv: tanımsız kod ${code}`);
+    }
+  }
+}
+for (const r of ROOMS) for (const c of r.cihazlar) if (!MODULES.some((m) => m.no === c.modul)) problems.push(`oda ${r.id}: modül ${c.modul} yok`);
+
+const cfg = readFileSync(join(ROOT, "firmware/m00-ilk-program/include/config.h"), "utf8");
+const wiring = readFileSync(join(ROOT, "hardware/m00-temel-beceriler/wiring.md"), "utf8");
+for (const [name, pin] of cfg.matchAll(/#define (\w+_PIN) (\d+)/g).map((m) => [m[1], m[2]])) {
+  if (!wiring.includes(`GPIO ${pin}`)) problems.push(`config.h ${name}=${pin}, wiring.md içinde 'GPIO ${pin}' yok`);
+}
+
+const s = d.makeSignal();
+const y = d.filtfilt(s.x, d.chain({ fs: s.fs }));
+const before = d.rmsBetween(s.x, s.clean, s.fs, s.x.length - s.fs);
+const after = d.rmsBetween(y, s.clean, s.fs, s.x.length - s.fs);
+if (!(after < 0.25 * before)) problems.push(`DSP: filtre hatayı yeterince azaltmadı (${before.toFixed(3)} -> ${after.toFixed(3)})`);
+console.log(`DSP: RMS hata ${before.toFixed(3)} -> ${after.toFixed(3)}`);
+console.log(`${files.length} dosya, ${codes.size} ortak parça kodu tarandı`);
+
+if (problems.length) { console.log("SORUN:\n  " + problems.join("\n  ")); process.exit(1); }
+console.log("denetim geçti");

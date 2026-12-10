@@ -1,0 +1,190 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MODÜL 0 · Temel beceriler ve sinyal işleme · Tıbbi Cihaz Atölyesi</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--anatomy-strong)}
+.warnbar{position:sticky;top:0;z-index:5;background:var(--anatomy-strong);color:var(--anatomy-page);text-align:center;font:600 12px/1 var(--anatomy-mono);letter-spacing:.08em;padding:8px 12px}
+header.top{display:flex;gap:16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:14px}
+header.top a{text-decoration:none}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--anatomy-strong);line-height:1.25;margin:2em 0 .6em}
+h1{font-size:30px;margin-top:.6em}
+h2{font-size:22px;border-top:1px solid var(--anatomy-faint);padding-top:1.2em}
+h3{font-size:18px}
+p,li{max-width:70ch}
+code{font:13px var(--anatomy-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:3px solid var(--anatomy-red);background:color-mix(in srgb,var(--anatomy-red) 8%,transparent);padding:10px 14px;margin:1em 0;border-radius:0 6px 6px 0;color:var(--anatomy-strong)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 12px/1 var(--anatomy-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:18px;color:var(--anatomy-strong);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--anatomy-strong);color:var(--anatomy-page);text-decoration:none;font-weight:600;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;font-size:13px;color:var(--anatomy-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+</style></head><body class="iso" data-theme="light"><script>document.body.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><div class="warnbar" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</div><header class="top"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="../index.html#harita">Sanal hastane</a><a href="../m00-temel-beceriler/index.html">Başla: MODÜL 0</a><a href="../sim/sinyal.html">Sinyal laboratuvarı</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a></nav></header><main class="doc"><p><a href="index.html">MODÜL 0 ana sayfası</a> · <a href="../index.html#oda-atolye">Atölye odası</a></p><h1 id="modul-0-temel-beceriler-ve-sinyal-isleme">MODÜL 0 · Temel beceriler ve sinyal işleme</h1>
+<p>EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>
+<p>Bu modül sonraki 16 modülün temelidir. Bu modülü atlama (PLAN.md Bölüm D).</p>
+<p>Hastanedeki yeri: klinik mühendislik atölyesi (sanal hastane haritasında sağ öndeki oda).</p>
+<h2 id="dersler-sirayla">Dersler (sırayla)</h2>
+<div class="tw"><table><thead><tr><th>No</th><th>Ders</th><th>Dosya</th><th>Donanım gerekir mi</th></tr></thead><tbody><tr><td>0.1</td><td>Elektriğin üç sayısı: voltaj, akım, direnç</td><td><a href="01-elektrik.html">01-elektrik.md</a></td><td>evet (pil, LED)</td></tr><tr><td>0.2</td><td>Multimetre ile ölçme</td><td><a href="02-multimetre.html">02-multimetre.md</a></td><td>evet</td></tr><tr><td>0.3</td><td>Lehim dersi</td><td><a href="03-lehim.html">03-lehim.md</a></td><td>evet</td></tr><tr><td>0.4</td><td>ESP32'ye ilk program</td><td><a href="04-esp32-ilk-program.html">04-esp32-ilk-program.md</a></td><td>evet</td></tr><tr><td>0.5</td><td>Python kurulumu ve ilk grafik</td><td><a href="05-python-kurulum.html">05-python-kurulum.md</a></td><td>hayır</td></tr><tr><td>0.6</td><td>Sinyal işleme: örnekleme, gürültü, filtre, FFT</td><td><a href="06-sinyal-isleme.html">06-sinyal-isleme.md</a></td><td>hayır</td></tr></tbody></table></div>
+<p>Donanım almadan da öğrenebilirsin. 0.5 ve 0.6 derslerini yap. Sitedeki &quot;Sinyal laboratuvarı&quot; simülatörünü kullan.</p>
+<p>Alışveriş listesi: <code>hardware/m00-temel-beceriler/bom.csv</code>. Kablo tablosu: <code>hardware/m00-temel-beceriler/wiring.md</code>.</p>
+<div class="cards"><a href="01-elektrik.html"><b>0.1</b><span>Elektriğin üç sayısı: voltaj, akım, direnç</span></a><a href="02-multimetre.html"><b>0.2</b><span>Multimetre ile ölçme</span></a><a href="03-lehim.html"><b>0.3</b><span>Lehim dersi</span></a><a href="04-esp32-ilk-program.html"><b>0.4</b><span>ESP32'ye ilk program</span></a><a href="05-python-kurulum.html"><b>0.5</b><span>Python kurulumu ve ilk grafik</span></a><a href="06-sinyal-isleme.html"><b>0.6</b><span>Sinyal işleme: örnekleme, gürültü, filtre, FFT</span></a><a href="../sim/sinyal.html"><b>Simülatör</b><span>Sinyal laboratuvarı (tarayıcıda)</span></a></div><h2 id="a-klinikte">a. KLİNİKTE</h2>
+<p>Her hastanede bir <strong>klinik mühendislik</strong> (biyomedikal) birimi vardır. Bu birimdeki biyomedikal mühendis ve teknisyenler cihazları teslim alır, test eder, bakımını yapar ve onarır. Elektriksel güvenlik testini de bu ekip yapar.</p>
+<p>Bu ekibin her gün kullandığı aletler bu modüldeki aletlerdir: multimetre, havya, osiloskop (sinyali ekranda çizen ölçüm aleti) ve bilgisayar.</p>
+<h2 id="b-fizik-ve-fizyoloji">b. FİZİK VE FİZYOLOJİ</h2>
+<ul><li>Ohm yasası: V = I × R. Güç: P = V × I. (Ders 0.1)</li><li>Örnekleme: Δt = 1 / fs. Nyquist kuralı: fs ≥ 2 × en yüksek frekans. (Ders 0.6)</li><li>Vücut bir iletkendir. Kalp küçük akımlara duyarlıdır. Bu yüzden B1 güvenlik kuralları vardır. (Ders 0.1)</li><li>Fizyolojik sinyaller yavaş ve küçüktür. Örnek: EKG yaklaşık 1 mV (milivolt: voltun binde biri) genliktedir ve önemli bilgisi yaklaşık 0,5–40 Hz aralığındadır. Şebeke gürültüsü 50 Hz'dir. Filtre bu yüzden gerekir.</li></ul>
+<h2 id="c-gercek-cihazin-anatomisi">c. GERÇEK CİHAZIN ANATOMİSİ</h2>
+<p>Şekil 0 (sanal hastane) bu modülün figürüdür. Figür sitenin ana sayfasındadır. Kaynak: <code>visuals/src/build-hastane.mjs</code>. Odanın üstüne gelince odanın adı ve modül numaraları görünür.</p>
+<h2 id="d-yap">d. YAP</h2>
+<p>Her dersin YAP bölümü ders dosyasındadır. Sıra: 0.1 → 0.6.</p>
+<h2 id="e-kod">e. KOD</h2>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar</th></tr></thead><tbody><tr><td><code>firmware/m00-ilk-program/</code></td><td>ESP32: LED yakıp söndürür, potansiyometre voltajını 50 Hz ile örnekler ve seri porta yazar.</td></tr><tr><td><code>notebooks/m00-sinyal.ipynb</code></td><td>Python: sinüs üretir, gürültü ekler, üç filtre uygular, FFT çizer, kabul ölçütünü sayıyla kontrol eder.</td></tr><tr><td><code>site/sim/sinyal.html</code></td><td>Tarayıcı: notebook'taki hesabın aynısı, kaydırıcılarla.</td></tr></tbody></table></div>
+<h2 id="f-gercek-cihazla-fark">f. GERÇEK CİHAZLA FARK</h2>
+<div class="tw"><table><thead><tr><th>Bu modelde</th><th>Gerçek tıbbi cihazda</th></tr></thead><tbody><tr><td>12 bit ADC, 3,3 V aralık</td><td>16–24 bit ADC, mikrovolt (voltun milyonda biri) çözünürlük</td></tr><tr><td>Breadboard ve jumper kablo</td><td>çok katmanlı baskılı devre kartı, ekranlı kablo</td></tr><tr><td>Yazılım filtresi</td><td>analog ön filtre + yazılım filtresi; filtre sınırları standartta yazılıdır</td></tr><tr><td>Pil ile yalıtım</td><td>izolasyon transformatörü ve optik yalıtım; kaçak akım ölçülür ve sınırlıdır</td></tr><tr><td>Hata olursa sen fark edersin</td><td>kendi kendini test eder, hata durumunda alarm verir</td></tr></tbody></table></div>
+<h2 id="g-standart-ve-mevzuat">g. STANDART VE MEVZUAT</h2>
+<ul><li><strong>IEC 60601-1</strong>: tıbbi elektrikli cihazlar için temel güvenlik ve temel performans standardı. Kaçak akım sınırları, yalıtım ve hasta bağlantısı kurallarını içerir. Bu depodaki B1 güvenlik kuralları bu standardın mantığını basit kurallara çevirir. Güncel sürüm ve değişiklikler: DOĞRULANMADI (MODÜL 16'da doğrulanır).</li><li><strong>IEC 62353</strong>: hastanede kullanımdaki cihazların periyodik elektriksel güvenlik testi. Klinik mühendislik birimi bu testi yapar. Sürüm: DOĞRULANMADI.</li></ul>
+<p>Bu depodaki modeller bu standartları karşılamaz. Modeller tıbbi cihaz değildir.</p>
+<h2 id="h-kendini-sina">h. KENDİNİ SINA</h2>
+<ol><li>Klinik mühendislik birimi hastanede ne yapar?</li><li>EKG sinyalinin önemli frekansları yaklaşık hangi aralıktadır? Şebeke gürültüsü bu aralığa göre nerededir?</li><li>Neden vücuda dokunan devre sadece pil ile çalışır?</li><li>fs = 500 Hz ise iki ölçüm arasında kaç milisaniye vardır?</li><li>Gerçek bir cihaz, bu modelden farklı olarak hasta güvenliği için hangi iki önlemi alır?</li></ol>
+<div class="step-label" data-k="key">Cevap anahtarı</div>
+<ol><li>Cihazları teslim alır, test eder, bakımını ve onarımını yapar. Elektriksel güvenlik testini yapar.</li><li>Yaklaşık 0,5–40 Hz. Şebeke gürültüsü (50 Hz) bu aralığın hemen üstündedir. Çentik filtre bu yüzden kullanılır.</li><li>Pil şebekeden ayrıdır. Şebekede bir arıza olursa akım vücuda ulaşamaz.</li><li>1 / 500 s = 2 ms.</li><li>İki örnek: izolasyon (transformatör veya optik yalıtım) ve ölçülen, sınırlı kaçak akım.</li></ol>
+<h2 id="kabul-olcutu-durumu">Kabul ölçütü durumu</h2>
+<div class="tw"><table><thead><tr><th>Ölçüt</th><th>Durum</th><th>Kanıt</th></tr></thead><tbody><tr><td>Okuyucu bir sinüs sinyalini Python'da üretir, gürültü ekler, filtreler ve grafiğini çizer</td><td>GEÇTİ (Claude Code çalıştırdı, 2026-12-10)</td><td><code>notebooks/m00-sinyal.ipynb</code> son hücre: <code>KABUL ÖLÇÜTÜ GEÇTİ</code></td></tr><tr><td>ESP32 ilk programı derlenir</td><td>DOĞRULANMADI: PlatformIO paket sunucusu bu oturumun ağında kapalıydı</td><td><code>firmware/m00-ilk-program/</code></td></tr><tr><td>LED yanar, multimetre ölçümü, lehim noktaları</td><td>OKUYUCU DOĞRULAMASI BEKLİYOR</td><td>ders 0.1–0.4 BAŞARI KONTROLÜ</td></tr></tbody></table></div></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>

@@ -1,0 +1,7 @@
+.pio/
+.ipynb_checkpoints/
+__pycache__/
+node_modules/
+*.pyc
+.DS_Store
+shots/

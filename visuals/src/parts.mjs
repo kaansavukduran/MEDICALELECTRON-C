@@ -1,0 +1,29 @@
+// Parça kodları için tek kaynak. Kod biçimi: C-P<NN> (ortak), M<NN>-P<NN> (modül parçası).
+// PLAN.md F3. Bir kodu değiştirme; yeni parça yeni kod alır.
+
+export const COMMON = [
+  { kod: "C-P01", ad: "ESP32 DevKit V1 (38 pin)", gorev: "Her modelin beyni: ölçer, hesaplar, Wi-Fi ve Bluetooth ile gönderir." },
+  { kod: "C-P02", ad: "USB veri kablosu", gorev: "Program yükleme. Vücuda bağlıyken takılı olmaz (B1 kural 2)." },
+  { kod: "C-P03", ad: "18650 Li-ion hücre ve 2'li yuva", gorev: "Vücuda dokunan modellerin tek güç kaynağı (B1 kural 1)." },
+  { kod: "C-P04", ad: "Pil koruma kartı (BMS)", gorev: "Lityum hücreyi aşırı şarj, aşırı deşarj ve kısa devreden korur." },
+  { kod: "C-P05", ad: "Breadboard 830 delik", gorev: "Lehimsiz deneme devresi kurma tahtası." },
+  { kod: "C-P06", ad: "Jumper kablo seti", gorev: "Breadboard üstünde bağlantı." },
+  { kod: "C-P07", ad: "Delikli pertinaks 7x9 cm", gorev: "Kalıcı lehimli devre tahtası." },
+  { kod: "C-P08", ad: "Dijital multimetre", gorev: "Voltaj, direnç ve süreklilik ölçer." },
+  { kod: "C-P09", ad: "Sıcaklık ayarlı havya ve stand", gorev: "Lehim yapar." },
+  { kod: "C-P10", ad: "Kurşunsuz lehim teli 0,8 mm", gorev: "Lehim alaşımı ve reçine." },
+  { kod: "C-P11", ad: "5 mm LED", gorev: "İlk devre ve durum göstergesi." },
+  { kod: "C-P12", ad: "Direnç seti", gorev: "Akımı sınırlar." },
+  { kod: "C-P13", ad: "10 kΩ potansiyometre", gorev: "Ayarlanabilir voltaj: ilk analog sinyal." },
+  { kod: "C-P14", ad: "1,3\" OLED ekran (I2C)", gorev: "Ölçüm sonucunu ve 'EĞİTİM MODELİ – TANI İÇİN DEĞİL' yazısını gösterir." },
+  { kod: "C-P15", ad: "Buck dönüştürücü (voltaj düşürücü)", gorev: "Pil voltajını kartın istediği voltaja indirir." },
+  { kod: "C-P16", ad: "Erkek pin header şeridi", gorev: "Modülleri breadboard'a takmak için lehimlenir." },
+  { kod: "C-P17", ad: "Koruyucu gözlük", gorev: "Lehim ve kesim sırasında gözü korur." },
+  { kod: "C-P18", ad: "Duman emici fan", gorev: "Lehim dumanını çeker." },
+  { kod: "C-P19", ad: "4'lü AA pil yuvası (anahtarlı)", gorev: "Vücuda dokunan modeller için alternatif güç (B1 kural 1)." },
+  { kod: "C-P20", ad: "2'li AA pil yuvası", gorev: "İlk LED devresi." },
+  { kod: "C-P21", ad: "Havya ucu temizleyici", gorev: "Havya ucunu temiz ve parlak tutar." },
+  { kod: "C-P22", ad: "Yan keski", gorev: "Bacak ve kablo keser." },
+];
+
+export const byCode = (kod) => COMMON.find((p) => p.kod === kod);
