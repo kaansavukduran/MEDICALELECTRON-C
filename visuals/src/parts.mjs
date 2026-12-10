@@ -57,6 +57,7 @@ export const MODULE_PARTS = [
   { kod: "M05-P06", ad: "2 kanallı MOSFET sürücü kartı (mantık düzeyli, flyback diyotlu)", gorev: "ESP32'nin 3,3 V sinyaliyle pompa ve valf akımını açıp kapatır." },
   { kod: "M05-P07", ad: "T bağlantı parçası ve ince silikon hortum seti", gorev: "Pompa, valf, sensör, emniyet valfi ve manşonu tek hava hattında birleştirir." },
   { kod: "M05-P08", ad: "Basmalı düğme (başlat/durdur)", gorev: "Ölçümü başlatır. Ölçüm sırasında basılırsa valfi hemen açar." },
+  { kod: "M05-P09", ad: "Referans manometre (elle pompalı aneroid tansiyon aleti, en az 300 mmHg ölçekli)", gorev: "Modelin basınç ölçeğini ve emniyet valfinin açılma basıncını sınamak için karşılaştırma değeri verir." },
 ];
 export const ALL_PARTS = [...COMMON, ...MODULE_PARTS];
 export const byCode = (kod) => ALL_PARTS.find((p) => p.kod === kod);

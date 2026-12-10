@@ -379,7 +379,7 @@ const bp = { Biquad, Osc, estimate, Guard, run, envelopeWidths, synth, FS, HP_HZ
 
 
 const $ = (s) => document.querySelector(s);
-const FS = bp.FS, INFLATE_RATE = 12, END = 40;
+const SR = bp.FS, INFLATE_RATE = 12, END = 40;
 const ids = ["sys", "dia", "hr", "target", "rate", "noise"];
 const FMT = { sys: (v) => `${v} mmHg`, dia: (v) => `${v} mmHg`, hr: (v) => `${v} atım/dk`, target: (v) => `${v} mmHg`, rate: (v) => `${v.toFixed(1)} mmHg/s`, noise: (v) => `${v.toFixed(2)} mmHg` };
 let P = {}, S = null, timer = 0, speed = 1;
@@ -391,22 +391,22 @@ function params() {
 function reset() {
   params();
   const map = P.dia + (P.sys - P.dia) / 3, [wh, wl] = bp.envelopeWidths(P.sys, P.dia, map);
-  S = { state: "ŞİŞİRME", n: 0, p: 0, osc: new bp.Osc(FS), guard: new bp.Guard(), map, wh, wl, artifactAt: -1,
+  S = { state: "ŞİŞİRME", n: 0, p: 0, osc: new bp.Osc(SR), guard: new bp.Guard(), map, wh, wl, artifactAt: -1,
     t: [], press: [], o: [], beatP: 0, nextBeat: 0.4, beatStart: -1, result: null, maxP: 0, cap: $("#test").checked ? 999 : 180 };
   draw();
 }
 // Bir örnek (1/40 s) ilerler. Gerçek cihazda pompa, valf ve kol bunu fiziksel olarak yapar.
 function step() {
-  const t = S.n / FS;
+  const t = S.n / SR;
   if (S.state === "ŞİŞİRME" || S.state === "ÖLÇÜM") {
     if (S.guard.step(S.p, t)) { S.state = S.guard.reason === 1 ? "GÜVENLİK: BASINÇ" : "GÜVENLİK: SÜRE"; }
   }
   let pulse = 0;
   if (S.state === "ŞİŞİRME") {
     const target = Math.min(P.target, S.cap);
-    if (S.p < target) S.p += INFLATE_RATE / FS; else { S.state = "ÖLÇÜM"; S.dStart = t; S.pStart = S.p; }
+    if (S.p < target) S.p += INFLATE_RATE / SR; else { S.state = "ÖLÇÜM"; S.dStart = t; S.pStart = S.p; }
   } else if (S.state === "ÖLÇÜM") {
-    S.p -= P.rate / FS;
+    S.p -= P.rate / SR;
     if (t >= S.nextBeat) { S.beatStart = t; S.beatP = S.p; S.nextBeat += 60 / P.hr; }
     const d = t - S.beatStart;
     if (S.beatStart >= 0 && d < 0.3) {
@@ -418,7 +418,7 @@ function step() {
     S.osc.push(meas);
     if (S.p < END) { S.state = "BİTTİ"; S.result = S.osc.finish(); }
   } else if (S.state.startsWith("GÜVENLİK") || S.state === "BİTTİ") {
-    S.p = Math.max(0, S.p - 40 / FS); // valf tamamen açık: manşon hızla boşalır
+    S.p = Math.max(0, S.p - 40 / SR); // valf tamamen açık: manşon hızla boşalır
   }
   S.maxP = Math.max(S.maxP, S.p);
   S.t.push(t); S.press.push(S.p + pulse); S.o.push(S.state === "ÖLÇÜM" ? S.osc.osc : 0);
@@ -443,7 +443,7 @@ function draw() {
     + line("Süre", `${tt.toFixed(1)} s`) + line("Bulunan atım", S.osc.beats.length) + line("Sentetik değer (gizli olmayan)", `${P.sys}/${P.dia}, MAP ${S.map.toFixed(0)}`);
 }
 function tick() {
-  const steps = Math.round((FS / 10) * speed);
+  const steps = Math.round((SR / 10) * speed);
   for (let i = 0; i < steps && S.state !== "DUR"; i++) {
     step();
     if ((S.state === "BİTTİ" || S.state.startsWith("GÜVENLİK")) && S.p <= 0) { draw(); stop(); return; }
@@ -457,7 +457,7 @@ for (const id of ids) $("#" + id).addEventListener("input", () => { params(); if
 $("#speed").addEventListener("change", (e) => { speed = Number(e.target.value); });
 $("#go").addEventListener("click", start);
 $("#halt").addEventListener("click", () => { if (S && (S.state === "ŞİŞİRME" || S.state === "ÖLÇÜM")) S.state = "BİTTİ"; });
-$("#move").addEventListener("click", () => { if (S && S.state === "ÖLÇÜM") S.artifactAt = S.n / FS; });
+$("#move").addEventListener("click", () => { if (S && S.state === "ÖLÇÜM") S.artifactAt = S.n / SR; });
 $("#test").addEventListener("change", () => { if (!timer) reset(); });
 speed = Number($("#speed").value);
 reset();

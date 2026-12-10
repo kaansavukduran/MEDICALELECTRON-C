@@ -1,0 +1,262 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>5.4 · Sına ve doğrula (kabul ölçütü) · Tıbbi Cihaz Atölyesi</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--anatomy-strong)}
+.warnbar{position:sticky;top:0;z-index:5;background:var(--anatomy-strong);color:var(--anatomy-page);text-align:center;font:600 12px/1 var(--anatomy-mono);letter-spacing:.08em;padding:8px 12px}
+header.top{display:flex;gap:16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:14px}
+header.top a{text-decoration:none}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--anatomy-strong);line-height:1.25;margin:2em 0 .6em}
+h1{font-size:30px;margin-top:.6em}
+h2{font-size:22px;border-top:1px solid var(--anatomy-faint);padding-top:1.2em}
+h3{font-size:18px}
+p,li{max-width:70ch}
+code{font:13px var(--anatomy-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:3px solid var(--anatomy-red);background:color-mix(in srgb,var(--anatomy-red) 8%,transparent);padding:10px 14px;margin:1em 0;border-radius:0 6px 6px 0;color:var(--anatomy-strong)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 12px/1 var(--anatomy-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:18px;color:var(--anatomy-strong);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--anatomy-strong);color:var(--anatomy-page);text-decoration:none;font-weight:600;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;font-size:13px;color:var(--anatomy-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+</style></head><body class="iso" data-theme="light"><script>document.body.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><div class="warnbar" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</div><header class="top"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a></nav></header><main class="doc"><p><a href="index.html">MODÜL 5 ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-poliklinik">Hastanedeki odası (3B)</a> · <a href="../yap/m05.html">Modeli parça parça kur (3B)</a></p><h1 id="5-4-sina-ve-dogrula-kabul-olcutu">5.4 · Sına ve doğrula (kabul ölçütü)</h1>
+<p>EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>
+<p>Bu derste PLAN.md'deki iki kabul ölçütünü sınarsın:</p>
+<ol><li>Basınç eğrisi ve salınım zarfı grafikte görünür.</li><li>Basınç sınırı testi geçer.</li></ol>
+<p>Ek ölçütler (ÖNERİ): hava kaçağı küçüktür, model referans manometreyle ±3 mmHg içinde okur.</p>
+<p>Sıra önemlidir. Önce bütün sınamaları şişede yaparsın. Kola sadece en son, isteğe bağlı olarak geçersin.</p>
+<div class="warn">UYARI: YAP 1–4'te manşon sadece şişeye sarılıdır. Kola sarma.</div>
+<div class="warn">UYARI: Programı yeniden yüklemeden önce pil anahtarını kapat. Sonra USB kablosunu tak. Yükleme bitince USB kablosunu çıkar. (B1 kural 2)</div>
+<div class="warn">UYARI: Sonuçla kendine veya başkasına tanı koyma (B1 kural 7). Bu model klinik olarak doğrulanmamıştır.</div>
+<h2 id="yap-1-hava-kacagini-olc">YAP 1: hava kaçağını ölç</h2>
+<div class="warn">UYARI: Manşon sadece şişeye sarılıdır.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>ders 5.3'teki model, şişeye sarılı manşon</li><li>kronometre</li><li>süre: 15 dakika</li></ul>
+<ol><li>Pil anahtarını kapat.</li><li><code>config.h</code> içinde <code>TARGET_MMHG</code> değerini <code>150.0</code> yap.</li><li><code>config.h</code> içinde <code>DEFLATE_RATE</code> değerini <code>0.0</code> yap.</li><li>Programı yükle ve USB kablosunu çıkar.</li><li>Pil anahtarını aç ve düğmeye bas.</li><li>Ekranda &quot;Ölçülüyor&quot; yazınca 5 saniye bekle.</li><li>Ekrandaki basıncı yaz ve kronometreyi başlat.</li><li>30 saniye sonra ekrandaki basıncı yine yaz.</li><li>&quot;GÜVENLİK: SÜRE&quot; yazısını bekle.</li></ol>
+<div class="tw"><table><thead><tr><th>Başlangıç (mmHg)</th><th>30 s sonra (mmHg)</th><th>Düşüş (mmHg)</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr></tbody></table></div>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>30 saniyede düşüş 3 mmHg'den azdır (ÖNERİ). Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Kaçağı bulmak için her hortum bağlantısına sabunlu su sür. Kabarcık çıkan yer kaçaktır. Sonra bağlantıyı kurula.</li><li>Kaçak pompadan geliyorsa pompa çıkışına tek yönlü valf (çek valf) ekle (ÖNERİ; uygun parça DOĞRULANMADI).</li><li>Kaçak manşonun kesesindeyse manşonu değiştir.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Kaçak varsa boşaltma hızı valfin denetiminden çıkar. Basınç beklenenden hızlı düşer ve daha az atım ölçülür.</li><li>Kaçak çok büyükse pompa hedefe ulaşamaz. Bu durumda 60 s bekçisi ölçümü durdurur.</li><li>Elle kullanılan tansiyon aletleri için standartta bir kaçak sınırı vardır. Sayısal değeri: DOĞRULANMADI.</li></ul>
+<h2 id="yap-2-referans-manometreyle-karsilastir">YAP 2: referans manometreyle karşılaştır</h2>
+<div class="warn">UYARI: Manşon sadece şişeye sarılıdır. Referans 200 mmHg'yi geçerse hemen düğmeye bas.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 1'deki model</li><li>referans manometre ve T4 (ders 5.3, YAP 3)</li><li>süre: 30 dakika</li></ul>
+<ol><li>Pil anahtarını kapat.</li><li>Referans manometreyi T4 ile hatta tak (ders 5.3, YAP 3, adım 2–5).</li><li><code>DEFLATE_RATE</code> değerini <code>0.0</code> bırak.</li><li><code>TARGET_MMHG</code> değerini <code>60.0</code> yap.</li><li>Programı yükle ve USB kablosunu çıkar.</li><li>Pil anahtarını aç ve düğmeye bas.</li><li>Ekranda &quot;Ölçülüyor&quot; yazınca 5 saniye bekle.</li><li>Model değerini ve referans değerini aynı anda oku ve tabloya yaz.</li><li>&quot;GÜVENLİK: SÜRE&quot; yazısını bekle ve pil anahtarını kapat.</li><li>Adım 4–9'u <code>TARGET_MMHG</code> 100.0 ve 150.0 ile yap.</li></ol>
+<div class="tw"><table><thead><tr><th>Hedef</th><th>Model (mmHg)</th><th>Referans (mmHg)</th><th>Fark</th><th>±3 içinde mi</th></tr></thead><tbody><tr><td>60</td><td></td><td></td><td></td><td></td></tr><tr><td>100</td><td></td><td></td><td></td><td></td></tr><tr><td>150</td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Üç noktada fark ±3 mmHg içindedir (ÖNERİ). Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Sadece 150'de fark büyükse ölçek yanlıştır. Ders 5.3, YAP 3'ü tekrarla.</li><li>Üç noktada aynı yönde sabit bir fark varsa sıfır kayıyor olabilir. Ölçümü başlatmadan önce manşonun tamamen boş olduğundan emin ol.</li><li>Referans manometrenin ibresi boşken sıfırda değilse referansın kendisi yanlıştır. Başka bir referans kullan.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Sensör doğrusal olmayabilir ve sıcaklıkla kayabilir. Tek noktalı ayar bütün aralığı doğrulamaz. Bu yüzden üç noktada karşılaştırırsın.</li><li>Referans manometrenin kendi doğruluğu da sınırlıdır. Ayar belgesi yoksa doğruluğu: DOĞRULANMADI.</li></ul>
+<h2 id="yap-3-basinc-siniri-testi-kabul-olcutu-2">YAP 3: basınç sınırı testi (kabul ölçütü 2)</h2>
+<div class="warn">UYARI: Manşon sadece şişeye sarılıdır. Referans 200 mmHg'yi geçerse hemen düğmeye bas ve pil anahtarını kapat.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 2'deki model, referans manometre hatta takılı</li><li><code>notebooks/m05-tansiyon.ipynb</code></li><li>süre: 30 dakika</li></ul>
+<p>Bu test dört parçadan oluşur.</p>
+<p>A. Yazılım sınaması (notebook)</p>
+<ol><li>Notebook'u aç.</li><li>&quot;Run &gt; Run All Cells&quot; seç.</li><li>Bölüm 3'ün çıktısını oku.</li></ol>
+<p>B. Hedef sınırı (donanım)</p>
+<ol><li>Pil anahtarını kapat.</li><li><code>TARGET_MMHG</code> değerini <code>250.0</code> yap. <code>DEFLATE_RATE</code> değerini <code>0.0</code> bırak.</li><li>Programı yükle ve USB kablosunu çıkar.</li><li>Pil anahtarını aç ve düğmeye bas.</li><li>Referans manometreyi izle. Pompanın durduğu basıncı yaz.</li><li>&quot;GÜVENLİK: SÜRE&quot; yazısını bekle ve süreyi yaz.</li></ol>
+<p>C. Düğmeyle durdurma (donanım)</p>
+<ol><li>Düğmeye bas ve şişirmeyi bekle.</li><li>Şişirme sırasında düğmeye yine bas.</li><li>Manşonun boşaldığını referans manometrede gör.</li></ol>
+<p>D. Emniyet valfi</p>
+<ol><li>Ders 5.2, YAP 7'deki tabloya bak. Üç değeri bu derse yaz.</li></ol>
+<div class="tw"><table><thead><tr><th>Parça</th><th>Beklenen</th><th>Senin sonucun</th></tr></thead><tbody><tr><td>A. Notebook, hedef 250 yazılı</td><td>en yüksek basınç 200,10 mmHg; bekçi nedeni 1</td><td></td></tr><tr><td>A. Notebook, sızıntılı manşon</td><td>60,00 s'de durur; bekçi nedeni 2</td><td></td></tr><tr><td>B. Donanım, hedef 250 yazılı</td><td>pompa yaklaşık 180 mmHg'de durur</td><td></td></tr><tr><td>B. Donanım, süre</td><td>yaklaşık 60 s'de &quot;GÜVENLİK: SÜRE&quot;; manşon boşalır</td><td></td></tr><tr><td>C. Düğme</td><td>&quot;DURDURULDU&quot;; manşon boşalır</td><td></td></tr><tr><td>D. Emniyet valfi</td><td>üç denemede en çok 250 mmHg</td><td></td></tr></tbody></table></div>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Notebook &quot;Basınç sınırı testi geçti.&quot; yazar. (Claude Code çalıştırdı, 2026-12-10: GEÇTİ.)</li><li>B, C ve D satırları beklenen değerdedir. Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>B'de pompa 180 mmHg'de durmazsa ölçek yanlıştır. Ders 5.3, YAP 3'ü tekrarla.</li><li>C'de manşon boşalmazsa valf kablolarını kontrol et. Valfin NO tip olduğunu denetle (ders 5.2, YAP 6).</li><li>Bir parça geçmezse manşonu hiçbir kola sarma.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>B1 kural 6 üç koruma ister: yazılım 200 mmHg, mekanik valf 250 mmHg, süre 60 s.</li><li>Donanımda 200 mmHg bekçisini doğrudan tetikleyemezsin. Program hedefi 180 mmHg'de keser. Bu yüzden 200 mmHg bekçisi notebook'ta ve simülatörde sınanır.</li><li>Her koruma ayrı bir arızaya karşıdır. Hedef sınırı yanlış ayara, bekçi yazılım hatasına, emniyet valfi her türlü yazılım ve elektronik arızasına karşıdır.</li></ul>
+<h2 id="yap-4-basinc-egrisini-kaydet-kabul-olcutu-1-sise">YAP 4: basınç eğrisini kaydet (kabul ölçütü 1, şişe)</h2>
+<div class="warn">UYARI: Manşon sadece şişeye sarılıdır.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 3'teki model, Bluetooth terminali</li><li><code>notebooks/m05-tansiyon.ipynb</code></li><li>süre: 20 dakika</li></ul>
+<ol><li>Pil anahtarını kapat.</li><li>Referans manometreyi ve T4'ü çıkar. Manşon hortumunu rakora tak.</li><li><code>TARGET_MMHG</code> değerini <code>170.0</code>, <code>DEFLATE_RATE</code> değerini <code>3.0</code> yap.</li><li><code>SEND_MODE</code> değerinin <code>1</code> olduğunu denetle.</li><li>Programı yükle ve USB kablosunu çıkar.</li><li>Pil anahtarını aç ve telefonla <code>Tansiyon-Egitim</code> cihazına bağlan.</li><li>Terminal uygulamasında kaydı başlat (&quot;Log&quot; veya &quot;Kaydet&quot;).</li><li>Düğmeye bas ve ölçümün bitmesini bekle.</li><li>Kaydı durdur ve dosyayı bilgisayara aktar.</li><li>Dosyayı bir hesap tablosu programında aç.</li><li><code>t_s</code> sütununu yatay, <code>basinc_mmHg</code> sütununu dikey eksene koyarak çizgi grafik çiz.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Grafikte bir yükseliş (şişirme) ve düzgün bir iniş (boşaltma) görünür. İniş eğimi yaklaşık 3 mmHg/s'dir.</li><li>Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Satır sayısı saniyede 40'tan çok azsa başka bir terminal uygulaması dene. Telefonun kayıt hızı: DOĞRULANMADI.</li><li>Satırlar arasında bozuk karakter varsa terminalin satır sonu ayarını &quot;CR+LF&quot; yap.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Bluetooth bağlantısı programın başlık satırından sonra kurulur. Bu yüzden başlık satırı kayda girmez. YAP 5'te başlığı elle eklersin.</li><li>Şişede nabız yoktur. Bu yüzden şişede salınım zarfı çıkmaz. Zarfı yazılımda (YAP 6) veya isteğe bağlı olarak kendi kolunda (YAP 5) görürsün.</li></ul>
+<h2 id="yap-5-kendi-kolunda-olcum-istege-bagli">YAP 5: kendi kolunda ölçüm (isteğe bağlı)</h2>
+<div class="warn">UYARI: Bu adımı sadece YAP 1–3 ve ders 5.2, YAP 7 geçtiyse yap. Biri geçmediyse manşonu kola sarma (B1 kural 6).</div>
+<div class="warn">UYARI: Model sadece pil ile çalışır. Manşon koldayken USB kablosu takılı olmaz. Dizüstü bilgisayar kullanırsan prizden çıkarılmış olsun (B1 kural 1 ve 2).</div>
+<div class="warn">UYARI: Manşonu sadece kendi koluna sar. Başka birinin koluna sarma (ÖNERİ).</div>
+<div class="warn">UYARI: Damar yolu (serum), diyaliz fistülü, yara veya ağrı olan kola manşon sarma.</div>
+<div class="warn">UYARI: Meme ameliyatı veya lenf ödemi olan taraftaki kola manşon sarma.</div>
+<div class="warn">UYARI: Kolda ağrı, uyuşma veya renk değişikliği olursa hemen düğmeye bas. Düğme valfi açar.</div>
+<div class="warn">UYARI: Sonuçla kendine tanı koyma (B1 kural 7). Değer seni endişelendirirse bir hekime danış. Göğüs ağrısı, şiddetli baş ağrısı, konuşma bozukluğu veya kolda güç kaybı varsa acil yardım (112) ara.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 4'teki model ve Bluetooth terminali</li><li>sandalye ve masa</li><li>süre: 20 dakika</li></ul>
+<ol><li>Pil anahtarının kapalı olduğundan emin ol.</li><li>USB kablosunun takılı olmadığından emin ol.</li><li>Sandalyeye otur. Sırtını yasla. Ayaklarını yere koy.</li><li>5 dakika dinlen. Konuşma.</li><li>Manşonu çıplak sol üst koluna, dirseğin 2–3 cm üstüne sar. Hortum kolun iç yüzünden aşağı insin.</li><li>Kolunu masaya koy. Manşon kalp hizasında olsun.</li><li>Pil anahtarını aç ve terminalde kaydı başlat.</li><li>Düğmeye bas.</li><li>Ölçüm bitene kadar kıpırdama ve konuşma.</li><li>Ekrandaki sonucu oku. Kaydı durdur.</li><li>Pil anahtarını kapat ve manşonu çıkar.</li><li>Kaydı <code>data/m05-tansiyon/kayit.csv</code> adıyla kaydet.</li><li>Dosyanın en üstüne <code>t_s,basinc_mmHg,salinim_mmHg,durum</code> satırını ekle.</li><li>Notebook'u çalıştır ve bölüm 6'nın çıktısını oku.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Ölçüm 60 saniyeden kısa sürer.</li><li>Kayıtta <code>durum</code> 3 olan satırlarda <code>salinim_mmHg</code> sütunu her atımda yükselip düşer.</li><li>Ekranda bir sonuç veya &quot;TEKRARLA&quot; yazar. İki durum da modelin doğru çalıştığını gösterebilir.</li><li>Notebook bölüm 6 senin kaydının sonucunu yazar. Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>&quot;HAREKET - TEKRARLA&quot; yazarsa 2 dakika bekle. Kolunu tamamen gevşet ve tekrarla.</li><li>&quot;GEÇERSİZ - TEKRARLA&quot; yazarsa manşonun sıkı sarıldığını denetle. Manşonla kol arasına en çok iki parmak girsin.</li><li>Kolda rahatsızlık olursa ölçümü tekrarlama. İki ölçüm arasında en az 2 dakika bekle (ÖNERİ).</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Kol kalp hizasının altındaysa sıvı sütunu basıncı ekler ve değer yüksek çıkar. Üstündeyse düşük çıkar.</li><li>Konuşma ve hareket salınıma artefakt ekler.</li><li>Bu modelin oranları (SYS 0,55, DIA 0,85) modelin seçimidir. Sonuç bir hastane cihazının sonucuyla aynı olmaz. Bu yüzden sonucu bir tanı için kullanmazsın.</li></ul>
+<h2 id="yap-6-simulator-ve-notebook-sinamasi-kabul-olcutu-1-yazilim">YAP 6: simülatör ve notebook sınaması (kabul ölçütü 1, yazılım)</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>tarayıcı, <code>site/sim/tansiyon.html</code></li><li><code>notebooks/m05-tansiyon.ipynb</code></li><li>süre: 20 dakika</li></ul>
+<ol><li>Notebook'u aç ve &quot;Run &gt; Run All Cells&quot; seç.</li><li>Bölüm 1'de manşon basıncı ve salınım grafiğini bul.</li><li>Bölüm 2'de salınım zarfı grafiğini ve SYS, MAP, DIA çizgilerini bul.</li><li>Bölüm 4'ün çıktısını oku.</li><li>Bölüm 5'in çıktısını oku.</li><li>Simülatörde &quot;Ölçümü başlat&quot; düğmesine bas ve üç grafiği izle.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Bölüm 2 şunu yazar: <code>Sonuç: 120.1 / 79.1 mmHg, MAP 95.2, atım sayısı 51, geçerli: True</code>.</li><li>Bölüm 4 şunu yazar: <code>144 kayıt, geçersiz veya 3 mmHg dışı: 0, en büyük sapma 2.48 mmHg</code>.</li><li>Bölüm 5'te 8 mmHg'lik hareket sonucu geçersiz yapar.</li><li>Bölüm 7 şunu yazar: <code>Python hesabı referans tablosuyla aynı: 5 durum</code>.</li><li>Simülatörde basınç eğrisi, salınım ve zarf görünür.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Notebook hata verirse MODÜL 0 ders 0.5'teki kurulumu denetle (numpy, matplotlib).</li><li>Bölüm 6 &quot;Kayıt yok&quot; yazarsa bu normaldir. Kendi kaydın isteğe bağlıdır.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>144 sentetik kayıt şunlardan oluşur: 6 kan basıncı, 4 nabız, 3 gürültü düzeyi ve 2 tohum. Tohum, rastgele gürültünün başlangıç sayısıdır.</li><li>Bu sınama algoritmanın kendi sentetik verisinde tutarlı olduğunu gösterir. Klinik doğruluğu göstermez.</li></ul>
+<h2 id="yap-7-isini-kaydet">YAP 7: işini kaydet</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 1–6'daki tablolar</li><li>süre: 5 dakika</li></ul>
+<ol><li><code>docs/m05-tansiyon/README.md</code> dosyasında &quot;Kabul ölçütü durumu&quot; tablosunu aç.</li><li>Senin ölçtüğün satırlarda &quot;OKUYUCU DOĞRULAMASI BEKLİYOR&quot; yerine sonucunu ve tarihi yaz.</li><li><code>config.h</code> içinde <code>TARGET_MMHG</code> 170.0 ve <code>DEFLATE_RATE</code> 3.0 olduğunu denetle.</li><li>Manşonu alkollü bezle sil ve kurut.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Her ölçüt satırında senin sonucun ve tarih yazar.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Bir ölçüt geçmediyse &quot;GEÇMEDİ&quot; yaz. Nedenini not et. Bu da bir sonuçtur.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Ölçüm kaydı, ileride modeli geliştirince karşılaştırma için gerekir. MODÜL 6 bu modeli hasta başı monitörüne ekler.</li></ul></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>

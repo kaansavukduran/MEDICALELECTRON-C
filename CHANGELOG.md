@@ -1,5 +1,17 @@
 # Sürüm geçmişi
 
+## 0.8.0 · 2026-12-10 · MODÜL 5 · Otomatik tansiyon aleti
+
+- Rehber: `docs/m05-tansiyon/` (a–h bölümleri ve dört ders: osilometri, devre, kod, doğrulama). Bütün YAP testleri önce manşon bir plastik şişeye sarılıyken yapılır.
+- Firmware: `firmware/m05-tansiyon/`. MPS20N0040D + HX710B basınç sensörü 40 Hz okunur. Pompa ve normalde açık valf MOSFET kartıyla sürülür. Durum makinesi: sıfırlama, şişirme, kontrollü boşaltma, sonuç, iptal.
+- Güvenlik (B1 kural 6): yazılım bekçisi 200 mmHg'de ve 60 saniyede valfi açar. Şişirme hedefi en çok 180 mmHg. Mekanik emniyet valfi 250 mmHg. Düğmeye basılınca valf hemen açılır.
+- Hesap: 0,5–5 Hz süzgeç, atım bulma, 5 noktalı ortanca zarf, MAP zarfın tepesinde, SYS %55 ve DIA %85 sabit oranla (ÖNERİ). Hareket bozulması sonucu geçersiz yapar.
+- Notebook: `notebooks/m05-tansiyon.ipynb`. 144 sentetik durumda hata 0, en büyük sapma 2,48 mmHg. Bekçi testleri: 200,10 mmHg (neden 1) ve 60,00 s (neden 2).
+- Simülatör: `site/sim/tansiyon.html`. `check-models` MODÜL 5 hesabını Python, JS ve C++ arasında karşılaştırır.
+- 3B: yapım kiti `site/yap/m05.html` kesinleşti (16 parça; MOSFET sürücü kartı eklendi). Parça kodları M05-P01–P09.
+- Standart: ISO 81060-2 ve IEC 80601-2-30 ailesi anılır; sürümleri DOĞRULANMADI.
+- Kabul ölçütü: yazılım tarafı geçti. Donanım tarafı: OKUYUCU DOĞRULAMASI BEKLİYOR.
+
 ## 0.7.0 · 2026-12-10 · MODÜL 4 · Elektronik steteskop + 3B standardı (exploded-3d-q)
 
 - Rehber: `docs/m04-steteskop/` (a–h bölümleri ve dört ders: kalp sesleri, devre, kod, doğrulama).
