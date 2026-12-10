@@ -152,4 +152,21 @@ export const MAKE = {
   "m05.cuff": buy("Manşonun kumaşı ve hava kesesi dikişlidir. Hazır yedek manşon güvenlidir.",
     { names: ["Yedek tansiyon manşonu (yetişkin, hortumlu)"], spec: "Tek hortumlu manşon al. Hortum ağzı T parçasına uysun.", search: ["yedek tansiyon manşonu"], where: [MEDIKAL] },
     { connects: ["valve", "psensor", "relief"] }),
+
+  // ---------- MODÜL 7 (ÖNERİ) ----------
+  "m07.tube": { mode: "diy", difficulty: 3, time: "3 saat (baskı dahil)",
+    why: "Akış borusu basit bir 3B baskı parçasıdır. Elek ve ölçüm ağızları baskıyla birlikte çıkar.",
+    materials: ["PLA filament (yaklaşık 30 g)", "İnce paslanmaz elek veya ağ (borunun ortası için)", "2 ince silikon hortum"],
+    tools: ["3B yazıcı veya 3B baskı hizmeti", "Makas", "Sıcak silikon tabancası"],
+    steps: ["Boruyu iki yarım olarak bas.", "Eleği iki yarımın arasına koy.", "Yarımları yapıştır.", "İki ölçüm ağzına ince hortumları geçir.", "Boruyu kapaktaki kelepçelere oturt."],
+    check: "Boruya üfleyince iki ağız arasında basınç farkı okunur. Elek kenarından hava kaçmaz.",
+    connects: ["dp", "filter", "lid"],
+    source: { names: ["PLA filament", "Paslanmaz elek teli"], search: ["paslanmaz elek teli"], where: [BASKI, HIRDAVAT] },
+    safety: "Sıcak silikon yakar. Boruyu her kullanımdan sonra yıka; filtre olmadan üfleme." },
+  "m07.dp": buy("Diferansiyel basınç sensörünün zarı ve ölçüm çipi fabrikada üretilir.",
+    { names: ["Diferansiyel basınç sensörü kartı", "Örnek: MPXV7002DP", "Örnek: SDP31"], spec: "Aralığı küçük basınç farklarını kapsasın (birkaç yüz paskal). Seçim modülde kesinleşir (ÖNERİ).", search: ["diferansiyel basınç sensörü"], where: [ELEK] },
+    { connects: ["tube", "bb"] }),
+  "m07.filter": buy("Filtre tek kullanımlık tıbbi üründür.",
+    { names: ["Tek kullanımlık spirometre filtresi ve ağızlık"], spec: "Filtre ağzı borunun çapına uysun (ÖNERİ: boru ucunu filtreye göre tasarla).", search: ["spirometre filtresi"], where: [MEDIKAL] },
+    { connects: ["tube"], qty: "kişi başına 1" }),
 };
