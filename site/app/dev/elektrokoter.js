@@ -34,7 +34,7 @@ export function build() {
 const BUY_OUT = "Bu parçanın yapımı bu rehberin kapsamı dışında.";
 const B1_3 = "Bu depo vücuda akım veya enerji veren model yapmaz (B1 kural 3). MODÜL 15 elektrokoteri sadece kesit figürüyle anlatır.";
 const WHERE_MED = ["Medikal cihaz yetkili servisi", "Ameliyathane ekipmanı satıcısı"];
-const SAFE_HF = "Cihaz yüksek frekanslı yüksek gerilim üretir. Açma, onarma, kendin çalıştırma. Sadece eğitimli ameliyathane ekibi kullanır.";
+const SAFE_HF = "Cihaz yüksek frekanslı yüksek gerilim üretir. Cihazı açma. Cihazı onarma. Sadece eğitimli ameliyathane ekibi kullanır.";
 
 // exploded-3d-q: her parça için group, mass (kg), stage, like, without, detail, make, order.
 export const q = {
