@@ -26,10 +26,10 @@ const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable
 
 // [ad, sayfa, genişlik, yükseklik, dokunmatik]
 const CASES = [
-  ["masaüstü", "yap.html#m01", 1280, 800, false],
-  ["uzun-dar masaüstü", "yap.html#m01", 1200, 2400, false],
-  ["telefon (masaüstü görünümü)", "yap.html#m01", 1200, 2400, true],
-  ["telefon", "yap.html#m08", 412, 915, true],
+  ["masaüstü", "yap/m01.html", 1280, 800, false],
+  ["uzun-dar masaüstü", "yap/m01.html", 1200, 2400, false],
+  ["telefon (masaüstü görünümü)", "yap/m01.html", 1200, 2400, true],
+  ["telefon", "yap/m08.html", 412, 915, true],
   ["hastane", "index.html", 1280, 800, false],
 ];
 let fail = 0;
@@ -41,6 +41,7 @@ for (const [name, url, width, height, touch] of CASES) {
   await page.goto(BASE + url);
   await page.waitForTimeout(2500);
   const box = await (await page.$("canvas")).boundingBox();
+  await page.evaluate(() => scrollTo(0, 0));
   const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
   // Çok yakınlaştır.
   await page.mouse.move(cx, cy);
@@ -52,7 +53,7 @@ for (const [name, url, width, height, touch] of CASES) {
   await page.mouse.up({ button: "right" });
   await page.waitForTimeout(600);
   const r = await page.evaluate(() => {
-    const y = window.__yap || window.__hastane;
+    const y = window.__exploded || window.__hastane;
     const cam = y.camera, ctl = y.controls;
     const d = cam.position.distanceTo(ctl.target);
     const out = { d, min: ctl.minDistance, aspect: cam.aspect };

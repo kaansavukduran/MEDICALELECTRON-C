@@ -33,8 +33,11 @@ jobs:
           npm install --no-save playwright three-mesh-bvh
           npx playwright install --with-deps chromium
           node tools/smoke.mjs
-      - name: Fizik denetimi (yapım atölyesi modelleri)
-        run: node tools/physics.mjs
+      - name: exploded-3d-q denetimi (fizik, içerik, konsol, 7 görüntü)
+        run: |
+          mkdir -p /tmp/e3 && (cd /tmp/e3 && npm i three three-mesh-bvh playwright-core)
+          export CHROME=$(node -e "console.log(require('playwright').chromium.executablePath())")
+          node tools/physics.mjs --jobs 2
       - name: Kamera testi (yakınlaştırma ve kaydırma sınırları)
         run: node tools/camera.mjs
       - uses: actions/configure-pages@v5

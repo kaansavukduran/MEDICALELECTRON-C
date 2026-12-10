@@ -1,65 +1,72 @@
-// Yapım atölyesi fizik denetimi (exploded-3d sözleşmesi).
-// Her kiti tarayıcıda açar, tools/physics-audit.js ile denetler: iç içe geçme, zemin, havada kalan parça,
-// denge, ayrılma yolu. Hata varsa çıkış kodu 1 olur.
-// Gerekenler: Playwright ve three-mesh-bvh.  npm install --no-save playwright three-mesh-bvh
-// Kullanım: node tools/physics.mjs [m00,m05,...] [--json rapor.json]
-import { createRequire } from "node:module";
-import { createServer } from "node:http";
-import { readFileSync, existsSync, writeFileSync } from "node:fs";
-import { join, dirname, extname } from "node:path";
+// exploded-3d-q denetimi. Her 3B sayfa (site/yap/*.html, site/cihaz/*.html) skill'in kendi betiğiyle denetlenir:
+// .claude/skills/exploded-3d-q/scripts/check.mjs → fizik (audit.json), içerik (content.json), konsol hatası, 7 ekran görüntüsü.
+// Kabul ölçütü (PLAN.md "3B standardı"): audit hatası 0, içerik hatası 0, konsol hatası 0. Hata varsa çıkış kodu 1 olur.
+// Gerekenler: çalışma klasöründe  npm i three three-mesh-bvh playwright-core  (varsayılan /tmp/e3).
+// Chromium yolu: CHROME ortam değişkeni (yoksa /usr/bin/google-chrome).
+// Kullanım: node tools/physics.mjs [yap/m03,cihaz/ekg] [--work /tmp/e3] [--jobs 3] [--json rapor.json]
+import { spawn } from "node:child_process";
+import { readdirSync, existsSync, symlinkSync, mkdirSync, writeFileSync, rmSync, cpSync } from "node:fs";
+import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(ROOT, "site");
-const req = createRequire(join(process.cwd(), "x.js"));
-const { chromium } = req("playwright");
-const bvhDir = req.resolve.paths("three-mesh-bvh").map((d) => join(d, "three-mesh-bvh")).find((d) => existsSync(join(d, "src/index.js")));
-if (!bvhDir) { console.error("three-mesh-bvh yok. Kur: npm install --no-save three-mesh-bvh"); process.exit(2); }
+const CHECK = join(ROOT, ".claude", "skills", "exploded-3d-q", "scripts", "check.mjs");
 const args = process.argv.slice(2);
-const jsonAt = args.indexOf("--json");
-const jsonOut = jsonAt >= 0 ? args[jsonAt + 1] : null;
-const only = args.find((a) => /^m\d\d/.test(a))?.split(",");
+const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const WORK = opt("--work", "/tmp/e3"), JOBS = +opt("--jobs", 3), JSON_OUT = opt("--json", null);
+const only = args.find((a) => /^(yap|cihaz)\//.test(a))?.split(",");
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".css": "text/css" };
-const srv = createServer((q, r) => {
-  const url = decodeURIComponent(q.url.split("?")[0]);
-  let f;
-  if (url === "/__audit.js") f = join(ROOT, "tools/physics-audit.js");
-  else if (url.startsWith("/__bvh/")) f = join(bvhDir, url.slice(7));
-  else f = join(SITE, url);
-  if (!existsSync(f)) { r.writeHead(404); r.end(); return; }
-  let body = readFileSync(f);
-  if (url === "/yap.html") body = body.toString().replace('"imports":{', '"imports":{"three-mesh-bvh":"/__bvh/src/index.js",');
-  r.writeHead(200, { "content-type": TYPES[extname(f)] || "application/octet-stream" }); r.end(body);
-});
-await new Promise((ok) => srv.listen(0, ok));
-const base = `http://localhost:${srv.address().port}`;
-const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
-const page = await browser.newPage({ viewport: { width: 1000, height: 700 } });
-const pageErrors = [];
-page.on("pageerror", (e) => pageErrors.push(e.message));
-await page.goto(`${base}/yap.html`);
-await page.waitForFunction(() => window.__exploded?.root, null, { timeout: 30000 });
-const kits = only || (await page.evaluate(() => window.__yap.KITS.map((k) => k.id)));
-await page.addScriptTag({ type: "module", content: `import { runAudit } from "/__audit.js"; window.__runAudit = runAudit;` });
-await page.waitForFunction(() => window.__runAudit, null, { timeout: 30000 });
-
-const report = {};
-let bad = 0;
-for (const id of kits) {
-  const res = await page.evaluate((k) => {
-    window.__yap.loadKit(k);
-    try { return window.__runAudit(); } catch (e) { return { crash: String(e.stack || e) }; }
-  }, id);
-  report[id] = res;
-  if (res.crash) { bad++; console.log(`${id}: DENETİM ÇÖKTÜ ${res.crash}`); continue; }
-  const st = res.stats;
-  console.log(`${id}: ${res.errors.length} hata, ${res.warnings.length} uyarı · ${st.parts} parça · ${st.massKg} kg${st.massAssumed ? " (bir kısmı tahmin)" : ""} · denge payı ${st.rest.margin} cm`);
-  for (const e of res.errors) console.log("   HATA " + JSON.stringify(e));
-  if (!res.ok) bad++;
+for (const m of ["three", "three-mesh-bvh", "playwright-core"]) if (!existsSync(join(WORK, "node_modules", m))) {
+  console.error(`${WORK}/node_modules/${m} yok. Kur: mkdir -p ${WORK} && cd ${WORK} && npm i three three-mesh-bvh playwright-core`); process.exit(2);
 }
-if (pageErrors.length) { console.log("SAYFA HATASI:\n  " + pageErrors.join("\n  ")); bad++; }
-if (jsonOut) writeFileSync(jsonOut, JSON.stringify(report, null, 1));
-await browser.close(); srv.close();
-console.log(bad ? `fizik denetimi: ${bad} kitte sorun` : "fizik denetimi geçti");
-process.exit(bad ? 1 : 0);
+const pages = [];
+for (const dir of ["yap", "cihaz"]) if (existsSync(join(SITE, dir))) for (const f of readdirSync(join(SITE, dir)).sort()) if (f.endsWith(".html")) pages.push(`${dir}/${f.slice(0, -5)}`);
+const todo = only ? pages.filter((p) => only.includes(p)) : pages;
+
+// Her iş kendi alt klasöründe çalışır (check.mjs __check.html dosyasını çalışma klasörüne yazar).
+// Sayfa ../vendor ve ../app yollarını kullanır; alt klasörde bu yollar sitenin klasörlerine bağlanır.
+function prepare(slot) {
+  const d = join(WORK, `job${slot}`);
+  mkdirSync(d, { recursive: true });
+  for (const [name, target] of [["node_modules", join(WORK, "node_modules")], ["vendor", join(SITE, "vendor")], ["app", join(SITE, "app")]]) {
+    const l = join(d, name); rmSync(l, { force: true, recursive: false }); symlinkSync(target, l);
+  }
+  return d;
+}
+function run(pageRel, cwd) {
+  return new Promise((ok) => {
+    const out = join(WORK, "shots-" + pageRel.replace("/", "-"));
+    const p = spawn(process.execPath, [CHECK, join(SITE, pageRel + ".html"), out], { cwd, env: process.env });
+    let so = "", se = "";
+    p.stdout.on("data", (b) => (so += b)); p.stderr.on("data", (b) => (se += b));
+    p.on("close", (code) => {
+      let r = null; try { r = JSON.parse(so); } catch { /* çıktı JSON değil */ }
+      ok({ page: pageRel, code, r, raw: r ? null : (so + se).slice(-2000), shots: out });
+    });
+  });
+}
+const results = [];
+let next = 0;
+await Promise.all(Array.from({ length: Math.min(JOBS, todo.length) }, async (_, slot) => {
+  const cwd = prepare(slot);
+  while (next < todo.length) {
+    const page = todo[next++];
+    const res = await run(page, cwd);
+    results.push(res);
+    const r = res.r;
+    if (!r) { console.log(`${page}: DENETİM ÇALIŞMADI (çıkış ${res.code})\n${res.raw}`); continue; }
+    r.content = r.content || { errors: ["denetim yapılamadı: sayfa başlamadı"], warnings: [] };
+    const a = r.audit || { errors: [], stats: {} }, st = a.stats || {};
+    console.log(`${page}: fizik ${a.errors?.length ?? "?"} hata · içerik ${r.content.errors.length} hata, ${r.content.warnings.length} uyarı · konsol ${r.pageErrors.length} hata · ${st.parts} parça · ${st.massKg} kg${st.massAssumed ? " (bir kısmı tahmin)" : ""} · denge payı ${st.rest?.margin} cm`);
+    for (const e of a.errors || []) console.log("   FİZİK " + JSON.stringify(e));
+    for (const e of r.content.errors) console.log("   İÇERİK " + e);
+    for (const e of r.pageErrors) console.log("   KONSOL " + e);
+  }
+}));
+results.sort((x, y) => x.page.localeCompare(y.page));
+if (JSON_OUT) writeFileSync(JSON_OUT, JSON.stringify(results.map((x) => ({ page: x.page, code: x.code, ...x.r })), null, 1));
+const bad = results.filter((x) => x.code !== 0);
+console.log(bad.length ? `exploded-3d-q denetimi: ${bad.length}/${results.length} sayfada sorun (${bad.map((x) => x.page).join(", ")})` : `exploded-3d-q denetimi geçti: ${results.length} sayfa`);
+console.log(`Ekran görüntüleri: ${WORK}/shots-<sayfa>/ (7 görüntü)`);
+process.exit(bad.length ? 1 : 0);

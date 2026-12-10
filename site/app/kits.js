@@ -6,6 +6,7 @@
 // mass (kg) değerleri tahminidir; sadece denge denetimi içindir. Fizik denetimi: node tools/physics.mjs
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { MAKE } from "./make.js";
 
 // ---------- malzeme ve yapıcılar ----------
 const cache = new Map();
@@ -50,7 +51,8 @@ function textTex(lines, { w = 256, h = 128, bg = "#05080c", fg = "#e8f0f4", size
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function screenFace(w, d, lines, opts) {
-  const m = new THREE.MeshBasicMaterial({ map: textTex(lines, opts) });
+  // Standart malzeme: exploded-3d-q motoru vurgu için emissive rengini değiştirir.
+  const m = new THREE.MeshStandardMaterial({ map: textTex(lines, opts), roughness: 0.35 });
   const o = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); o.rotation.x = -Math.PI / 2; return o;
 }
 const WARN = { t: "EĞİTİM MODELİ", size: 15, color: "#ffcf5a", bold: true };
@@ -202,7 +204,7 @@ function boxKit({ W = 22, D = 15, power = "18650", display = "oled", screen, wir
     ...extraParts,
   );
   if (display === "oled") parts.push(P(C.oled, { id: "oled", mass: 0.01, explode: [2, 17, 3], stage: 1, order: 20, step: "OLED ekranı kapağın alt yüzüne, pencerenin altına vidala. Dört kablosunu breadboard'a bağla.", build: () => oled(5.5, H - 0.24, 3.2, screen) }));
-  if (display === "tft") parts.push(P(C.oled, { id: "oled", name: "2,8\" TFT ekran", kod: undefined, mass: 0.04, explode: [2, 18, 2], stage: 1, order: 20,
+  if (display === "tft") parts.push(P(C.oled, { id: "oled", name: "2,8\" TFT ekran", kod: undefined, makeKey: "tft", mass: 0.04, explode: [2, 18, 2], stage: 1, order: 20,
     plain: "Eğrileri ve sayıları renkli gösterir. Her ekranda \"EĞİTİM MODELİ – TANI İÇİN DEĞİL\" yazar.", detail: "SPI hattıyla bağlanır. Kart seçimi modülde kesinleşir (ÖNERİ).",
     step: "TFT ekranı kapağın penceresine vidala. Kablolarını breadboard'a bağla.", build: () => tft(4.5, H - 0.25, 1.0, screen) }));
   parts.push(
@@ -219,7 +221,19 @@ function boxKit({ W = 22, D = 15, power = "18650", display = "oled", screen, wir
 
 // ---------- kitler ----------
 export const KITS = [];
-const kit = (o) => KITS.push(o);
+// Her parçaya yapım verisi (make) eklenir: make.js. joins boşsa montaj adımı (step), safety boşsa uyarı (warn) kullanılır.
+// connects içinde kitte olmayan parça kimliği varsa çıkarılır (ortak parçalar her kitte aynı komşulara sahip değildir).
+function withMake(k, def) {
+  const own = MAKE[`${k.id}.${def.id}`] || {};
+  const shared = MAKE[def.makeKey] || MAKE[def.kod] || MAKE[def.id] || {};
+  const m = { ...shared, ...own };
+  m.joins = m.joins || def.step || "";
+  m.safety = m.safety || (def.warn ? def.warn.replace(/^UYARI:\s*/, "") : undefined);
+  const ids = new Set(k.parts.map((p) => p.id));
+  m.connects = (m.connects || []).filter((c) => c !== def.id && ids.has(c));
+  return { ...def, make: m };
+}
+const kit = (o) => { o.parts = o.parts.map((d) => withMake(o, d)); KITS.push(o); };
 
 // MODÜL 0: ilk deney düzeneği (masada, sadece USB ile; vücuda bağlanmaz).
 kit({ id: "m00", modul: 0, ad: "İlk deney düzeneği", oda: "atolye", durum: "hazir",

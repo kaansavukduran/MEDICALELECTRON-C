@@ -1,0 +1,98 @@
+// Yapım atölyesi: her parçanın yapım ve temin verisi (exploded-3d-q "make" alanı).
+// Kaynak kuralı: mağaza adı, fiyat ve bağlantı yok. "where" alanı satıcı türüdür. Model kodları "Örnek:" ile yazılır.
+// Anahtar sırası (kits.js): "<kit>.<parça>" > makeKey > parça kodu (C-P..) > parça kimliği.
+// joins boşsa parçanın "step" metni (rehberdeki montaj adımı) kullanılır. safety boşsa parçanın "warn" metni kullanılır.
+// Modülü yazılmamış kitlerin (durum: "oneri") parça seçimi ÖNERİ'dir.
+
+const ELEK = "Elektronik komponent mağazaları";
+const PAZAR = "Büyük çevrim içi pazar yerleri";
+const HIRDAVAT = "Hırdavat";
+const HOBI = "RC model ve hobi mağazaları";
+const MEDIKAL = "Medikal malzeme satıcıları";
+const BASKI = "3B baskı hizmeti veren atölyeler";
+const LAZER = "Lazer kesim atölyeleri";
+const LITYUM = "Lityum hücre: kısa devre yangın çıkarır. Hücreyi şişmiş, ezik veya ısınmışsa kullanma. Şarjı sadece uygun şarj cihazıyla, gözetim altında yap.";
+const STATIK = "Kartı kenarından tut. Pinlere dokunmadan önce topraklı bir metale dokun (statik elektrik çipi bozar).";
+
+const buy = (why, source, o = {}) => ({ mode: "buy", difficulty: 1, time: "5 dk takma", why, source, ...o });
+
+export const MAKE = {
+  // ---------- ortak parçalar ----------
+  tray: { mode: "diy", difficulty: 2, time: "3–5 saat baskı, 20 dk delik",
+    why: "Kutu basit bir kaptır. 3B yazıcıyla basılır veya hazır plastik kutudan yapılır.",
+    materials: ["PLA filament (yaklaşık 60–90 g)", "veya plastik proje kutusu (iç ölçü kitteki kutudan büyük)"],
+    tools: ["3B yazıcı veya 3B baskı hizmeti", "Matkap ve 3 mm, 8 mm uç", "Maket bıçağı", "Cetvel"],
+    steps: ["Pil yuvası, breadboard ve buck kartını masaya yan yana koy ve ölç.", "Kutu iç ölçüsünü bu ölçüden her yönde 5 mm büyük seç.", "Tabanı 3B yazıcıda bas veya hazır kutuyu kullan.", "Sağ duvara anahtar için dikdörtgen delik aç.", "Sensör kablosu için yan duvara 8 mm delik aç.", "Delik çapaklarını maket bıçağıyla temizle."],
+    check: "Pil yuvası, breadboard ve buck tabana boşluksuz yan yana oturur. Anahtar delikte sallanmaz.",
+    connects: ["cells", "bb", "sw", "lid"],
+    source: { names: ["Plastik proje kutusu", "Project box, enclosure"], spec: "İç yükseklik en az 3 cm olsun: breadboard üstündeki kart ve kablo sığar.", search: ["ABS proje kutusu", "elektronik proje kutusu"], where: [HIRDAVAT, ELEK, BASKI] },
+    safety: "Matkap ve bıçak kullanırken gözlük tak. Bıçağı kendinden uzağa doğru çek." },
+  lid: { mode: "diy", difficulty: 2, time: "1 saat",
+    why: "Düz bir levhadır. Lazer kesim atölyesinde veya elle kesilir.",
+    materials: ["3 mm şeffaf akrilik levha", "4 adet M3 × 8 mm vida"],
+    tools: ["Lazer kesim hizmeti veya akrilik kesme bıçağı", "Matkap ve 3 mm uç", "Tornavida", "Cetvel"],
+    steps: ["Kutunun dış ölçüsünü ölç.", "Levhayı bu ölçüde kes.", "Dört köşeye 3 mm vida deliği del.", "Ekran gelecek yere pencere aç veya levhayı bütün bırak.", "Kapağı kutuya koy ve vidaları tak."],
+    check: "Kapak kutuya dört köşede oturur. Ekran yazısı kapağın üstünden okunur.",
+    connects: ["tray", "oled"],
+    source: { names: ["Şeffaf akrilik levha 3 mm", "Clear acrylic sheet, PMMA"], search: ["3 mm şeffaf akrilik levha"], where: [LAZER, HIRDAVAT], alt: "Hazır proje kutusunun kendi kapağına pencere aç." },
+    safety: "Lazerde PVC kesme: zehirli gaz çıkar. Akriliği keserken gözlük tak." },
+  esp32: { mode: "mod", difficulty: 2, time: "30 dk",
+    why: "Kart hazır alınır; programı sen yüklersin. Mikrodenetleyici çipi evde üretilemez.",
+    materials: ["ESP32 DevKit V1 kartı", "USB veri kablosu (C-P02)", "Modülün firmware klasörü (firmware/m<NN>-...)"],
+    tools: ["Bilgisayar", "VS Code ve PlatformIO (MODÜL 0, ders 0.4)"],
+    steps: ["VS Code'da modülün firmware klasörünü aç.", "include/config.h dosyasındaki pinleri kablo tablosuyla karşılaştır.", "Build düğmesine bas ve SUCCESS yazısını bekle.", "Pil anahtarı kapalıyken USB kablosunu tak ve Upload düğmesine bas.", "Yükleme bitince USB kablosunu çıkar."],
+    check: "Pil anahtarını açınca ekranda \"EĞİTİM MODELİ – TANI İÇİN DEĞİL\" yazısı görünür.",
+    connects: ["bb", "wires", "oled"],
+    source: { names: ["ESP32 DevKit V1", "ESP32 geliştirme kartı (ESP32-WROOM-32)", "Örnek: ESP32 DevKit V1 38 pin"],
+      spec: "Kartta ESP32-WROOM-32 modülü olsun. 30 ve 38 pinli sürümün pin dizilimi farklıdır; kablo tabloları 38 pin içindir. USB-seri çipinin sürücüsü bilgisayarında kurulu olsun.",
+      search: ["ESP32 DevKit V1", "ESP32-WROOM-32 geliştirme kartı"], where: [ELEK, PAZAR], alt: "30 pinli sürüm: pin numaraları aynıdır, kartın yeri değişir." },
+    safety: STATIK + " Sensör vücuttayken USB kablosu bilgisayara takılı olmaz (B1 kural 2)." },
+  bb: buy("Breadboard'un içindeki yaylı metal şeritler fabrikada üretilir. Evde yapmanın pratik yolu yoktur.",
+    { names: ["Breadboard 830 delik", "Solderless breadboard", "Örnek: MB-102"], spec: "830 delik, iki yanında besleme şeridi olan sürüm. Arkasında yapışkan bant olsun.", search: ["breadboard 830"], where: [ELEK, PAZAR], alt: "400 delikli küçük breadboard: kit daha sıkışık olur." },
+    { connects: ["esp32", "wires", "tray"] }),
+  wires: buy("Hazır uçlu kablo zaman kazandırır. İstersen tek damarlı zil telinden kendin kesebilirsin.",
+    { names: ["Jumper kablo seti (erkek-erkek, erkek-dişi)", "Dupont jumper wire"], spec: "En az 20 cm, iki tür uç: erkek-erkek (breadboard) ve erkek-dişi (kart pini).", search: ["jumper kablo erkek dişi", "dupont kablo"], where: [ELEK, PAZAR], alt: "0,5 mm tek damarlı zil teli: kes, uçlarını 6 mm soy." },
+    { connects: ["esp32", "bb"], time: "20–40 dk (kablo tablosuyla)" }),
+  "C-P03": buy("Lityum hücre fabrikada üretilir ve güvenlik testinden geçer. Evde yapılmaz ve onarılmaz.",
+    { names: ["18650 Li-ion hücre", "2'li 18650 pil yuvası", "Örnek: korumalı 18650 hücre"], spec: "Markalı ve korumalı hücre al. İki hücre aynı model ve aynı dolulukta olsun. Yuva kabloları kırmızı (+) ve siyah (−) olsun. B1 kural 1: en çok 2 hücre.", search: ["18650 pil yuvası 2li", "korumalı 18650 hücre"], where: [ELEK, HOBI], alt: "4'lü AA pil yuvası (C-P19): koruma kartı gerekmez." },
+    { connects: ["bms", "tray"], qty: "2 hücre + 1 yuva", safety: LITYUM }),
+  "C-P19": buy("Pil fabrikada üretilir. Yuva hazır alınır.",
+    { names: ["4'lü AA pil yuvası (anahtarlı)", "4xAA battery holder with switch"], spec: "Anahtarlı ve kablolu sürüm. 4 × 1,5 V = 6 V verir.", search: ["4lü AA pil yuvası anahtarlı"], where: [ELEK, HIRDAVAT] },
+    { connects: ["buck", "tray"], qty: "1 yuva + 4 pil", safety: "Şarj edilmeyen pili şarj etme. Pilleri + işaretine göre tak. Eski ve yeni pili karıştırma." }),
+  bms: buy("Koruma kartı hücre gerilimini çip ile izler. Bu çip evde yapılmaz.",
+    { names: ["2S BMS koruma kartı (18650)", "2S Li-ion protection board"], spec: "2S (iki seri hücre) için olsun. Akım sınırı modelin akımından büyük olsun (model yaklaşık 0,3 A çeker; DOĞRULANMADI, modüle göre değişir).", search: ["2S BMS 18650 koruma kartı"], where: [ELEK, HOBI] },
+    { connects: ["cells", "buck"], safety: LITYUM }),
+  buck: { mode: "mod", difficulty: 2, time: "20 dk",
+    why: "Kart hazır alınır. Çıkış gerilimini sen ayarlarsın.",
+    materials: ["Ayarlı buck dönüştürücü kartı", "2 kısa kablo"],
+    tools: ["Multimetre (C-P08)", "Küçük düz tornavida"],
+    steps: ["Buck girişini pile bağla; çıkışa hiçbir şey bağlama.", "Multimetreyi DC volt kademesine al ve çıkışa değdir.", "Ayar vidasını yavaşça çevir ve çıkışı 5,0 V yap.", "Pili ayır, çıkışı ESP32'nin VIN ve GND uçlarına bağla."],
+    check: "Multimetre çıkışta 4,9–5,1 V gösterir.",
+    connects: ["bms", "esp32"],
+    source: { names: ["Ayarlı buck dönüştürücü (DC-DC step-down)", "Örnek: MP1584 modülü", "Örnek: LM2596 modülü"], spec: "Giriş aralığı pil gerilimini (6–8,4 V) kapsasın. Çıkış en az 1 A versin.", search: ["ayarlı step down modül", "DC-DC buck converter"], where: [ELEK, PAZAR] },
+    safety: "Çıkışı ayarlamadan ESP32'ye bağlama: yüksek gerilim kartı bozar." },
+  sw: buy("Anahtarın yaylı kontağı fabrikada üretilir.",
+    { names: ["Mini rocker (tahterevalli) anahtar", "KCD1 rocker switch"], spec: "En az 2 A ve 12 V DC değerinde olsun. Delik ölçüsünü kutuya göre seç.", search: ["mini rocker anahtar KCD1"], where: [ELEK, HIRDAVAT] },
+    { connects: ["tray", "cells"] }),
+  oled: buy("Ekran camı ve sürücü çipi fabrikada üretilir.",
+    { names: ["1,3\" OLED ekran (I2C, SH1106)", "Örnek: 1.3 inch OLED 128x64 I2C"], spec: "I2C (4 pin: VCC, GND, SCL, SDA) sürümü olsun. Sürücü SH1106 olmalı; 0,96\" sürüm SSD1306 kullanır ve config değişir.", search: ["1.3 OLED I2C SH1106"], where: [ELEK, PAZAR], alt: "0,96\" OLED (SSD1306): daha küçük, kodda sürücü adı değişir." },
+    { connects: ["esp32", "lid"] }),
+  tft: buy("Ekran camı ve sürücü çipi fabrikada üretilir.",
+    { names: ["2,8\" TFT ekran (SPI)", "Örnek: ILI9341 2.8 inch SPI"], spec: "SPI arayüzlü ve 3,3 V uyumlu olsun. Kart seçimi modülde kesinleşir (ÖNERİ).", search: ["2.8 TFT SPI ILI9341"], where: [ELEK, PAZAR] },
+    { connects: ["esp32", "lid"] }),
+  "C-P02": buy("Kablo hazır alınır.",
+    { names: ["USB veri kablosu (Micro-USB veya USB-C, karta göre)"], spec: "Veri taşıyan kablo olsun; sadece şarj eden kablo programı yüklemez.", search: ["micro USB veri kablosu"], where: [ELEK, PAZAR] },
+    { connects: ["esp32"] }),
+  "C-P13": buy("Direnç izi ve sürgü fabrikada üretilir.",
+    { names: ["10 kΩ potansiyometre (doğrusal, B10K)", "Linear potentiometer 10k"], spec: "Breadboard'a uyan üç bacaklı sürüm.", search: ["B10K potansiyometre"], where: [ELEK] },
+    { connects: ["bb", "wires"] }),
+  "C-P11": buy("LED yarı iletkendir; evde üretilmez.",
+    { names: ["5 mm LED", "220 Ω direnç"], spec: "Her LED'e bir seri direnç: 3,3 V çıkışta 220 Ω yaklaşık 5 mA verir.", search: ["5mm LED seti", "220 ohm direnç"], where: [ELEK] },
+    { connects: ["bb", "esp32"], qty: "5 LED + 5 direnç" }),
+
+  // ---------- MODÜL 0 ----------
+  "m00.bb": { connects: ["esp32", "pot", "wires"] },
+  "m00.esp32": { connects: ["bb", "wires", "usb"], safety: STATIK + " Bu düzenek vücuda bağlanmaz; USB ile çalışır." },
+  "m00.wires": { connects: ["esp32", "pot"] },
+
+};

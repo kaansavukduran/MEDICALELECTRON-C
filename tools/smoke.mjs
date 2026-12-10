@@ -38,7 +38,7 @@ for (const width of [1280, 390]) {
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     await page.goto(BASE + relative(SITE, file));
-    await page.waitForTimeout(["index.html", "yap.html"].includes(rel0(file)) ? 2500 : 400);
+    await page.waitForTimeout(rel0(file) === "index.html" || /^(yap|cihaz)\//.test(rel0(file)) ? 2500 : 400);
     const info = await page.evaluate(() => ({
       side: document.documentElement.scrollWidth > innerWidth + 1,
       warn: document.body.innerText.includes("EĞİTİM MODELİ – TANI İÇİN DEĞİL"),
