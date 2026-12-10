@@ -218,4 +218,9 @@ export const MAKE = {
     connects: ["circuit"],
     source: { names: ["Test akciğeri (test lung)", "Solunum balonu (anestezi balonu, 1 L)"], search: ["test akciğeri", "solunum balonu 1 L"], where: [MEDIKAL] },
     safety: "Model sadece test balonuna bağlanır. Hiçbir zaman bir insana bağlanmaz (B1 kural 5)." },
+
+  // ---------- MODÜL 10 (ÖNERİ) ----------
+  "m10.buttons": buy("Düğmenin yaylı kontağı fabrikada üretilir.",
+    { names: ["Panel tipi basma düğme (12 mm)", "Momentary push button"], spec: "Bastıkça kapanan (anlık) tip olsun. Biri kırmızı (ŞOK), biri sarı (ŞARJ).", search: ["12 mm panel buton anlık"], where: [ELEK] },
+    { connects: ["lid", "esp32"] }),
 };
