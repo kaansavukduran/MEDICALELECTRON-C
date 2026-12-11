@@ -92,7 +92,18 @@ jobs:
       - name: Araçları kur
         run: pip install platformio numpy scipy matplotlib nbclient nbformat ipykernel
       - name: Her firmware derlenir
-        run: for d in firmware/*/; do echo "== $d"; pio run -d "$d" || exit 1; done
+        shell: bash
+        run: |
+          failed=0
+          for d in firmware/*/; do
+            echo "== $d"
+            if ! pio run -d "$d" > "$RUNNER_TEMP/pio.log" 2>&1; then
+              tail -60 "$RUNNER_TEMP/pio.log"
+              python .github/scripts/compiler-errors.py "$d" "$RUNNER_TEMP/pio.log"
+              failed=1
+            fi
+          done
+          exit "$failed"
       - name: Her notebook baştan sona hatasız çalışır
         run: |
           for nb in notebooks/*.ipynb; do
