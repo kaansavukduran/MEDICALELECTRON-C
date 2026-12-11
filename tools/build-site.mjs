@@ -381,6 +381,7 @@ export const SIMS = [
   { file: "spirometre.html", ad: "Spirometre simülatörü", modul: 7, ozet: "Akış-hacim ve hacim-zaman eğrisi, FEV1, FVC, PEF, BTPS, 3 L şırınga kalibrasyonu (±%5)." },
   { file: "pompa.html", ad: "Şırınga pompası simülatörü", modul: 8, ozet: "Hız (mL/sa), adım hızı, verilen hacim, trompet eğrisi, tıkanma alarmı ve bolus. Sadece su." },
   { file: "ritim.html", ad: "Ritim ve iki faz", modul: 10, ozet: "Sentetik ritimleri karşılaştır. Sanal enerji hesabını dene." },
+  { file: "sonar.html", ad: "Havada yankı haritası", modul: 11, ozet: "Açıyı ve yankı süresini bir noktaya dönüştür." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -852,6 +853,13 @@ written.push(write("sim/ritim.html", page({ title: "Ritim ve iki faz", depth: 1,
 <p>Hesapta kapasitans 1 mF. Grafik iki fazın işaretini gösterir.</p><canvas id="ikiFaz" class="lab-plot" aria-label="İki fazlı örnek dalga"></canvas><p><a href="../m10-defibrilator/index.html">MODÜL 10 rehberi</a></p>`,
   extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
   module: true, script: 'import "./ritim-app.js";' })));
+written.push(write("sim/sonar.html", page({ title: "Havada yankı haritası", depth: 1,
+  body: `<h1>Havada yankı haritası</h1><p>Noktalar ilk yankının geldiği yüzeyi gösterir. Kutuyu hareket ettir veya ESP32 taramanı aç.</p>
+<div class="lab-controls"><label>Nesne konumu (cm) <input id="ofset" type="range" min="-12" max="28" value="9"></label><label>İncelenen açı (°) <input id="aci" type="range" min="-60" max="60" value="0"></label></div>
+<canvas id="harita" width="600" height="255" style="width:100%;height:auto" aria-label="Masa nesnelerinin üstten yankı haritası"></canvas><p id="yanki" role="status"></p>
+<details><summary>Kendi seri kaydımı aç</summary><label>Açı ve süre, satır başına bir çift <textarea id="kayit" rows="5"></textarea></label><button type="button" id="yukle">Kaydı çiz</button><button type="button" id="ornek">Örnek taramaya dön</button><p id="kayitDurumu" role="status"></p></details><p><a href="../m11-ultrason/index.html">MODÜL 11 rehberi</a></p>`,
+  extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
+  module: true, script: 'import "./sonar-app.js";' })));
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");

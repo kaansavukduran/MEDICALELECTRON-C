@@ -166,7 +166,7 @@
 addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
 b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
 b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script>
-<nav class="topnav" aria-label="Site"><strong>Tıbbi Cihaz Atölyesi · Gerçek cihaz</strong><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span><a href="../index.html#cihaz-ultrason">Sanal hastane (3B)</a><a href="../yap.html">Yapım atölyesi</a><a href="../rehber.html">Rehber</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav>
+<nav class="topnav" aria-label="Site"><strong>Tıbbi Cihaz Atölyesi · Gerçek cihaz</strong><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span><a href="../index.html#cihaz-ultrason">Sanal hastane (3B)</a><a href="../yap.html">Yapım atölyesi</a><a href="../rehber.html">Rehber</a><a href="../sim/sonar.html">Simülatör</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav>
 <div class="workbench"><div id="stage">
   <canvas id="c" aria-label="Döndürülebilir 3B model. Parçaları aşağıdaki listeden de seçebilirsin."></canvas>
   <header><h1 id="title"></h1><p>Döndürmek için sürükle. İncelemek için parçaya dokun.</p></header>

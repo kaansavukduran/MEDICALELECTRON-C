@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.14.0 · MODÜL 11 · Havada ultrason
+
+- İki nesneli yankı haritası, seri tarama içe aktarma, servo ve sonar firmware'i ile doğrulama notebook'u.
+
 ## 0.13.0 · MODÜL 10 · Ritim tanıma
 
 - Ritim penceresi, hata tablosu, sanal iki fazlı eğri ve enerji hesabı. ESP32 yalnız LED'leri ve seri olay kaydını sürer.

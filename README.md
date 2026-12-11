@@ -49,7 +49,7 @@ Tam metin: `PLAN.md` B1.
 | 8 | Şırınga pompası | Yoğun bakım | Dersler ve simülatör hazır; su deneyi okuyucuya ait |
 | 9 | Ventilatör modeli | Yoğun bakım | Ders ve simülasyon hazır; balon deneyi okuyucuya ait |
 | 10 | Defibrilatör (yazılım) | Acil servis | Ders ve simülatör hazır; gerçek ritim veri testi bekliyor |
-| 11 | Ultrason | Görüntüleme | Bekliyor |
+| 11 | Ultrason | Görüntüleme | Havada tarama ve simülatör hazır |
 | 12 | BT, görünür ışıkla | Görüntüleme | Bekliyor |
 | 13 | MRI | Görüntüleme | Bekliyor |
 | 14 | Nükleer tıp ve PET | Nükleer tıp | Bekliyor |
