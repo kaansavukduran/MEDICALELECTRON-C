@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ISO_CSS } from "../visuals/kit/iso-kit.mjs";
+import { tokensCss, THEME_HEAD, THEME_BODY, THEME_BTN } from "./tokens.mjs";
 import { kitScript } from "./inline-kit.mjs";
 import { ROOMS, MODULES, BICIM, moduleOf } from "../visuals/src/hastane.mjs";
 import { hastanePlate } from "../visuals/src/build-hastane.mjs";
@@ -101,35 +102,38 @@ export function markdown(src, linkMap = (h) => h) {
 // ---------- Sayfa kalıbı ----------
 const PAGE_CSS = `
 *{box-sizing:border-box}
-html{color-scheme:light dark}
-body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--anatomy-strong)}
-.warnbar{position:sticky;top:0;z-index:5;background:var(--anatomy-strong);color:var(--anatomy-page);text-align:center;font:600 12px/1 var(--anatomy-mono);letter-spacing:.08em;padding:8px 12px}
-header.top{display:flex;gap:16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:14px}
-header.top a{text-decoration:none}
-header.top nav{display:flex;gap:16px;flex-wrap:wrap}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--text-base)/var(--leading) var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--color-accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.edu{font:700 12px/1.2 var(--font-mono);letter-spacing:.04em;color:var(--color-muted);border:1px solid var(--color-line);border-radius:var(--radius-sm);padding:3px 6px;white-space:nowrap}
+header.top .brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:16px;padding-bottom:var(--space-3);border-bottom:1px solid var(--color-line)}
+header.top a{text-decoration:none;color:var(--color-text)}
+header.top nav a:hover{color:var(--color-accent)}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 main{width:min(1000px,100% - 32px);margin:24px auto 96px}
 main.doc{width:min(760px,100% - 32px)}
-h1,h2,h3,h4{color:var(--anatomy-strong);line-height:1.25;margin:2em 0 .6em}
-h1{font-size:30px;margin-top:.6em}
-h2{font-size:22px;border-top:1px solid var(--anatomy-faint);padding-top:1.2em}
-h3{font-size:18px}
+h1,h2,h3,h4{color:var(--color-text);line-height:1.25;margin:2em 0 .6em;font-weight:700}
+h1{font-size:var(--text-h1);margin-top:.6em}
+h2{font-size:var(--text-h2);border-top:1px solid var(--color-line);padding-top:1.2em}
+h3{font-size:var(--text-h3)}
 p,li{max-width:70ch}
-code{font:13px var(--anatomy-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+code{font:.85em var(--font-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
 pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
 pre code{box-shadow:none;padding:0}
 p code,li code,td code{overflow-wrap:anywhere}
 .tw{overflow-x:auto}
-table{border-collapse:collapse;font-size:14px;margin:1em 0;min-width:60%}
+table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;margin:1em 0;min-width:60%}
 th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
 th{color:var(--anatomy-strong);font-weight:600}
-.warn{border-left:3px solid var(--anatomy-red);background:color-mix(in srgb,var(--anatomy-red) 8%,transparent);padding:10px 14px;margin:1em 0;border-radius:0 6px 6px 0;color:var(--anatomy-strong)}
+.warn{border-left:4px solid var(--color-danger);background:var(--color-danger-soft);padding:12px 16px;margin:1em 0;border-radius:0 var(--radius) var(--radius) 0;color:var(--color-text)}
 .quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
-.step-label{font:700 12px/1 var(--anatomy-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label{font:700 14px/1 var(--font-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
 .step-label[data-k="ok"]{color:var(--anatomy-green)}
 .step-label[data-k="fail"]{color:var(--anatomy-red)}
 .step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
-.lead{font-size:18px;color:var(--anatomy-strong);max-width:62ch}
+.lead{font-size:var(--text-lg);color:var(--color-text);max-width:62ch}
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
 .room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
 .room:target{outline:2px solid var(--anatomy-lit)}
@@ -139,26 +143,26 @@ th{color:var(--anatomy-strong);font-weight:600}
 .room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
 .tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
 .tag[data-on]{color:var(--anatomy-green)}
-.btn{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--anatomy-strong);color:var(--anatomy-page);text-decoration:none;font-weight:600;font-size:14px}
+.btn{display:inline-block;padding:10px 18px;border-radius:var(--radius);background:var(--color-accent);color:var(--color-accent-ink);text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
 .cards b{display:block;color:var(--anatomy-strong)}
 .cards span{font-size:13px}
-footer{width:min(1000px,100% - 32px);margin:0 auto 40px;font-size:13px;color:var(--anatomy-muted)}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-4);border-top:1px solid var(--color-line);font-size:var(--text-sm);color:var(--color-muted)}
 .iso-figure{margin:0}
 .sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
 .sim canvas{width:100%;height:220px;display:block}
 .ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
-.ctl label{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.ctl label{font-size:15px;display:flex;flex-direction:column;gap:2px}
 .ctl label.chk{flex-direction:row;align-items:center;gap:8px}
 .ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
 #rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
 `;
-const THEME_JS = `document.body.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";`;
 
 function page({ title, depth = 0, body, script = "", module = false, extraCss = "", wide = true }) {
   const up = "../".repeat(depth);
-  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Tıbbi Cihaz Atölyesi</title><style>${ISO_CSS}${PAGE_CSS}${extraCss}</style></head><body class="iso" data-theme="light"><script>${THEME_JS}</script><div class="warnbar" role="note">${WARN}</div><header class="top"><a href="${up}index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><nav><a href="${up}index.html">Sanal hastane (3B)</a><a href="${up}rehber.html">Rehber</a><a href="${up}sim/index.html">Simülatörler</a><a href="${REPO}">GitHub</a></nav></header><main class="${wide ? "" : "doc"}">${body}</main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</footer>${script ? `<script type="${module ? "module" : "text/javascript"}">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
+  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Tıbbi Cihaz Atölyesi</title>${THEME_HEAD}<style>${ISO_CSS}${tokensCss(up)}${PAGE_CSS}${extraCss}</style></head><body class="iso" data-theme="dark">${THEME_BODY}<header class="top"><div class="brand"><a href="${up}index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">${WARN}</span></div><nav><a href="${up}index.html">Sanal hastane (3B)</a><a href="${up}rehber.html">Rehber</a><a href="${up}sim/index.html">Simülatörler</a><a href="${REPO}">GitHub</a>${THEME_BTN}</nav></header><main class="${wide ? "" : "doc"}">${body}</main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</footer>${script ? `<script type="${module ? "module" : "text/javascript"}">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
 }
 
 function write(rel, html) {
@@ -178,11 +182,12 @@ function moduleHref(no, depth) {
 
 const APP_CSS = `
 html,body{height:100%;overflow:hidden}
-.app{position:fixed;inset:33px 0 0 0;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr}
+.app{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr}
 .bar{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--anatomy-card);box-shadow:0 1px 0 var(--anatomy-faint);font-size:14px;z-index:2}
 .bar nav{display:flex;gap:6px;flex-wrap:wrap}
 .bar a,.bar button{font:inherit;color:var(--anatomy-strong);background:none;border:1px solid var(--anatomy-faint);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
 .bar strong{white-space:nowrap}
+.bar .brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 .view{position:relative;min-height:0;min-width:0;overflow:hidden}
 #panel{overflow:auto;background:var(--anatomy-card);box-shadow:-1px 0 0 var(--anatomy-faint);padding:6px 20px 30px}
@@ -217,7 +222,7 @@ body.nopanel #panel{display:none}
 const Q_TEMPLATE = readFileSync(join(ROOT, "tools", "q-template.html"), "utf8");
 function qPage({ depth, title, nav, info, content }) {
   const up = "../".repeat(depth);
-  return Q_TEMPLATE.replace("__TITLE__", esc(title)).replaceAll("__BASE__", up).replace("__NAV__", nav).replace("__INFO__", info).replace("__CONTENT__", content);
+  return Q_TEMPLATE.replace("__TOKENS__", tokensCss(up)).replace("__THEME_HEAD__", THEME_HEAD).replace("__THEME_BODY__", THEME_BODY).replace("__TITLE__", esc(title)).replaceAll("__BASE__", up).replace("__NAV__", nav.replace("</strong>", `</strong><span class="edu" role="note">${WARN}</span>`) + THEME_BTN).replace("__INFO__", info).replace("__CONTENT__", content);
 }
 // Kit bilgisi kits.js metninden okunur (dosya Three.js ister, Node'da çalışmaz).
 const KITS_SRC = readFileSync(join(SITE, "app", "kits.js"), "utf8");
@@ -279,10 +284,10 @@ function yapPage() {
 function indexPage() {
   const data = JSON.stringify({ ROOMS, MODULES, BICIM }).replace(/</g, "\\u003c");
   const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sanal hastane · Tıbbi Cihaz Atölyesi</title>
-<style>${ISO_CSS}${PAGE_CSS}${APP_CSS}</style>
+${THEME_HEAD}<style>${ISO_CSS}${tokensCss("")}${PAGE_CSS}${APP_CSS}</style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script></head>
-<body class="iso" data-theme="light"><div class="warnbar" role="note">${WARN}</div>
-<div class="app"><div class="bar"><strong>Tıbbi Cihaz Atölyesi · Sanal hastane</strong><nav><button id="btn-home" type="button">Hastane</button><a href="rehber.html">Rehber</a><a href="yap.html">Yapım atölyesi (3B)</a><a href="sim/index.html">Simülatörler</a><a href="harita.html">Kat planı (2B)</a><button id="btn-panel" type="button">Paneli aç/kapat</button><a href="${REPO}">GitHub</a></nav></div>
+<body class="iso" data-theme="dark">${THEME_BODY}
+<div class="app"><div class="bar"><span class="brand"><strong>Tıbbi Cihaz Atölyesi · Sanal hastane</strong><span class="edu" role="note">${WARN}</span></span><nav><button id="btn-home" type="button">Hastane</button><a href="rehber.html">Rehber</a><a href="yap.html">Yapım atölyesi (3B)</a><a href="sim/index.html">Simülatörler</a><a href="harita.html">Kat planı (2B)</a><button id="btn-panel" type="button">Paneli aç/kapat</button><a href="${REPO}">GitHub</a>${THEME_BTN}</nav></div>
 <div class="view"><canvas id="scene" tabindex="0" aria-label="3B sanal hastane. Sürükleyerek döndür, tekerlekle yakınlaştır, odaya ve cihaza tıkla."></canvas><div class="legend"><span class="dsk">Sürükle: döndür · Tekerlek: yakınlaştır · Sağ tuş: kaydır · Tıkla: aç</span><span class="mob">Bir parmak: döndür · İki parmak: yakınlaştır · Dokun: aç</span></div></div>
 <aside id="panel"><div id="panel-body"><p>3B sahne yükleniyor…</p><noscript>Bu sayfa JavaScript ve WebGL ister. Rehbere geç: <a href="m00-temel-beceriler/index.html">MODÜL 0</a>.</noscript></div></aside></div>
 <div id="tip" hidden></div>

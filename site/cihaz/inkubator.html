@@ -14,18 +14,31 @@
 } }
 </script>
 <style>
-  :root { --bg:#15171a; --panel:#1c1f23; --card:#22262b; --line:#33373d; --fg:#e8e6e1; --dim:#9aa0a6; --acc:#f2b84b;
-          --diy:#2a9d8f; --mod:#e9c46a; --buy:#4895ef; }
+  @font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}:root{--font-sans:"Atkinson Hyperlegible Next",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--text-sm:14px;--text-base:18px;--text-lg:20px;--text-h3:22px;--text-h2:28px;--text-h1:35px;--leading:1.6;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;
+--radius-sm:4px;--radius:8px;--radius-lg:12px;--dur:160ms;--ease:cubic-bezier(.2,.7,.2,1);--color-bg:#0f1514;--color-surface:#162020;--color-surface-2:#1d2928;--color-text:#e2ebe9;--color-text-2:#adbcb9;--color-muted:#93a4a1;
+--color-line:#2a3634;--color-line-strong:#4a5b58;--color-accent:#3fd1bd;--color-accent-ink:#0f1514;--color-accent-soft:#163632;
+--color-danger:#ff8f86;--color-danger-soft:#3a1d1b;--color-ok:#6fdc9d;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#121a19;--scene-grid-1:#34413f;--scene-grid-2:#222c2b;color-scheme:dark}:root[data-theme="light"]{--color-bg:#f5f7f6;--color-surface:#ffffff;--color-surface-2:#eef2f1;--color-text:#1d2b2e;--color-text-2:#4a5a5e;--color-muted:#5b6b6f;
+--color-line:#d3dbda;--color-line-strong:#9fb0ae;--color-accent:#0f766e;--color-accent-ink:#ffffff;--color-accent-soft:#e0f2ef;
+--color-danger:#b42318;--color-danger-soft:#fdecea;--color-ok:#17663a;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#e9eeed;--scene-grid-1:#b9c6c4;--scene-grid-2:#d3dbda;color-scheme:light}.theme-btn{font:inherit;font-size:14px;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);padding:5px 10px;cursor:pointer;white-space:nowrap}.theme-btn:hover{border-color:var(--color-accent)}.iso,.iso[data-theme="light"],.iso[data-theme="dark"]{--anatomy-page:var(--color-bg);--anatomy-card:var(--color-surface);--anatomy-text:var(--color-text);--anatomy-strong:var(--color-text);
+--anatomy-muted:var(--color-muted);--anatomy-faint:var(--color-line);--anatomy-red:var(--color-danger);--anatomy-green:var(--color-ok);
+--anatomy-blue:var(--color-accent);--anatomy-mono:var(--font-mono);}@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation-duration:0s!important}}
+  /* Proje eki (arayuz-tasarim-sorgu): şablon renkleri site tokenlarına bağlanır (tools/tokens.mjs). */
+  :root { --bg:var(--color-bg); --panel:var(--color-surface-2); --card:var(--color-surface); --line:var(--color-line); --fg:var(--color-text);
+          --dim:var(--color-muted); --acc:var(--color-accent); --diy:#2a9d8f; --mod:#e9c46a; --buy:#4895ef; }
   * { box-sizing: border-box; }
-  html, body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .warnbar { background:#ffcf5a; color:#15171a; font-weight:700; text-align:center; padding:4px 8px; font-size:14px; letter-spacing:.02em; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 var(--font-sans); }
+  .edu { font:700 12px/1.2 var(--font-mono); letter-spacing:.04em; color:var(--color-muted); border:1px solid var(--line); border-radius:4px; padding:3px 6px; white-space:nowrap; }
   .topnav { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center; padding:6px 16px; border-bottom:1px solid var(--line); font-size:14px; }
-  .topnav strong { margin-right:auto; }
-  .topnav a, #info a { color:#8ecae6; }
+  .topnav .edu { margin-right:auto; }
+  .topnav a, #info a { color:var(--color-accent); }
   #info { margin:0 6px 10px; font-size:13px; color:var(--dim); }
   #info p { margin:0 0 6px; }
   #info .oneri { color:var(--fg); border-left:3px solid var(--acc); padding-left:8px; }
-  .kod { font:12px ui-monospace, monospace; color:var(--dim); }
+  .kod { font:12px var(--font-mono); color:var(--dim); }
   #stage { position:relative; height:62vh; min-height:340px; overflow:hidden; border-bottom:1px solid var(--line); }
   canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
   canvas:active { cursor:grabbing; }
@@ -33,20 +46,20 @@
   header h1 { margin:0; font-size:18px; font-weight:650; }
   header p { margin:2px 0 0; color:var(--dim); font-size:13px; }
   #bar { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); display:flex; gap:8px; align-items:center;
-         background:rgba(31,34,38,.92); border:1px solid var(--line); border-radius:12px; padding:8px 10px; }
+         background:color-mix(in srgb, var(--color-surface) 92%, transparent); border:1px solid var(--line); border-radius:12px; padding:8px 10px; }
   #bar label { white-space:nowrap; color:var(--dim); font-size:13px; display:flex; gap:6px; align-items:center; }
   #bar input[type=range] { width:150px; accent-color:var(--acc); }
-  button { white-space:nowrap; font:inherit; color:var(--fg); background:#2a2e33; border:1px solid var(--line); border-radius:8px; padding:6px 10px; cursor:pointer; }
-  button:hover { border-color:#555b63; }
-  button[aria-pressed=true], button[aria-selected=true] { background:#3b3424; border-color:var(--acc); }
+  button { white-space:nowrap; font:inherit; color:var(--fg); background:var(--color-surface); border:1px solid var(--line); border-radius:8px; padding:6px 10px; cursor:pointer; }
+  button:hover { border-color:var(--color-line-strong); }
+  button[aria-pressed=true], button[aria-selected=true] { background:var(--color-accent-soft); border-color:var(--acc); }
   button:focus-visible, input:focus-visible, summary:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
   button:disabled { opacity:.4; cursor:default; }
   #toCard { position:absolute; right:14px; top:14px; display:none; }
-  #stepBadge { position:absolute; left:16px; top:62px; display:none; background:rgba(31,34,38,.92); border:1px solid var(--acc);
+  #stepBadge { position:absolute; left:16px; top:62px; display:none; background:color-mix(in srgb, var(--color-surface) 92%, transparent); border:1px solid var(--acc);
                border-radius:8px; padding:4px 10px; font-size:13px; }
-  #tip { position:fixed; pointer-events:none; background:#000c; padding:3px 8px; border-radius:6px; font-size:13px; }
+  #tip { position:fixed; pointer-events:none; background:var(--color-text); color:var(--color-bg); padding:3px 8px; border-radius:6px; font-size:13px; }
   .lbl { position:absolute; transform:translate(-50%,-100%); pointer-events:none; font-size:12px; white-space:nowrap;
-         background:rgba(21,23,26,.85); border:1px solid var(--line); border-radius:6px; padding:1px 6px; transition:opacity .2s; }
+         background:color-mix(in srgb, var(--color-surface) 88%, transparent); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:1px 6px; transition:opacity .2s; }
 
   /* lower panel: part list + explanation */
   #learn { display:grid; grid-template-columns: 290px 1fr; max-width:1280px; margin:0 auto; }
@@ -57,7 +70,7 @@
   #parts li { display:flex; align-items:center; gap:8px; padding:1px 0; }
   #parts .sw { width:12px; height:12px; border-radius:3px; flex:none; }
   #parts button.name { flex:1; text-align:left; background:none; border:0; padding:5px 6px; display:flex; justify-content:space-between; gap:6px; }
-  #parts button.name[aria-current=true] { background:#2d3137; }
+  #parts button.name[aria-current=true] { background:var(--color-accent-soft); }
   #parts input { accent-color:var(--acc); }
   #parts .grp { color:var(--dim); font-size:12px; text-transform:uppercase; letter-spacing:.04em; padding:10px 6px 2px; }
   .tag { font-size:11px; font-weight:650; border-radius:5px; padding:1px 6px; color:#15171a; white-space:nowrap; align-self:center; }
@@ -77,17 +90,17 @@
   #card li { margin:2px 0; }
   #card .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   #card .two > div h4 { margin:0 0 4px; font-size:13px; color:var(--dim); font-weight:600; }
-  #card .safety { border-color:#d62828; }
-  #card .safety h3 { color:#ff8a80; }
+  #card .safety { border-color:var(--color-danger); background:var(--color-danger-soft); }
+  #card .safety h3 { color:var(--color-danger); }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 8px; }
-  .chip { font-size:13px; background:#2a2e33; border:1px solid var(--line); border-radius:999px; padding:3px 10px; }
+  .chip { font-size:13px; background:var(--color-surface-2); border:1px solid var(--line); border-radius:999px; padding:3px 10px; }
   button.chip { cursor:copy; }
   #card .nav { display:flex; justify-content:space-between; gap:8px; margin-top:6px; }
-  #card a { color:#8ecae6; }
+  #card a { color:var(--color-accent); }
   table { border-collapse:collapse; width:100%; font-size:14px; }
   th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--dim); font-weight:600; font-size:13px; }
-  tr.pick { cursor:pointer; } tr.pick:hover { background:#262a2f; }
+  tr.pick { cursor:pointer; } tr.pick:hover { background:var(--color-surface-2); }
   #steps { list-style:none; margin:0; padding:0; counter-reset: s; }
   #steps li { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:0 0 8px; background:var(--card); cursor:pointer; }
   #steps li[aria-current=true] { border-color:var(--acc); }
@@ -114,10 +127,14 @@
     #toCard { top:auto; bottom:112px; right:10px; }
   }
 </style>
+<script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script>
 </head>
 <body>
-<div class="warnbar" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</div>
-<nav class="topnav" aria-label="Site"><strong>Tıbbi Cihaz Atölyesi · Gerçek cihaz</strong><a href="../index.html#cihaz-inkubator">Sanal hastane (3B)</a><a href="../yap.html">Yapım atölyesi</a><a href="../rehber.html">Rehber</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a></nav>
+<script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
+addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
+b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
+b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script>
+<nav class="topnav" aria-label="Site"><strong>Tıbbi Cihaz Atölyesi · Gerçek cihaz</strong><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span><a href="../index.html#cihaz-inkubator">Sanal hastane (3B)</a><a href="../yap.html">Yapım atölyesi</a><a href="../rehber.html">Rehber</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav>
 <div id="stage">
   <canvas id="c" aria-label="Döndürülebilir 3B model. Parçaları aşağıdaki listeden de seçebilirsin."></canvas>
   <header><h1 id="title"></h1><p>Sürükle: döndür · Tekerlek/iki parmak: yakınlaştır · Tıkla: parçayı aç (açıklama aşağıda)</p></header>
@@ -183,7 +200,9 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 renderer.shadowMap.enabled = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x15171a);
+// Proje eki: sahne zemini ve ızgara rengi CSS tokenlarından okunur. Tema düğmesi sayfayı yeniden yükler.
+const cssColor = (v) => new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#15171a");
+scene.background = cssColor("--scene-bg");
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.6;
 const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 2000);
@@ -195,7 +214,8 @@ sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -80
 scene.add(sun);
 const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 64), new THREE.ShadowMaterial({ opacity: 0.25 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-const grid = new THREE.GridHelper(200, 40, 0x3a3f46, 0x262a2f); grid.position.y = 0.01; scene.add(grid);
+const grid = new THREE.GridHelper(200, 40, cssColor("--scene-grid-1"), cssColor("--scene-grid-2")); grid.position.y = 0.01; scene.add(grid);
+
 
 $("#title").textContent = TITLE;
 document.title = TITLE;

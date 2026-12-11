@@ -1,5 +1,15 @@
 # Sürüm geçmişi
 
+## 0.8.1 · 2026-12-11 · Arayüz tasarımı
+
+- Tasarım arayuz-tasarim-sorgu skill'i ile yapıldı. Kararlar PLAN.md F9'da.
+- Varsayılan tema karanlık. Üst menüdeki "Açık tema" düğmesi açık temayı açar; seçim tarayıcıda saklanır.
+- Font: Atkinson Hyperlegible Next ve Mono (OFL 1.1). Dosyalar `site/assets/fonts/` içinde; dış font sunucusu kullanılmaz. Türkçe harflerin hepsi fontta var.
+- Renk ve boyut tokenları tek kaynaktadır: `tools/tokens.mjs`. Bütün metin kontrastları en az 4.5:1 (WCAG AA).
+- Sarı uyarı şeridi kaldırıldı. "EĞİTİM MODELİ – TANI İÇİN DEĞİL" yazısı her sayfanın üst menüsünde etiket olarak durur.
+- 3B sayfalar ve hastane sahnesi tema rengini kullanır.
+- Yeni: `CREDITS.md` (varlık ve lisans listesi).
+
 ## 0.8.0 · 2026-12-10 · MODÜL 5 · Otomatik tansiyon aleti
 
 - Rehber: `docs/m05-tansiyon/` (a–h bölümleri ve dört ders: osilometri, devre, kod, doğrulama). Bütün YAP testleri önce manşon bir plastik şişeye sarılıyken yapılır.

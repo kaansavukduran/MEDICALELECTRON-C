@@ -21,8 +21,10 @@ renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.82;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xd9dee4);
-scene.fog = new THREE.Fog(0xd9dee4, 45, 90);
+// Sahne zemini tema tokenından okunur (tools/tokens.mjs, --scene-bg). Tema düğmesi sayfayı yeniden yükler.
+const SCENE_BG = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--scene-bg").trim() || "#d9dee4");
+scene.background = SCENE_BG;
+scene.fog = new THREE.Fog(SCENE_BG, 45, 90);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.35;
