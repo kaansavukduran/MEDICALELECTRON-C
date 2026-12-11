@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.16.1 · MODÜL 10 · Kayıtlı ritimler
+
+VFDB 1.0.0 üzerinden iki etiketli örnek ve sekiz kaydın sınıflandırma sonuçları.
+
 ## 0.16.0 · MODÜL 13 · MR
 
 Bloch gevşemesi, faz kodlama, k-uzayı ve T1/T2 kontrast karşılaştırması.
