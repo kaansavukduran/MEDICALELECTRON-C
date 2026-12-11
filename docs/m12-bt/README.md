@@ -16,11 +16,19 @@ Bir tek ışın bütün yol boyunca soğurulmayı toplar. Karanlık düzeltmesin
 
 ## d. YAP
 
+**GEREKENLER** Optik tabla, ışık dizisi, örnek ve bağlantı tablosu.
+
 1. Laboratuvarda 8 açı seç ve kesitteki çizgileri bul.
 2. 64 açıya geç. Ramp filtresini açıp kapat ve koyu bölgenin sınırını izle.
 3. Kitin malzeme listesinden tabla ve sensör sırasını seç. Bağlantı tablosuyla kur.
 4. Karanlık, boş ve numuneli ölçümleri al. CSV dosyasını laboratuvarda aç.
 5. Ek parçayı merkezden sağa kaydır. Yeniden kurulan kesitteki yönünü kontrol et.
+
+**BAŞARI KONTROLÜ** Merkez dışındaki ek bölüm kesitte aynı yönde görünür.
+
+**OLMAZSA** Dizinin sırasını, boş referansı ve tabla merkezini kontrol et.
+
+**NEDEN** Farklı açılarda aynı iç bölge farklı kanallara gölge düşürür.
 
 ## e. KOD
 
@@ -36,4 +44,8 @@ IEC 60601-2-44 klinik BT donanımının güvenliğini ve temel performansını k
 
 ## h. KENDİNİ SINA
 
-Hangi eksen açıyı gösteriyor? Sinogramın satırları. Tek bir projeksiyon iç yapıyı belirler mi? Aynı gölgeyi farklı yapılar verebilir. Karanlık referansı neden gerekli? Elektronik taban düzeyini çıkarmak için.
+1. Hangi eksen açıyı gösteriyor? Sinogramın satırları.
+2. Tek bir projeksiyon iç yapıyı belirler mi? Aynı gölgeyi farklı yapılar verebilir.
+3. Karanlık referansı neden gerekli? Elektronik taban düzeyini çıkarmak için.
+4. Filtre neyi iyileştirir? Basit geri izdüşümün bulanıklığını azaltır.
+5. Neden boş referans alınır? Her kanalın açık yol şiddetini ölçmek için.

@@ -186,12 +186,16 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
 <h2 id="c-gercek-cihazin-anatomisi">c. GERÇEK CİHAZIN ANATOMİSİ</h2>
 <p>Üretimde kaynak ve dedektörler aynı geometriye hizalanır. Eğitim düzeneğinde ışık sırası ve sekiz sensör sabitken numune döner. Ortadaki çizgi, mekanik dönüş ekseni ve dedektör dizisinin ortası çakışmalıdır.</p>
 <h2 id="d-yap">d. YAP</h2>
+<p><strong>GEREKENLER</strong> Optik tabla, ışık dizisi, örnek ve bağlantı tablosu.</p>
 <ol><li>Laboratuvarda 8 açı seç ve kesitteki çizgileri bul.</li><li>64 açıya geç. Ramp filtresini açıp kapat ve koyu bölgenin sınırını izle.</li><li>Kitin malzeme listesinden tabla ve sensör sırasını seç. Bağlantı tablosuyla kur.</li><li>Karanlık, boş ve numuneli ölçümleri al. CSV dosyasını laboratuvarda aç.</li><li>Ek parçayı merkezden sağa kaydır. Yeniden kurulan kesitteki yönünü kontrol et.</li></ol>
-<h2 id="e-kod">e. KOD</h2>
+<p><strong>BAŞARI KONTROLÜ</strong> Merkez dışındaki ek bölüm kesitte aynı yönde görünür.</p>
+<p><strong>OLMAZSA</strong> Dizinin sırasını, boş referansı ve tabla merkezini kontrol et.</p>
+<p><strong>NEDEN</strong> Farklı açılarda aynı iç bölge farklı kanallara gölge düşürür.</p>
+<details><summary>Deney dosyaları ve bağlantılar</summary><ul><li><a href="malzemeler.csv" download>Malzeme listesini indir (CSV)</a></li><li><a href="baglantilar.html">Bağlantı tablosunu aç</a></li><li><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C/blob/main/notebooks/m12-bt.ipynb">Python notebook</a></li><li><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C/tree/main/firmware/m12-bt">ESP32 programı</a></li></ul></details><h2 id="e-kod">e. KOD</h2>
 <p>Notebook aynı işlemi on elipsten oluşan değiştirilmiş Shepp–Logan fantomuna uygular. Tarayıcıda her dedektör satırına Ram-Lak filtresi uygulanır. Her piksel, izdüşümündeki iki komşu kanalın ağırlıklı toplamını alır.</p>
 <h2 id="f-gercek-cihazla-fark">f. GERÇEK CİHAZLA FARK</h2>
 <p>Hounsfield ölçeği, X-ışını zayıflamasını su referansına bağlar. Masadaki optik değerlerin birimi HU değildir. Saçılma, kırılma, ışık sızıntısı ve az sayıda kanal sınırları bulanıklaştırır.</p>
 <h2 id="g-standart-ve-mevzuat">g. STANDART VE MEVZUAT</h2>
 <p>IEC 60601-2-44 klinik BT donanımının güvenliğini ve temel performansını kapsar. Masa deneyinin kabulü, bilinen bir numunedeki eksantrik bölgenin yeniden bulunmasıdır. Fiziksel deney sonucu tezgâhta kaydedilir.</p>
 <h2 id="h-kendini-sina">h. KENDİNİ SINA</h2>
-<p>Hangi eksen açıyı gösteriyor? Sinogramın satırları. Tek bir projeksiyon iç yapıyı belirler mi? Aynı gölgeyi farklı yapılar verebilir. Karanlık referansı neden gerekli? Elektronik taban düzeyini çıkarmak için.</p></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>
+<ol><li>Hangi eksen açıyı gösteriyor? Sinogramın satırları.</li><li>Tek bir projeksiyon iç yapıyı belirler mi? Aynı gölgeyi farklı yapılar verebilir.</li><li>Karanlık referansı neden gerekli? Elektronik taban düzeyini çıkarmak için.</li><li>Filtre neyi iyileştirir? Basit geri izdüşümün bulanıklığını azaltır.</li><li>Neden boş referans alınır? Her kanalın açık yol şiddetini ölçmek için.</li></ol></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>

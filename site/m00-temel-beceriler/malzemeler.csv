@@ -1,0 +1,18 @@
+kod,parca,adet,ders,alternatif,not
+C-P01,ESP32 DevKit V1 (38 pin),1,0.4,ESP32 DevKit V1 30 pin,30 pinli kartta bacak sırası farklıdır; wiring.md tablosuna göre bağla
+C-P02,USB veri kablosu (kartın soketine uygun: micro-USB veya USB-C),1,0.4,başka bir veri kablosu,sadece şarj eden kablo veri taşımaz
+C-P05,Breadboard 830 delik,1,0.1,400 delik breadboard,
+C-P06,Jumper kablo seti (erkek-erkek),1 set,0.1,tek damarlı zil teli 0.5 mm,
+C-P07,Delikli pertinaks 7x9 cm,2,0.3,5x7 cm pertinaks,
+C-P08,Dijital multimetre (süreklilik sesli),1,0.2,otomatik aralıklı multimetre,
+C-P09,Sıcaklık ayarlı havya ve stand,1,0.3,sabit sıcaklıklı havya (30-40 W),sıcaklık ayarı önerilir
+C-P10,Kurşunsuz lehim teli 0.8 mm reçine çekirdekli,1 makara,0.3,1.0 mm kurşunsuz tel,
+C-P11,5 mm LED (kırmızı),5,0.1,3 mm LED,
+C-P12,Direnç seti (220 Ω ve 10 kΩ dahil),1 set,0.1,tek tek 220 Ω ve 10 kΩ direnç,
+C-P13,10 kΩ potansiyometre (breadboard uyumlu),1,0.4,10 kΩ trimpot,
+C-P16,Erkek pin header şeridi 2.54 mm,2,0.3,,
+C-P17,Koruyucu gözlük,1,0.3,,zorunlu
+C-P18,Masa tipi duman emici fan,1,0.3,açık pencere ve masa fanı,
+C-P20,2'li AA pil yuvası (kablolu),1,0.1,4'lü AA pil yuvası (bu durumda 6 V; 330 Ω direnç kullan),
+C-P21,Islak sünger veya pirinç tel uç temizleyici,1,0.3,,
+C-P22,Yan keski,1,0.3,,

@@ -1,0 +1,8 @@
+kod,parca,adet,ders,alternatif,not
+C-P01,ESP32 DevKit V1,1,10.2,,seri ekran
+C-P02,USB veri kablosu,1,10.2,,yalnız masa deneyi
+C-P11,LED,5,10.2,,her LED ayrı çıkış
+C-P12,330 ohm direnç,5,10.2,,her LED ile seri
+C-P05,Breadboard,1,10.2,,düşük gerilimli gösterge
+C-P06,Jumper seti,1,10.2,,GND ortak
+M08-P10,Basmalı düğme,2,10.2,,şarj ve olay

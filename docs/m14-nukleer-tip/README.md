@@ -16,10 +16,18 @@ Gama kamera başlığında kolimatör, sintilasyon kristali ve ışık algılay�
 
 ## d. YAP
 
+**GEREKENLER** Tarayıcı veya Python notebook ve sentetik aktivite haritası.
+
 1. Başlangıç zamanında gama kamera haritasındaki odağı bul.
 2. PET kesitindeki odağı aynı konumda ara.
 3. Bir ve iki yarı ömür sonrasını seç. Sayım azalırken görüntüdeki dalgalanmayı gözle.
 4. Çakışma penceresini genişlet. Gerçek ve rastlantısal çift sayısını karşılaştır.
+
+**BAŞARI KONTROLÜ** Odak kesitte görünür ve geniş pencere daha fazla rastlantısal çift kabul eder.
+
+**OLMAZSA** Başlangıç zamanını seç ve sayımları tekrar incele.
+
+**NEDEN** Konum doğrudan ölçülmez. Farklı doğrulardaki olayların ortak bölgesi tahmin edilir.
 
 ## e. KOD
 
@@ -35,4 +43,8 @@ Etkinlik ve zamanlama bu derste yazılım parametreleridir. Klinik cihazda perfo
 
 ## h. KENDİNİ SINA
 
-İki foton bir noktayı belirler mi? Zaman uçuşu bilgisi olmadan bir doğru verir. İki yarı ömür sonra beklenen etkinlik nedir? Başlangıcın dörtte biri. Pencere neden sonsuz geniş seçilmez? İlişkisiz çiftler artar.
+1. İki foton bir noktayı belirler mi? Zaman uçuşu bilgisi olmadan bir doğru verir.
+2. İki yarı ömür sonra beklenen etkinlik nedir? Başlangıcın dörtte biri.
+3. Pencere neden sonsuz geniş seçilmez? İlişkisiz çiftler artar.
+4. Bir yarı ömür geçince hangi büyüklük yarılanır? Beklenen etkinlik.
+5. Kolimatörün görevi nedir? Gama kameraya gelen doğrultuları sınırlamak.

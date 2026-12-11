@@ -48,13 +48,13 @@ Tam metin: `PLAN.md` B1.
 | 7 | Spirometre | Solunum laboratuvarı | Yazıldı |
 | 8 | Şırınga pompası | Yoğun bakım | Dersler ve simülatör hazır; su deneyi okuyucuya ait |
 | 9 | Ventilatör modeli | Yoğun bakım | Ders ve simülasyon hazır; balon deneyi okuyucuya ait |
-| 10 | Defibrilatör (yazılım) | Acil servis | Ders ve simülatör hazır; gerçek ritim veri testi bekliyor |
+| 10 | Defibrilatör (yazılım) | Acil servis | Sekiz gerçek VFDB kaydı ve hata raporu hazır |
 | 11 | Ultrason | Görüntüleme | Havada tarama ve simülatör hazır |
-| 12 | BT, görünür ışıkla | Görüntüleme | Bekliyor |
-| 13 | MRI | Görüntüleme | Bekliyor |
-| 14 | Nükleer tıp ve PET | Nükleer tıp | Bekliyor |
-| 15 | Ameliyathane ve laboratuvar | Ameliyathane, laboratuvar | Bekliyor |
-| 16 | Kalite ve mevzuat | Klinik mühendislik atölyesi | Bekliyor |
+| 12 | BT, görünür ışıkla | Görüntüleme | Optik tarama, sinogram ve kesit hazır |
+| 13 | MRI | Görüntüleme | T1/T2 ve k-uzayı simülasyonu hazır |
+| 14 | Nükleer tıp ve PET | Nükleer tıp | Gama kamera ve PET simülasyonu hazır |
+| 15 | Ameliyathane ve laboratuvar | Ameliyathane, laboratuvar | Üç masa dersi ve ısı deneyi hazır |
+| 16 | Kalite ve mevzuat | Klinik mühendislik atölyesi | 17 risk ve yedi test içeren örnek dosya hazır |
 
 ## Depo yapısı
 

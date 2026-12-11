@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -66,6 +66,7 @@ jobs:
             python -c "import nbformat,sys; from nbclient import NotebookClient as C; nb=nbformat.read(sys.argv[1],4); C(nb,timeout=600,kernel_name='python3',resources={'metadata':{'path':'notebooks'}}).execute()" "$nb" || exit 1
           done
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: [build, firmware-notebook]
     runs-on: ubuntu-latest
     environment:

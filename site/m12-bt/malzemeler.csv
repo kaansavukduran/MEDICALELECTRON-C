@@ -1,0 +1,8 @@
+kod,parca,adet,gorev
+C-P01,ESP32,1,Toplama
+C-P02,USB kablosu,1,CSV aktarımı
+M12-P01,Döner tabla ve 28BYJ-48 + ULN2003,1,Açı indeksleme
+M12-P02,LED sırası ve 330 Ω seri direnç,8,Paralel ışık yolları
+M12-P03,Fototransistör ve 10 kΩ yük,8,Işık şiddeti
+M12-P04,74HC4051,1,Analog kanal seçimi
+M12-P05,Yarı saydam numune ve delikli maske,1,Hizalama

@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.19.1 · Müfredat ve deney dosyaları
+
+Modül rehberlerinden doğrudan bağlantı çizelgesi, malzeme CSV dosyası, firmware ve notebook erişimi. Kabul tablosu ve beş soruluk değerlendirmeler.
+
 ## 0.19.0 · MODÜL 16 · Kalite ve mevzuat
 
 Nabız oksimetresi için örnek tasarım dosyası. 17 risk, yedi doğrulama görevi, yazılım, üretim, klinik değerlendirme ve mevzuat.

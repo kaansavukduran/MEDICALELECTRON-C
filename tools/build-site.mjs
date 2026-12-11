@@ -325,6 +325,25 @@ function docPages(slug) {
       });
       const sims = SIMS.filter((x) => x.modul === no).map((x) => `<a href="../sim/${x.file}"><b>Simülatör</b><span>${esc(x.ad)} (tarayıcıda)</span></a>`);
       const kitCard = KIT_IDS.has(kitId) ? [`<a href="../yap/${kitId}.html"><b>Yapım atölyesi (3B)</b><span>Modeli parça parça kur</span></a>`] : [];
+      const hardware = join(ROOT, "hardware", slug);
+      const resources = [];
+      const bom = join(hardware, "bom.csv");
+      if (existsSync(bom)) {
+        write(slug + "/malzemeler.csv", readFileSync(bom, "utf8"));
+        resources.push('<a href="malzemeler.csv" download>Malzeme listesini indir (CSV)</a>');
+      }
+      const wiring = join(hardware, "wiring.md");
+      if (existsSync(wiring)) {
+        const diagram = '<p><a href="index.html">Modül rehberine dön</a></p>' + markdown(readFileSync(wiring, "utf8"), link);
+        written.push(write(slug + "/baglantilar.html", page({title:"Bağlantı tablosu",depth:1,body:diagram,wide:false})));
+        resources.push('<a href="baglantilar.html">Bağlantı tablosunu aç</a>');
+      }
+      const prefix = slug.split("-")[0] + "-";
+      const nb = readdirSync(join(ROOT, "notebooks")).find(file => file.startsWith(prefix) && file.endsWith(".ipynb"));
+      if (nb) resources.push('<a href="' + REPO + '/blob/main/notebooks/' + nb + '">Python notebook</a>');
+      const fw = readdirSync(join(ROOT, "firmware")).find(file => file.startsWith(prefix));
+      if (fw) resources.push('<a href="' + REPO + '/tree/main/firmware/' + fw + '">ESP32 programı</a>');
+      if (resources.length) body = body.replace(/<h2 id="e-kod">/, '<details><summary>Deney dosyaları ve bağlantılar</summary><ul>' + resources.map(h => '<li>'+h+'</li>').join("") + '</ul></details>$&');
       body = body.replace(/<h2 id="a-klinikte">/, `<div class="cards">${[...lessons, ...sims, ...kitCard].join("")}</div>$&`);
     }
     const nav = `<p><a href="index.html">MODÜL ${no} ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-${room}">Hastanedeki odası (3B)</a>${KIT_IDS.has(kitId) ? ` · <a href="../yap/${kitId}.html">Modeli parça parça kur (3B)</a>` : ""}</p>`;

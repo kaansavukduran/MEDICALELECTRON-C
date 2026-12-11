@@ -447,3 +447,16 @@ Yayın kontrolü: kaynak şablondan Pages sayfalarını üret. Mobilde sayfa ta�
 5. **İleri klinik sistemler.** MODÜL 10–15 için her cihazın klinik amacını, öğretilecek alt sistemi ve izin verilen eğitim biçimini mevcut oda kaydından al. Gerçek cihazın şematik montajını eğitim kitinin yapım adımlarından ayır.
 6. **Yeni cihaz kabulü.** Önce mevcut modellerin hangi öğrenme hedefini karşılamadığını yaz. Parça ve bağlantı iddialarını üretici belgeleriyle doğrula. Geometrinin temaslarını, sökme yolunu ve klinik kullanım sınırını incele.
 7. **Yayın ve izleme.** Her sürümde bir tıp öğrencisine parçanın görevini buldur. Bir mühendislik öğrencisine malzeme listesinden başlayarak bağlantıyı gösterme görevi ver. İkisi için de takıldıkları adımı kaydet. Bu kullanıcı çalışması henüz yapılmadı.
+
+### Modül kabul kayıtları · 0.19 serisi
+
+| Modül | Okuyucunun tamamlayabildiği deney | Doğrulama ve sınırı |
+|---|---|---|
+| 9 | Test balonunda basınç ve akış eğrileri, kaçak alarmı | Simülasyon ve sayısal karşılaştırma. Fiziksel balon kaydı bekleniyor. |
+| 10 | Etiketli dört saniyelik pencereleri ve iki fazlı göstergeyi inceleme | VFDB 418–425, 3.142 pencere. Duyarlılık %98,1, özgüllük %30,7. |
+| 11 | Servo açısı ve yankıdan masa haritası | Sentetik tarama ve CSV içe aktarımı. Fiziksel tarama bekleniyor. |
+| 12 | Optik sinogramdan kesit | Shepp–Logan fantomu ve sayısal korelasyon deneyi. Fiziksel optik numune bekleniyor. |
+| 13 | T1/T2 kontrastını ve eksik k-uzayı satırlarını karşılaştırma | Tam veri ters dönüşümünde sayısal hata ve kontrast yönü denetlendi. |
+| 14 | Gama görüntüsü ve PET odak sayımı | Sabit tohumlu Monte Carlo deneyinde odak/arka plan oranı sınandı. |
+| 15 | Nesne kamerası, dengeli rotor ve boş hazne | Kapalı ve açılmış hazne için sayısal sonuç var. Fiziksel bir saatlik referans ölçümü bekleniyor. |
+| 16 | İhtiyaçtan risk kontrolüne, oradan teste geçiş | 17 tehlikeli durum ve kontrolü, yedi doğrulama kaydı. Klinik kanıt ve fiziksel testler açık. |
