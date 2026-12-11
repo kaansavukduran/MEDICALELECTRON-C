@@ -7,3 +7,5 @@
 5. Simülatörde 75. dakikada kapağı aç. Sıcaklık düşüşünü ve toparlanma süresini grafikten oku.
 
 Elektronik kontrol için göstergeyle sensör kopmasını dene. Fiziksel kabul için bağımsız referans ve gerçek zaman günlüğü gerekir. Simülasyon grafiği model sonucudur.
+
+Laboratuvardaki **Bağımsız termometre kaydını değerlendir** bölümüne CSV dosyanı yükle. Başlık satırı `second,reference_c` olmalıdır. İlk ve son örnek arasında 3.600 saniye bulunur. Aralık dışı tek bir ölçüm kabulü bozar. Zaman boşluğu olan kayıt için uygulama yeniden ölçüm ister.

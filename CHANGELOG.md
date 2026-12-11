@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.20.2 · İleri dersler ve tezgâh kaydı
+
+Su tankında A-mod, pusula-bobin ve düşük alan MR incelemeleri isteğe bağlı dersler olarak eklendi. Isı laboratuvarı bağımsız referans termometre CSV kaydını kontrol eder.
+
 ## 0.20.1 · ESP32 ve yayın doğrulaması
 
 Ventilatör fanı ve sonar servosu hem eski hem yeni Arduino ESP32 zamanlayıcı arayüzleriyle çalışır. Her sürümde yayımlanan adresin beklenen kaynak revizyonunu sunduğu denetlenir.

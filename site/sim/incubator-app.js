@@ -1,4 +1,4 @@
-import {thermalRun} from "./incubator.js";
+import {thermalRun,assessReferenceLog} from "./incubator.js";
 import {plot} from "./plot.js";
 const $=id=>document.getElementById(id);
 function draw() {
@@ -8,3 +8,13 @@ function draw() {
 }
 $("ambient").onchange=draw; $("door").onchange=draw;
 new ResizeObserver(draw).observe($("thermalPlot"));draw();
+$("referenceLog").onchange=async event=>{
+  const file=event.target.files[0];
+  if (!file) return;
+  try {
+    const record=assessReferenceLog(await file.text());
+    $("referenceResult").textContent="Bağımsız prob · ilk 60 dakika · "+record.count+" örnek · "+record.min.toFixed(2)+"–"+record.max.toFixed(2)+" °C · "+(record.passed ? "ölçümler aralıkta" : "ölçüm aralık dışına çıktı");
+  } catch (error) {
+    $("referenceResult").textContent=error.message;
+  }
+};
