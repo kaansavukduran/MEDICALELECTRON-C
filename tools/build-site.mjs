@@ -382,6 +382,7 @@ export const SIMS = [
   { file: "pompa.html", ad: "Şırınga pompası simülatörü", modul: 8, ozet: "Hız (mL/sa), adım hızı, verilen hacim, trompet eğrisi, tıkanma alarmı ve bolus. Sadece su." },
   { file: "ritim.html", ad: "Ritim ve iki faz", modul: 10, ozet: "Sentetik ritimleri karşılaştır. Sanal enerji hesabını dene." },
   { file: "sonar.html", ad: "Havada yankı haritası", modul: 11, ozet: "Açıyı ve yankı süresini bir noktaya dönüştür." },
+  { file: "optik-bt.html", ad: "Işıkla kesit laboratuvarı", modul: 12, ozet: "Açı sayısını değiştir, sinogramdan kesit oluştur." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -860,6 +861,10 @@ written.push(write("sim/sonar.html", page({ title: "Havada yankı haritası", de
 <details><summary>Kendi seri kaydımı aç</summary><label>Açı ve süre, satır başına bir çift <textarea id="kayit" rows="5"></textarea></label><button type="button" id="yukle">Kaydı çiz</button><button type="button" id="ornek">Örnek taramaya dön</button><p id="kayitDurumu" role="status"></p></details><p><a href="../m11-ultrason/index.html">MODÜL 11 rehberi</a></p>`,
   extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
   module: true, script: 'import "./sonar-app.js";' })));
+written.push(write("sim/optik-bt.html", page({ title: "Işıkla kesit laboratuvarı", depth: 1,
+  body: `<h1>Işıkla kesit laboratuvarı</h1><p>Soldan sağa sensörleri, yukarıdan aşağıya açıları oku. Kesitte ek parçanın konumunu bul.</p><div class="lab-controls"><label>Açı sayısı <select id="angles"><option>8</option><option>16</option><option selected>32</option><option>64</option></select></label><label><input type="checkbox" id="ramp" checked> Ramp filtresi</label></div><figure><figcaption>Sinogram</figcaption><canvas id="sinogram" class="lab-image"></canvas></figure><figure><figcaption>Yeniden oluşturulan kesit</figcaption><canvas id="slice" class="lab-image"></canvas></figure><label>Tezgâh CSV kaydı <input id="ctFile" type="file" accept=".csv,text/plain"></label><p id="scanStatus" role="status"></p><p><a href="../m12-bt/index.html">MODÜL 12 rehberi</a></p>`,
+  extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
+  module: true, script: 'import "./bt-app.js";' })));
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");

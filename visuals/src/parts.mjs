@@ -28,6 +28,11 @@ export const COMMON = [
 
 // Modül parçaları. Kod biçimi: M<NN>-P<NN>.
 export const MODULE_PARTS = [
+  { kod: "M12-P01", ad: "Döner tabla ve 28BYJ-48 + ULN2003", gorev: "Açı indeksleme" },
+  { kod: "M12-P02", ad: "LED sırası ve 330 Ω seri direnç", gorev: "Paralel ışık yolları" },
+  { kod: "M12-P03", ad: "Fototransistör ve 10 kΩ yük", gorev: "Işık şiddeti" },
+  { kod: "M12-P04", ad: "74HC4051", gorev: "Analog kanal seçimi" },
+  { kod: "M12-P05", ad: "Yarı saydam numune ve delikli maske", gorev: "Hizalama" },
   { kod: "M11-P01", ad: "40 kHz sonar modülü", gorev: "Gidiş ve dönüş süresini ölçer." },
   { kod: "M11-P02", ad: "Mikro servo ve kol", gorev: "Sonarı tarama açısına döndürür." },
   { kod: "M09-P01", ad: "5 V radyal fan ve uygun PWM sürücüsü", gorev: "fanı doğrudan ESP32 pinine bağlama" },
