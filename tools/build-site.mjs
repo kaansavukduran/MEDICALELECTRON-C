@@ -384,6 +384,7 @@ export const SIMS = [
   { file: "sonar.html", ad: "Havada yankı haritası", modul: 11, ozet: "Açıyı ve yankı süresini bir noktaya dönüştür." },
   { file: "optik-bt.html", ad: "Işıkla kesit laboratuvarı", modul: 12, ozet: "Açı sayısını değiştir, sinogramdan kesit oluştur." },
   { file: "mr.html", ad: "MR kontrast laboratuvarı", modul: 13, ozet: "Doku kontrastı ve eksik k-uzayı satırlarının kesite etkisi." },
+  { file: "emisyon.html", ad: "Gama kamera ve PET", modul: 14, ozet: "Sentetik odakta yarı ömür, rastlantısal çiftler ve PET kesiti." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -870,6 +871,10 @@ written.push(write("sim/mr.html", page({ title: "MR kontrast laboratuvarı", dep
   body: `<h1>MR kontrast laboratuvarı</h1><p>İki dairenin parlaklığını karşılaştır. Ardından merkezden tutulan satır sayısını azalt.</p><div class="lab-controls"><label>Sekans <select id="sequence"><option>T1</option><option>T2</option></select></label><label>k-uzayı satırları <select id="lines"><option>8</option><option>16</option><option selected>32</option></select></label></div><figure><figcaption>k-uzayı · merkezde düşük uzamsal frekanslar</figcaption><canvas class="lab-image" id="spectrum"></canvas></figure><figure><figcaption>Ters Fourier dönüşümünden kesit</figcaption><canvas class="lab-image" id="mrImage"></canvas></figure><p id="contrast" role="status"></p><p><a href="../m13-mri/index.html">MODÜL 13 rehberi</a></p>`,
   extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
   module: true, script: 'import "./mr-app.js";' })));
+written.push(write("sim/emisyon.html", page({ title: "Gama kamera ve PET", depth: 1,
+  body: `<h1>Gama kamera ve PET</h1><p>Aynı sentetik odağı iki algılama yöntemiyle bul. Süre, yaklaşık 110 dakikalık yarı ömre göre ayarlanır.</p><div class="lab-controls"><label>Geçen süre <select id="decay"><option value="0">Başlangıç</option><option value="110">110 dakika</option><option value="220">220 dakika</option></select></label><label>Çakışma penceresi <select id="gate"><option>2</option><option selected>6</option><option>16</option></select> ns</label></div><figure><figcaption>Gama kamera · düzlemsel sayım</figcaption><canvas id="gamma" class="lab-image"></canvas></figure><figure><figcaption>PET · yanıt doğrularının sinogramı</figcaption><canvas id="lor" class="lab-image"></canvas></figure><figure><figcaption>PET · yeniden oluşturulan kesit</figcaption><canvas id="petSlice" class="lab-image"></canvas></figure><p id="pairs" role="status"></p><p><a href="../m14-nukleer-tip/index.html">MODÜL 14 rehberi</a></p>`,
+  extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
+  module: true, script: 'import "./pet-app.js";' })));
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");

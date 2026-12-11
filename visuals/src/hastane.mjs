@@ -17,7 +17,7 @@ export const MODULES = [
   { no: 11, slug: "m11-ultrason", ad: "Ultrason", durum: "hazir" },
   { no: 12, slug: "m12-bt", ad: "BT (tomografi), görünür ışıkla", durum: "hazir" },
   { no: 13, slug: "m13-mri", ad: "MRI", durum: "hazir" },
-  { no: 14, slug: "m14-nukleer-tip", ad: "Nükleer tıp ve PET (simülasyon)", durum: "yakinda" },
+  { no: 14, slug: "m14-nukleer-tip", ad: "Nükleer tıp ve PET (simülasyon)", durum: "hazir" },
   { no: 15, slug: "m15-ameliyathane-laboratuvar", ad: "Ameliyathane ve laboratuvar", durum: "yakinda" },
   { no: 16, slug: "m16-kalite-mevzuat", ad: "Kalite ve mevzuat", durum: "yakinda" },
 ];

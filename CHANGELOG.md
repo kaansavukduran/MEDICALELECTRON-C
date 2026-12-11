@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.17.0 · MODÜL 14 · Nükleer tıp
+
+Gama kamera görüntüsü, PET çakışma penceresi, odak ve arka plan sayımı.
+
 ## 0.16.1 · MODÜL 10 · Kayıtlı ritimler
 
 VFDB 1.0.0 üzerinden iki etiketli örnek ve sekiz kaydın sınıflandırma sonuçları.
