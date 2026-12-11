@@ -593,14 +593,14 @@ kit({ id: "m11", modul: 11, ad: "Ultrason I modeli (havada sonar)", oda: "gorunt
     ] }) });
 
 // MODÜL 12: BT modeli (görünür ışık, radyasyon yok).
-kit({ id: "m12", modul: 12, ad: "BT modeli (görünür ışık)", oda: "goruntuleme", durum: "oneri",
-  ozet: "LED, ışık sensörü dizisi, step motorlu döner tabla ve yarı saydam nesne. Radyasyon yoktur; görünür ışık kullanılır.",
+kit({ id: "m12", modul: 12, ad: "BT modeli (görünür ışık)", oda: "goruntuleme", durum: "hazir",
+  ozet: "LED, ışık sensörü dizisi, step motorlu döner tabla ve yarı saydam nesne. Radyasyon yoktur; görünür ışık kullanılır.", rehber: "m12-bt/index.html",
   parts: boxKit({ shift: 2, W: 24, D: 16, screen: [{ t: "SİNOGRAM 64/180", size: 20, bold: true }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [3, 6, -3], [0, 4, -5]], 0x2a9d8f]],
     extraParts: [
       { id: "table", name: "Döner tabla ve step motor", group: "Mekanik", color: "#457b9d", mass: 0.05, allowOverlap: { lid: "motor gövdesi kapaktaki delikten geçer" }, explode: [0, 3, 15], stage: 1, order: 8,
         plain: "Nesneyi küçük eşit açılarla döndürür. Her açıda bir projeksiyon alınır.", like: "Pastanenin döner vitrini.",
-        without: "Tek açıdan bakılır; kesit hesaplanamaz.", detail: "Motor seçimi modülde kesinleşir (ÖNERİ).",
+        without: "Tek açıdan bakılır; kesit hesaplanamaz.", detail: "28BYJ-48 ve ULN2003 kullanılır. Tur başına adım sayısı tabla işaretiyle kontrol edilir.",
         step: "Motoru kapağın ortasındaki deliğe vidala. Tablayı mile geçir.",
         build: () => group(cyl(1.4, 1.9, mat(0xc4c8cc, 0.35, 0.6), 0, 4.3, -3.2), cyl(3.2, 0.3, PRINT2, 0, 5.4, -3.2, 40)) },
       { id: "object", name: "Yarı saydam nesne", group: "Örnek", color: "#ffb703", mass: 0.03, explode: [0, 6, 14], stage: 0, order: 9,
@@ -614,7 +614,7 @@ kit({ id: "m12", modul: 12, ad: "BT modeli (görünür ışık)", oda: "goruntul
         build: () => group(box(1.2, 4.0, 1.2, PRINT2, -6, 5.5, -3.2, 0.1), rz(cyl(0.3, 0.6, mat(0xffffff, 0.2, 0, { emissive: 0xfff2c0, emissiveIntensity: 1 }), -5.2, 7.2, -3.2))) },
       { id: "array", name: "Işık sensörü dizisi", group: "Sensör", color: "#4895ef", mass: 0.01, explode: [14, 2, 0], stage: 1, order: 11,
         plain: "Nesneden geçen ışığın her noktadaki şiddetini ölçer. Bir satır ölçüm, bir projeksiyondur.", like: "Bir sıra göz.",
-        without: "Sinogram oluşmaz.", detail: "Sensör sayısı ve tipi modülde kesinleşir (ÖNERİ). Görüntü, filtrelenmiş geri izdüşüm ile hesaplanır.",
+        without: "Sinogram oluşmaz.", detail: "Sekiz fototransistörün çıkışı 74HC4051 ile sırayla okunur. Görüntü, filtrelenmiş geri izdüşüm ile hesaplanır.",
         step: "Sensör dizisini tablanın sağına, LED'in tam karşısına vidala.",
         build: () => group(box(0.4, 4.0, 6.0, PCB, 6, 7.0, -3.2, 0.05), ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => box(0.2, 0.4, 0.4, CHIP, 5.75, 7.0, -5.8 + i * 0.75, 0.02)), box(1.0, 4.0, 1.0, PRINT2, 6.7, 5.5, -3.2, 0.1)) },
     ] }) });

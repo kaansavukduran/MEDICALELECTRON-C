@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.15.0 · MODÜL 12 · Optik BT
+
+Sekiz kanallı optik tabla, seri ölçüm içe aktarma, sinogram ve filtreli kesit yeniden oluşturma.
+
 ## 0.14.0 · MODÜL 11 · Havada ultrason
 
 - İki nesneli yankı haritası, seri tarama içe aktarma, servo ve sonar firmware'i ile doğrulama notebook'u.
