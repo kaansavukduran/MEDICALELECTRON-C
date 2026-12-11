@@ -584,7 +584,7 @@ function monitorPage() {
   const body = `
 <h1>Hasta başı monitörü simülatörü</h1>
 <p class="lead">Monitör kalp hızını, SpO2'yi, vücut ısısını ve son tansiyon ölçümünü birlikte izler. Bir değer sınırın dışına çıkınca alarm verir. Alarmın önceliği rengi, yanıp sönmeyi ve sesi belirler.</p>
-<p>Hesap <code>notebooks/m06-monitor.ipynb</code> ve firmware ile aynıdır. Sentetik veri kullanılır. Eşikler eğitim seçimidir (ÖNERİ). Renk, yanıp sönme ve ses değerleri IEC 60601-1-8 standardına göre DOĞRULANMADI.</p>
+<p>Hesap <code>notebooks/m06-monitor.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m06-hasta-basi-monitoru/index.html">MODÜL 6</a>. Sentetik veri kullanılır. Eşikler eğitim seçimidir (ÖNERİ). Renk, yanıp sönme ve ses değerleri IEC 60601-1-8 standardına göre DOĞRULANMADI.</p>
 <div class="sim mon">
 <div id="abar" class="abar p0" role="status" aria-live="polite"><b id="a-pri"></b><span id="a-txt">Başlat düğmesine bas</span><small id="a-snd"></small></div>
 <p class="w">EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>

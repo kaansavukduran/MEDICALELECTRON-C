@@ -1,5 +1,16 @@
 # Sürüm geçmişi
 
+## 0.9.0 · 2026-12-11 · MODÜL 6 · Hasta başı monitörü
+
+- Rehber: `docs/m06-hasta-basi-monitoru/` (a–h bölümleri ve dört ders: alarm tasarımı, devre, kod, doğrulama).
+- Firmware: `firmware/m06-monitor/`. MODÜL 1–3 sensörleri tek kutuda: MLX90614 (ikinci I2C hattı D16/D17), MAX30102, AD8232. Buzzer, RGB LED ve onay düğmesi. Tansiyon değeri `NIBP sys dia` komutuyla gelir; manşon monitöre bağlanmaz (B1 kural 6).
+- Alarm motoru (Python, JS, C++ aynı): 3 öncelik, gecikme, histerezis, yüksek önceliğin kilitlenmesi, 120 s ses durdurma, 180 s tırmanma. Eşikler ÖNERİ. Renk, yanıp sönme ve bip değerleri DOĞRULANMADI (IEC 60601-1-8 metni okunmadı).
+- Notebook: `notebooks/m06-monitor.ipynb`. Alarm yorgunluğu: sınırda değerler senaryosunda saatte 37 alarm ham kipte, 0 alarm akıllı kipte. Kabul ölçütünün yazılım bölümü geçti.
+- Simülatör: `site/sim/monitor.html`. Canlı eğriler, alarm çubuğu, onay düğmesi, ham ve akıllı kip karşılaştırması. `check-models` 1219 karşılaştırma.
+- 3B: yapım kiti `site/yap/m06.html` (18 parça). Yeni parça kodları M06-P01–P03.
+- Açık sorun: telefonda gerçek cihaz eğrisi için BLE gerekir (ÖNERİ). Firmware klasik Bluetooth seri hat kullanır.
+- Kabul ölçütü: yazılım tarafı geçti. Donanım tarafı: OKUYUCU DOĞRULAMASI BEKLİYOR.
+
 ## 0.8.1 · 2026-12-11 · Arayüz tasarımı
 
 - Tasarım arayuz-tasarim-sorgu skill'i ile yapıldı. Kararlar PLAN.md F9'da.

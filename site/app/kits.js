@@ -182,7 +182,7 @@ const P = (base, o) => ({ ...base, ...o });
 
 // Standart kutu düzeni: tabanda pil, koruma, buck; ortada breadboard ve ESP32; kapakta ekran.
 // W × D kutu iç ölçüsü. Sensör parçaları kite özeldir.
-function boxKit({ W = 22, D = 15, power = "18650", display = "oled", screen, wires = [], extraParts = [], shift = 0 }) {
+function boxKit({ W = 22, D = 15, power = "18650", display = "oled", screen, wires = [], extraParts = [], shift = 0, lidStep = null }) {
   // shift: kapağın üstüne takılı parça varsa onlar önce sökülür; kutu parçaları bu kadar aşama sonra gider.
   const H = 3.2, bbZ = 2.6, espX = -3.5;
   const parts = [
@@ -211,7 +211,7 @@ function boxKit({ W = 22, D = 15, power = "18650", display = "oled", screen, wir
     P(C.wires, { id: "wires", mass: 0.01, floating: true, explode: [0, 13, 0], stage: 1, order: 21, step: "Kabloları kablo tablosuna göre tak. Her kabloyu taktıktan sonra tabloda işaretle.",
       warn: "UYARI: Kabloları takarken pil anahtarı kapalı olsun. USB kablosu takılı olmasın.",
       build: () => group(...wires.map(([pts, c]) => wire(pts, c)), wire([[espX - 1.5, 2.4, bbZ - 1.6], [-W / 2 + 7, 3.0, -2], [1.2, 1.2, -D / 2 + 2.0]], 0xd62828), wire([[espX - 1.0, 2.4, bbZ - 1.6], [-1, 3.0, -2], [5.8, 1.2, -D / 2 + 2.2]], 0x222222)) }),
-    P(C.lid, { id: "lid", mass: 0.06, explode: [0, 25, 0], stage: 0, order: 22, step: "Kapağı kapat ve dört vidayı tak. Anahtarı aç; ekranda uyarı yazısını gör.", build: () => lid(W, D, H) }),
+    P(C.lid, { id: "lid", mass: 0.06, explode: [0, 25, 0], stage: 0, order: 22, step: lidStep || "Kapağı kapat ve dört vidayı tak. Anahtarı aç; ekranda uyarı yazısını gör.", build: () => lid(W, D, H) }),
   );
   // Kablolar esnektir: uçları konnektörlere takılıdır, katı cisim gibi bir yere dayanmaz.
   const base = new Set(["tray", "cells", "bms", "buck", "sw", "bb", "esp32", "oled", "wires", "lid"]);
@@ -379,6 +379,7 @@ kit({ id: "m06", modul: 6, ad: "Hasta başı monitörü modeli", oda: "yogun", d
   ozet: "MODÜL 1–3 sensörleri (ateş, nabız oksimetre, EKG) tek kutuda. Buzzer, RGB LED ve onay düğmesi alarmı üç öncelikte verir. Vücuda dokunduğu için sadece pil kullanılır.",
   rehber: "m06-hasta-basi-monitoru/02-yap-devre.html",
   parts: boxKit({ screen: [{ t: "NB 72  SpO2 98", size: 22, bold: true }, { t: "36.6 °C  ALARM YOK", size: 16 }, WARN, WARN2],
+    lidStep: "Kapakta onay düğmesinin üstüne 6 mm delik aç (ÖNERİ). Kapağı kapat ve dört vidayı tak. Anahtarı aç; ekranda uyarı yazısını gör.",
     wires: [[[[-1, 2.4, 1.0], [5, 3.5, 4], [6.5, 1.3, 5.0]], 0x2a9d8f], [[[-1, 2.4, 1.0], [-6, 3.8, 0], [-11.6, 1.2, 0]], 0x8e7dbe], [[[-1, 2.4, 1.0], [6, 4, -2], [10.3, 2.0, -3]], 0xe76f51]],
     extraParts: [
       { id: "ad8232", name: "AD8232 EKG kartı", kod: "M03-P01", makeKey: "m03.ad8232", group: "Sensör", color: "#4895ef", mass: 0.005, explode: [0, 16, 0], stage: 2, order: 8,
@@ -393,8 +394,8 @@ kit({ id: "m06", modul: 6, ad: "Hasta başı monitörü modeli", oda: "yogun", d
         build: () => group(cyl(0.25, 0.6, mat(0xffffff, 0.3, 0, { emissive: 0xff3040, emissiveIntensity: 0.7 }), 2.2, 1.45, 4.3), cyl(0.25, 0.25, mat(0xffffff, 0.3), 2.2, 1.85, 4.3)) },
       { id: "ack", name: "Alarm onay düğmesi", kod: "M06-P03", group: "Alarm", color: "#e0aaff", mass: 0.002, explode: [0, 14, 0], stage: 2, order: 10,
         plain: "Alarm sesini 120 saniye susturur. Işık yanmaya devam eder.", like: "Çalar saatin erteleme düğmesi.",
-        without: "Ses ancak alarm koşulu bitince durur; çalışan kişi yorulur.", detail: "Onay sorunu çözmez, sadece sesi kısa süre durdurur. Sorun 180 saniye sürerse orta öncelik yükseğe çıkar (ÖNERİ). Kablo: D13 ve GND.",
-        step: "Düğmeyi breadboard'un oluğunun üstüne, LED'in yanına bas. Bir bacağı D13'e, karşı bacağı GND'ye bağla.",
+        without: "Ses ancak alarm koşulu bitince durur; çalışan kişi yorulur.", detail: "Onay sorunu çözmez, sadece sesi kısa süre durdurur. Orta öncelikli alarm 180 saniye onaylanmazsa yüksek önceliğe çıkar (ÖNERİ). Kapak kapalıyken düğmeye kapaktaki 6 mm delikten kalemle basılır. Kablo: D13 ve çapraz bacaktan GND.",
+        step: "Düğmeyi breadboard'un oluğunun üstüne, LED'in yanına bas. Bir bacağı D13'e, çapraz bacağı GND'ye bağla.",
         build: () => group(box(0.7, 0.35, 0.7, BLACK, 3.4, 1.325, 4.3, 0.04), cyl(0.18, 0.2, mat(0x888888, 0.4), 3.4, 1.6, 4.3)) },
       { id: "buzzer", name: "Piezo buzzer", kod: "M06-P01", group: "Alarm", color: "#9d4edd", mass: 0.003, explode: [0, 15, 0], stage: 2, order: 11,
         plain: "Alarm önceliğine göre farklı sayıda bip verir.", like: "Kapı zili.",

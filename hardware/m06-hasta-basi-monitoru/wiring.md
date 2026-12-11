@@ -1,4 +1,4 @@
-# MODÜL 6 · Kablo tablosu (hasta başı monitörü modeli)
+# MODÜL 6 · Kablo tablosu (ders 6.2)
 
 EĞİTİM MODELİ – TANI İÇİN DEĞİL
 
@@ -8,7 +8,7 @@ EĞİTİM MODELİ – TANI İÇİN DEĞİL
 
 Bu model MODÜL 1, 2 ve 3 devrelerini tek ESP32 kartında birleştirir. Tansiyon manşonu (MODÜL 5) bu kutuya bağlanmaz. Tansiyon sonucu Bluetooth veya seri porttan yazılır: `NIBP 122 78`.
 
-Durum: taslak. Parça kodları ve malzeme listesi MODÜL 6 rehberi yazılınca kesinleşir (ÖNERİ). Piezo hoparlör, RGB LED ve onay düğmesinin parça kodu henüz yoktur.
+Parça kodları `visuals/src/parts.mjs` dosyasındadır. Malzeme listesi: `bom.csv`. Bağlama sırası: ders 6.2, YAP 4 ve YAP 8.
 
 ## I2C hattı 1: SpO2 sensörü ve ekran (400 kHz)
 
@@ -38,24 +38,32 @@ MODÜL 3 ile aynıdır: `hardware/m03-ekg/wiring.md`.
 
 | Kimden | Kime | Kablo rengi (öneri) | Görev |
 |---|---|---|---|
+| M03-P01 kart `3.3V` | ESP32 `3V3` | kırmızı | 3,3 V besleme |
+| M03-P01 kart `GND` | ESP32 `GND` | siyah | toprak |
 | M03-P01 kart `OUTPUT` | ESP32 `D34` (GPIO 34) | yeşil | analog EKG voltajı |
 | M03-P01 kart `LO+` | ESP32 `D32` (GPIO 32) | turuncu | elektrot çıktı uyarısı (+) |
 | M03-P01 kart `LO-` | ESP32 `D33` (GPIO 33) | beyaz | elektrot çıktı uyarısı (−) |
+| M03-P01 kart `SDN` | bağlanmaz | - | kart açık kalır |
+| M03-P02 elektrot kablosu fişi | M03-P01 kart 3,5 mm soketi | - | elektrotlar (ders 6.4, YAP 6) |
 
 ## Alarm işaretleri ve onay düğmesi
 
 | Kimden | Kime | Görev |
 |---|---|---|
-| piezo hoparlör `+` | 100 Ω direnç → ESP32 `D25` (GPIO 25) | sesli işaret |
-| piezo hoparlör `−` | ESP32 `GND` | toprak |
-| RGB LED kırmızı bacak | 220 Ω direnç → ESP32 `D26` (GPIO 26) | YÜKSEK öncelik (kırmızı) |
-| RGB LED yeşil bacak | 220 Ω direnç → ESP32 `D27` (GPIO 27) | ORTA (kırmızı + yeşil = sarı), DÜŞÜK (yeşil + mavi) |
-| RGB LED mavi bacak | 220 Ω direnç → ESP32 `D14` (GPIO 14) | DÜŞÜK öncelik (camgöbeği) |
-| RGB LED ortak bacak | ESP32 `GND` | ortak katot. Ortak anotlu LED: `3V3` ve config.h `LED_COMMON_ANODE 1` |
-| onay düğmesi bir bacak | ESP32 `D13` (GPIO 13) | onay: ses 120 s durur |
-| onay düğmesi öbür bacak | ESP32 `GND` | toprak (iç çekme direnci kullanılır) |
+| M06-P01 piezo hoparlör `+` | 100 Ω direnç → ESP32 `D25` (GPIO 25) | sesli işaret |
+| M06-P01 piezo hoparlör `−` | ESP32 `GND` | toprak |
+| M06-P02 RGB LED kırmızı bacak | 220 Ω direnç → ESP32 `D26` (GPIO 26) | YÜKSEK öncelik (kırmızı) |
+| M06-P02 RGB LED yeşil bacak | 220 Ω direnç → ESP32 `D27` (GPIO 27) | ORTA (kırmızı + yeşil = sarı), DÜŞÜK (yeşil + mavi) |
+| M06-P02 RGB LED mavi bacak | 220 Ω direnç → ESP32 `D14` (GPIO 14) | DÜŞÜK öncelik (camgöbeği) |
+| M06-P02 RGB LED ortak bacak (en uzun) | ESP32 `GND` | ortak katot. Ortak anotlu LED: `3V3` ve config.h `LED_COMMON_ANODE 1` |
+| M06-P03 onay düğmesi bir bacak | ESP32 `D13` (GPIO 13) | onay: ses 120 s durur |
+| M06-P03 onay düğmesi çapraz bacak | ESP32 `GND` | toprak (iç çekme direnci kullanılır) |
 
 Piezo hoparlör "pasif" tipte olmalıdır (kendi osilatörü yok). Aktif tip sabit tek ses verir (DOĞRULANMADI: satıcının bilgisine bak).
+
+Dört bacaklı düğmede karşılıklı iki bacak her zaman birbirine bağlıdır. Çapraz bacaklar sadece basınca bağlanır. Bu yüzden `D13` ve `GND` çapraz bacaklara gider.
+
+RGB LED bacak sırası ürüne göre değişir (DOĞRULANMADI). Satıcının resmine bak.
 
 ## Güç hattı
 

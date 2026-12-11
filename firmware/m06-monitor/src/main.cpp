@@ -214,7 +214,9 @@ void draw(unsigned long now) {
     oled.print(a);
     if (out.paused) { oled.setCursor(80, 46); oled.print("SES KAPALI"); }
   } else { oled.setCursor(0, 35); oled.print("Alarm yok"); }
-  oled.setCursor(0, 64); oled.print("EĞİTİM MODELİ-TANI DEĞİL");
+  // B1 kural 7: tam uyarı yazısı iki satırdadır (bir satıra 21 harf sığar).
+  oled.setCursor(0, 55); oled.print("EĞİTİM MODELİ");
+  oled.setCursor(0, 64); oled.print("TANI İÇİN DEĞİL");
   oled.sendBuffer();
 }
 

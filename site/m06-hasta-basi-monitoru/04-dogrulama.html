@@ -1,0 +1,294 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>6.4 · Sına ve doğrula (kabul ölçütü) · Tıbbi Cihaz Atölyesi</title><script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}:root{--font-sans:"Atkinson Hyperlegible Next",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--text-sm:14px;--text-base:18px;--text-lg:20px;--text-h3:22px;--text-h2:28px;--text-h1:35px;--leading:1.6;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;
+--radius-sm:4px;--radius:8px;--radius-lg:12px;--dur:160ms;--ease:cubic-bezier(.2,.7,.2,1);--color-bg:#0f1514;--color-surface:#162020;--color-surface-2:#1d2928;--color-text:#e2ebe9;--color-text-2:#adbcb9;--color-muted:#93a4a1;
+--color-line:#2a3634;--color-line-strong:#4a5b58;--color-accent:#3fd1bd;--color-accent-ink:#0f1514;--color-accent-soft:#163632;
+--color-danger:#ff8f86;--color-danger-soft:#3a1d1b;--color-ok:#6fdc9d;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#121a19;--scene-grid-1:#34413f;--scene-grid-2:#222c2b;color-scheme:dark}:root[data-theme="light"]{--color-bg:#f5f7f6;--color-surface:#ffffff;--color-surface-2:#eef2f1;--color-text:#1d2b2e;--color-text-2:#4a5a5e;--color-muted:#5b6b6f;
+--color-line:#d3dbda;--color-line-strong:#9fb0ae;--color-accent:#0f766e;--color-accent-ink:#ffffff;--color-accent-soft:#e0f2ef;
+--color-danger:#b42318;--color-danger-soft:#fdecea;--color-ok:#17663a;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#e9eeed;--scene-grid-1:#b9c6c4;--scene-grid-2:#d3dbda;color-scheme:light}.theme-btn{font:inherit;font-size:14px;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);padding:5px 10px;cursor:pointer;white-space:nowrap}.theme-btn:hover{border-color:var(--color-accent)}.iso,.iso[data-theme="light"],.iso[data-theme="dark"]{--anatomy-page:var(--color-bg);--anatomy-card:var(--color-surface);--anatomy-text:var(--color-text);--anatomy-strong:var(--color-text);
+--anatomy-muted:var(--color-muted);--anatomy-faint:var(--color-line);--anatomy-red:var(--color-danger);--anatomy-green:var(--color-ok);
+--anatomy-blue:var(--color-accent);--anatomy-mono:var(--font-mono);}@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation-duration:0s!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--text-base)/var(--leading) var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--color-accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.edu{font:700 12px/1.2 var(--font-mono);letter-spacing:.04em;color:var(--color-muted);border:1px solid var(--color-line);border-radius:var(--radius-sm);padding:3px 6px;white-space:nowrap}
+header.top .brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:16px;padding-bottom:var(--space-3);border-bottom:1px solid var(--color-line)}
+header.top a{text-decoration:none;color:var(--color-text)}
+header.top nav a:hover{color:var(--color-accent)}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--color-text);line-height:1.25;margin:2em 0 .6em;font-weight:700}
+h1{font-size:var(--text-h1);margin-top:.6em}
+h2{font-size:var(--text-h2);border-top:1px solid var(--color-line);padding-top:1.2em}
+h3{font-size:var(--text-h3)}
+p,li{max-width:70ch}
+code{font:.85em var(--font-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:4px solid var(--color-danger);background:var(--color-danger-soft);padding:12px 16px;margin:1em 0;border-radius:0 var(--radius) var(--radius) 0;color:var(--color-text)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 14px/1 var(--font-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:var(--text-lg);color:var(--color-text);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:10px 18px;border-radius:var(--radius);background:var(--color-accent);color:var(--color-accent-ink);text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-4);border-top:1px solid var(--color-line);font-size:var(--text-sm);color:var(--color-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:15px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+</style></head><body class="iso" data-theme="dark"><script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
+addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
+b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
+b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script><header class="top"><div class="brand"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span></div><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav></header><main class="doc"><p><a href="index.html">MODÜL 6 ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-yogun-bakim">Hastanedeki odası (3B)</a> · <a href="../yap/m06.html">Modeli parça parça kur (3B)</a></p><h1 id="6-4-sina-ve-dogrula-kabul-olcutu">6.4 · Sına ve doğrula (kabul ölçütü)</h1>
+<p>EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>
+<p>Bu derste PLAN.md'deki iki kabul ölçütünü sınarsın:</p>
+<ol><li>Üç öncelik seviyesinde alarm çalışır.</li><li>Telefon sayfasında canlı eğriler görünür.</li></ol>
+<p>Ek ölçütler (ÖNERİ): onay sesi 120 s durdurur, teknik alarmlar çalışır, akıllı kip alarm sayısını azaltır.</p>
+<p>Bütün donanım sınamaları güvenli, yapay girişlerle yapılır. Teknik alarm için sensörler vücuttan uzak kalır. ORTA ve YÜKSEK alarm için tansiyon değerini komutla yazarsın. Hiçbir sınama vücuda değmez. Sadece YAP 6 isteğe bağlı olarak vücuda değer.</p>
+<div class="warn">UYARI: Alarmı tetiklemek için kendinde veya başkasında gerçek bir durum oluşturma. Nefes tutma, yorucu egzersiz yapma, vücudu ısıtma veya soğutma.</div>
+<div class="warn">UYARI: Programı yeniden yüklemeden önce pil anahtarını kapat. Sonra USB kablosunu tak. Yükleme bitince USB kablosunu çıkar. (B1 kural 2)</div>
+<div class="warn">UYARI: Bu modelin alarmına güvenerek hiç kimse izlenmez. Sonuçla kendine veya başkasına tanı koyma (B1 kural 7).</div>
+<h2 id="sinama-sirasi">Sınama sırası</h2>
+<ol><li>DÜŞÜK öncelik: teknik alarmlar (YAP 1).</li><li>ORTA öncelik: tansiyon komutu (YAP 2).</li><li>YÜKSEK öncelik: yükseltme (YAP 3).</li><li>Onay ve 120 s ses duraklaması (YAP 4).</li><li>Canlı eğriler (YAP 5).</li><li>Kendi değerlerin (isteğe bağlı, YAP 6).</li><li>Kayıt ve notebook (YAP 7).</li><li>Yazılım sınamaları: notebook ve simülatör (YAP 8).</li></ol>
+<h2 id="yap-1-dusuk-oncelik-ve-teknik-alarmlar">YAP 1: DÜŞÜK öncelik ve teknik alarmlar</h2>
+<div class="warn">UYARI: Hiçbir sensör vücuda değmesin. USB kablosu takılı olmasın.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>ders 6.3'teki model, Bluetooth terminali</li><li>kronometre</li><li>süre: 10 dakika</li></ul>
+<ol><li>Elektrotların yapıştırılmamış olduğundan emin ol. Klipsi boş bırak.</li><li>Pil anahtarını aç ve kronometreyi başlat.</li><li>LED camgöbeği yanınca kronometreyi durdur. Süreyi yaz.</li><li>Telefonla <code>Monitor-Egitim</code> cihazına bağlan.</li><li>Bir <code>V,</code> satırını tabloya yaz.</li><li>60 saniye boyunca buzzer'ın bip sayısını say.</li></ol>
+<div class="tw"><table><thead><tr><th>Ölçüm</th><th>Beklenen</th><th>Senin sonucun</th></tr></thead><tbody><tr><td>açılıştan camgöbeği ışığa süre</td><td>yaklaşık 6 s</td><td></td></tr><tr><td>LED</td><td>camgöbeği, sürekli yanar</td><td></td></tr><tr><td>ekran</td><td>&quot;EKG ELEKTRODU ÇIKTI&quot;, &quot;DÜŞÜK +diğer&quot;</td><td></td></tr><tr><td><code>V</code> satırının son üç sütunu</td><td><code>oncelik</code> 1, <code>ses_durdu</code> 0, alarmlar: EKG_ELEKTROT, SPO2_PROB, ISI_SENSOR</td><td></td></tr><tr><td>60 s'deki bip sayısı</td><td>2 (30 s'de bir 1 darbe)</td><td></td></tr></tbody></table></div>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Bütün satırlar beklenen değerdedir. Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li><code>ISI_SENSOR</code> yoksa ısı sensörü sıcak bir nesneye bakıyor olabilir. Sensörün önünü boşalt.</li><li><code>EKG_ELEKTROT</code> yoksa <code>LO+</code> ve <code>LO-</code> kablolarını kontrol et (<code>D32</code>, <code>D33</code>).</li><li><code>SPO2_PROB</code> yoksa klipsin içinde bir nesne olup olmadığına bak.</li><li>Bip yoksa ders 6.3, YAP 1'in OLMAZSA bölümüne bak.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Teknik alarmın gecikmesi 5 s'dir. Alarm 6. tıkta başlar.</li><li>DÜŞÜK öncelik yanıp sönmez. Sadece farkında olmayı ister.</li></ul>
+<h2 id="yap-2-orta-oncelik">YAP 2: ORTA öncelik</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 1'deki model, Bluetooth terminali</li><li>kronometre</li><li>süre: 10 dakika</li></ul>
+<ol><li>Terminalde <code>NIBP 190 100</code> yaz ve gönder. Kronometreyi başlat.</li><li>LED'in 10 saniyedeki yanma sayısını say.</li><li>30 saniye boyunca buzzer'ın bip sayısını say.</li><li>Bir <code>V,</code> satırını tabloya yaz.</li><li>Bu adımı bitirince <code>NIBP 0 0</code> gönderme. YAP 3 bu alarmla sürer.</li></ol>
+<div class="tw"><table><thead><tr><th>Ölçüm</th><th>Beklenen</th><th>Senin sonucun</th></tr></thead><tbody><tr><td>ekran</td><td>&quot;SİSTOLİK YÜKSEK&quot;, &quot;ORTA +diğer&quot;</td><td></td></tr><tr><td>LED</td><td>sarı, 10 s'de yaklaşık 6 kez yanar</td><td></td></tr><tr><td>30 s'deki bip sayısı</td><td>6 (15 s'de bir 3 darbe)</td><td></td></tr><tr><td><code>V</code> satırında <code>oncelik</code></td><td>2</td><td></td></tr></tbody></table></div>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Bütün satırlar beklenen değerdedir. Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Alarm çıkmazsa terminalde <code># NIBP alindi 190/100</code> yanıtını ara. Yanıt yoksa satır sonu ayarını denetle (ders 6.3, YAP 3).</li><li>LED kırmızı yanıyorsa yeşil bacağın kablosunu kontrol et.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>0,6 Hz, 10 saniyede 6 yanıp sönme demektir.</li><li>Bu değer senin yazdığın bir sayıdır. Kimsenin kan basıncı değildir.</li></ul>
+<h2 id="yap-3-yuksek-oncelik-yukseltme">YAP 3: YÜKSEK öncelik (yükseltme)</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 2'deki model; SİSTOLİK YÜKSEK alarmı sürüyor</li><li>kronometre</li><li>süre: 10 dakika</li></ul>
+<ol><li>Onay düğmesine basma. <code>ACK</code> gönderme.</li><li>YAP 2'deki kronometreyle 180 saniyeyi bekle.</li><li>LED'in rengi değişince saniyeyi yaz.</li><li>LED'in 5 saniyedeki yanma sayısını say.</li><li>16 saniye boyunca buzzer'ın bip sayısını say.</li></ol>
+<div class="tw"><table><thead><tr><th>Ölçüm</th><th>Beklenen</th><th>Senin sonucun</th></tr></thead><tbody><tr><td>renk değişimine süre</td><td>yaklaşık 180 s</td><td></td></tr><tr><td>ekran</td><td>&quot;SİSTOLİK YÜKSEK&quot;, &quot;YÜKSEK +diğer&quot;</td><td></td></tr><tr><td>LED</td><td>kırmızı, 5 s'de yaklaşık 10 kez yanar</td><td></td></tr><tr><td>16 s'deki bip sayısı</td><td>20 (8 s'de bir 10 darbe)</td><td></td></tr><tr><td><code>V</code> satırında <code>oncelik</code></td><td>3</td><td></td></tr></tbody></table></div>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Bütün satırlar beklenen değerdedir. Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li><li>Bu üç adımla üç öncelik seviyesinin donanımda çalıştığını gördün (kabul ölçütü 1, donanım).</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>180 s sonra renk değişmezse <code>V</code> satırlarında <code>ses_durdu</code> sütununa bak. Onay verildiyse yükseltme olmaz. YAP 2'yi baştan yap.</li><li>10 bipi saymak zorsa terminalde <code>oncelik</code> sütununun 3 olduğunu denetle.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Bu modelde YÜKSEK öncelikli fizyolojik alarmı vücutta güvenle üretemezsin. Yükseltme, YÜKSEK alarmı güvenle görmenin yoludur.</li><li>Yükseltme ÖNERİ'dir. Gerçek monitörlerin yükseltme kuralı üreticiye göre değişir (DOĞRULANMADI).</li></ul>
+<h2 id="yap-4-onay-ve-120-s-ses-duraklamasi">YAP 4: onay ve 120 s ses duraklaması</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 3'teki model; YÜKSEK alarm sürüyor</li><li>kronometre, Bluetooth terminali (kayıt açık)</li><li>süre: 15 dakika</li></ul>
+<ol><li>Terminal uygulamasında kaydı başlat (&quot;Log&quot; veya &quot;Kaydet&quot;).</li><li>Onay düğmesine bas. Kronometreyi başlat.</li><li>Ekranda &quot;SES KAPALI&quot; yazısını gör.</li><li>LED'in rengini yaz.</li><li>&quot;SES KAPALI&quot; yazısı kaybolunca kronometreyi durdur. Süreyi yaz.</li><li>Buzzer'ın yeniden bip verdiğini dinle.</li><li>Terminalde <code>ACK</code> yaz ve gönder.</li><li>10 saniye sonra <code>NIBP 70 40</code> yaz ve gönder.</li><li>Buzzer'ı dinle.</li><li><code>NIBP 0 0</code> yaz ve gönder. Kaydı durdur.</li></ol>
+<div class="tw"><table><thead><tr><th>Ölçüm</th><th>Beklenen</th><th>Senin sonucun</th></tr></thead><tbody><tr><td>onaydan sonra LED</td><td>sarı, yavaş yanıp söner (alarm sürer, öncelik ORTA'ya döner)</td><td></td></tr><tr><td>&quot;SES KAPALI&quot; süresi</td><td>120 s</td><td></td></tr><tr><td>kayıtta <code>ses_durdu</code> 1 olan <code>V</code> satırı sayısı (ilk onay)</td><td>120</td><td></td></tr><tr><td>120 s sonra</td><td>buzzer yine 15 s'de bir 3 bip verir</td><td></td></tr><tr><td><code>ACK</code> komutu</td><td>düğmeyle aynı: &quot;SES KAPALI&quot;</td><td></td></tr><tr><td><code>NIBP 70 40</code> sonrası</td><td>&quot;SİSTOLİK DÜŞÜK&quot;; ses duraklaması hemen biter</td><td></td></tr></tbody></table></div>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Bütün satırlar beklenen değerdedir. Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Düğme çalışmıyorsa <code>ACK</code> komutunu dene. Komut çalışıyorsa düğme kablosunu kontrol et (<code>D13</code> ve <code>GND</code>, çapraz bacaklar).</li><li>Ses 120 s'den önce dönerse kayıtta yeni bir alarm başlayıp başlamadığına bak. Yeni alarm duraklamayı bitirir.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Onay alarmı silmez. Işık ve ekran yazısı sürer. Sadece ses kısa süre durur.</li><li>Onaylanan ORTA alarm yükseltilmez. Bu yüzden öncelik ORTA'ya döner.</li><li>Ses durmuşken yeni bir sorun başlarsa personel bunu duymalıdır. Bu yüzden yeni alarm sesi yeniden açar (ÖNERİ).</li></ul>
+<h2 id="yap-5-canli-egriler-kabul-olcutu-2">YAP 5: canlı eğriler (kabul ölçütü 2)</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>telefon ve tarayıcı, <code>site/sim/monitor.html</code></li><li>model ve Bluetooth terminali</li><li>süre: 10 dakika</li></ul>
+<ol><li>Telefonun tarayıcısında simülatör sayfasını aç.</li><li>&quot;Başlat&quot; düğmesine bas.</li><li>EKG ve pletismogram eğrilerinin aktığını gör.</li><li>Sayfayı yukarı aşağı kaydır. Yatay kayma olup olmadığına bak.</li><li>Terminalde modelin <code>W,</code> satırlarını gör.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Simülatör sayfasında iki eğri canlı akar. Sayfa telefonda yatay kaymaz.</li><li>Terminalde <code>W,</code> satırları akar.</li><li>Sonuç: KISMEN. Telefon sayfasındaki eğriler sentetiktir. Modelin gerçek dalgasını çizen telefon sayfası yoktur (ders 6.3, &quot;Bluetooth ve telefon: açık sorun&quot;). OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Eğriler akmıyorsa sayfayı yenile.</li><li><code>W,</code> satırı gelmiyorsa <code>SEND_WAVE</code> değerinin <code>1</code> olduğunu denetle.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Model klasik Bluetooth (SPP) kullanır. Web sayfası bu bağlantıyı açamaz. ÖNERİ: BLE ve Web Bluetooth ile gerçek eğri.</li></ul>
+<h2 id="yap-6-kendi-degerlerini-izle-istege-bagli">YAP 6: kendi değerlerini izle (isteğe bağlı)</h2>
+<div class="warn">UYARI: Model sadece pil ile çalışır. Elektrotlar, klips veya ısı sensörü vücuda yakınken USB kablosu takılı olmaz. Dizüstü bilgisayar kullanırsan prizden çıkarılmış olsun (B1 kural 1 ve 2).</div>
+<div class="warn">UYARI: Kalp pili veya implante elektronik cihazı olan kişi elektrot kullanmaz. Elektrodu yara, kızarıklık veya tahriş olmuş cilde yapıştırma.</div>
+<div class="warn">UYARI: Klips parmağı sıkmaz. Parmak ucu morarırsa, uyuşursa veya ağrırsa klipsi hemen çıkar.</div>
+<div class="warn">UYARI: Sensörleri sadece kendi vücudunda kullan. Başka birini bu modelle izleme (ÖNERİ).</div>
+<div class="warn">UYARI: Alarm çalarsa sonucu tanı olarak kullanma (B1 kural 7). Bu model yanlış alarm verebilir. Kendini kötü hissedersen bir hekime danış. Göğüs ağrısı, nefes darlığı veya bayılma hissi varsa acil yardım (112) ara.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>model, Bluetooth terminali</li><li>3 adet M03-P03 elektrot, M03-P04 alkollü pamuk</li><li>süre: 20 dakika</li></ul>
+<ol><li>Pil anahtarının kapalı olduğundan emin ol.</li><li>USB kablosunun takılı olmadığından emin ol.</li><li>Elektrotları MODÜL 3 ders 3.3, YAP 2'deki gibi bileklerine ve ayak bileğine yapıştır.</li><li>İşaret parmağını klipse koy.</li><li>Pil anahtarını aç ve telefonla bağlan.</li><li>Sandalyeye otur ve 2 dakika kıpırdama.</li><li>Ekrandaki ve terminaldeki değerleri yaz.</li><li>Parmağını klipsten 3 saniye çıkar ve geri koy.</li><li>Parmağını klipsten 10 saniye çıkar ve geri koy.</li><li>Pil anahtarını kapat. Elektrotları çıkar ve at.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>&quot;EKG ELEKTRODU ÇIKTI&quot; ve &quot;SpO2 PROBU ÇIKTI&quot; alarmları kalkar. NABIZ ve SpO2 değerleri görünür.</li><li>3 saniyelik çıkma alarm yapmaz. 10 saniyelik çıkma &quot;SpO2 PROBU ÇIKTI&quot; alarmı yapar.</li><li>Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>&quot;ISI SENSÖRÜ OKUNMUYOR&quot; alarmı sürer. Bu normaldir: ısı sensörü kutunun duvarındadır ve deriye bakmaz.</li><li>Elini ısı sensörüne yaklaştırırsan &quot;ISI DÜŞÜK&quot; alarmı çıkabilir. Bu bir yanlış alarmdır. Elin derisi vücut iç ısısından soğuktur.</li><li>NABIZ <code>--</code> kalıyorsa elektrotların yapıştığını ve kablonun sokette olduğunu denetle.</li><li>Kalp hızı alarmı çıkarsa kıpırdama ve kas gerginliği EKG'yi bozuyor olabilir. Kollarını gevşet. Alarmı tanı olarak kullanma.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Gerçek monitörde de sensör yerinden kayar. Gecikme kısa kaymayı süzer, uzun kaymayı bildirir (ders 6.1).</li><li>Ölçüm yeri sonucu değiştirir. Deri ısısı vücut iç ısısı değildir. Yanlış yerden ölçülen değer yanlış alarm üretir.</li></ul>
+<h2 id="yap-7-kaydi-al-ve-notebook-ile-incele">YAP 7: kaydı al ve notebook ile incele</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 4 veya YAP 6'da terminalin kaydettiği dosya</li><li><code>notebooks/m06-monitor.ipynb</code></li><li>süre: 15 dakika</li></ul>
+<ol><li>Kayıt dosyasını bilgisayara aktar.</li><li>Dosyayı <code>data/m06-hasta-basi-monitoru/kayit.csv</code> adıyla kaydet.</li><li>Notebook'u aç ve &quot;Run &gt; Run All Cells&quot; seç.</li><li>Bölüm 6'nın çıktısını oku.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Bölüm 6 şunu yazar: <code>Senin kaydın (N s): ham A alarm, akıllı B alarm.</code> N, A ve B senin kaydının sayılarıdır.</li><li>Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Bölüm 6 &quot;Kayıt yok&quot; yazarsa dosyanın yolunu ve adını denetle.</li><li>Başlık satırı gerekmez. Notebook sadece <code>V,</code> ile başlayan satırları okur. <code>W,</code> ve <code>#</code> satırlarını atlar.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Notebook senin kaydını iki kipte yeniden çalıştırır. Böylece kendi verinde alarm yorgunluğunu görürsün.</li></ul>
+<h2 id="yap-8-yazilim-sinamasi-kabul-olcutu-1-yazilim">YAP 8: yazılım sınaması (kabul ölçütü 1, yazılım)</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li><code>notebooks/m06-monitor.ipynb</code></li><li>tarayıcı, <code>site/sim/monitor.html</code></li><li>süre: 20 dakika</li></ul>
+<ol><li>Notebook'u aç ve &quot;Run &gt; Run All Cells&quot; seç.</li><li>Bölüm 5'in çıktısını oku.</li><li>Bölüm 7'nin çıktısını oku.</li><li>Simülatörde &quot;Karışık: üç öncelik&quot; senaryosunu başlat.</li><li>SpO2 YÜKSEK alarmı başlayınca &quot;Onay&quot; düğmesine basma. SpO2'nin düzelmesini bekle.</li><li>Alarmın ekranda kaldığını gör. Sonra &quot;Onay&quot; düğmesine bas.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Bölüm 5 şunları yazar (Claude Code çalıştırdı, 2026-12-11: GEÇTİ):<ul><li><code>görülen en yüksek öncelikler: ['DÜŞÜK', 'ORTA', 'YOK', 'YÜKSEK']</code></li><li><code>kilitleme: koşul bitti, alarm ekranda kaldı: True</code></li><li><code>onaydan sonra ses duraklaması: 120 s; ilk: 50 son: 169</code></li><li><code>teknik alarmlar (akıllı): [(125, 'SPO2_PROB'), (305, 'EKG_ELEKTROT'), (455, 'ISI_SENSOR')]</code></li><li><code>ORTA tansiyon alarmı YÜKSEK oldu: 180 s</code></li><li><code>Kabul ölçütünün yazılım bölümü geçti. Donanım bölümü: OKUYUCU DOĞRULAMASI BEKLİYOR.</code></li></ul></li><li>Bölüm 7 şunu yazar: <code>Python hesabı referans tablosuyla aynı: 6 senaryo, iki kip</code>.</li><li>Simülatörde kilitli YÜKSEK alarm onaya kadar ekranda kalır.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Notebook hata verirse MODÜL 0 ders 0.5'teki kurulumu denetle (numpy, matplotlib).</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Kilitleme, YÜKSEK öncelikli fizyolojik alarm ister. Bu alarmı vücutta güvenle üretemezsin. Bu yüzden kilitleme yazılımda sınanır.</li><li><code>node tools/check-models.mjs</code> komutu simülatörün (JavaScript) ve firmware'in (C++) aynı hesabı yaptığını <code>site/sim/alarm-ref.json</code> tablosuyla denetler.</li></ul>
+<h2 id="yap-9-isini-kaydet">YAP 9: işini kaydet</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 1–8'deki tablolar</li><li>süre: 5 dakika</li></ul>
+<ol><li><code>docs/m06-hasta-basi-monitoru/README.md</code> dosyasında &quot;Kabul ölçütü durumu&quot; tablosunu aç.</li><li>Senin ölçtüğün satırlarda &quot;OKUYUCU DOĞRULAMASI BEKLİYOR&quot; yerine sonucunu ve tarihi yaz.</li><li><code>config.h</code> içinde <code>SMART_ALARMS</code> değerinin <code>1</code> olduğunu denetle.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Her ölçüt satırında senin sonucun ve tarih yazar.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Bir ölçüt geçmediyse &quot;GEÇMEDİ&quot; yaz. Nedenini not et. Bu da bir sonuçtur.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Ölçüm kaydı, modeli değiştirince karşılaştırma için gerekir.</li></ul>
+<h2 id="kendini-sina">Kendini sına</h2>
+<ol><li>Bu derste YÜKSEK öncelikli alarmı donanımda hangi yolla gördün? Neden bu yolu kullandın?</li><li>Onaydan sonra hangi işaret durur, hangileri sürer?</li><li>Ses duraklaması 120 s dolmadan neden biter?</li><li>3 saniyelik prob çıkması neden alarm yapmaz?</li><li>Kabul ölçütü 2 neden &quot;KISMEN&quot; durumundadır?</li></ol>
+<div class="step-label" data-k="key">Cevap anahtarı</div>
+<ol><li>Yükseltmeyle: ORTA tansiyon alarmını 180 s onaylamadın. Vücutta YÜKSEK alarm üretmek güvenli değildir.</li><li>Ses durur. Işık ve ekrandaki alarm yazısı sürer.</li><li>Yeni bir alarm başlarsa ses duraklaması biter (ÖNERİ).</li><li>Teknik alarmın gecikmesi 5 s'dir. Koşul 5 s'den kısa sürerse alarm başlamaz.</li><li>Telefon sayfasındaki eğriler simülatörden gelir ve sentetiktir. Modelin gerçek dalgasını çizen telefon sayfası henüz yoktur.</li></ol></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>
