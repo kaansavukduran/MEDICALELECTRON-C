@@ -2,7 +2,14 @@
 
 EĞİTİM MODELİ – TANI İÇİN DEĞİL
 
-Önce [Motor hareketini pistona kadar izle](02-yap-devre.md) dersini aç.
+## Dersler
+
+1. [Motor adımından hacme](01-hacim.md)
+2. [Motor hareketini pistona kadar izle](02-yap-devre.md)
+3. [Firmware ve durum kaydı](03-yap-kod.md)
+4. [Su hacmini ölç](04-dogrulama.md)
+
+Parça listesi: `hardware/m08-siringa-pompasi/bom.csv`.
 
 ## a. KLİNİKTE
 

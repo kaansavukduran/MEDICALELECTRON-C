@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 0.11.1 · 2026-12-11 · Pompa dersleri ve kabul deneyi
+
+- Dört ders, kodlu malzeme listesi ve su deneyi kayıt şablonu eklendi.
+- 10 mL/saat ayarında yarım saatin hedefi 5 mL. Fiziksel hata ölçümü okuyucu doğrulaması bekliyor.
+
 ## 0.11.0 · 2026-12-11 · Adım adım hastane atölyesi
 
 - Sanal hastanede ilk montajdan sensör ve monitöre uzanan öğrenme yolu.

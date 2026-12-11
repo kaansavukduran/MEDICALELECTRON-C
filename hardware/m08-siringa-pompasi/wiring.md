@@ -10,7 +10,7 @@ EĞİTİM MODELİ – TANI İÇİN DEĞİL
 
 > UYARI: Motor sürücüsü çalışırken motor kablosunu çıkarma veya takma. Sürücü bozulabilir (DOĞRULANMADI, çoğu sürücü kartının belgesinde yazar).
 
-Bu tablo `firmware/m08-siringa-pompasi/include/config.h` dosyasından yazıldı. Ortak parça kodları `visuals/src/parts.mjs` dosyasındadır. Bu modülün parça kodları (M08-P..) henüz yoktur; parçalar adlarıyla yazıldı.
+Bu tablo `firmware/m08-siringa-pompasi/include/config.h` dosyasından yazıldı. Ortak parça kodları `visuals/src/parts.mjs` dosyasındadır. MODÜL 8 parçaları M08-P01–M08-P12 kodlarıyla bom.csv içinde listelenir.
 
 ## Seçilen parçalar ve nedenleri
 
