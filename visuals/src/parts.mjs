@@ -28,6 +28,13 @@ export const COMMON = [
 
 // Modül parçaları. Kod biçimi: M<NN>-P<NN>.
 export const MODULE_PARTS = [
+  { kod: "M15-P01", ad: "TMP117 kartı", gorev: "Sıcaklık geri bildirimi" },
+  { kod: "M15-P02", ad: "5 V PTC plaka ve DC sürücü", gorev: "En çok 5 W ısı" },
+  { kod: "M15-P03", ad: "Termostat ve seri sigorta", gorev: "Bağımsız kesme" },
+  { kod: "M15-P04", ad: "İçi yanmaz hazne ile fan ve ızgara", gorev: "Isıyı dağıtma" },
+  { kod: "M15-P05", ad: "Bağımsız referans termometre", gorev: "Kabul ölçümü" },
+  { kod: "M15-P06", ad: "USB UVC kamera ve kılıf", gorev: "Nesne görüntüsü" },
+  { kod: "M15-P07", ad: "Hazır kapak kilitli mini santrifüj ve eş tüpler", gorev: "Su ile denge deneyi" },
   { kod: "M12-P01", ad: "Döner tabla ve 28BYJ-48 + ULN2003", gorev: "Açı indeksleme" },
   { kod: "M12-P02", ad: "LED sırası ve 330 Ω seri direnç", gorev: "Paralel ışık yolları" },
   { kod: "M12-P03", ad: "Fototransistör ve 10 kΩ yük", gorev: "Işık şiddeti" },

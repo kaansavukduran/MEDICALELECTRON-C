@@ -385,6 +385,7 @@ export const SIMS = [
   { file: "optik-bt.html", ad: "Işıkla kesit laboratuvarı", modul: 12, ozet: "Açı sayısını değiştir, sinogramdan kesit oluştur." },
   { file: "mr.html", ad: "MR kontrast laboratuvarı", modul: 13, ozet: "Doku kontrastı ve eksik k-uzayı satırlarının kesite etkisi." },
   { file: "emisyon.html", ad: "Gama kamera ve PET", modul: 14, ozet: "Sentetik odakta yarı ömür, rastlantısal çiftler ve PET kesiti." },
+  { file: "isi.html", ad: "Isı haznesi laboratuvarı", modul: 15, ozet: "PID çıkışı, kapak açılması ve bir saatlik kabul aralığı." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -875,6 +876,10 @@ written.push(write("sim/emisyon.html", page({ title: "Gama kamera ve PET", depth
   body: `<h1>Gama kamera ve PET</h1><p>Aynı sentetik odağı iki algılama yöntemiyle bul. Süre, yaklaşık 110 dakikalık yarı ömre göre ayarlanır.</p><div class="lab-controls"><label>Geçen süre <select id="decay"><option value="0">Başlangıç</option><option value="110">110 dakika</option><option value="220">220 dakika</option></select></label><label>Çakışma penceresi <select id="gate"><option>2</option><option selected>6</option><option>16</option></select> ns</label></div><figure><figcaption>Gama kamera · düzlemsel sayım</figcaption><canvas id="gamma" class="lab-image"></canvas></figure><figure><figcaption>PET · yanıt doğrularının sinogramı</figcaption><canvas id="lor" class="lab-image"></canvas></figure><figure><figcaption>PET · yeniden oluşturulan kesit</figcaption><canvas id="petSlice" class="lab-image"></canvas></figure><p id="pairs" role="status"></p><p><a href="../m14-nukleer-tip/index.html">MODÜL 14 rehberi</a></p>`,
   extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
   module: true, script: 'import "./pet-app.js";' })));
+written.push(write("sim/isi.html", page({ title: "Isı haznesi laboratuvarı", depth: 1,
+  body: `<h1>Isı haznesi laboratuvarı</h1><p>İlk saat ısınmayı, ikinci saat kabul ölçümünü gösterir. Grafik tek kütleli boş hazne modelinden hesaplanır.</p><div class="lab-controls"><label>Oda sıcaklığı <select id="ambient"><option>18</option><option selected>22</option><option>26</option></select> °C</label><label><input id="door" type="checkbox"> 75. dakikada kapağı bir dakika aç</label></div><canvas id="thermalPlot" class="lab-plot" aria-label="İki saat boyunca hazne sıcaklığı"></canvas><p id="thermalResult" role="status"></p><p><a href="../m15-ameliyathane-laboratuvar/index.html">MODÜL 15 rehberi</a></p>`,
+  extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
+  module: true, script: 'import "./incubator-app.js";' })));
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");

@@ -254,7 +254,7 @@ function roomHtml(id) {
 <p class="hint">Cihaza 3B sahnede veya listede tıkla. Cihaz tek başına açılır.</p>`;
 }
 // Cihazın tarayıcı simülatörü (site/sim/). Her modül yazılınca buraya eklenir.
-const SIM_OF = { gamaKamera: "emisyon.html", pet: "emisyon.html", mri: "mr.html", bt: "optik-bt.html", ultrason: "sonar.html", defibrilator: "ritim.html", ventilator: "ventilator.html", atesolcer: "atesolcer.html", oksimetre: "oksimetre.html", ekg: "ekg.html", monitor: "monitor.html", steteskop: "steteskop.html", tansiyon: "tansiyon.html", spirometre: "spirometre.html", pompa: "pompa.html", esp32: "sinyal.html", multimetre: "sinyal.html" };
+const SIM_OF = { inkubator: "isi.html", gamaKamera: "emisyon.html", pet: "emisyon.html", mri: "mr.html", bt: "optik-bt.html", ultrason: "sonar.html", defibrilator: "ritim.html", ventilator: "ventilator.html", atesolcer: "atesolcer.html", oksimetre: "oksimetre.html", ekg: "ekg.html", monitor: "monitor.html", steteskop: "steteskop.html", tansiyon: "tansiyon.html", spirometre: "spirometre.html", pompa: "pompa.html", esp32: "sinyal.html", multimetre: "sinyal.html" };
 const KIT_OF = { atesolcer: "m01", oksimetre: "m02", ekg: "m03", steteskop: "m04", tansiyon: "m05", spirometre: "m07", pompa: "m08", ventilator: "m09", defibrilator: "m10", ultrason: "m11", bt: "m12", inkubator: "m15", monitor: "m06", esp32: "m00", breadboard: "m00", multimetre: "m00", havya: "m00" };
 function deviceHtml(id, size) {
   const d = DEVICES[id];
