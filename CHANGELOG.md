@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.16.0 · MODÜL 13 · MR
+
+Bloch gevşemesi, faz kodlama, k-uzayı ve T1/T2 kontrast karşılaştırması.
+
 ## 0.15.0 · MODÜL 12 · Optik BT
 
 Sekiz kanallı optik tabla, seri ölçüm içe aktarma, sinogram ve filtreli kesit yeniden oluşturma.
