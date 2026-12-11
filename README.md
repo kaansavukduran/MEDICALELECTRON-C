@@ -48,7 +48,7 @@ Tam metin: `PLAN.md` B1.
 | 4 | Elektronik steteskop | Poliklinik | Yazıldı |
 | 5 | Otomatik tansiyon aleti | Poliklinik | Yazıldı |
 | 6 | Hasta başı monitörü | Yoğun bakım | Yazıldı |
-| 7 | Spirometre | Solunum laboratuvarı | Bekliyor |
+| 7 | Spirometre | Solunum laboratuvarı | Yazıldı |
 | 8 | Şırınga pompası | Yoğun bakım | Bekliyor |
 | 9 | Ventilatör modeli | Yoğun bakım | Bekliyor |
 | 10 | Defibrilatör (yazılım) | Acil servis | Bekliyor |

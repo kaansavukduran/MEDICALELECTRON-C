@@ -140,7 +140,7 @@ OLMAZSA
 1. Aynı hızda üç sonuç birbirinden çok farklıysa itişi daha düzgün yap. Pistonu yarıda durdurma.
 2. Hızlı itişte hata büyük artı, yavaş itişte eksi çıkıyorsa YAP 4'e geç.
 3. Bütün hızlarda hata aynı yönde ve %5'ten büyükse YAP 2'yi tekrarla. Sonra YAP 3'ü baştan yap.
-4. Adım 3'te test iptal olmazsa düğmeye daha kısa bas. Uzun basış iki basış sayılır (ders 7.3).
+4. Adım 3'te test iptal olmazsa düğme kablosunu kablo tablosuyla karşılaştır (ders 7.2).
 
 NEDEN
 - Gerçek bir üflemede akış 0 ile 10 L/s arasında değişir. Model her akışta doğru ölçmelidir. Tek hızda geçen kalibrasyon bunu kanıtlamaz.
@@ -187,7 +187,7 @@ NEDEN
 
 > UYARI: Sandalyeye otur. Ayakta üfleme. Başın dönerse, göğsün ağrırsa, nefesin daralırsa veya öksürük durmazsa hemen bırak ve dinlen.
 
-> UYARI: Şu durumlarda üfleme: yakın zamanda göğüs, karın, göz veya kulak ameliyatı geçirdiysen; göğüs ağrın varsa; kanlı öksürüğün varsa; hekimin zorlu nefes vermeyi yasakladıysa; hamileysen veya kendini iyi hissetmiyorsan. Bu liste tam değildir (ÖNERİ; DOĞRULANMADI).
+> UYARI: Yakın zamanda göğüs, karın, göz veya kulak ameliyatı geçirdiysen üfleme. Göğüs ağrın veya kanlı öksürüğün varsa üfleme. Hekimin zorlu nefes vermeyi yasakladıysa üfleme. Hamileysen veya kendini iyi hissetmiyorsan üfleme. Bu liste tam değildir (ÖNERİ; DOĞRULANMADI).
 
 > UYARI: Sonucu tanı olarak kullanma (B1 kural 7). Nefes darlığı, göğüs ağrısı veya bayılma hissi olursa acil yardım (112) ara.
 

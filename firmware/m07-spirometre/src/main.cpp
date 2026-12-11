@@ -143,10 +143,15 @@ void finishMode() {
 }
 
 void loop() {
-  bool btn = !digitalRead(BUTTON_PIN) && millis() - lastBtn > 400;
-  bool cal = !digitalRead(CAL_PIN) && millis() - lastCal > 400;
-  if (btn) lastBtn = millis();
-  if (cal) lastCal = millis();
+  // Düğme olayı sadece basılma anında (bırakılmış → basılı geçişi) oluşur. Basılı tutmak ikinci basış sayılmaz.
+  // 50 ms içindeki geçişler kontak sıçramasıdır ve yok sayılır.
+  static bool prevB = false, prevC = false;
+  bool lb = !digitalRead(BUTTON_PIN), lc = !digitalRead(CAL_PIN);
+  bool btn = lb && !prevB && millis() - lastBtn > 50;
+  bool cal = lc && !prevC && millis() - lastCal > 50;
+  if (lb != prevB) lastBtn = millis();
+  if (lc != prevC) lastCal = millis();
+  prevB = lb; prevC = lc;
   if (mode == NO_SENSOR) { if (btn || cal) { mode = sdpStart() ? IDLE : NO_SENSOR; draw(); } return; }
   if (btn && mode != TEST && mode != CAL) begin(TEST);
   else if (cal && mode == CAL_RESULT && !calSaved && calVol > 0.5) {

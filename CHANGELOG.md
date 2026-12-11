@@ -1,5 +1,18 @@
 # Sürüm geçmişi
 
+## 0.10.0 · 2026-12-11 · MODÜL 7 · Spirometre
+
+- Rehber: `docs/m07-spirometre/` (a–h bölümleri ve dört ders: pnömotakograf, devre, kod, doğrulama).
+- Firmware: `firmware/m07-spirometre/`. Sensirion SDP810-500Pa diferansiyel basınç sensörü (I2C 0x25, veri sayfası değerleri DOĞRULANMADI) 100 Hz okunur. TEST (D27) ve KALİBRASYON (D14) düğmeleri. Kazanç kalıcı belleğe kaydedilir. Ekran ölçüm sırasında yenilenmez.
+- Düğmeler sadece basılma anını sayar (50 ms sıçrama süzgeci). Basılı tutmak ikinci basış sayılmaz.
+- Hesap (Python, JS, C++ aynı): elek modeli dp = R1·Q + R2·Q·|Q|, sıfır ayarı, hacim toplamı, FVC, FEV1, oran, PEF, geri çıkarım hacmi (BEV), öksürük denetimi, BTPS düzeltmesi.
+- Notebook: `notebooks/m07-spirometre.ipynb`. 3 L şırınga: doğrusal modelde hata iki uçta %5'i aşar; ikinci dereceden modelde %0,4'ün altında kalır. 1 Pa sıfır kayması FVC'yi 3,99 L'den 4,58 L'ye çıkarır. BTPS çarpanı 1,1055 (22 °C).
+- Simülatör: `site/sim/spirometre.html`. Akış-hacim ve hacim-zaman eğrisi, kalibrasyon vuruşu. `check-models` 1654 karşılaştırma.
+- 3B: yapım kiti `site/yap/m07.html` (15 parça, fizik 0 hata). Yeni parça kodları M07-P01–P06.
+- Güvenlik: sadece pil; ağızlık ağızdayken USB takılı olmaz (B1 kural 1–2). Her kişi yeni filtre kullanır. Otururken üfle; başın dönerse dur.
+- Açık sorun: basılabilir boru dosyası (STL) yok; ölçüler ÖNERİ olarak verildi. Kaydedilen kazancı 1'e döndüren bir komut yok; yeniden kalibrasyon yapılır.
+- Kabul ölçütü: yazılım tarafı geçti. Donanım tarafı: OKUYUCU DOĞRULAMASI BEKLİYOR.
+
 ## 0.9.0 · 2026-12-11 · MODÜL 6 · Hasta başı monitörü
 
 - Rehber: `docs/m06-hasta-basi-monitoru/` (a–h bölümleri ve dört ders: alarm tasarımı, devre, kod, doğrulama).

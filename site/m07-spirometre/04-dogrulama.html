@@ -224,7 +224,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
 <div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
 <ul><li>Dokuz itişin dokuzunda da hata −%5 ile +%5 arasındadır. Bu, PLAN.md kabul ölçütüdür.</li><li>Hızlı, orta ve yavaş itişin ortalama hatası birbirine yakındır (ek ölçüt, ÖNERİ).</li><li>Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
 <div class="step-label" data-k="fail">OLMAZSA</div>
-<ol><li>Aynı hızda üç sonuç birbirinden çok farklıysa itişi daha düzgün yap. Pistonu yarıda durdurma.</li><li>Hızlı itişte hata büyük artı, yavaş itişte eksi çıkıyorsa YAP 4'e geç.</li><li>Bütün hızlarda hata aynı yönde ve %5'ten büyükse YAP 2'yi tekrarla. Sonra YAP 3'ü baştan yap.</li><li>Adım 3'te test iptal olmazsa düğmeye daha kısa bas. Uzun basış iki basış sayılır (ders 7.3).</li></ol>
+<ol><li>Aynı hızda üç sonuç birbirinden çok farklıysa itişi daha düzgün yap. Pistonu yarıda durdurma.</li><li>Hızlı itişte hata büyük artı, yavaş itişte eksi çıkıyorsa YAP 4'e geç.</li><li>Bütün hızlarda hata aynı yönde ve %5'ten büyükse YAP 2'yi tekrarla. Sonra YAP 3'ü baştan yap.</li><li>Adım 3'te test iptal olmazsa düğme kablosunu kablo tablosuyla karşılaştır (ders 7.2).</li></ol>
 <div class="step-label" data-k="why">NEDEN</div>
 <ul><li>Gerçek bir üflemede akış 0 ile 10 L/s arasında değişir. Model her akışta doğru ölçmelidir. Tek hızda geçen kalibrasyon bunu kanıtlamaz.</li><li>Notebook bölüm 6: doğrusal model kalibrasyondan sonra 0,5 s itişte %6,88, 6 s itişte %-5,92 hata verir. Karesel model dört hızda da %0,4'ten küçük hata verir.</li><li>Adım 2 ve 3, sonuç ekranından kazancı değiştirmeden çıkmanın yoludur. Pil anahtarını kapatıp açmak da aynı işi yapar. Ancak Bluetooth bağlantısı kopar.</li></ul>
 <h2 id="yap-4-hata-hiza-gore-degisirse-tube-r2-degerini-ayarla-gerekirse">YAP 4: hata hıza göre değişirse <code>TUBE_R2</code> değerini ayarla (gerekirse)</h2>
@@ -242,7 +242,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
 <div class="warn">UYARI: Model sadece pil ile çalışır. Ağızlık ağzındayken USB kablosu takılı olmaz. Dizüstü bilgisayar kullanırsan prizden çıkarılmış olsun (B1 kural 1 ve 2).</div>
 <div class="warn">UYARI: Yeni, tek kullanımlık bir ağızlık filtresi tak. Kalibrasyon filtresini ağzına alma. Filtreyi başka biriyle paylaşma.</div>
 <div class="warn">UYARI: Sandalyeye otur. Ayakta üfleme. Başın dönerse, göğsün ağrırsa, nefesin daralırsa veya öksürük durmazsa hemen bırak ve dinlen.</div>
-<div class="warn">UYARI: Şu durumlarda üfleme: yakın zamanda göğüs, karın, göz veya kulak ameliyatı geçirdiysen; göğüs ağrın varsa; kanlı öksürüğün varsa; hekimin zorlu nefes vermeyi yasakladıysa; hamileysen veya kendini iyi hissetmiyorsan. Bu liste tam değildir (ÖNERİ; DOĞRULANMADI).</div>
+<div class="warn">UYARI: Yakın zamanda göğüs, karın, göz veya kulak ameliyatı geçirdiysen üfleme. Göğüs ağrın veya kanlı öksürüğün varsa üfleme. Hekimin zorlu nefes vermeyi yasakladıysa üfleme. Hamileysen veya kendini iyi hissetmiyorsan üfleme. Bu liste tam değildir (ÖNERİ; DOĞRULANMADI).</div>
 <div class="warn">UYARI: Sonucu tanı olarak kullanma (B1 kural 7). Nefes darlığı, göğüs ağrısı veya bayılma hissi olursa acil yardım (112) ara.</div>
 <div class="warn">UYARI: Modeli sadece kendi üflemen için kullan. Başkasını bu modelle ölçme (ÖNERİ).</div>
 <div class="step-label" data-k="need">GEREKENLER</div>

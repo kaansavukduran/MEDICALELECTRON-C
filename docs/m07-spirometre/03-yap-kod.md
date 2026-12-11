@@ -63,7 +63,7 @@ Bir ölçüm dört durumdan geçer. Durumun numarası veri satırının son süt
 | test sonucu ekranında | yeni test başlar | kalibrasyon başlar |
 | kalibrasyon sonucu ekranında | test başlar | yeni kazancı hesaplar ve kalıcı belleğe yazar; kazanç yazıldıktan sonra basarsan yeni kalibrasyon başlar |
 
-Düğmeye kısa bas ve hemen bırak. Program bir basıştan sonra 0,4 s başka basış saymaz. Düğmeyi 0,4 s'den uzun basılı tutarsan program ikinci bir basış sayar. Bu ikinci basış yeni başlayan ölçümü iptal eder.
+Program sadece basılma anını sayar. Düğmeyi basılı tutmak ikinci basış sayılmaz. Kontak sıçraması (düğme kapanırken metalin birkaç kez açılıp kapanması) 50 ms süzgeçle yok sayılır.
 
 ### Bir örnek nasıl işlenir
 

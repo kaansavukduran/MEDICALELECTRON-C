@@ -11,7 +11,7 @@
 
 // ---------- Basınç sensörü (SDP810-500Pa) ----------
 // I2C adresi 0x25. Sürekli ölçüm komutu 0x3615. Ölçek sensörden okunur (500 Pa sürümde 60 sayı/Pa).
-// Bu değerler veri sayfasına göredir (DOĞRULANMADI). Ders 7.2'de denetle.
+// Bu değerler veri sayfasına göredir (DOĞRULANMADI). Ders 7.2 YAP 3'te etiketi, ders 7.3'te "SENSÖR YOK" denetimini yap.
 #define SDP_ADDR 0x25
 #define I2C_HZ 400000
 #define SAMPLE_HZ 100       // spiro_math.h hesabı bu frekansı kullanır
