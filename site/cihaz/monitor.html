@@ -134,7 +134,7 @@
 addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
 b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
 b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script>
-<nav class="topnav" aria-label="Site"><strong>Tıbbi Cihaz Atölyesi · Gerçek cihaz</strong><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span><a href="../index.html#cihaz-monitor">Sanal hastane (3B)</a><a href="../yap.html">Yapım atölyesi</a><a href="../rehber.html">Rehber</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav>
+<nav class="topnav" aria-label="Site"><strong>Tıbbi Cihaz Atölyesi · Gerçek cihaz</strong><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span><a href="../index.html#cihaz-monitor">Sanal hastane (3B)</a><a href="../yap.html">Yapım atölyesi</a><a href="../rehber.html">Rehber</a><a href="../sim/monitor.html">Simülatör</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav>
 <div id="stage">
   <canvas id="c" aria-label="Döndürülebilir 3B model. Parçaları aşağıdaki listeden de seçebilirsin."></canvas>
   <header><h1 id="title"></h1><p>Sürükle: döndür · Tekerlek/iki parmak: yakınlaştır · Tıkla: parçayı aç (açıklama aşağıda)</p></header>
@@ -153,7 +153,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
 </div>
 <div id="learn">
   <nav id="partsCol" aria-label="Parçalar">
-    <div id="info"><p>Yoğun bakımda EKG, SpO2, solunum ve kan basıncını sürekli izler. Değer sınır dışına çıkınca alarm verir.</p><p>Bu sayfa hastanedeki gerçek cihazın şematik modelidir. Ölçüler yaklaşıktır. Gerçek cihazın çoğu parçası evde yapılmaz; kart bunun nedenini ve eğitim modelindeki karşılığını söyler.</p></div>
+    <div id="info"><p>Yoğun bakımda EKG, SpO2, solunum ve kan basıncını sürekli izler. Değer sınır dışına çıkınca alarm verir.</p><p>Bu sayfa hastanedeki gerçek cihazın şematik modelidir. Ölçüler yaklaşıktır. Gerçek cihazın çoğu parçası evde yapılmaz; kart bunun nedenini ve eğitim modelindeki karşılığını söyler.</p><p>Kendin yap: <a href="../yap/m06.html">eğitim modelini parça parça kur</a>.</p></div>
     <h2>Parçalar</h2>
     <p id="summary"></p>
     <ul id="parts"></ul>

@@ -1,0 +1,664 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hasta başı monitörü simülatörü · Tıbbi Cihaz Atölyesi</title><script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}:root{--font-sans:"Atkinson Hyperlegible Next",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--text-sm:14px;--text-base:18px;--text-lg:20px;--text-h3:22px;--text-h2:28px;--text-h1:35px;--leading:1.6;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;
+--radius-sm:4px;--radius:8px;--radius-lg:12px;--dur:160ms;--ease:cubic-bezier(.2,.7,.2,1);--color-bg:#0f1514;--color-surface:#162020;--color-surface-2:#1d2928;--color-text:#e2ebe9;--color-text-2:#adbcb9;--color-muted:#93a4a1;
+--color-line:#2a3634;--color-line-strong:#4a5b58;--color-accent:#3fd1bd;--color-accent-ink:#0f1514;--color-accent-soft:#163632;
+--color-danger:#ff8f86;--color-danger-soft:#3a1d1b;--color-ok:#6fdc9d;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#121a19;--scene-grid-1:#34413f;--scene-grid-2:#222c2b;color-scheme:dark}:root[data-theme="light"]{--color-bg:#f5f7f6;--color-surface:#ffffff;--color-surface-2:#eef2f1;--color-text:#1d2b2e;--color-text-2:#4a5a5e;--color-muted:#5b6b6f;
+--color-line:#d3dbda;--color-line-strong:#9fb0ae;--color-accent:#0f766e;--color-accent-ink:#ffffff;--color-accent-soft:#e0f2ef;
+--color-danger:#b42318;--color-danger-soft:#fdecea;--color-ok:#17663a;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#e9eeed;--scene-grid-1:#b9c6c4;--scene-grid-2:#d3dbda;color-scheme:light}.theme-btn{font:inherit;font-size:14px;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);padding:5px 10px;cursor:pointer;white-space:nowrap}.theme-btn:hover{border-color:var(--color-accent)}.iso,.iso[data-theme="light"],.iso[data-theme="dark"]{--anatomy-page:var(--color-bg);--anatomy-card:var(--color-surface);--anatomy-text:var(--color-text);--anatomy-strong:var(--color-text);
+--anatomy-muted:var(--color-muted);--anatomy-faint:var(--color-line);--anatomy-red:var(--color-danger);--anatomy-green:var(--color-ok);
+--anatomy-blue:var(--color-accent);--anatomy-mono:var(--font-mono);}@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation-duration:0s!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--text-base)/var(--leading) var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--color-accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.edu{font:700 12px/1.2 var(--font-mono);letter-spacing:.04em;color:var(--color-muted);border:1px solid var(--color-line);border-radius:var(--radius-sm);padding:3px 6px;white-space:nowrap}
+header.top .brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:16px;padding-bottom:var(--space-3);border-bottom:1px solid var(--color-line)}
+header.top a{text-decoration:none;color:var(--color-text)}
+header.top nav a:hover{color:var(--color-accent)}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--color-text);line-height:1.25;margin:2em 0 .6em;font-weight:700}
+h1{font-size:var(--text-h1);margin-top:.6em}
+h2{font-size:var(--text-h2);border-top:1px solid var(--color-line);padding-top:1.2em}
+h3{font-size:var(--text-h3)}
+p,li{max-width:70ch}
+code{font:.85em var(--font-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:4px solid var(--color-danger);background:var(--color-danger-soft);padding:12px 16px;margin:1em 0;border-radius:0 var(--radius) var(--radius) 0;color:var(--color-text)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 14px/1 var(--font-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:var(--text-lg);color:var(--color-text);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:10px 18px;border-radius:var(--radius);background:var(--color-accent);color:var(--color-accent-ink);text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-4);border-top:1px solid var(--color-line);font-size:var(--text-sm);color:var(--color-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:15px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+.mon .abar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border-radius:var(--radius);padding:10px 14px;min-height:64px;font-family:var(--font-mono);border:2px solid var(--color-line);transition:none}
+.abar b{font-size:14px;letter-spacing:.04em}.abar span{font-size:20px;font-weight:700;flex:1 1 220px}.abar small{font-size:13px;flex-basis:100%}
+.abar.p0{background:var(--color-surface-2);color:var(--color-muted)}
+.abar.p3{background:var(--color-danger);color:var(--color-bg);border-color:var(--color-danger)}
+.abar.p2{background:var(--color-warn-bg);color:var(--color-warn-ink);border-color:var(--color-warn-bg)}
+.abar.p1{background:var(--color-accent);color:var(--color-bg);border-color:var(--color-accent)}
+.abar.off{background:var(--color-surface-2);color:var(--color-text)}
+.mon .w{font:700 12px/1.2 var(--font-mono);color:var(--color-warn-ink);background:var(--color-warn-bg);display:inline-block;padding:3px 8px;border-radius:var(--radius-sm);margin:8px 0}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+.waves{min-width:0}.wv{position:relative}.mon .wv canvas{height:130px;margin:0}
+.wv .off{position:absolute;left:52px;top:40px;font:700 14px var(--font-mono);color:var(--color-text);background:var(--color-accent);padding:2px 8px;border-radius:var(--radius-sm)}
+.wv .off[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.tile{border:2px solid var(--color-line);border-radius:var(--radius);padding:8px 10px;display:flex;flex-direction:column;min-width:0;background:var(--color-surface-2)}
+.tile span{font:12px var(--font-mono);color:var(--color-muted)}.tile b{font:700 30px/1.15 var(--font-mono);color:var(--color-text);white-space:nowrap}#t-nibp b{font-size:24px;line-height:1.4}.tile small{font-size:12px;color:var(--color-muted);overflow-wrap:anywhere}
+.tile.p3{border-color:var(--color-danger)}.tile.p3 b{color:var(--color-danger)}
+.tile.p2{border-color:var(--color-warn-bg);border-width:3px}
+.tile.p1{border-color:var(--color-accent)}
+.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}
+.ackb{border:2px solid var(--color-accent)}.clock{font:14px var(--font-mono);align-self:end;color:var(--color-muted)}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lists h3,.fat h3{font-size:16px;margin:6px 0}
+.al{list-style:none;padding:0;margin:0;font-size:14px}.al li{border-left:6px solid var(--color-line);padding:4px 8px;margin:3px 0;background:var(--color-surface-2);border-radius:var(--radius-sm)}
+.al li span{font:700 12px var(--font-mono);margin-right:8px}
+.al li.p3{border-left-color:var(--color-danger)}.al li.p2{border-left-color:var(--color-warn-bg)}.al li.p1{border-left-color:var(--color-accent)}
+.fat p{margin:4px 0;font-size:15px;font-family:var(--font-mono)}
+.mon canvas.trend{height:180px;margin-top:10px}
+.cap{font-size:13px;color:var(--color-muted);margin:4px 0 0}
+@media (max-width:720px){.mgrid{grid-template-columns:1fr}.lists{grid-template-columns:1fr}.tile b{font-size:26px}}</style></head><body class="iso" data-theme="dark"><script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
+addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
+b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
+b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script><header class="top"><div class="brand"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span></div><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav></header><main class="">
+<h1>Hasta başı monitörü simülatörü</h1>
+<p class="lead">Monitör kalp hızını, SpO2'yi, vücut ısısını ve son tansiyon ölçümünü birlikte izler. Bir değer sınırın dışına çıkınca alarm verir. Alarmın önceliği rengi, yanıp sönmeyi ve sesi belirler.</p>
+<p>Hesap <code>notebooks/m06-monitor.ipynb</code> ve firmware ile aynıdır. Sentetik veri kullanılır. Eşikler eğitim seçimidir (ÖNERİ). Renk, yanıp sönme ve ses değerleri IEC 60601-1-8 standardına göre DOĞRULANMADI.</p>
+<div class="sim mon">
+<div id="abar" class="abar p0" role="status" aria-live="polite"><b id="a-pri"></b><span id="a-txt">Başlat düğmesine bas</span><small id="a-snd"></small></div>
+<p class="w">EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>
+<div class="mgrid">
+<div class="waves">
+<div class="wv"><canvas id="ecg" aria-label="EKG dalgası (sentetik)"></canvas><span id="ecg-off" class="off" hidden>EKG ELEKTRODU ÇIKTI</span></div>
+<div class="wv"><canvas id="pleth" aria-label="Pletismogram dalgası (sentetik)"></canvas><span id="pl-off" class="off" hidden>SpO2 PROBU ÇIKTI</span></div>
+</div>
+<div class="tiles">
+<div id="t-hr" class="tile"><span>NABIZ</span><b>--</b><small>atım/dk</small></div>
+<div id="t-spo2" class="tile"><span>SpO2</span><b>--</b><small>%</small></div>
+<div id="t-temp" class="tile"><span>ISI</span><b>--</b><small>°C</small></div>
+<div id="t-nibp" class="tile"><span>TANSİYON</span><b>--/--</b><small>mmHg</small></div>
+</div>
+</div>
+<div class="ctl">
+<label>Senaryo <select id="scen">
+<option value="karisik" selected>Karışık: üç öncelik</option>
+<option value="desaturasyon">SpO2 düşüşü (desatürasyon)</option>
+<option value="tasikardi">Hızlanan kalp ve kıpırdama artefaktı</option>
+<option value="teknik">Prob ve elektrot çıkması (teknik alarm)</option>
+<option value="sinirda">Eşikte salınan SpO2 (alarm yorgunluğu)</option>
+<option value="normal">Normal (alarm yok)</option>
+</select></label>
+<label>Hız <select id="speed"><option value="1">gerçek zaman</option><option value="10" selected>10 kat hızlı</option><option value="30">30 kat hızlı</option></select></label>
+<label class="chk"><input id="smart" type="checkbox" checked> Akıllı kip: gecikme ve histerezis açık</label>
+<label class="chk"><input id="snd" type="checkbox"> Sesli işaret (tarayıcı hoparlörü)</label>
+<button id="go" type="button">Başlat</button>
+<button id="ack" type="button" class="ackb">Onay: sesi 120 s durdur</button>
+<span id="clock" class="clock">00:00 / 10:00</span>
+</div>
+<div class="lists">
+<div><h3>Etkin alarmlar</h3><ul id="alist" class="al"></ul></div>
+<div><h3>Son olaylar</h3><ul id="alog" class="al"></ul></div>
+</div>
+<div class="fat"><h3>Alarm yorgunluğu</h3><p id="fat-now"></p><p id="fat-all"></p></div>
+<canvas id="tr1" class="trend" aria-label="Nabız ve sistolik basınç eğilimi"></canvas>
+<canvas id="tr2" class="trend" aria-label="SpO2 eğilimi"></canvas>
+<p class="cap"><b>Eğilim (trend).</b> Arka plandaki renkli bantlar alarm anlarıdır: kırmızı YÜKSEK, sarı ORTA, camgöbeği DÜŞÜK.</p>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>"Karışık" senaryosunu başlat. DÜŞÜK, ORTA ve YÜKSEK öncelik hangi saniyelerde başlar? Renk ve yanıp sönme nasıl değişir?</li>
+<li>SpO2 YÜKSEK alarmı başlayınca SpO2'nin düzelmesini bekle. Alarm neden ekranda kalır? Onay düğmesine bas.</li>
+<li>Onaydan sonra ses ne kadar susar? Görsel işaret de durur mu?</li>
+<li>Tansiyon alarmını 180 s onaylama. Önceliği ne olur? Bu davranışın adı yükseltmedir.</li>
+<li>"Eşikte salınan SpO2" senaryosunu seç. Akıllı kip kutusunu kaldır. Ham kipte kaç alarm çıkar? Hangisi personeli daha çok yorar?</li>
+<li>"Hızlanan kalp" senaryosunda 40. saniyedeki kıpırdama artefaktı akıllı kipte neden alarm yapmaz? Gecikmenin bedeli nedir?</li>
+</ol>
+<h2>Bu modelin sınırları</h2>
+<ul>
+<li>Asistoli (kalbin durması) ve ritim (aritmi) alarmı yoktur. Gerçek monitör bunları ayrı algoritmayla bulur.</li>
+<li>Eşikleri hekim hastaya göre ayarlar. Buradaki sayılar sadece öğretim içindir (ÖNERİ).</li>
+<li>Dalga biçimleri görünüm içindir. Alarm hesabı sadece saniyede bir gelen sayıları kullanır.</li>
+</ul></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer><script type="module">// MODÜL 6 · Hasta başı monitörü: çok parametreli alarm motoru. Saf JavaScript.
+// Aynı hesap: notebooks/lib/alarm_model.py (Python) ve firmware/m06-monitor/include/alarm_math.h (C++).
+// Denetim: site/sim/alarm-ref.json, node tools/check-models.mjs. Kuralların açıklaması Python dosyasındadır.
+// Eşikler ÖNERİ'dir (klinik değil). PATTERN değerleri DOĞRULANMADI (IEC 60601-1-8 metni okunmadı).
+// Not: build-site bu dosyayı plot.js ile tek betikte birleştirir. Üst düzey adlar AL_ ön ekiyle başlar; çakışma olmaz.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
+const AL_TICK_S = 1, AL_ACK_PAUSE_S = 120, AL_ESCALATE_S = 180;
+const AL_NONE = 0, AL_LOW = 1, AL_MED = 2, AL_HIGH = 3;
+const AL_PRIO_NAME = ["YOK", "DÜŞÜK", "ORTA", "YÜKSEK"];
+const AL_PATTERN = [
+  { color: "yok", flashHz: 0, pulses: 0, repeatS: 0 },
+  { color: "camgöbeği", flashHz: 0, pulses: 1, repeatS: 30 },
+  { color: "sarı", flashHz: 0.6, pulses: 3, repeatS: 15 },
+  { color: "kırmızı", flashHz: 2.0, pulses: 10, repeatS: 8 },
+];
+const AL_PULSE_MS = 150, AL_GAP_MS = 100;
+const AL_PARAMS = ["hr", "spo2", "temp", "sys", "dia", "lead_off", "probe_off", "temp_off"];
+const AL_GUARD_FLAG = { hr: "lead_off", spo2: "probe_off", temp: "temp_off", sys: null };
+// [kimlik, ekran yazısı, parametre, işlem, eşik, temizleme eşiği, öncelik, gecikme s, grup]
+const AL_RULES = [
+  ["HR_COK_YUKSEK", "KALP HIZI ÇOK YÜKSEK", "hr", "gt", 150, 145, 3, 5, 0],
+  ["HR_COK_DUSUK", "KALP HIZI ÇOK DÜŞÜK", "hr", "lt", 40, 45, 3, 5, 0],
+  ["HR_YUKSEK", "KALP HIZI YÜKSEK", "hr", "gt", 120, 115, 2, 10, 0],
+  ["HR_DUSUK", "KALP HIZI DÜŞÜK", "hr", "lt", 50, 55, 2, 10, 0],
+  ["SPO2_COK_DUSUK", "SpO2 ÇOK DÜŞÜK", "spo2", "lt", 85, 88, 3, 10, 1],
+  ["SPO2_DUSUK", "SpO2 DÜŞÜK", "spo2", "lt", 90, 92, 2, 15, 1],
+  ["ISI_COK_YUKSEK", "ISI ÇOK YÜKSEK", "temp", "gt", 39.0, 38.8, 2, 30, 2],
+  ["ISI_YUKSEK", "ISI YÜKSEK", "temp", "gt", 38.0, 37.8, 1, 30, 2],
+  ["ISI_DUSUK", "ISI DÜŞÜK", "temp", "lt", 35.5, 35.8, 2, 30, 2],
+  ["SYS_YUKSEK", "SİSTOLİK YÜKSEK", "sys", "gt", 180, 175, 2, 0, 3],
+  ["SYS_DUSUK", "SİSTOLİK DÜŞÜK", "sys", "lt", 80, 85, 2, 0, 3],
+  ["EKG_ELEKTROT", "EKG ELEKTRODU ÇIKTI", "lead_off", "flag", 0, 0, 1, 5, 4],
+  ["SPO2_PROB", "SpO2 PROBU ÇIKTI", "probe_off", "flag", 0, 0, 1, 5, 5],
+  ["ISI_SENSOR", "ISI SENSÖRÜ OKUNMUYOR", "temp_off", "flag", 0, 0, 1, 5, 6],
+];
+const AL_N = AL_RULES.length, AL_GROUPS = 7, AL_TECH_FIRST = 11;
+const alRound = (x) => Math.floor(x + 0.5);
+
+class AlarmMonitor {
+  constructor(smart = true) {
+    this.smart = smart;
+    this.cnt = new Array(AL_N).fill(0); this.cond = new Array(AL_N).fill(false); this.latched = new Array(AL_N).fill(false);
+    this.acked = new Array(AL_N).fill(false); this.onset = new Array(AL_N).fill(0);
+    this.gprev = new Array(AL_GROUPS).fill(false);
+    this.pauseUntil = -1; this.episodes = 0; this.byPrio = [0, 0, 0, 0];
+  }
+  active(i) { return this.cond[i] || this.latched[i]; }
+  ack(t) {
+    for (let i = 0; i < AL_N; i++) { if (this.active(i)) this.acked[i] = true; this.latched[i] = false; }
+    this.pauseUntil = t + AL_ACK_PAUSE_S;
+  }
+  eff(i, t) {
+    const p = AL_RULES[i][6];
+    if (p === AL_MED && i < AL_TECH_FIRST && this.active(i) && !this.acked[i] && t - this.onset[i] >= AL_ESCALATE_S) return AL_HIGH;
+    return p;
+  }
+  step(v, t, ack = false) {
+    if (ack) this.ack(t);
+    const gnow = new Array(AL_GROUPS).fill(false), gprio = new Array(AL_GROUPS).fill(0);
+    for (let i = 0; i < AL_N; i++) {
+      let [, , par, op, thr, clr, prio, dly, grp] = AL_RULES[i];
+      if (!this.smart) { clr = thr; dly = 0; }
+      let raw;
+      if (op === "flag") raw = v[par] >= 0.5;
+      else {
+        const x = v[par], g = AL_GUARD_FLAG[par];
+        const valid = x > 0 && (g === null || v[g] < 0.5);
+        const lim = this.cond[i] ? clr : thr;
+        raw = valid && (op === "gt" ? x > lim : x < lim);
+      }
+      const was = this.active(i);
+      if (this.cond[i]) { if (!raw) { this.cond[i] = false; this.cnt[i] = 0; } }
+      else if (raw) { this.cnt[i]++; if (this.cnt[i] > dly) this.cond[i] = true; }
+      else this.cnt[i] = 0;
+      if (this.cond[i] && !was) { this.onset[i] = t; this.acked[i] = false; if (prio === AL_HIGH) this.latched[i] = true; }
+      if (this.cond[i]) { gnow[grp] = true; gprio[grp] = Math.max(gprio[grp], prio); }
+    }
+    for (let g = 0; g < AL_GROUPS; g++) if (gnow[g] && !this.gprev[g]) { this.episodes++; this.byPrio[gprio[g]]++; }
+    this.gprev = gnow;
+    const best = new Array(AL_GROUPS).fill(-1);
+    for (let i = 0; i < AL_N; i++) {
+      if (!this.active(i)) continue;
+      const g = AL_RULES[i][8];
+      if (best[g] < 0 || this.eff(i, t) > this.eff(best[g], t)) best[g] = i;
+    }
+    const shown = [];
+    for (let i = 0; i < AL_N; i++) if (best.includes(i)) shown.push(i);
+    shown.sort((a, b) => this.eff(b, t) - this.eff(a, t) || a - b);
+    const fresh = shown.filter((i) => this.onset[i] === t && this.cond[i]);
+    if (fresh.length) this.pauseUntil = -1; // yeni alarm sesi yeniden açar (ÖNERİ)
+    const top = shown.length ? this.eff(shown[0], t) : AL_NONE, pat = AL_PATTERN[top];
+    return { t, shown, prio: shown.map((i) => this.eff(i, t)), top, new: fresh, paused: top > AL_NONE && t < this.pauseUntil,
+      latched: shown.filter((i) => this.latched[i]), color: pat.color, flashHz: pat.flashHz, pulses: pat.pulses, repeatS: pat.repeatS };
+  }
+}
+
+function alarmRun(stream, smart = true, acks = []) {
+  const m = new AlarmMonitor(smart), n = stream.hr.length, ackSet = new Set(acks);
+  const top = [], fresh = [], paused = [];
+  for (let t = 0; t < n; t++) {
+    const v = {};
+    for (const k of AL_PARAMS) v[k] = stream[k][t];
+    const o = m.step(v, t, ackSet.has(t));
+    top.push(o.top); paused.push(o.paused ? 1 : 0);
+    for (const i of o.new) fresh.push([t, i]);
+  }
+  return { top, new: fresh, paused, episodes: m.episodes, byPrio: [...m.byPrio] };
+}
+
+// ---------- Sentetik senaryo (alarm_model.synth_stream ile aynı) ----------
+function alLcg(seed) {
+  let st = seed & 0x7fffffff;
+  return () => { st = Number((1103515245n * BigInt(st) + 12345n) & 0x7fffffffn); return st / 0x7fffffff - 0.5; };
+}
+function alShape(i, t0, dur, ramp) {
+  if (i < t0 || i >= t0 + dur) return 0;
+  if (ramp <= 0) return 1;
+  const x = i - t0;
+  return Math.min(1, Math.min(x, dur - 1 - x) / ramp);
+}
+function alSynth({ seconds = 600, seed = 1, hr = 78, spo2 = 97, temp = 36.8, sys = 122, dia = 78, noise = 1, nibpFirst = 20, nibpS = 300, events = [] } = {}) {
+  const rnd = alLcg(seed);
+  let nh = 0, ns = 0, nt = 0, lastSys = 0, lastDia = 0;
+  const out = {};
+  for (const k of AL_PARAMS) out[k] = [];
+  for (let i = 0; i < seconds; i++) {
+    nh = 0.8 * nh + 4.0 * noise * rnd();
+    ns = 0.7 * ns + 1.2 * noise * rnd();
+    nt = 0.95 * nt + 0.04 * noise * rnd();
+    let h = hr + nh, s = spo2 + ns, tc = temp + nt, sy = sys, di = dia, lead = 0, probe = 0, toff = 0;
+    for (const e of events) {
+      const f = alShape(i, e.t0, e.dur, e.ramp || 0);
+      if (f <= 0) continue;
+      if (e.k === "hr") h += (e.lvl - hr) * f;
+      else if (e.k === "spo2") s += (e.lvl - spo2) * f;
+      else if (e.k === "temp") tc += (e.lvl - temp) * f;
+      else if (e.k === "spike") h += e.lvl * f;
+      else if (e.k === "nibp") { sy = e.lvl; di = e.lvl2 ?? dia; }
+      else if (e.k === "lead") lead = 1;
+      else if (e.k === "probe") probe = 1;
+      else if (e.k === "toff") toff = 1;
+    }
+    if (s > 100) s = 100;
+    if (i >= nibpFirst && (i - nibpFirst) % nibpS === 0) { lastSys = alRound(sy); lastDia = alRound(di); }
+    out.hr.push(lead ? 0 : alRound(h)); out.spo2.push(probe ? 0 : alRound(s)); out.temp.push(toff ? 0 : alRound(tc * 10) / 10);
+    out.sys.push(lastSys); out.dia.push(lastDia);
+    out.lead_off.push(lead); out.probe_off.push(probe); out.temp_off.push(toff);
+  }
+  return out;
+}
+// Senaryolar alarm_model.SCENARIOS ile aynıdır. Anahtarlar JS biçimindedir (nibpS).
+const AL_SCENARIOS = {
+  normal: { seed: 1 },
+  desaturasyon: { seed: 2, events: [{ k: "spo2", t0: 90, dur: 300, lvl: 80, ramp: 90 }] },
+  tasikardi: { seed: 3, events: [{ k: "spike", t0: 40, dur: 3, lvl: 95 }, { k: "spike", t0: 75, dur: 2, lvl: 100 }, { k: "hr", t0: 120, dur: 360, lvl: 165, ramp: 120 }] },
+  teknik: { seed: 4, events: [{ k: "probe", t0: 60, dur: 3 }, { k: "probe", t0: 120, dur: 40 }, { k: "lead", t0: 220, dur: 2 }, { k: "lead", t0: 300, dur: 60 }, { k: "toff", t0: 450, dur: 40 }] },
+  karisik: { seed: 5, nibpS: 240, events: [{ k: "temp", t0: 30, dur: 560, lvl: 38.6, ramp: 150 }, { k: "nibp", t0: 250, dur: 30, lvl: 188, lvl2: 104 }, { k: "spo2", t0: 300, dur: 150, lvl: 81, ramp: 50 }] },
+  sinirda: { seed: 6, spo2: 91, noise: 1.5 },
+};
+const AL_SCENARIO_ACKS = { desaturasyon: [200, 420], karisik: [470] };
+function alScenario(name, seconds = 600) { return alSynth({ seconds, ...AL_SCENARIOS[name] }); }
+function alFatigue(stream) {
+  const n = stream.hr.length, a = alarmRun(stream, false), b = alarmRun(stream, true);
+  return { ham: a.episodes, akilli: b.episodes, hamSaat: (a.episodes * 3600) / n, akilliSaat: (b.episodes * 3600) / n, hamOncelik: a.byPrio, akilliOncelik: b.byPrio };
+}
+
+// Ortak çizim aracı: eksen, ızgara, çizgi, dikey işaret ve gölgeli aralık. Canvas 2D.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+const cssVar = (name) => getComputedStyle(document.body).getPropertyValue(name).trim() || name;
+function plot(canvas, series, { xmin = 0, xmax, xlabel = "", ymin, ymax, ylabel = "", marks = [], bands = [], hbands = [], digits = 1 }) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  const g = canvas.getContext("2d");
+  g.scale(dpr, dpr);
+  const pad = { l: 44, r: 16, t: 16, b: 26 };
+  const X = (v) => pad.l + ((v - xmin) / (xmax - xmin)) * (w - pad.l - pad.r);
+  const Y = (v) => pad.t + (1 - (v - ymin) / (ymax - ymin)) * (h - pad.t - pad.b);
+  g.clearRect(0, 0, w, h);
+  g.font = "11px ui-monospace, Menlo, monospace";
+  for (const b of bands) { g.fillStyle = b.color || "rgba(128,128,128,.18)"; g.fillRect(X(b.from), pad.t, X(b.to) - X(b.from), h - pad.t - pad.b); if (b.label) { g.fillStyle = cssVar("--anatomy-muted"); g.fillText(b.label, X(b.from) + 4, pad.t + 12); } }
+  for (const b of hbands) { g.fillStyle = b.color || "rgba(63,174,90,.18)"; g.fillRect(pad.l, Y(b.to), w - pad.l - pad.r, Y(b.from) - Y(b.to)); }
+  g.strokeStyle = cssVar("--anatomy-faint"); g.fillStyle = cssVar("--anatomy-muted"); g.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const xv = xmin + ((xmax - xmin) * i) / 5, yv = ymin + ((ymax - ymin) * i) / 5;
+    g.beginPath(); g.moveTo(X(xv), pad.t); g.lineTo(X(xv), h - pad.b); g.stroke();
+    g.beginPath(); g.moveTo(pad.l, Y(yv)); g.lineTo(w - pad.r, Y(yv)); g.stroke();
+    g.fillText(xv.toFixed(xmax - xmin < 10 ? 1 : 0), X(xv) - 8, h - 8);
+    g.fillText(yv.toFixed(digits), 2, Y(yv) + 4);
+  }
+  g.fillText(xlabel, w - pad.r - g.measureText(xlabel).width, h - pad.b - 4);
+  if (ylabel) g.fillText(ylabel, pad.l + 4, pad.t - 4);
+  for (const m of marks) {
+    g.strokeStyle = cssVar(m.color || "--anatomy-red"); g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(X(m.at), pad.t); g.lineTo(X(m.at), h - pad.b); g.stroke(); g.setLineDash([]);
+    g.fillStyle = cssVar(m.color || "--anatomy-red"); g.fillText(m.label || "", X(m.at) + 3, pad.t + 24);
+  }
+  for (const s of series) {
+    g.strokeStyle = cssVar(s.color); g.lineWidth = s.width || 1.4; g.setLineDash(s.dash || []); g.beginPath();
+    let started = false;
+    for (let i = 0; i < s.x.length; i++) {
+      if (s.x[i] < xmin || s.x[i] > xmax) continue;
+      const yv = Math.max(ymin, Math.min(ymax, s.y[i]));
+      if (!started) { g.moveTo(X(s.x[i]), Y(yv)); started = true; } else g.lineTo(X(s.x[i]), Y(yv));
+    }
+    g.stroke(); g.setLineDash([]);
+    if (s.label) { // etiket eğrinin en yüksek noktasının üstüne yazılır
+      let k = 0; for (let i = 1; i < s.y.length; i++) if (s.y[i] > s.y[k]) k = i;
+      g.fillStyle = cssVar(s.color); g.fillText(s.label, X(s.x[k]) + 6, Y(Math.max(ymin, Math.min(ymax, s.y[k]))) - 6);
+    }
+  }
+}
+
+// Hasta başı monitörü simülatörü: sentetik senaryo → alarm motoru (akıllı ve ham kip birlikte) → alarm çubuğu, sayılar, eğriler.
+// Hesap: alarm.js (notebook ve firmware ile aynı). Dalga biçimleri sadece görünüm içindir; alarm hesabına girmez.
+// Üst düzey adlar MON ön ekiyle başlar: build-site bu dosyayı alarm.js ve plot.js ile tek betikte birleştirir.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL.
+const al = { AlarmMonitor, alarmRun, alShape, alSynth, alScenario, alFatigue, AL_TICK_S, AL_ACK_PAUSE_S, AL_ESCALATE_S, AL_NONE, AL_LOW, AL_MED, AL_HIGH, AL_PRIO_NAME, AL_PATTERN, AL_PULSE_MS, AL_GAP_MS, AL_PARAMS, AL_RULES, alRound, AL_SCENARIOS, AL_SCENARIO_ACKS };
+
+
+const $ = (s) => document.querySelector(s);
+const MON_WAVE_HZ = 100, MON_WAVE_S = 5;
+const MON_PCLASS = ["", "p1", "p2", "p3"];
+const MON_PCOLOR = ["", "rgba(63,209,189,.28)", "rgba(246,201,69,.32)", "rgba(255,110,100,.32)"];
+const MON_TILE_RULES = { hr: [0, 1, 2, 3, 11], spo2: [4, 5, 12], temp: [6, 7, 8, 13], nibp: [9, 10] };
+const MON_REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let MS = null, monSpeed = 10, monRunning = false, monLast = 0, monAudio = null;
+
+function monReset() {
+  const name = $("#scen").value;
+  const stream = al.alScenario(name);
+  MS = { name, stream, n: stream.hr.length, t: 0, acc: 0, smart: new al.AlarmMonitor(true), raw: new al.AlarmMonitor(false),
+    out: null, outRaw: null, ackPending: false, log: [], tops: [], topsRaw: [], v: null,
+    wave: { x: [], ecg: [], pl: [], ph: 0, clock: 0 }, burstAt: -1e9, burstLeft: 0, lastTop: 0 };
+  const f = al.alFatigue(stream);
+  $("#fat-all").textContent = `Senaryonun tamamı (${MS.n} s): ham kip ${f.ham} alarm, akıllı kip ${f.akilli} alarm.`;
+  monDrawAll();
+}
+function monVitals(t) { const v = {}; for (const k of al.AL_PARAMS) v[k] = MS.stream[k][t]; return v; }
+// Bir saniye (bir tık) ilerler. İki motor aynı veriyi ve aynı onayı alır.
+function monTick() {
+  const t = MS.t, v = monVitals(t), ack = MS.ackPending;
+  MS.ackPending = false;
+  MS.out = MS.smart.step(v, t, ack);
+  MS.outRaw = MS.raw.step(v, t, ack);
+  MS.v = v;
+  MS.tops.push(MS.out.top); MS.topsRaw.push(MS.outRaw.top);
+  const o = monShown();
+  for (const i of o.new) MS.log.unshift([t, i, al.AL_RULES[i][6]]);
+  if (ack) MS.log.unshift([t, -1, 0]);
+  MS.log.length = Math.min(MS.log.length, 8);
+  MS.t++;
+}
+const monShown = () => ($("#smart").checked ? MS.out : MS.outRaw);
+const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+// ---------- Görünüm ----------
+function monBands(tops) {
+  const b = [];
+  for (let i = 0; i < tops.length; i++) {
+    if (!tops[i]) continue;
+    const last = b[b.length - 1];
+    if (last && last.p === tops[i] && last.to === i) last.to = i + 1; else b.push({ from: i, to: i + 1, p: tops[i] });
+  }
+  return b.map((x) => ({ from: x.from, to: x.to, color: MON_PCOLOR[x.p] }));
+}
+function monTrends() {
+  const n = MS.t, x = Array.from({ length: n }, (_, i) => i), s = MS.stream, bands = monBands($("#smart").checked ? MS.tops : MS.topsRaw);
+  const nz = (a) => a.slice(0, n).map((y) => (y > 0 ? y : NaN));
+  plot($("#tr1"), [{ x, y: nz(s.hr), color: "--color-ok", label: "nabız" }, { x, y: nz(s.sys), color: "--color-accent", width: 2, label: "SYS" }],
+    { xmin: 0, xmax: MS.n, ymin: 30, ymax: 210, xlabel: "zaman (s)", ylabel: "nabız (/dk) ve SYS (mmHg)", digits: 0, bands });
+  plot($("#tr2"), [{ x, y: nz(s.spo2), color: "--color-accent" }], { xmin: 0, xmax: MS.n, ymin: 70, ymax: 100, xlabel: "zaman (s)", ylabel: "SpO2 (%)", digits: 0, bands,
+    hbands: [{ from: 70, to: 85, color: "rgba(255,110,100,.10)" }, { from: 85, to: 90, color: "rgba(246,201,69,.12)" }] });
+}
+function monTile(id, val, unit, rules, o) {
+  let p = 0;
+  if (o) o.shown.forEach((i, k) => { if (rules.includes(i)) p = Math.max(p, o.prio[k]); });
+  const el = $("#" + id);
+  el.className = "tile " + MON_PCLASS[p];
+  el.querySelector("b").textContent = val;
+  el.querySelector("small").textContent = unit;
+}
+function monNumbers() {
+  const v = MS.v, o = MS.t ? monShown() : null;
+  if (!v) { for (const id of ["t-hr", "t-spo2", "t-temp", "t-nibp"]) { $("#" + id).className = "tile"; $("#" + id).querySelector("b").textContent = "--"; } return; }
+  monTile("t-hr", v.lead_off ? "--" : v.hr, v.lead_off ? "ELEKTROT ÇIKTI" : "atım/dk", MON_TILE_RULES.hr, o);
+  monTile("t-spo2", v.probe_off ? "--" : v.spo2, v.probe_off ? "PROB ÇIKTI" : "%", MON_TILE_RULES.spo2, o);
+  monTile("t-temp", v.temp_off ? "--" : v.temp.toFixed(1), v.temp_off ? "SENSÖR OKUNMUYOR" : "°C", MON_TILE_RULES.temp, o);
+  monTile("t-nibp", v.sys > 0 ? `${v.sys}/${v.dia}` : "--/--", "mmHg (son ölçüm)", MON_TILE_RULES.nibp, o);
+}
+function monBar(now) {
+  const bar = $("#abar"), o = MS.t ? monShown() : null;
+  if (!o || !o.top) {
+    bar.className = "abar p0";
+    $("#a-txt").textContent = MS.t ? "Alarm yok" : "Başlat düğmesine bas";
+    $("#a-pri").textContent = ""; $("#a-snd").textContent = "";
+    return;
+  }
+  const pat = al.AL_PATTERN[o.top], dark = pat.flashHz > 0 && !MON_REDUCED && ((now / 1000) * pat.flashHz) % 1 >= 0.5;
+  bar.className = `abar ${MON_PCLASS[o.top]}${dark ? " off" : ""}`;
+  const more = o.shown.length > 1 ? `  (+${o.shown.length - 1})` : "";
+  const txt = al.AL_RULES[o.shown[0]][1] + (o.latched.includes(o.shown[0]) ? " · KİLİTLİ" : "") + more;
+  if ($("#a-txt").textContent !== txt) $("#a-txt").textContent = txt;
+  $("#a-pri").textContent = `${al.AL_PRIO_NAME[o.top]} ÖNCELİK`;
+  const left = MS.smart.pauseUntil - MS.t + 1;
+  const vis = pat.flashHz > 0 ? `${pat.color}, ${pat.flashHz.toFixed(1).replace(".", ",")} Hz yanıp söner` : `${pat.color}, sürekli`;
+  $("#a-snd").textContent = o.paused ? `${vis} · SES DURDU (${Math.max(0, left)} s)` : `${vis} · ses: ${pat.pulses} darbe, ${pat.repeatS} s'de bir`;
+}
+function monList() {
+  const o = MS.t ? monShown() : null;
+  $("#alist").innerHTML = o && o.shown.length
+    ? o.shown.map((i, k) => `<li class="${MON_PCLASS[o.prio[k]]}"><span>${al.AL_PRIO_NAME[o.prio[k]]}</span>${al.AL_RULES[i][1]}${o.latched.includes(i) ? " · kilitli" : ""}${o.prio[k] > al.AL_RULES[i][6] ? " · yükseltildi" : ""}</li>`).join("")
+    : "<li>Etkin alarm yok.</li>";
+  $("#alog").innerHTML = MS.log.map(([t, i, p]) => (i < 0 ? `<li>${mmss(t)} onay: ses ${al.AL_ACK_PAUSE_S} s durdu</li>` : `<li class="${MON_PCLASS[p]}">${mmss(t)} ${al.AL_RULES[i][1]}</li>`)).join("") || "<li>Henüz olay yok.</li>";
+  $("#fat-now").textContent = `Şu ana kadar (${MS.t} s): ham kip ${MS.raw.episodes} alarm, akıllı kip ${MS.smart.episodes} alarm.`;
+  $("#clock").textContent = `${mmss(MS.t)} / ${mmss(MS.n)}`;
+}
+function monDrawAll() { monNumbers(); monBar(performance.now()); monList(); monTrends(); monWaves(); }
+
+// ---------- Dalga biçimleri (sadece görünüm) ----------
+const monG = (x, m, w) => Math.exp(-(((x - m) / w) ** 2));
+const monEcg = (ph) => 0.12 * monG(ph, 0.15, 0.025) - 0.1 * monG(ph, 0.23, 0.008) + 1.0 * monG(ph, 0.25, 0.01) - 0.22 * monG(ph, 0.275, 0.01) + 0.3 * monG(ph, 0.45, 0.05);
+const monPleth = (ph) => { const q = (ph + 0.75) % 1; return monG(q, 0.3, 0.08) + 0.4 * monG(q, 0.55, 0.1); };
+function monWaveStep(dt) {
+  const w = MS.wave, v = MS.v, hr = v && !v.lead_off && v.hr > 0 ? v.hr : 75;
+  const steps = Math.min(MON_WAVE_HZ, Math.round(dt * MON_WAVE_HZ));
+  for (let k = 0; k < steps; k++) {
+    w.clock += 1 / MON_WAVE_HZ; w.ph = (w.ph + hr / 60 / MON_WAVE_HZ) % 1;
+    w.x.push(w.clock);
+    w.ecg.push(v && v.lead_off ? 0 : monEcg(w.ph) + 0.02 * (Math.random() - 0.5));
+    w.pl.push(v && v.probe_off ? 0 : monPleth(w.ph));
+  }
+  const keep = MON_WAVE_S * MON_WAVE_HZ;
+  if (w.x.length > keep) { const d = w.x.length - keep; w.x.splice(0, d); w.ecg.splice(0, d); w.pl.splice(0, d); }
+}
+function monWaves() {
+  const w = MS.wave, x0 = w.clock - MON_WAVE_S, x = w.x.map((t) => t - x0);
+  plot($("#ecg"), [{ x, y: w.ecg, color: "--color-ok" }], { xmin: 0, xmax: MON_WAVE_S, ymin: -0.4, ymax: 1.2, xlabel: "s", ylabel: "EKG (mV, sentetik)" });
+  plot($("#pleth"), [{ x, y: w.pl, color: "--color-accent" }], { xmin: 0, xmax: MON_WAVE_S, ymin: -0.1, ymax: 1.2, xlabel: "s", ylabel: "pletismogram (SpO2 dalgası)" });
+  $("#ecg-off").hidden = !(MS.v && MS.v.lead_off); $("#pl-off").hidden = !(MS.v && MS.v.probe_off);
+}
+
+// ---------- Ses (isteğe bağlı, Web Audio) ----------
+function monBeep(at) {
+  const g = monAudio.createGain(), osc = monAudio.createOscillator();
+  osc.frequency.value = 880; g.gain.value = 0.08;
+  osc.connect(g).connect(monAudio.destination);
+  osc.start(at); osc.stop(at + al.AL_PULSE_MS / 1000);
+}
+function monSound(now) {
+  if (!monAudio || !$("#snd").checked || !MS.t) return;
+  const o = monShown();
+  if (!o.top || o.paused) { MS.lastTop = 0; return; }
+  const pat = al.AL_PATTERN[o.top];
+  if (o.top > MS.lastTop || now - MS.burstAt >= pat.repeatS * 1000) {
+    MS.burstAt = now;
+    const t0 = monAudio.currentTime + 0.02, per = (al.AL_PULSE_MS + al.AL_GAP_MS) / 1000;
+    for (let k = 0; k < pat.pulses; k++) monBeep(t0 + k * per);
+  }
+  MS.lastTop = o.top;
+}
+
+// ---------- Döngü ----------
+let monTrendAt = 0;
+function monFrame(now) {
+  const dt = Math.min(0.25, (now - monLast) / 1000);
+  monLast = now;
+  if (monRunning) {
+    MS.acc += dt * monSpeed;
+    let ticked = false;
+    while (MS.acc >= 1 && MS.t < MS.n) { MS.acc -= 1; monTick(); ticked = true; }
+    if (MS.t >= MS.n) { monRunning = false; $("#go").textContent = "Baştan başlat"; }
+    if (ticked) { monNumbers(); monList(); if (now - monTrendAt > 250) { monTrendAt = now; monTrends(); } }
+  }
+  monWaveStep(dt);
+  monWaves();
+  monBar(now);
+  monSound(now);
+  requestAnimationFrame(monFrame);
+}
+
+$("#go").addEventListener("click", () => {
+  if (MS.t >= MS.n) monReset();
+  monRunning = !monRunning;
+  $("#go").textContent = monRunning ? "Duraklat" : "Sürdür";
+});
+$("#ack").addEventListener("click", () => { if (MS) MS.ackPending = true; });
+$("#scen").addEventListener("change", () => { monRunning = false; $("#go").textContent = "Başlat"; monReset(); });
+$("#speed").addEventListener("change", (e) => { monSpeed = Number(e.target.value); });
+$("#smart").addEventListener("change", () => monDrawAll());
+$("#snd").addEventListener("change", (e) => { if (e.target.checked && !monAudio) monAudio = new AudioContext(); if (monAudio && monAudio.state === "suspended") monAudio.resume(); });
+monSpeed = Number($("#speed").value);
+monReset();
+window.addEventListener("resize", monDrawAll);
+monLast = performance.now();
+requestAnimationFrame(monFrame);
+// Otomatik sınama için: window.monitorTest(adım) simülasyonu hızlıca ilerletir.
+window.monitorTest = (steps, ackAt = []) => { for (let k = 0; k < steps && MS.t < MS.n; k++) { if (ackAt.includes(MS.t)) MS.ackPending = true; monTick(); } monDrawAll(); return { t: MS.t, tops: [...MS.tops], topsRaw: [...MS.topsRaw], episodes: [MS.raw.episodes, MS.smart.episodes] }; };
+</script></body></html>

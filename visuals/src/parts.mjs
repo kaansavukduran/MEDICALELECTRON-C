@@ -58,6 +58,10 @@ export const MODULE_PARTS = [
   { kod: "M05-P07", ad: "T bağlantı parçası ve ince silikon hortum seti", gorev: "Pompa, valf, sensör, emniyet valfi ve manşonu tek hava hattında birleştirir." },
   { kod: "M05-P08", ad: "Basmalı düğme (başlat/durdur)", gorev: "Ölçümü başlatır. Ölçüm sırasında basılırsa valfi hemen açar." },
   { kod: "M05-P09", ad: "Referans manometre (elle pompalı aneroid tansiyon aleti, en az 300 mmHg ölçekli)", gorev: "Modelin basınç ölçeğini ve emniyet valfinin açılma basıncını sınamak için karşılaştırma değeri verir." },
+  // MODÜL 6 · Hasta başı monitörü (MODÜL 1–3 sensörleri de kullanılır: M01-P01, M02-P01–P03, M03-P01–P03)
+  { kod: "M06-P01", ad: "Pasif piezo hoparlör (buzzer) ve 100 Ω direnç", gorev: "Alarm önceliğine göre farklı sayıda bip sesi verir." },
+  { kod: "M06-P02", ad: "RGB LED, 5 mm, ortak katot, ve 3 adet 220 Ω direnç", gorev: "Alarm önceliğine göre renk ve yanıp sönme hızı gösterir." },
+  { kod: "M06-P03", ad: "Basmalı düğme (alarm onayı)", gorev: "Alarm sesini 120 saniye susturur. Işıklı uyarı sürer." },
 ];
 export const ALL_PARTS = [...COMMON, ...MODULE_PARTS];
 export const byCode = (kod) => ALL_PARTS.find((p) => p.kod === kod);

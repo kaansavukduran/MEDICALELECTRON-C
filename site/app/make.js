@@ -156,6 +156,17 @@ export const MAKE = {
     { names: ["Yedek tansiyon manşonu (yetişkin, hortumlu)"], spec: "Tek hortumlu manşon al. Hortum ağzı T parçasına uysun.", search: ["yedek tansiyon manşonu"], where: [MEDIKAL] },
     { connects: ["valve", "psensor", "relief"] }),
 
+  // ---------- MODÜL 6 ----------
+  "m06.buzzer": buy("Piezo diskin seramiği fabrikada üretilir.",
+    { names: ["Pasif piezo buzzer (5 V uyumlu)", "Passive piezo buzzer"], spec: "Pasif tip al: ESP32 frekansı kendisi verir. Aktif tip tek ton çalar.", search: ["pasif buzzer modülü", "passive piezo buzzer"], where: [ELEK, PAZAR] },
+    { connects: ["bb", "esp32"] }),
+  "m06.rgb": buy("LED çipi fabrikada üretilir.",
+    { names: ["5 mm RGB LED, ortak katot", "220 Ω direnç (3 adet)"], spec: "Ortak katot olsun: uzun bacak GND'ye gider. Ortak anot alırsan kodda HIGH ve LOW yer değiştirir.", search: ["RGB LED ortak katot 5mm"], where: [ELEK, PAZAR] },
+    { connects: ["bb", "esp32"] }),
+  "m06.ack": buy("Düğmenin yayı ve kontağı fabrikada üretilir.",
+    { names: ["Tact switch 6×6 mm", "Basmalı düğme"], spec: "4 bacaklı düğmede karşılıklı bacaklar birbirine bağlıdır. Ölçerle kontrol et.", search: ["tact switch 6x6"], where: [ELEK, PAZAR] },
+    { connects: ["bb", "esp32"] }),
+
   // ---------- MODÜL 7 (ÖNERİ) ----------
   "m07.tube": { mode: "diy", difficulty: 3, time: "3 saat (baskı dahil)",
     why: "Akış borusu basit bir 3B baskı parçasıdır. Elek ve ölçüm ağızları baskıyla birlikte çıkar.",

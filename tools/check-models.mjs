@@ -170,5 +170,54 @@ function runCpp(header, body) {
   }
 }
 
+// ---------- MODÜL 6 · hasta başı monitörü: alarm motoru ----------
+{
+  const al = await import(pathToFileURL(join(SIM, "alarm.js")));
+  const ref = JSON.parse(readFileSync(join(SIM, "alarm-ref.json"), "utf8"));
+  const sameList = (name, a, b) => { count++; const A = JSON.stringify(a), B = JSON.stringify(b); if (A !== B) { fail++; console.log(`HATA ${name}: ${A.slice(0, 80)} ≠ ${B.slice(0, 80)}`); } };
+  sameList("m06 kurallar", al.AL_RULES, ref.rules);
+  expect("m06 ACK_PAUSE_S", al.AL_ACK_PAUSE_S, ref.const.ACK_PAUSE_S, 0);
+  expect("m06 ESCALATE_S", al.AL_ESCALATE_S, ref.const.ESCALATE_S, 0);
+  for (const [i, t0, d, rp, v] of ref.shape) expect(`m06 shape(${i},${t0},${d},${rp})`, al.alShape(i, t0, d, rp), v, 1e-12);
+  for (const c of ref.cases) {
+    const st = al.alScenario(c.name);
+    for (const [k, list] of Object.entries(c.probe)) [0, 17, 150, 333, 599].forEach((idx, j) => expect(`m06 ${c.name} ${k}[${idx}]`, st[k][idx], list[j], 1e-9));
+    sameList(`m06 ${c.name} acks`, al.AL_SCENARIO_ACKS[c.name] || [], c.acks);
+    for (const [mode, smart] of [["akilli", true], ["ham", false]]) {
+      const r = al.alarmRun(st, smart, c.acks), w = c[mode];
+      sameList(`m06 ${c.name} ${mode} top`, r.top, w.top);
+      sameList(`m06 ${c.name} ${mode} new`, r.new, w.new);
+      sameList(`m06 ${c.name} ${mode} paused`, r.paused, w.paused);
+      expect(`m06 ${c.name} ${mode} episodes`, r.episodes, w.episodes, 0);
+      sameList(`m06 ${c.name} ${mode} by_prio`, r.byPrio, w.by_prio);
+    }
+  }
+  const st = ref.stream;
+  const r = al.alarmRun(st.vitals, true, st.acks);
+  sameList("m06 stream top", r.top, st.top); sameList("m06 stream new", r.new, st.new); sameList("m06 stream paused", r.paused, st.paused);
+  const h = join(ROOT, "firmware", "m06-monitor", "include", "alarm_math.h");
+  if (gpp && existsSync(h)) {
+    const n = st.vitals.hr.length;
+    const arr = (k) => `static const double V_${k}[] = {${st.vitals[k].join(",")}};`;
+    const body = `${al.AL_PARAMS.map(arr).join("\n")}\nstatic const long ACK[] = {${st.acks.join(",")}};\nalarms::Monitor m(true);\nfor (long t = 0; t < ${n}; t++) {\n  double v[8] = {${al.AL_PARAMS.map((k) => `V_${k}[t]`).join(",")}};\n  bool a = false; for (long q : ACK) if (q == t) a = true;\n  alarms::Out o = m.step(v, t, a);\n  printf("%d\\n%d\\n%d\\n", o.top, (int)o.paused, o.nFresh);\n  for (int k = 0; k < o.nFresh; k++) printf("%d\\n", o.fresh[k]);\n}\nprintf("%d\\n", m.episodes);`;
+    const o = runCpp(h, body);
+    const top = [], paused = [], fresh = [];
+    let k = 0;
+    for (let t = 0; t < n; t++) { top.push(o[k++]); paused.push(o[k++]); const f = o[k++]; for (let j = 0; j < f; j++) fresh.push([t, o[k++]]); }
+    sameList("m06 C++ top", top, st.top); sameList("m06 C++ paused", paused, st.paused); sameList("m06 C++ new", fresh, st.new);
+    expect("m06 C++ episodes", o[k], st.episodes, 0);
+    // Ham kip ve her senaryo: C++ en yüksek öncelik dizisi Python ile aynı mı?
+    for (const c of ref.cases) {
+      const sc = al.alScenario(c.name);
+      for (const [mode, smart] of [["akilli", true], ["ham", false]]) {
+        const b = `${al.AL_PARAMS.map((q) => `static const double V_${q}[] = {${sc[q].join(",")}};`).join("\n")}\nstatic const long ACK[] = {${[...c.acks, -1].join(",")}};\nalarms::Monitor m(${smart});\nfor (long t = 0; t < ${sc.hr.length}; t++) {\n  double v[8] = {${al.AL_PARAMS.map((q) => `V_${q}[t]`).join(",")}};\n  bool a = false; for (long q : ACK) if (q == t) a = true;\n  printf("%d\\n", m.step(v, t, a).top);\n}\nprintf("%d\\n", m.episodes);`;
+        const oc = runCpp(h, b);
+        sameList(`m06 C++ ${c.name} ${mode} top`, oc.slice(0, -1), c[mode].top);
+        expect(`m06 C++ ${c.name} ${mode} episodes`, oc[oc.length - 1], c[mode].episodes, 0);
+      }
+    }
+  }
+}
+
 if (fail) { console.error(`model denetimi: ${fail} / ${count} hata`); process.exit(1); }
 console.log(`model denetimi geçti (${count} karşılaştırma)`);

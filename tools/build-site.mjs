@@ -253,7 +253,7 @@ export const DEVICE_META = DEV_ORDER.map((id) => {
   const m = readFileSync(join(SITE, "app", "dev", id + ".js"), "utf8").match(/^export const info = \{ ad: "([^"]+)", modul: (\d+), klinikte: "([^"]+)"/m);
   return { id, ad: m[1], modul: +m[2], klinikte: m[3] };
 });
-const KIT_OF_DEV = { atesolcer: "m01", oksimetre: "m02", ekg: "m03", steteskop: "m04", tansiyon: "m05", spirometre: "m07", pompa: "m08", ventilator: "m09", defibrilator: "m10", ultrason: "m11", bt: "m12", inkubator: "m15", esp32: "m00", breadboard: "m00", multimetre: "m00", havya: "m00" };
+const KIT_OF_DEV = { atesolcer: "m01", oksimetre: "m02", ekg: "m03", steteskop: "m04", tansiyon: "m05", spirometre: "m07", pompa: "m08", ventilator: "m09", defibrilator: "m10", ultrason: "m11", bt: "m12", inkubator: "m15", monitor: "m06", esp32: "m00", breadboard: "m00", multimetre: "m00", havya: "m00" };
 function devicePages() {
   for (const d of DEVICE_META) {
     const sim = SIMS.find((x) => x.modul === d.modul);
@@ -373,6 +373,7 @@ export const SIMS = [
   { file: "ekg.html", ad: "EKG simülatörü", modul: 3, ozet: "P-QRS-T dalgası, 50 Hz gürültü, çentik süzgeç, Pan-Tompkins QRS bulma." },
   { file: "steteskop.html", ad: "Elektronik steteskop simülatörü", modul: 4, ozet: "Kalp sesleri, canlı spektrogram, S1 ve S2 ayırma, üfürüm." },
   { file: "tansiyon.html", ad: "Tansiyon simülatörü", modul: 5, ozet: "Manşon basıncı, salınım zarfı, SYS/MAP/DIA, 200 mmHg güvenlik bekçisi." },
+  { file: "monitor.html", ad: "Hasta başı monitörü simülatörü", modul: 6, ozet: "Canlı eğriler, üç öncelikli alarm, onay ve ses duraklaması, alarm yorgunluğu." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -579,6 +580,96 @@ function tansiyonPage() {
   const css = `.sim.ox canvas{height:200px;margin-top:10px}.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.oled{background:#05080c;color:#e8f0f4;border-radius:8px;padding:10px 14px;min-width:210px;font-family:var(--anatomy-mono)}.oled .lbl{font-size:12px}.oled .big{font-size:40px;font-weight:700;line-height:1.1}.oled .amb{font-size:13px;margin-top:6px;min-height:16px}.oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}.out{flex:1;min-width:260px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--anatomy-faint);padding:4px 0}.out b{font-family:var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.ctl .chk{flex-direction:row;align-items:center;gap:6px}.cap{font-size:13px;color:var(--anatomy-muted);margin:4px 0 0}`;
   written.push(write("sim/tansiyon.html", page({ title: "Tansiyon simülatörü", depth: 1, body, script: bundle(["bp.js", "plot.js"], "tansiyon-app.js"), module: true, extraCss: css })));
 }
+function monitorPage() {
+  const body = `
+<h1>Hasta başı monitörü simülatörü</h1>
+<p class="lead">Monitör kalp hızını, SpO2'yi, vücut ısısını ve son tansiyon ölçümünü birlikte izler. Bir değer sınırın dışına çıkınca alarm verir. Alarmın önceliği rengi, yanıp sönmeyi ve sesi belirler.</p>
+<p>Hesap <code>notebooks/m06-monitor.ipynb</code> ve firmware ile aynıdır. Sentetik veri kullanılır. Eşikler eğitim seçimidir (ÖNERİ). Renk, yanıp sönme ve ses değerleri IEC 60601-1-8 standardına göre DOĞRULANMADI.</p>
+<div class="sim mon">
+<div id="abar" class="abar p0" role="status" aria-live="polite"><b id="a-pri"></b><span id="a-txt">Başlat düğmesine bas</span><small id="a-snd"></small></div>
+<p class="w">EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>
+<div class="mgrid">
+<div class="waves">
+<div class="wv"><canvas id="ecg" aria-label="EKG dalgası (sentetik)"></canvas><span id="ecg-off" class="off" hidden>EKG ELEKTRODU ÇIKTI</span></div>
+<div class="wv"><canvas id="pleth" aria-label="Pletismogram dalgası (sentetik)"></canvas><span id="pl-off" class="off" hidden>SpO2 PROBU ÇIKTI</span></div>
+</div>
+<div class="tiles">
+<div id="t-hr" class="tile"><span>NABIZ</span><b>--</b><small>atım/dk</small></div>
+<div id="t-spo2" class="tile"><span>SpO2</span><b>--</b><small>%</small></div>
+<div id="t-temp" class="tile"><span>ISI</span><b>--</b><small>°C</small></div>
+<div id="t-nibp" class="tile"><span>TANSİYON</span><b>--/--</b><small>mmHg</small></div>
+</div>
+</div>
+<div class="ctl">
+<label>Senaryo <select id="scen">
+<option value="karisik" selected>Karışık: üç öncelik</option>
+<option value="desaturasyon">SpO2 düşüşü (desatürasyon)</option>
+<option value="tasikardi">Hızlanan kalp ve kıpırdama artefaktı</option>
+<option value="teknik">Prob ve elektrot çıkması (teknik alarm)</option>
+<option value="sinirda">Eşikte salınan SpO2 (alarm yorgunluğu)</option>
+<option value="normal">Normal (alarm yok)</option>
+</select></label>
+<label>Hız <select id="speed"><option value="1">gerçek zaman</option><option value="10" selected>10 kat hızlı</option><option value="30">30 kat hızlı</option></select></label>
+<label class="chk"><input id="smart" type="checkbox" checked> Akıllı kip: gecikme ve histerezis açık</label>
+<label class="chk"><input id="snd" type="checkbox"> Sesli işaret (tarayıcı hoparlörü)</label>
+<button id="go" type="button">Başlat</button>
+<button id="ack" type="button" class="ackb">Onay: sesi 120 s durdur</button>
+<span id="clock" class="clock">00:00 / 10:00</span>
+</div>
+<div class="lists">
+<div><h3>Etkin alarmlar</h3><ul id="alist" class="al"></ul></div>
+<div><h3>Son olaylar</h3><ul id="alog" class="al"></ul></div>
+</div>
+<div class="fat"><h3>Alarm yorgunluğu</h3><p id="fat-now"></p><p id="fat-all"></p></div>
+<canvas id="tr1" class="trend" aria-label="Nabız ve sistolik basınç eğilimi"></canvas>
+<canvas id="tr2" class="trend" aria-label="SpO2 eğilimi"></canvas>
+<p class="cap"><b>Eğilim (trend).</b> Arka plandaki renkli bantlar alarm anlarıdır: kırmızı YÜKSEK, sarı ORTA, camgöbeği DÜŞÜK.</p>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>"Karışık" senaryosunu başlat. DÜŞÜK, ORTA ve YÜKSEK öncelik hangi saniyelerde başlar? Renk ve yanıp sönme nasıl değişir?</li>
+<li>SpO2 YÜKSEK alarmı başlayınca SpO2'nin düzelmesini bekle. Alarm neden ekranda kalır? Onay düğmesine bas.</li>
+<li>Onaydan sonra ses ne kadar susar? Görsel işaret de durur mu?</li>
+<li>Tansiyon alarmını 180 s onaylama. Önceliği ne olur? Bu davranışın adı yükseltmedir.</li>
+<li>"Eşikte salınan SpO2" senaryosunu seç. Akıllı kip kutusunu kaldır. Ham kipte kaç alarm çıkar? Hangisi personeli daha çok yorar?</li>
+<li>"Hızlanan kalp" senaryosunda 40. saniyedeki kıpırdama artefaktı akıllı kipte neden alarm yapmaz? Gecikmenin bedeli nedir?</li>
+</ol>
+<h2>Bu modelin sınırları</h2>
+<ul>
+<li>Asistoli (kalbin durması) ve ritim (aritmi) alarmı yoktur. Gerçek monitör bunları ayrı algoritmayla bulur.</li>
+<li>Eşikleri hekim hastaya göre ayarlar. Buradaki sayılar sadece öğretim içindir (ÖNERİ).</li>
+<li>Dalga biçimleri görünüm içindir. Alarm hesabı sadece saniyede bir gelen sayıları kullanır.</li>
+</ul>`;
+  const css = `.mon .abar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border-radius:var(--radius);padding:10px 14px;min-height:64px;font-family:var(--font-mono);border:2px solid var(--color-line);transition:none}
+.abar b{font-size:14px;letter-spacing:.04em}.abar span{font-size:20px;font-weight:700;flex:1 1 220px}.abar small{font-size:13px;flex-basis:100%}
+.abar.p0{background:var(--color-surface-2);color:var(--color-muted)}
+.abar.p3{background:var(--color-danger);color:var(--color-bg);border-color:var(--color-danger)}
+.abar.p2{background:var(--color-warn-bg);color:var(--color-warn-ink);border-color:var(--color-warn-bg)}
+.abar.p1{background:var(--color-accent);color:var(--color-bg);border-color:var(--color-accent)}
+.abar.off{background:var(--color-surface-2);color:var(--color-text)}
+.mon .w{font:700 12px/1.2 var(--font-mono);color:var(--color-warn-ink);background:var(--color-warn-bg);display:inline-block;padding:3px 8px;border-radius:var(--radius-sm);margin:8px 0}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+.waves{min-width:0}.wv{position:relative}.mon .wv canvas{height:130px;margin:0}
+.wv .off{position:absolute;left:52px;top:40px;font:700 14px var(--font-mono);color:var(--color-text);background:var(--color-accent);padding:2px 8px;border-radius:var(--radius-sm)}
+.wv .off[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.tile{border:2px solid var(--color-line);border-radius:var(--radius);padding:8px 10px;display:flex;flex-direction:column;min-width:0;background:var(--color-surface-2)}
+.tile span{font:12px var(--font-mono);color:var(--color-muted)}.tile b{font:700 30px/1.15 var(--font-mono);color:var(--color-text);white-space:nowrap}#t-nibp b{font-size:24px;line-height:1.4}.tile small{font-size:12px;color:var(--color-muted);overflow-wrap:anywhere}
+.tile.p3{border-color:var(--color-danger)}.tile.p3 b{color:var(--color-danger)}
+.tile.p2{border-color:var(--color-warn-bg);border-width:3px}
+.tile.p1{border-color:var(--color-accent)}
+.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}
+.ackb{border:2px solid var(--color-accent)}.clock{font:14px var(--font-mono);align-self:end;color:var(--color-muted)}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lists h3,.fat h3{font-size:16px;margin:6px 0}
+.al{list-style:none;padding:0;margin:0;font-size:14px}.al li{border-left:6px solid var(--color-line);padding:4px 8px;margin:3px 0;background:var(--color-surface-2);border-radius:var(--radius-sm)}
+.al li span{font:700 12px var(--font-mono);margin-right:8px}
+.al li.p3{border-left-color:var(--color-danger)}.al li.p2{border-left-color:var(--color-warn-bg)}.al li.p1{border-left-color:var(--color-accent)}
+.fat p{margin:4px 0;font-size:15px;font-family:var(--font-mono)}
+.mon canvas.trend{height:180px;margin-top:10px}
+.cap{font-size:13px;color:var(--color-muted);margin:4px 0 0}
+@media (max-width:720px){.mgrid{grid-template-columns:1fr}.lists{grid-template-columns:1fr}.tile b{font-size:26px}}`;
+  written.push(write("sim/monitor.html", page({ title: "Hasta başı monitörü simülatörü", depth: 1, body, script: bundle(["alarm.js", "plot.js"], "monitor-app.js"), module: true, extraCss: css })));
+}
 function rehberPage() {
   const rows = MODULES.map((m) => `<tr><td>${m.no}</td><td>${m.durum === "hazir" ? `<a href="${m.slug}/index.html">${esc(m.ad)}</a>` : esc(m.ad)}</td><td>${m.durum === "hazir" ? "<b>yazıldı</b>" : "yakında"}</td></tr>`).join("");
   written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` })));
@@ -599,6 +690,7 @@ oksimetrePage();
 ekgPage();
 steteskopPage();
 tansiyonPage();
+monitorPage();
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");
