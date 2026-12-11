@@ -423,3 +423,27 @@ Bu notlar B1 ve B2'yi değiştirmez. Sadece uygulamayı netleştirir.
 | 2026-12-11 | Arayüz (arayuz-tasarim-sorgu skill'i): ton sakin, klinik, öğretici; font Atkinson Hyperlegible Next ve Mono (OFL 1.1, sitede barınır); tek vurgu rengi camgöbeği-yeşil; tokenlar `tools/tokens.mjs`. Varlık lisansları `CREDITS.md` | kullanıcı kararı; kontrast en az 4.5:1 ölçüldü |
 | 2026-12-11 | Varsayılan tema karanlık. Açık tema üst menüdeki düğmeyle seçilir; seçim tarayıcıda saklanır | kullanıcı kararı |
 | 2026-12-11 | Sarı uyarı şeridi kaldırıldı. "EĞİTİM MODELİ – TANI İÇİN DEĞİL" yazısı her ekranın üst menüsünde etiket olarak kalır (B1 kural 7 değişmedi) | kullanıcı isteği; B1 kural 7 korunur |
+
+## 0.11.0 · Hastane atölyesinde öğrenme yolu
+
+| Aşama | Öğrencinin işi | Kabul ölçütü |
+|---|---|---|
+| Oryantasyon | Hastanede odayı seç veya üç parçalı numune kabıyla başla. | İlk montaja ana sayfadan tek bağlantıyla ulaşılır. |
+| Parçayı tanı | Modelde parçayı seç, görevini oku, bağlı olduğu parçayı bul. | Model üzerindeki ad, kart ve parça listesi aynı seçimi gösterir. |
+| Hazırlık | Malzeme listesinden parçanın adını, miktarını ve temin yolunu bul. | Klavyeyle malzeme adından karta geçilebilir. |
+| Montaj | İleri ve geri düğmeleriyle sırayı izle. | Yalnız takılan parçalar görünür. Adım, bağlantı ve varsa güvenlik uyarısı birlikte okunur. |
+| Temelden sisteme | MODÜL 0 devresinden sensörlere, ardından monitör ve pompa modellerine geç. | Aynı montaj denetimleri her kitte çalışır. |
+| Uygulama | Tıp öğrencisi cihazın kullanım amacını ve sınırlarını açıklar. Mühendislik öğrencisi bağlantıyı simülasyonla sınar. | Örneğin pompada pistonun hesaplanan hacmi ile hortumun çıkış hacmi ayırt edilir. |
+| Gelecek modüller | Mevcut 9–16 sırasını izle. Her yeni kitte üretim veya temin, bağlantı, kontrol ve kaynak bilgisini tamamla. | Öneri durumunu ancak rehber, fizik ve işlev denetimleri tamamlandığında kaldır. |
+
+Yayın kontrolü: kaynak şablondan Pages sayfalarını üret. Mobilde sayfa taşmasını, model seçiminde kamera konumunu ve doğrudan montaj adreslerini kontrol et. Yeni geometrilerde ayrılma, temas, destek ve denge denetimini çalıştır. Donanım kabulünü fiziksel ölçümle kaydet.
+
+### İçerik sırası ve kalan işler
+
+1. **Mekanik bağlantı.** Numune kabında önce gövdeyi seç. Kapağı kaldırınca etiketin neden gövdede kaldığını açıkla. Öğrenci birleştirme sırasını üç adımda görebilir.
+2. **Tek ölçüm.** MODÜL 0–2 içinde taşıyıcı, besleme, algılayıcı ve göstergeyi tanıt. Ateşölçerde öğrenciden sensörü ve ekrana giden veri yolunu bulmasını iste.
+3. **Sinyal ve birden çok ölçüm.** MODÜL 3–7 içinde EKG, steteskop, tansiyon aleti, monitör ve spirometreyi izle. Rehberdeki kullanım amacı ile simülatörde değiştirilen büyüklüğü eşleştir.
+4. **Hareket ve geri bildirim.** MODÜL 8 giriş dersinden sonra su düzeneğinin fiziksel ölçümlerini kaydet. MODÜL 9 için test balonunda ölçüm doğrulaması planla.
+5. **İleri klinik sistemler.** MODÜL 10–15 için her cihazın klinik amacını, öğretilecek alt sistemi ve izin verilen eğitim biçimini mevcut oda kaydından al. Gerçek cihazın şematik montajını eğitim kitinin yapım adımlarından ayır.
+6. **Yeni cihaz kabulü.** Önce mevcut modellerin hangi öğrenme hedefini karşılamadığını yaz. Parça ve bağlantı iddialarını üretici belgeleriyle doğrula. Geometrinin temaslarını, sökme yolunu ve klinik kullanım sınırını incele.
+7. **Yayın ve izleme.** Her sürümde bir tıp öğrencisine parçanın görevini buldur. Bir mühendislik öğrencisine malzeme listesinden başlayarak bağlantıyı gösterme görevi ver. İkisi için de takıldıkları adımı kaydet. Bu kullanıcı çalışması henüz yapılmadı.

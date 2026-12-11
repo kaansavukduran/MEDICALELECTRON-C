@@ -12,12 +12,12 @@ const LAYOUT = {
   goruntuleme: { tint: 0xc9dbee, place: [["mri", 1.9, 2.1, 0, 0], ["bt", 4.6, 1.6, 0, 0], ["ultrason", 5.2, 4.2, -30, 0]] },
   nukleer: { tint: 0xdad0ee, place: [["pet", 2.0, 1.6, 0, 0], ["gamaKamera", 4.6, 2.0, 0, 0]] },
   ameliyathane: { tint: 0xc4e8dc, place: [["anestezi", 1.0, 1.4, 20, 0], ["elektrokoter", 4.9, 1.3, -20, 0.78], ["endoskop", 5.0, 3.9, -40, 0]], furniture: ["orTable", "surgicalLamp", "trolley"] },
-  laboratuvar: { tint: 0xeee2c4, place: [["santrifuj", 0.6, 1.2, 90, 0.92], ["inkubator", 0.6, 2.4, 90, 0.92], ["otoklav", 3.4, 0.6, 0, 0]], furniture: ["labBench"] },
+  laboratuvar: { tint: 0xeee2c4, place: [["numunekabi", 0.55, 3.65, 0, 0.92], ["santrifuj", 0.6, 1.2, 90, 0.92], ["inkubator", 0.6, 2.4, 90, 0.92], ["otoklav", 3.4, 0.6, 0, 0]], furniture: ["labBench"] },
   "yogun-bakim": { tint: 0xcfe2f3, place: [["monitor", 1.0, 1.4, 0, 0], ["ventilator", 1.0, 3.5, 40, 0], ["pompa", 4.6, 1.2, 0, 1.25]], furniture: ["bedICU", "ivPole"] },
   acil: { tint: 0xf2d5cf, place: [["ekg", 4.4, 1.3, -10, 0.92], ["defibrilator", 4.4, 3.3, -20, 0.92]], furniture: ["stretcher", "crashCart", "erCart"] },
   solunum: { tint: 0xcde8ec, place: [["spirometre", 2.0, 1.8, 0, 0.76]], furniture: ["deskSpiro", "chairA", "chairB"] },
   poliklinik: { tint: 0xdde6d4, place: [["atesolcer", 1.3, 1.1, 30, 0.76], ["oksimetre", 1.7, 1.5, 0, 0.76], ["steteskop", 1.2, 1.9, 0, 0.76], ["tansiyon", 1.8, 2.3, 0, 0.76]], furniture: ["deskPol", "exam", "chairP"] },
-  atolye: { tint: 0xeadcc0, place: [["esp32", 1.65, 1.6, 0, 0.92], ["breadboard", 1.7, 1.95, 90, 0.92], ["multimetre", 1.65, 2.55, 10, 0.92], ["havya", 1.6, 3.2, 90, 0.92]], furniture: ["workbench", "chairW", "cabinet"] },
+  atolye: { tint: 0xeadcc0, place: [["esp32", 1.65, 1.6, 0, 0.924], ["breadboard", 1.7, 1.95, 90, 0.924], ["multimetre", 1.65, 2.55, 10, 0.924], ["havya", 1.6, 3.2, 90, 0.924]], furniture: ["workbench", "chairW", "cabinet"] },
 };
 
 // ---------- mobilya ----------
@@ -67,7 +67,13 @@ const FURN = {
   deskPol: () => [table(1.2, 2.0, 0.76), 1.5, 1.7, 0],
   exam: () => { const g = new THREE.Group(); g.add(table(0.7, 1.9, 0.62, M.grey)); g.add(box(0.66, 0.1, 1.86, M.mattress, 0, 0.67, 0, 0.04), box(0.6, 0.08, 0.4, M.mattress, 0, 0.76, -0.72, 0.04)); return [g, 4.6, 2.5, 0]; },
   chairP: () => [chair(), 2.6, 1.7, -90],
-  workbench: () => { const g = table(1.0, 2.6, 0.92, M.wood); g.add(box(0.95, 0.6, 0.04, M.grey, 0, 1.25, -1.28), box(1.0, 0.04, 2.6, M.zinc, 0, 0.15, 0)); return [g, 1.6, 2.3, 0]; },
+  workbench: () => {
+    const bench = table(1.0, 2.6, 0.92, M.wood);
+    const mat = box(0.86, 0.004, 2.42, M.teal, 0, 0.922, 0);
+    bench.add(mat, box(0.95, 0.6, 0.04, M.grey, 0, 1.22, -1.28),
+      box(1.0, 0.04, 2.6, M.zinc, 0, 0.15, 0));
+    return [bench, 1.6, 2.3, 0];
+  },
   chairW: () => [chair(), 2.6, 2.3, -90],
   cabinet: () => { const g = new THREE.Group(); g.add(box(1.0, 1.9, 0.5, M.grey, 0, 0.95, 0, 0.02), box(0.004, 1.8, 0.01, M.dark, 0, 0.95, 0.252), box(0.03, 0.15, 0.02, M.dark, 0.06, 1.0, 0.26), box(0.03, 0.15, 0.02, M.dark, -0.06, 1.0, 0.26)); return [g, 4.8, 0.4, 0]; },
 };

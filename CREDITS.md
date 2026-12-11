@@ -17,3 +17,4 @@ Bu liste yasal güvence değildir. Ticari kullanımdan önce lisansları bir uzm
 - Font dosyalarında →, µ ve Ω işaretleri yoktur. Tarayıcı bu işaretleri sistem fontuyla gösterir.
 - Sitede marka logosu, maskot ve yapay zekâ ile üretilmiş fotoğraf yoktur. 3B modeller kodla üretilir.
 - Tasarım kararları ve renk tokenları: `tools/tokens.mjs`.
+- 0.11.0 sürümündeki numune kabı ve eğitim etiketi, Codex ile proje için yazılan Three.js geometrisi ve Canvas çizimidir. Tarayıcı simgesi aynı sürümde proje için çizildi.

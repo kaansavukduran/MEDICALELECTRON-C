@@ -15,14 +15,11 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 ## Nasıl başlanır
 
 1. Siteyi aç: `https://kaansavukduran.github.io/MEDICALELECTRON-C/`. Site 3B sanal hastanedir.
-2. Hastaneyi sürükleyerek döndür. Tekerlekle veya iki parmakla yakınlaştır.
-3. Ön sağdaki "Klinik mühendislik atölyesi" odasına tıkla.
-4. Bir cihaza tıkla. Cihaz döner tabla üstünde tek başına açılır.
-5. "Parçala" kaydırıcısını sağa çek. Parçalar ayrılır. Bir parçaya tıkla. Adı ve görevi görünür.
-6. Cihaz panelindeki "Eğitim modelini parça parça kur (3B)" bağlantısına tıkla. Yapım atölyesi açılır.
-7. Yapım atölyesinde "Adım adım kur" düğmesine bas. Model sıfırdan, parça parça birleşir. Her adımda ne yapacağın yazar.
-8. MODÜL 0 ile başla. Dersleri sırayla izle.
-9. Bir modülün kabul ölçütü geçmeden sonrakine geçme.
+2. **İlk montaja başla** bağlantısını aç. Boş numune kabını üç adımda tanı.
+3. **İleri** ile bir sonraki parçayı ekle. **Malzeme listesi** sekmesinde parça adına dokun.
+4. Hastaneye dön. Öğrenme sırasından temel devreyi, ateşölçeri ve hasta başı monitörünü incele.
+5. Başka bir cihaz için odasına dokun veya **Odaya göre cihaz seç** listesini aç.
+6. Eğitim kitinde montajı tamamla. Modülün rehberi ve simülatörüyle sonucu kontrol et.
 
 ## Güvenlik kuralları (değişmez)
 
@@ -49,7 +46,7 @@ Tam metin: `PLAN.md` B1.
 | 5 | Otomatik tansiyon aleti | Poliklinik | Yazıldı |
 | 6 | Hasta başı monitörü | Yoğun bakım | Yazıldı |
 | 7 | Spirometre | Solunum laboratuvarı | Yazıldı |
-| 8 | Şırınga pompası | Yoğun bakım | Bekliyor |
+| 8 | Şırınga pompası | Yoğun bakım | Giriş dersi, model ve simülatör hazır |
 | 9 | Ventilatör modeli | Yoğun bakım | Bekliyor |
 | 10 | Defibrilatör (yazılım) | Acil servis | Bekliyor |
 | 11 | Ultrason | Görüntüleme | Bekliyor |

@@ -1,5 +1,11 @@
 # Sürüm geçmişi
 
+## 0.11.0 · 2026-12-11 · Adım adım hastane atölyesi
+
+- Sanal hastanede ilk montajdan sensör ve monitöre uzanan öğrenme yolu.
+- Malzeme satırından parça seçimi, tek adımlı montaj ve cihaz üzerinde parça etiketi.
+- Laboratuvar tezgâhında üç parçalı numune taşıma kabı. MODÜL 8 için su pompasının giriş dersi.
+
 ## 0.10.0 · 2026-12-11 · MODÜL 7 · Spirometre
 
 - Rehber: `docs/m07-spirometre/` (a–h bölümleri ve dört ders: pnömotakograf, devre, kod, doğrulama).

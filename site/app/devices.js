@@ -2,6 +2,7 @@
 // Her cihaz kendi dosyasındadır: site/app/dev/<id>.js (info, build, q). Ortak yapıcılar: site/app/dev/lib.js.
 // Modeller şematiktir: gerçek cihazın parça düzenini öğretir, ölçüleri yaklaşıktır.
 export { M, box, cyl, tube, screenTexture, tickScreens } from "./dev/lib.js";
+import * as d_numunekabi from "./dev/numunekabi.js";
 import * as d_atesolcer from "./dev/atesolcer.js";
 import * as d_oksimetre from "./dev/oksimetre.js";
 import * as d_steteskop from "./dev/steteskop.js";
@@ -28,7 +29,7 @@ import * as d_multimetre from "./dev/multimetre.js";
 import * as d_havya from "./dev/havya.js";
 import * as d_breadboard from "./dev/breadboard.js";
 
-const MODS = { atesolcer: d_atesolcer, oksimetre: d_oksimetre, steteskop: d_steteskop, tansiyon: d_tansiyon, ekg: d_ekg, monitor: d_monitor, spirometre: d_spirometre, pompa: d_pompa, ventilator: d_ventilator, defibrilator: d_defibrilator, ultrason: d_ultrason, bt: d_bt, mri: d_mri, pet: d_pet, gamaKamera: d_gamaKamera, anestezi: d_anestezi, elektrokoter: d_elektrokoter, endoskop: d_endoskop, santrifuj: d_santrifuj, inkubator: d_inkubator, otoklav: d_otoklav, esp32: d_esp32, multimetre: d_multimetre, havya: d_havya, breadboard: d_breadboard };
+const MODS = { numunekabi: d_numunekabi, atesolcer: d_atesolcer, oksimetre: d_oksimetre, steteskop: d_steteskop, tansiyon: d_tansiyon, ekg: d_ekg, monitor: d_monitor, spirometre: d_spirometre, pompa: d_pompa, ventilator: d_ventilator, defibrilator: d_defibrilator, ultrason: d_ultrason, bt: d_bt, mri: d_mri, pet: d_pet, gamaKamera: d_gamaKamera, anestezi: d_anestezi, elektrokoter: d_elektrokoter, endoskop: d_endoskop, santrifuj: d_santrifuj, inkubator: d_inkubator, otoklav: d_otoklav, esp32: d_esp32, multimetre: d_multimetre, havya: d_havya, breadboard: d_breadboard };
 // parts: { anahtar: [ad, görev] }. klinikte: cihaz hastanede ne yapar.
 export const DEVICES = Object.fromEntries(Object.entries(MODS).map(([k, m]) => [k, m.info]));
 export const DEV_Q = Object.fromEntries(Object.entries(MODS).map(([k, m]) => [k, m.q || {}]));

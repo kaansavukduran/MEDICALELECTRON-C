@@ -162,7 +162,7 @@ footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-
 
 function page({ title, depth = 0, body, script = "", module = false, extraCss = "", wide = true }) {
   const up = "../".repeat(depth);
-  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Tıbbi Cihaz Atölyesi</title>${THEME_HEAD}<style>${ISO_CSS}${tokensCss(up)}${PAGE_CSS}${extraCss}</style></head><body class="iso" data-theme="dark">${THEME_BODY}<header class="top"><div class="brand"><a href="${up}index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">${WARN}</span></div><nav><a href="${up}index.html">Sanal hastane (3B)</a><a href="${up}rehber.html">Rehber</a><a href="${up}sim/index.html">Simülatörler</a><a href="${REPO}">GitHub</a>${THEME_BTN}</nav></header><main class="${wide ? "" : "doc"}">${body}</main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</footer>${script ? `<script type="${module ? "module" : "text/javascript"}">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
+  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="${up}favicon.ico"><title>${esc(title)} · Tıbbi Cihaz Atölyesi</title>${THEME_HEAD}<style>${ISO_CSS}${tokensCss(up)}${PAGE_CSS}${extraCss}</style></head><body class="iso" data-theme="dark">${THEME_BODY}<header class="top"><div class="brand"><a href="${up}index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">${WARN}</span></div><nav><a href="${up}index.html">Sanal hastane (3B)</a><a href="${up}rehber.html">Rehber</a><a href="${up}sim/index.html">Simülatörler</a><a href="${REPO}">GitHub</a>${THEME_BTN}</nav></header><main class="${wide ? "" : "doc"}">${body}</main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</footer>${script ? `<script type="${module ? "module" : "text/javascript"}">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
 }
 
 function write(rel, html) {
@@ -213,6 +213,9 @@ body.nopanel #panel{display:none}
 #tip{position:fixed;pointer-events:none;background:rgba(20,24,30,.9);color:#fff;font-size:13px;padding:5px 9px;border-radius:6px;z-index:9}
 .legend{position:absolute;left:12px;bottom:12px;font-size:12px;background:color-mix(in srgb,var(--anatomy-card) 85%,transparent);padding:6px 10px;border-radius:8px;color:var(--anatomy-text)}
 
+#model-label{position:absolute;transform:translate(-50%,-120%);pointer-events:none;background:var(--anatomy-card);color:var(--anatomy-strong);border:1px solid var(--anatomy-faint);border-radius:5px;padding:4px 9px}
+.route-list{padding-left:24px}.route-list li{padding:8px 4px;border-bottom:1px solid var(--anatomy-faint)}.route-list small{display:block;color:var(--anatomy-muted)}
+#panel details{margin:18px 0}summary{cursor:pointer}
 .legend .mob{display:none}
 @media (max-width:900px),(orientation:portrait) and (pointer:coarse){.legend .dsk{display:none}.legend .mob{display:inline}.bar{flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}.bar strong{font-size:13px}.bar nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bar a,.bar button{white-space:nowrap;padding:5px 9px;font-size:13px}.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 55% minmax(0,1fr)}#panel{box-shadow:0 -1px 0 var(--anatomy-faint)}body.nopanel .app{grid-template-rows:auto 1fr 0}}
 `;
@@ -269,12 +272,12 @@ const MOTIONS = [];`;
   }
 }
 function yapPage() {
-  const cards = KIT_META.map((k) => `<a href="yap/${k.id}.html"><b>MODÜL ${k.modul} · ${esc(k.ad)}</b><span>${esc(k.ozet)}${k.durum === "oneri" ? " (parça seçimi ÖNERİ)" : ""}</span></a>`).join("");
+  const kitLink = (k) => `<a href="yap/${k.id}.html#montaj"><b>MODÜL ${k.modul} · ${esc(k.ad)}</b><span>${esc(k.ozet)}${k.durum === "oneri" ? " (parça seçimi ÖNERİ)" : ""}</span></a>`;
   const sims = SIM_ONLY.map((x) => `<li><b>MODÜL ${x.modul} · ${esc(x.ad)}</b>: ${esc(x.not)}</li>`).join("");
   const body = `<h1>Yapım atölyesi</h1>
-<p class="lead">Her eğitim modeli döndürülebilir, parçalara ayrılan bir 3B modeldir. Bir parçaya tıkla: ne işe yaradığını, kendin yapıp yapamayacağını, nasıl yapılacağını veya nereden alınacağını ve neye bağlandığını öğren. Her sayfada malzeme listesi ve montaj sırası vardır.</p>
-<p>Modeller fizik denetiminden geçer: iç içe geçen veya havada duran parça yoktur (exploded-3d-q).</p>
-<div class="cards">${cards}</div>
+<p class="lead">Bir model seç. Malzemeleri incele ve montajda her parçayı sırayla yerine koy.</p>
+${[[0, 2, "Temel devre ve sensörler"], [3, 8, "Sinyal, ölçüm ve kontrol"], [9, 15, "İleri cihaz modelleri"]].map(([lo, hi, title]) =>
+  `<h2>${title}</h2><div class="cards">${KIT_META.filter(k => k.modul >= lo && k.modul <= hi).map(kitLink).join("")}</div>`).join("")}
 <h2>Yapılacak donanımı olmayan modüller</h2><ul>${sims}</ul>`;
   // Eski adres yap.html#m03 yeni sayfaya gider.
   const script = `if (/^#m\\d\\d$/.test(location.hash)) location.replace("yap/" + location.hash.slice(1) + ".html");`;
@@ -283,12 +286,12 @@ function yapPage() {
 
 function indexPage() {
   const data = JSON.stringify({ ROOMS, MODULES, BICIM }).replace(/</g, "\\u003c");
-  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sanal hastane · Tıbbi Cihaz Atölyesi</title>
+  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="favicon.ico"><title>Sanal hastane · Tıbbi Cihaz Atölyesi</title>
 ${THEME_HEAD}<style>${ISO_CSS}${tokensCss("")}${PAGE_CSS}${APP_CSS}</style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script></head>
 <body class="iso" data-theme="dark">${THEME_BODY}
-<div class="app"><div class="bar"><span class="brand"><strong>Tıbbi Cihaz Atölyesi · Sanal hastane</strong><span class="edu" role="note">${WARN}</span></span><nav><button id="btn-home" type="button">Hastane</button><a href="rehber.html">Rehber</a><a href="yap.html">Yapım atölyesi (3B)</a><a href="sim/index.html">Simülatörler</a><a href="harita.html">Kat planı (2B)</a><button id="btn-panel" type="button">Paneli aç/kapat</button><a href="${REPO}">GitHub</a>${THEME_BTN}</nav></div>
-<div class="view"><canvas id="scene" tabindex="0" aria-label="3B sanal hastane. Sürükleyerek döndür, tekerlekle yakınlaştır, odaya ve cihaza tıkla."></canvas><div class="legend"><span class="dsk">Sürükle: döndür · Tekerlek: yakınlaştır · Sağ tuş: kaydır · Tıkla: aç</span><span class="mob">Bir parmak: döndür · İki parmak: yakınlaştır · Dokun: aç</span></div></div>
+<div class="app"><div class="bar"><span class="brand"><strong>Tıbbi Cihaz Atölyesi · Sanal hastane</strong><span class="edu" role="note">${WARN}</span></span><nav><button id="btn-home" type="button">Hastane</button><a href="rehber.html">Rehber</a><a href="yap.html">Yapım atölyesi (3B)</a><button id="btn-panel" type="button" aria-expanded="true" aria-controls="panel">Paneli gizle</button>${THEME_BTN}</nav></div>
+<div class="view"><canvas id="scene" tabindex="0" aria-label="3B sanal hastane. Sürükleyerek döndür, tekerlekle yakınlaştır, odaya ve cihaza tıkla."></canvas><span id="model-label" hidden></span><div class="legend"><span class="dsk">Sürükle: döndür · Tekerlek: yakınlaştır · Sağ tuş: kaydır · Tıkla: aç</span><span class="mob">Bir parmak: döndür · İki parmak: yakınlaştır · Dokun: aç</span></div></div>
 <aside id="panel"><div id="panel-body"><p>3B sahne yükleniyor…</p><noscript>Bu sayfa JavaScript ve WebGL ister. Rehbere geç: <a href="m00-temel-beceriler/index.html">MODÜL 0</a>.</noscript></div></aside></div>
 <div id="tip" hidden></div>
 <script type="application/json" id="hastane-data">${data}</script>

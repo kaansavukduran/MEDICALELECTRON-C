@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ESP32 DevKit V1 kartı</title>
+<link rel="icon" href="../favicon.ico">
 <!-- exploded-3d-q şablonu (skill: .claude/skills/exploded-3d-q, assets/starter.html). Üretici: tools/build-site.mjs.
      Proje ekleri (motorda): uyarı çubuğu ve gezinme, parça kodu (kod), kamera sınırı (tools/camera.mjs), sayfa bilgisi (#info).
      Bu dosyayı elle değiştirme; şablon tools/q-template.html dosyasıdır. -->
@@ -101,11 +102,6 @@
   th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--dim); font-weight:600; font-size:13px; }
   tr.pick { cursor:pointer; } tr.pick:hover { background:var(--color-surface-2); }
-  #steps { list-style:none; margin:0; padding:0; counter-reset: s; }
-  #steps li { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:0 0 8px; background:var(--card); cursor:pointer; }
-  #steps li[aria-current=true] { border-color:var(--acc); }
-  #steps li b { margin-right:6px; }
-  #steps li .j { color:var(--dim); font-size:14px; margin-top:2px; }
   .stepnav { display:flex; gap:8px; margin:0 0 12px; flex-wrap:wrap; align-items:center; }
   .muted { color:var(--dim); }
 
@@ -126,6 +122,42 @@
     #bar button { padding:5px 8px; font-size:13px; }
     #toCard { top:auto; bottom:112px; right:10px; }
   }
+
+  .workbench { max-width:1600px; margin:auto; }
+  #learn { display:flex; flex-direction:column; min-width:0; }
+  #main { order:-1; padding:16px; }
+  #partsCol { border:0; border-top:1px solid var(--line); padding:16px; }
+  #stage { background:var(--panel); }
+  #stage header { max-width:calc(100% - 35px); }
+  #stepBadge { top:auto; bottom:68px; pointer-events:none; }
+  #bar { z-index:2; }
+  summary { cursor:pointer; font-weight:600; }
+  #bar details { position:relative; }
+  #bar summary { white-space:nowrap; font-size:14px; padding:6px; }
+  .view-options { position:absolute; bottom:calc(100% + 12px); right:0; display:grid; gap:4px;
+                  background:var(--panel); padding:8px; border:1px solid var(--line); border-radius:8px; }
+  #bom { overflow-x:auto; }
+  #bom button { white-space:normal; text-align:left; }
+  .lbl small { display:none; color:var(--dim); }
+  .lbl.active small { display:block; }
+  #stepContent h2 { margin:0 0 8px; }
+  #stepContent p { margin:6px 0; }
+  #stepContent .warning { border-inline-start:3px solid var(--color-danger); padding-left:10px; }
+  #build progress { width:100%; accent-color:var(--acc); height:5px; }
+  .stepnav { margin-top:14px; }
+  .stepnav [data-step="next"] { background:var(--color-accent); color:var(--color-accent-ink); border-color:var(--color-accent); }
+  #build select { max-width:100%; font:inherit; background:var(--panel); color:var(--fg); padding:6px; }
+  #card > details { padding:10px 0; border-top:1px solid var(--line); }
+  @media(min-width:950px) and (orientation:landscape) {
+    .workbench { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(350px,1fr); align-items:start; }
+    #stage { position:sticky; top:0; height:calc(100svh - 55px); max-height:900px; }
+    #learn { border-left:1px solid var(--line); }
+    #main { padding:22px; }
+  }
+  @media(max-width:949px) {
+    #stage { min-height:240px; height:43svh; }
+    #parts button.name { white-space:normal; }
+  }
 </style>
 <script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script>
 </head>
@@ -135,19 +167,19 @@ addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-
 b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
 b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script>
 <nav class="topnav" aria-label="Site"><strong>Tıbbi Cihaz Atölyesi · Gerçek cihaz</strong><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span><a href="../index.html#cihaz-esp32">Sanal hastane (3B)</a><a href="../yap.html">Yapım atölyesi</a><a href="../rehber.html">Rehber</a><a href="../sim/sinyal.html">Simülatör</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav>
-<div id="stage">
+<div class="workbench"><div id="stage">
   <canvas id="c" aria-label="Döndürülebilir 3B model. Parçaları aşağıdaki listeden de seçebilirsin."></canvas>
-  <header><h1 id="title"></h1><p>Sürükle: döndür · Tekerlek/iki parmak: yakınlaştır · Tıkla: parçayı aç (açıklama aşağıda)</p></header>
+  <header><h1 id="title"></h1><p>Döndürmek için sürükle. İncelemek için parçaya dokun.</p></header>
   <div id="stepBadge"></div>
   <button id="toCard">Açıklamaya in</button>
   <div id="bar" role="toolbar" aria-label="Görünüm">
     <label>Parçalara ayır <input id="explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="Parçalara ayırma miktarı"></label>
     <button id="btnExplode" aria-pressed="false" title="E">Ayır</button>
-    <button id="btnColor" aria-pressed="false" title="C">Renk kodu</button>
+    <details><summary>Görünüm</summary><div class="view-options"><button id="btnColor" aria-pressed="false" title="C">Renk kodu</button>
     <button id="btnLabels" aria-pressed="true" title="L">Etiketler</button>
     <button id="btnIsolate" aria-pressed="false" title="I">Sadece seçili</button>
     <button id="btnMotion" aria-pressed="false" title="M" hidden>Hareket</button>
-    <button id="btnReset" title="R">Sıfırla</button>
+    <button id="btnReset" title="R">Sıfırla</button></div></details>
   </div>
   <div id="labels"></div>
 </div>
@@ -159,17 +191,17 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
     <ul id="parts"></ul>
   </nav>
   <main id="main">
-    <div id="tabs" role="tablist">
+    <div id="tabs" role="tablist" aria-label="Öğrenme görünümü">
       <button role="tab" id="tabPart" aria-selected="true" aria-controls="card">Parça</button>
       <button role="tab" id="tabBom" aria-selected="false" aria-controls="bom">Malzeme listesi</button>
       <button role="tab" id="tabBuild" aria-selected="false" aria-controls="build">Montaj sırası</button>
     </div>
-    <div id="card" class="pane" role="tabpanel" aria-live="polite"></div>
-    <div id="bom" class="pane" role="tabpanel" hidden></div>
-    <div id="build" class="pane" role="tabpanel" hidden></div>
+    <div id="card" class="pane" role="tabpanel" aria-labelledby="tabPart" aria-live="polite"></div>
+    <div id="bom" class="pane" role="tabpanel" aria-labelledby="tabBom" hidden></div>
+    <div id="build" class="pane" role="tabpanel" aria-labelledby="tabBuild" hidden></div>
   </main>
 </div>
-<div id="tip" hidden></div>
+</div><div id="tip" hidden></div>
 
 <script type="module">
 import * as THREE from "three";
@@ -301,7 +333,7 @@ for (const def of PARTS) {
   li.innerHTML = `<input type="checkbox" checked aria-label="${esc(def.name)} görünür"><span class="sw" style="background:${def.color}"></span><button class="name"><span>${esc(def.name)}</span><span class="tag ${mode}">${MODES[mode].t}</span></button>`;
   li.querySelector("input").addEventListener("change", (e) => { P.get(def.id).vis = e.target.checked; });
   const b = li.querySelector("button.name");
-  b.addEventListener("click", () => { showTab("card"); select(def.id, true); });
+  b.addEventListener("click", () => { showTab("card"); select(def.id); });
   b.addEventListener("mouseenter", () => (S.hover = def.id));
   b.addEventListener("mouseleave", () => (S.hover = null));
   P.get(def.id).btn = b;
@@ -310,7 +342,17 @@ for (const def of PARTS) {
 
 // Floating labels
 const labelsEl = $("#labels");
-for (const [, p] of P) { const d = document.createElement("div"); d.className = "lbl"; d.textContent = p.def.name; d.style.borderColor = p.def.color; labelsEl.append(d); p.lbl = d; }
+for (const [, p] of P) {
+  const label = document.createElement("div");
+  label.className = "lbl";
+  label.textContent = p.def.name;
+  const mode = document.createElement("small");
+  mode.textContent = MODES[p.def.make?.mode || "buy"].t;
+  label.append(mode);
+  label.style.borderColor = p.def.color;
+  labelsEl.append(label);
+  p.lbl = label;
+}
 
 // ---------- explanation card ----------
 const ul = (a) => a?.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">Yok.</p>`;
@@ -322,7 +364,7 @@ function cardHTML(d) {
   <div class="meta">${m.difficulty ? `<span>Zorluk: ${m.difficulty}/5</span>` : ""}${m.time ? `<span>Süre: ${esc(m.time)}</span>` : ""}${m.qty ? `<span>Adet: ${esc(m.qty)}</span>` : ""}${d.kod ? `<span class="kod">Kod: ${esc(d.kod)}</span>` : ""}<span>${PARTS.length} parçanın ${i + 1}.'si</span></div>
   <section><h3>Ne işe yarar</h3><p>${esc(d.plain)}</p>${d.like ? `<p class="like">Benzetme: ${esc(d.like)}</p>` : ""}${d.without ? `<p class="without">Bu parça olmazsa: ${esc(d.without)}</p>` : ""}
     ${d.detail ? `<details><summary>Ayrıntı</summary><p>${esc(d.detail)}</p></details>` : ""}</section>
-  <section><h3>Yapılabilir mi?</h3><p><b>${MODES[mode].t}.</b> ${esc(m.why || MODES[mode].long)}</p></section>`;
+  <details><summary>Yapım ve temin</summary><section><h3>Yapılabilir mi?</h3><p><b>${MODES[mode].t}.</b> ${esc(m.why || MODES[mode].long)}</p></section>`;
   if (mode !== "buy" || m.steps?.length) {
     h += `<section><h3>${mode === "mod" ? "Nasıl uyarlanır" : "Nasıl yapılır"}</h3>
       <div class="two"><div><h4>Malzeme</h4>${ul(m.materials)}</div><div><h4>Araç</h4>${ul(m.tools)}</div></div>
@@ -339,6 +381,7 @@ function cardHTML(d) {
       ${s.alt ? `<p style="margin-top:8px"><b>Alternatif:</b> ${esc(s.alt)}</p>` : ""}
       ${s.links?.length ? `<p style="margin-top:8px">${s.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(" · ")}</p>` : ""}</section>`;
   }
+  h += "</details>";
   if (m.joins || neighbours.length) h += `<section><h3>Nasıl bağlanır</h3>${m.joins ? `<p>${esc(m.joins)}</p>` : ""}
       ${neighbours.length ? `<div class="chips">${neighbours.map((n) => `<button class="chip" data-go="${n.id}" style="border-color:${n.color}">${esc(n.name)}</button>`).join("")}</div>` : ""}</section>`;
   if (m.safety) h += `<section class="safety"><h3>Güvenlik</h3><p>${esc(m.safety)}</p></section>`;
@@ -346,25 +389,23 @@ function cardHTML(d) {
   return h;
 }
 const card = $("#card");
-card.innerHTML = `<h2>Bir parça seç</h2><p class="muted">Modele tıkla ya da soldaki listeden bir ad seç. Kart; parçanın ne işe yaradığını, nasıl yapıldığını ya da nereden alınacağını gösterir.</p>`;
+const emptyCard = `<h2>Bir parça seç</h2><p class="muted">Modelde bir parçaya dokun veya listeden adını seç.</p>`;
+card.innerHTML = emptyCard;
 card.addEventListener("click", async (e) => {
   const t = e.target.closest("button"); if (!t) return;
-  if (t.dataset.nav) { const i = PARTS.findIndex((d) => d.id === S.sel) + +t.dataset.nav; if (PARTS[i]) select(PARTS[i].id, true); }
-  else if (t.dataset.go) select(t.dataset.go, true);
+  if (t.dataset.nav) { const i = PARTS.findIndex((d) => d.id === S.sel) + +t.dataset.nav; if (PARTS[i]) select(PARTS[i].id); }
+  else if (t.dataset.go) select(t.dataset.go);
   else if (t.dataset.copy) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Kopyalandı"; setTimeout(() => (t.textContent = t.dataset.copy), 1200); } catch { /* clipboard blocked: the text is still visible */ } }
 });
 
-function select(id, focus = false) {
+function select(id) {
   S.sel = id;
   for (const [k, p] of P) p.btn.setAttribute("aria-current", k === id ? "true" : "false");
-  if (!id) return;
-  P.get(id).btn.scrollIntoView({ block: "nearest", inline: "nearest" });
-  card.innerHTML = cardHTML(P.get(id).def);
-  if (focus) {
-    const b = boundsOf(P.get(id).obj), c = b.getCenter(new THREE.Vector3()), r = Math.max(b.getSize(new THREE.Vector3()).length(), radius * 0.7);
-    const dir = camera.position.clone().sub(controls.target).normalize();
-    camGoal = { pos: c.clone().addScaledVector(dir, fitDist(r * 0.5) * 1.3), target: c, t0: performance.now() };
-  }
+  if (!id) { card.innerHTML = emptyCard; updateToCard(); return; }
+  const part = P.get(id);
+  part.vis = true;
+  part.btn.closest("li").querySelector("input").checked = true;
+  card.innerHTML = cardHTML(part.def);
   updateToCard();
 }
 
@@ -372,7 +413,7 @@ function select(id, focus = false) {
 function bomHTML() {
   const rows = PARTS.map((d) => { const m = d.make || {}, mode = m.mode || "buy";
     const what = mode === "buy" ? (m.source?.names || []).join(" · ") : (m.materials || []).slice(0, 3).join(", ");
-    return `<tr class="pick" data-id="${d.id}"><td><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${d.color};margin-right:6px"></span>${esc(d.name)}</td>
+    return `<tr class="pick" data-id="${d.id}"><td><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${d.color};margin-right:6px"></span><button type="button">${esc(d.name)}</button></td>
       <td class="kod">${esc(d.kod || "")}</td><td><span class="tag ${mode}">${MODES[mode].t}</span></td><td>${esc(m.qty || "1")}</td><td>${esc(what)}</td></tr>`; }).join("");
   return `<p class="muted">Satıra dokun: parçanın kartı açılır. "Ne gerekir" sütunu: hazır alınacak parçada piyasa adı, yapılacak parçada ana malzeme.</p>
   <table><thead><tr><th>Parça</th><th>Kod</th><th>Yol</th><th>Adet</th><th>Ne gerekir</th></tr></thead><tbody>${rows}</tbody></table>
@@ -380,35 +421,51 @@ function bomHTML() {
 }
 const TOOLS_ALL = [...new Set(PARTS.flatMap((d) => d.make?.tools || []))];
 $("#bom").innerHTML = bomHTML();
-$("#bom").addEventListener("click", (e) => { const r = e.target.closest("tr[data-id]"); if (r) { showTab("card"); select(r.dataset.id, true); } });
+$("#bom").addEventListener("click", (e) => { const r = e.target.closest("tr[data-id]"); if (r) { showTab("card"); select(r.dataset.id); } });
 
 // ---------- assembly order ----------
 function buildHTML() {
-  return `<p class="muted">Montaj sırası, sökme sırasının tersidir. Bir adıma dokun: modelde o adıma kadar takılan parçalar kalır, son takılan parça öne çıkar.</p>
-  <div class="stepnav"><button data-step="prev">Önceki adım</button><button data-step="next">Sonraki adım</button><button data-step="all">Bütün model</button><span id="stepTxt" class="muted"></span></div>
-  <ol id="steps">${ORDER.map((id, n) => { const d = P.get(id).def;
-    return `<li data-n="${n}"><b>${n + 1}.</b>${esc(d.name)} <span class="tag ${d.make?.mode || "buy"}">${MODES[d.make?.mode || "buy"].t}</span><div class="j">${esc(d.make?.joins || "")}</div></li>`; }).join("")}</ol>`;
+  return `<div id="stepContent" aria-live="polite"></div>
+    <progress id="progress" aria-label="Montaj ilerlemesi" max="${ORDER.length}" value="0"></progress>
+    <div class="stepnav"><button data-step="prev">Geri</button><button data-step="next">İleri</button><button data-step="all">Bütün model</button></div>
+    <label>Adıma git <select id="chooseStep"><option value="">Bütün model</option>${ORDER.map((id,n) => `<option value="${n}">${n+1}. ${esc(P.get(id).def.name)}</option>`).join("")}</select></label>`;
 }
 $("#build").innerHTML = buildHTML();
+$("#chooseStep").addEventListener("change", e => {
+  if (e.target.value === "") { setStep(null); select(null); overview(false); }
+  else setStep(Number(e.target.value));
+});
+let lastStep = 0;
 function setStep(n) {
   const entering = S.step === null && n !== null;
   S.step = n;
-  $("#build").querySelectorAll("#steps li").forEach((li) => li.setAttribute("aria-current", +li.dataset.n === n ? "true" : "false"));
+  if (n !== null) lastStep = n;
+  $("#chooseStep").value = n ?? "";
+  $("#progress").value = n === null ? 0 : n + 1;
+  $('[data-step="prev"]').disabled = n === null || n === 0;
+  $('[data-step="next"]').disabled = n === ORDER.length - 1;
   const badge = $("#stepBadge");
-  if (n === null) { badge.style.display = "none"; $("#stepTxt").textContent = ""; return; }
+  if (n === null) { badge.style.display = "none"; $("#stepContent").textContent = "Modelin tüm parçaları görünür."; return; }
   const d = P.get(ORDER[n]).def;
   badge.style.display = "block"; badge.textContent = `Montaj ${n + 1}/${ORDER.length}: ${d.name}`;
-  $("#stepTxt").textContent = `Adım ${n + 1} / ${ORDER.length}`;
+  const m = d.make || {};
+  const cautions = [...new Set([d.warn, m.safety].filter(Boolean))];
+  $("#stepContent").innerHTML = `<span class="muted">Adım ${n+1} / ${ORDER.length}</span><h2>${esc(d.name)}</h2>
+    ${cautions.map(t => `<p class="warning">${esc(t)}</p>`).join("")}
+    ${d.step ? `<p>${esc(d.step)}</p>` : ""}
+    ${m.joins !== d.step || !d.step ? `<p>${esc(m.joins || d.plain)}</p>` : ""}
+    <p class="muted">${MODES[m.mode || "buy"].t} · ${esc(m.qty || 1)} adet</p>
+    ${m.check ? `<p><b>Kontrol</b> · ${esc(m.check)}</p>` : ""}`;
   S.explodeGoal = 0; slider.value = 0; $("#btnExplode").setAttribute("aria-pressed", false);
   S.sel = d.id; for (const [k, p] of P) p.btn.setAttribute("aria-current", k === d.id ? "true" : "false");
   card.innerHTML = cardHTML(d);
   if (entering) overview(false); // whole model in view while you build it
 }
 $("#build").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-step]"), li = e.target.closest("#steps li");
+  const b = e.target.closest("button[data-step]");
   if (b) { const k = b.dataset.step; if (k === "all") { setStep(null); select(null); overview(false); return; }
     const n = S.step === null ? (k === "next" ? 0 : ORDER.length - 1) : Math.min(Math.max(S.step + (k === "next" ? 1 : -1), 0), ORDER.length - 1); setStep(n); }
-  else if (li) setStep(+li.dataset.n);
+
 });
 const stepIndex = new Map(ORDER.map((id, n) => [id, n]));
 
@@ -420,9 +477,20 @@ function showTab(name) {
   }
   if (name !== "build" && S.step !== null) setStep(null);
 }
+$("#tabs").addEventListener("keydown", e => {
+  const buttons = [...e.currentTarget.querySelectorAll("button")];
+  const idx = buttons.indexOf(e.target);
+  if (idx < 0 || !["ArrowRight","ArrowLeft","Home","End"].includes(e.key)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const offset = e.key === "ArrowRight" ? 1 : -1;
+  const next = e.key === "Home" ? 0 : e.key === "End" ? buttons.length-1 : (idx+offset+buttons.length)%buttons.length;
+  buttons[next].focus();
+  buttons[next].click();
+});
 $("#tabPart").addEventListener("click", () => showTab("card"));
 $("#tabBom").addEventListener("click", () => showTab("bom"));
-$("#tabBuild").addEventListener("click", () => showTab("build"));
+$("#tabBuild").addEventListener("click", () => { showTab("build"); setStep(lastStep); });
 
 // "Açıklamaya in": shown when a part is selected and the card is out of view
 let cardVisible = false;
@@ -447,7 +515,10 @@ let downAt = null;
 canvas.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; camGoal = null; });
 canvas.addEventListener("pointerup", (e) => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
-  const id = pick(e); if (id && S.tab !== "build") showTab("card"); select(id, !!id); if (!id) updateToCard();
+  const id = pick(e);
+  if (!id && S.tab === "build") return;
+  if (id) showTab("card");
+  select(id);
 });
 const tip = $("#tip");
 canvas.addEventListener("pointermove", (e) => {
@@ -481,8 +552,8 @@ addEventListener("keydown", (e) => {
   else if (k === "i") $("#btnIsolate").click();
   else if (k === "r") $("#btnReset").click();
   else if (k === "m" && MOTIONS.length) $("#btnMotion").click();
-  else if ((k === "arrowright" || k === "arrowleft") && S.sel && !e.target.closest("input")) {
-    const i = PARTS.findIndex((d) => d.id === S.sel) + (k === "arrowright" ? 1 : -1); if (PARTS[i]) select(PARTS[i].id, true); }
+  else if ((k === "arrowright" || k === "arrowleft") && S.tab === "card" && S.sel && !e.target.closest("input,select")) {
+    const i = PARTS.findIndex((d) => d.id === S.sel) + (k === "arrowright" ? 1 : -1); if (PARTS[i]) select(PARTS[i].id); }
 });
 
 function resize() {
@@ -513,10 +584,10 @@ function frame(now) {
   for (const [id, p] of P) {
     // assembly step: parts after the current step are not on the model yet
     const built = S.step === null || stepIndex.get(id) <= S.step;
-    const fadeGoal = !p.vis || !built ? 0 : S.step !== null ? (S.sel === id ? 1 : 0.55)
+    const fadeGoal = (!p.vis && S.step === null) || !built ? 0 : S.step !== null ? (S.sel === id ? 1 : 0.55)
       : S.sel && S.sel !== id ? (S.isolate ? 0 : 0.28) : 1;
     p.fade = follow(p.fade, fadeGoal, 8 * rate, dt);
-    p.obj.visible = p.fade > 0.02;
+    p.obj.visible = built && p.fade > 0.02;
     const hot = S.hover === id || S.sel === id;
     for (const m of p.meshes) {
       const mt = S.color ? m.userData.code : m.userData.real;
@@ -529,24 +600,27 @@ function frame(now) {
     }
     const show = S.labels && p.obj.visible && p.fade > 0.5 && (S.explode > 0.35 || S.sel === id || S.hover === id);
     if (show) {
+      p.lbl.classList.toggle("active", S.sel === id);
       const b = boundsOf(p.obj); tmp.set((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2).project(camera);
       const r = canvas.getBoundingClientRect();
       const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
       p.lbl.style.left = ((tmp.x + 1) / 2) * r.width + "px"; p.lbl.style.top = ((1 - tmp.y) / 2) * r.height - 4 + "px";
-      if (vis) shown.push({ p, x: ((tmp.x + 1) / 2) * r.width, y: ((1 - tmp.y) / 2) * r.height, pri: S.sel === id || S.hover === id ? 0 : 1 });
+      if (vis) shown.push({ p, x: ((tmp.x + 1) / 2) * r.width, y: ((1 - tmp.y) / 2) * r.height, pri: S.sel === id ? 0 : S.hover === id ? 1 : 2 });
       else p.lbl.style.opacity = 0;
     } else p.lbl.style.opacity = 0;
   }
   shown.sort((a, b) => a.pri - b.pri);
   const placed = [];
   for (const L of shown) {
-    const w = L.p.lbl.offsetWidth || 80, hh = 20, bx = { x0: L.x - w / 2, x1: L.x + w / 2, y0: L.y - hh, y1: L.y };
+    const w = L.p.lbl.offsetWidth || 80, hh = L.p.lbl.offsetHeight, bx = { x0: L.x - w / 2, x1: L.x + w / 2, y0: L.y - hh, y1: L.y };
     const hit = placed.some((q) => bx.x0 < q.x1 && bx.x1 > q.x0 && bx.y0 < q.y1 && bx.y1 > q.y0);
     L.p.lbl.style.opacity = hit ? 0 : 1; if (!hit) placed.push(bx);
   }
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
+if (location.hash === "#montaj") $("#tabBuild").click();
+if (location.hash === "#malzemeler") showTab("bom");
 requestAnimationFrame(frame);
 window.__exploded = { S, P, PARTS, ORDER, select, setStep, showTab, camera, controls, root, base, ctx, applyExplode, MOTIONS, THREE }; // test and audit hook
 </script>

@@ -59,6 +59,8 @@ scene.add(stage);
 const VIEW_LIMIT = { hastane: new THREE.Box3(new THREE.Vector3(-10, 0, -8.5), new THREE.Vector3(10, 3, 8.5)), cihaz: new THREE.Box3(new THREE.Vector3(-1.2, 0, -1.2), new THREE.Vector3(1.2, 1.8, 1.2)) };
 const limTmp = new THREE.Vector3();
 // ---------- durum ----------
+const labelAnchor = new THREE.Vector3(), labelPoint = new THREE.Vector3();
+const modelLabel = $("#model-label");
 const state = { mode: "hastane", room: null, device: null, inspect: null, explode: 0, explodeGoal: 0, spin: !reduced, hover: null, selPart: null };
 
 // ---------- kamera uçuşu ----------
@@ -219,6 +221,9 @@ function selectPart(key) {
   state.selPart = p;
   highlight(p, true);
   const info = DEVICES[state.device].parts[key] || [key, ""];
+  new THREE.Box3().setFromObject(p).getCenter(labelAnchor);
+  p.worldToLocal(labelAnchor);
+  modelLabel.textContent = info[0];
   $("#part-info").innerHTML = `<b>${info[0]}</b><span>${info[1]}</span>`;
   document.querySelectorAll("[data-part]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.part === key));
   if (state.explodeGoal < 0.5) { state.explodeGoal = 0.7; $("#explode").value = 70; }
@@ -232,11 +237,15 @@ function moduleLink(no) {
   return m.durum === "hazir" ? `<a href="${m.slug}/index.html">MODÜL ${no} rehberi</a>` : `<span class="tag">MODÜL ${no} · yakında</span>`;
 }
 function overviewHtml() {
-  return `<h2>Sanal hastane</h2>
-<p>Hastanenin her odasında gerçek cihazlar var. Bir odaya tıkla. Sonra bir cihaza tıkla ve parçalarına ayır.</p>
-<ul class="how"><li><b>Döndür:</b> sürükle</li><li><b>Yakınlaştır:</b> fare tekerleği veya iki parmak</li><li><b>Kaydır:</b> sağ tuşla sürükle</li></ul>
-<p><a class="btn" href="#oda-atolye">Başla: klinik mühendislik atölyesi</a></p>
-<h3>Odalar</h3><ul class="list">${ROOMS.map((r) => `<li><a href="#oda-${r.id}">${esc(r.ad)}</a><span class="tag">${r.cihazlar.length} cihaz</span></li>`).join("")}</ul>`;
+  return `<h2>Hastane atölyesi</h2>
+<p>Önce üç parçalı bir kabı kur. Sonra sensörün, ekranın ve alarmın birlikte nasıl çalıştığını incele.</p>
+<p><a class="btn" href="cihaz/numunekabi.html#montaj">İlk montaja başla</a></p>
+<h3>Öğrenme sırası</h3>
+<ol class="route-list">
+<li><a href="yap/m00.html#montaj">Devreyi kur</a><small>Deney kartı ve ESP32</small></li>
+<li><a href="yap/m01.html#montaj">Bir sensör ekle</a><small>Dijital ateşölçer</small></li>
+<li><a href="yap/m06.html#montaj">Ölçümleri birleştir</a><small>Hasta başı monitörü</small></li></ol>
+<details><summary>Odaya göre cihaz seç</summary><ul class="list">${ROOMS.map((r) => `<li><a href="#oda-${r.id}">${esc(r.ad)}</a></li>`).join("")}</ul></details><p><a href="harita.html">Kat planı</a> · <a href="sim/index.html">Simülatörler</a></p>`;
 }
 function roomHtml(id) {
   const r = ROOMS.find((x) => x.id === id);
@@ -253,9 +262,9 @@ function deviceHtml(id, size) {
   const dims = [size.x, size.y, size.z].map((v) => (v >= 1 ? `${v.toFixed(1)} m` : `${Math.round(v * 100)} cm`)).join(" × ");
   return `<p class="crumb"><a href="#">Hastane</a> / ${room ? `<a href="#oda-${room.id}">${esc(room.ad)}</a> / ` : ""}${esc(d.ad)}</p>
 <h2>${esc(d.ad)}</h2><p>${esc(d.klinikte)}</p><p>${moduleLink(d.modul)}</p>
-<p><a class="btn" href="cihaz/${id}.html">Parçalar, malzeme listesi ve montaj sırası (exploded-3d-q)</a></p>
-${KIT_OF[id] ? `<p><a class="btn" href="yap/${KIT_OF[id]}.html">Eğitim modelini parça parça kur (3B)</a></p>` : `<p class="hint">Bu cihazın yapılacak eğitim modeli yok. Tarayıcı simülasyonu ile öğrenilir.</p>`}
-${SIM_OF[id] ? `<p><a class="btn" href="sim/${SIM_OF[id]}">Simülatörü aç</a></p>` : ""}
+<p><a class="btn" href="cihaz/${id}.html">Cihazın parçalarını incele</a></p>
+${KIT_OF[id] ? `<p><a href="yap/${KIT_OF[id]}.html#montaj">Eğitim modelini parça parça kur (3B)</a></p>` : `<p class="hint">Şematik montajı cihazın parça sayfasında inceleyebilirsin.</p>`}
+${SIM_OF[id] ? `<p><a href="sim/${SIM_OF[id]}">Simülatörü aç</a></p>` : ""}
 <p class="dims">Yaklaşık boyut: ${dims}. Model şematiktir.</p>
 <label class="slider">Parçala <input id="explode" type="range" min="0" max="100" value="0"></label>
 <label class="chk"><input id="spin" type="checkbox" ${state.spin ? "checked" : ""}> Kendiliğinden dön</label>
@@ -273,7 +282,12 @@ function route() {
 }
 addEventListener("hashchange", route);
 $("#btn-home").addEventListener("click", () => go("#"));
-$("#btn-panel").addEventListener("click", () => { document.body.classList.toggle("nopanel"); resize(); });
+$("#btn-panel").addEventListener("click", e => {
+  const hidden = document.body.classList.toggle("nopanel");
+  e.currentTarget.textContent = hidden ? "Paneli göster" : "Paneli gizle";
+  e.currentTarget.setAttribute("aria-expanded", String(!hidden));
+  resize();
+});
 
 // ---------- boyut ----------
 function resize() {
@@ -311,6 +325,13 @@ renderer.setAnimationLoop(() => {
   const lim = state.mode === "cihaz" ? VIEW_LIMIT.cihaz : VIEW_LIMIT.hastane;
   limTmp.copy(controls.target).clamp(lim.min, lim.max).sub(controls.target);
   if (limTmp.lengthSq() > 0) { controls.target.add(limTmp); camera.position.add(limTmp); }
+  modelLabel.hidden = !state.selPart;
+  if (state.selPart) {
+    state.selPart.localToWorld(labelPoint.copy(labelAnchor)).project(camera);
+    modelLabel.hidden = Math.abs(labelPoint.x) > 1 || Math.abs(labelPoint.y) > 1 || Math.abs(labelPoint.z) > 1;
+    modelLabel.style.left = ((labelPoint.x + 1) * 50) + "%";
+    modelLabel.style.top = ((1 - labelPoint.y) * 50) + "%";
+  }
   renderer.render(scene, camera);
 });
 window.__hastane = { state, go, camera, controls, VIEW_LIMIT };

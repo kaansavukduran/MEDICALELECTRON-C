@@ -55,6 +55,7 @@ export const ROOMS = [
     id: "laboratuvar", ad: "Laboratuvar ve sterilizasyon", col: 0, row: 1,
     ozet: "Kan ve doku örneklerini işleyen, aletleri temizleyen cihazlar.",
     cihazlar: [
+      { id: "numunekabi", ad: "Numune taşıma kabı", modul: 15, bicim: "model" },
       { id: "santrifuj", ad: "Santrifüj", modul: 15, bicim: "model" },
       { id: "inkubator", ad: "İnkübatör (PID sıcaklık kontrolü)", modul: 15, bicim: "model" },
       { id: "otoklav", ad: "Otoklav", modul: 15, bicim: "figur" },
