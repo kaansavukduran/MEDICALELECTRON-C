@@ -37,6 +37,8 @@ NEDEN · Olay sırası ile elektriksel enerji hesabını ayrı deneylerde gözle
 
 Sinyal medyanı çıkarılır. Genlik ölçeği mutlak değerlerin yüzde 95'lik değerinden hesaplanır. Dört saniyelik pencereler ayrı sınıflandırılır. Eşikler örnektir. VT, VF ve normal ritim etiketleriyle karşılaştırma işlemi veri klasöründe açıklanır.
 
+Sekiz kayıtta 3.142 pencere değerlendirildi. TP 526, FN 10, TN 799, FP 1.807. Duyarlılık %98,1 ve özgüllük %30,7. Negatif pencerelerin çoğu yanlış alarma gitti. Sonuçlar bu kayıtlar ve seçilen ritim etiketleri için geçerlidir.
+
 ## f. GERÇEK CİHAZLA FARK
 
 Gerçek cihazda hasta empedansı, elektrot teması ve operatör güvenliği önemlidir. Bu dersin LED kartında hasta devresi bulunmaz. Sentetik eğri, hastaya ilişkin bir gözlem değildir.

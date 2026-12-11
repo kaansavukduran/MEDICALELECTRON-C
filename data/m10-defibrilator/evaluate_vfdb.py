@@ -1,11 +1,12 @@
 """Run from the checkout: python data/m10-defibrilator/evaluate_vfdb.py DIRECTORY OUTPUT.json
 DIRECTORY contains VFDB 1.0.0 WFDB records downloaded from PhysioNet.
-Only aggregate counts and provenance are written to OUTPUT.
+The report includes counts, provenance and one annotated four-second excerpt per class.
 """
 import argparse
 import json
 from pathlib import Path
 import sys
+import numpy as np
 import wfdb
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "notebooks/lib"))
@@ -18,6 +19,7 @@ NEGATIVE = {"N", "NSR"}
 
 def evaluate(directory):
     actual, predicted, by_record = [], [], {}
+    examples = {}
     for name in RECORDS:
         path = str(directory / name)
         record = wfdb.rdrecord(path, channels=[0])
@@ -32,8 +34,12 @@ def evaluate(directory):
                 continue
             for offset in range(start, end-window+1, window):
                 signal = record.p_signal[offset:offset+window, 0]
-                if not all(map(lambda x: x == x, signal)):
+                if not np.isfinite(signal).all():
                     continue
+                kind = "ventricular" if rhythm in POSITIVE else "normal"
+                if kind not in examples:
+                    examples[kind] = dict(record=name, start=offset, rhythm=rhythm, fs=record.fs,
+                                          unit=record.units[0], samples=signal.round(4).tolist())
                 labels.append(rhythm in POSITIVE)
                 decisions.append(detect(signal, record.fs))
         by_record[name] = confusion(labels, decisions)
@@ -42,7 +48,7 @@ def evaluate(directory):
     total = confusion(actual, predicted)
     if total["sensitivity"] is None or total["specificity"] is None:
         raise ValueError("İki sınıf için de etiketli pencere gerekir")
-    return dict(dataset="PhysioNet VFDB 1.0.0", seconds=4, lead=0, records=by_record, total=total)
+    return dict(dataset="PhysioNet VFDB 1.0.0", seconds=4, lead=0, records=by_record, total=total, examples=examples)
 
 
 if __name__ == "__main__":

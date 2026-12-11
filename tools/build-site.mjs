@@ -848,10 +848,10 @@ written.push(write("sim/ventilator.html", page({ title: "Test balonu", depth: 1,
   extraCss: "#balloon-settings{display:flex;flex-wrap:wrap;gap:12px}canvas{width:100%;height:200px;display:block}",
   module: true, script: 'import "./vent-app.js";' })));
 written.push(write("sim/ritim.html", page({ title: "Ritim ve iki faz", depth: 1,
-  body: `<h1>Ritim ve iki faz</h1><p>Sentetik örüntüleri karşılaştır. Ekrandaki sınıf yalnız eğitim içindir.</p>
-<label>Örüntü <select id="ritim"><option value="normal">Düzenli</option><option value="hizli">Hızlı ventriküler örnek</option></select></label>
-<canvas id="ritimPlot" class="lab-plot" aria-label="Dört saniyelik ritim"></canvas><p id="sinif" role="status"></p>
-<h2>Sanal enerji hesabı</h2><label>Sanal gerilim (V) <input id="sanalV" type="range" min="0" max="20" value="10"></label> <output id="joule"></output>
+  body: `<h1>Ritim ve iki faz</h1><p>Etiketli VFDB kayıtları ve sentetik örüntüleri karşılaştır. Ekrandaki sınıf yalnız eğitim içindir.</p>
+<label>Örüntü <select id="ritim"><option value="ventricular">VFDB · ventriküler dönem</option><option value="normal">VFDB · normal dönem</option><option value="synthNormal">Sentetik · düzenli</option><option value="hizli">Sentetik · hızlı</option></select></label>
+<p id="sourceWindow"></p><canvas id="ritimPlot" class="lab-plot" aria-label="Dört saniyelik ritim"></canvas><p id="sinif" role="status"></p>
+<h2>Algılayıcı nerede yanılıyor?</h2><p id="vfStats"></p><p>Sekiz kaydın ilk kanalındaki dört saniyelik pencereler. VT ve VF/VFL etiketleri birlikte sayılır. Yüksek yanlış alarm oranı karar eşiğinin sınırını gösterir. <a href="https://physionet.org/content/vfdb/1.0.0/">PhysioNet VFDB 1.0.0</a> · <a href="vfdb-report.json">Kayıt bazında rapor</a></p><h2>Sanal enerji hesabı</h2><label>Sanal gerilim (V) <input id="sanalV" type="range" min="0" max="20" value="10"></label> <output id="joule"></output>
 <p>Hesapta kapasitans 1 mF. Grafik iki fazın işaretini gösterir.</p><canvas id="ikiFaz" class="lab-plot" aria-label="İki fazlı örnek dalga"></canvas><p><a href="../m10-defibrilator/index.html">MODÜL 10 rehberi</a></p>`,
   extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
   module: true, script: 'import "./ritim-app.js";' })));
