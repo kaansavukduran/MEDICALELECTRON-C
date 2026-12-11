@@ -370,6 +370,7 @@ function simPage() {
 
 // Simülatörler: her biri bir modüle bağlıdır. Sayfa düz HTML, betik tek dosyada (ES modülleri birleştirilir).
 export const SIMS = [
+  { file: "ventilator.html", ad: "Test balonu", modul: 9, ozet: "Basınç, akış ve kaçak alarmını iki dolum modunda karşılaştır." },
   { file: "sinyal.html", ad: "Sinyal laboratuvarı", modul: 0, ozet: "Sinyal üret, gürültü ekle, filtrele, spektrumu gör." },
   { file: "atesolcer.html", ad: "Ateşölçer simülatörü", modul: 1, ozet: "Işınım, yayınım katsayısı, görüş alanı ve kalibrasyon." },
   { file: "oksimetre.html", ad: "Nabız oksimetre simülatörü", modul: 2, ozet: "Işık sinyali, süzgeç, atım bulma, R oranı ve SpO2." },
@@ -832,6 +833,16 @@ tansiyonPage();
 monitorPage();
 spiroPage();
 pompaPage();
+written.push(write("sim/ventilator.html", page({ title: "Test balonu", depth: 1,
+  body: `<h1>Test balonu</h1><p>Balonun dolmasını ve boşalmasını karşılaştır. Kaçak açıldığında dönüş akışını izle.</p>
+  <form id="balloon-settings"><label>Dolum <select name="mode"><option value="pressure">Basınç hedefi</option><option value="volume">Hacim hedefi</option></select></label>
+  <label>Kompliyans (mL/Pa) <select name="compliance"><option>1</option><option selected>2</option><option>3</option></select></label>
+  <label>Boşalma basıncı (Pa) <select name="peep"><option>0</option><option selected>12</option><option>20</option></select></label>
+  <label><input type="checkbox" name="leak"> Balonda kaçak</label></form><p id="balance" role="status"></p>
+  <canvas id="pressure" aria-label="Balon basıncının zamana göre değişimi"></canvas><canvas id="flow" aria-label="Yönlü akışın zamana göre değişimi"></canvas>
+  <a href="../m09-ventilator/index.html">Test balonu dersi</a>`,
+  extraCss: "#balloon-settings{display:flex;flex-wrap:wrap;gap:12px}canvas{width:100%;height:200px;display:block}",
+  module: true, script: 'import "./vent-app.js";' })));
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");

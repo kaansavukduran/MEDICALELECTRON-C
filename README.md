@@ -47,7 +47,7 @@ Tam metin: `PLAN.md` B1.
 | 6 | Hasta başı monitörü | Yoğun bakım | Yazıldı |
 | 7 | Spirometre | Solunum laboratuvarı | Yazıldı |
 | 8 | Şırınga pompası | Yoğun bakım | Dersler ve simülatör hazır; su deneyi okuyucuya ait |
-| 9 | Ventilatör modeli | Yoğun bakım | Bekliyor |
+| 9 | Ventilatör modeli | Yoğun bakım | Ders ve simülasyon hazır; balon deneyi okuyucuya ait |
 | 10 | Defibrilatör (yazılım) | Acil servis | Bekliyor |
 | 11 | Ultrason | Görüntüleme | Bekliyor |
 | 12 | BT, görünür ışıkla | Görüntüleme | Bekliyor |

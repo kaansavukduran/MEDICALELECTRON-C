@@ -28,6 +28,11 @@ export const COMMON = [
 
 // Modül parçaları. Kod biçimi: M<NN>-P<NN>.
 export const MODULE_PARTS = [
+  { kod: "M09-P01", ad: "5 V radyal fan ve uygun PWM sürücüsü", gorev: "fanı doğrudan ESP32 pinine bağlama" },
+  { kod: "M09-P02", ad: "SDP810-500Pa sensör ve uygun bağlantı kartı", gorev: "iki ayrı veri yolu" },
+  { kod: "M09-P03", ad: "Test balonu ve hortum ile açık tahliye T bağlantısı", gorev: "yalnız masaüstü" },
+  { kod: "M09-P04", ad: "Kalibre edilmiş akış direnci ve ölçüm uçları", gorev: "iki yönde ölç" },
+  { kod: "M09-P05", ad: "Çalıştırma ve mod anahtarı", gorev: "kuru kontak" },
   // MODÜL 1 · Dijital ateşölçer
   { kod: "M01-P01", ad: "MLX90614 kızılötesi sıcaklık sensörü kartı (GY-906)", gorev: "Cismin yaydığı kızılötesi ışınımı ölçer. Ortam ve cisim sıcaklığını I2C ile verir." },
   { kod: "M01-P02", ad: "Referans termometre (dijital, prob uçlu, 0,1 °C çözünürlük)", gorev: "Su banyosunun gerçek sıcaklığını ölçer. Kalibrasyonun ölçütüdür." },
