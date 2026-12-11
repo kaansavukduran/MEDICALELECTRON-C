@@ -1,0 +1,10 @@
+kod,parca,adet,gorev
+C-P01,ESP32,1,Kontrol
+C-P02,USB kablosu,1,Kayıt
+M15-P01,TMP117 kartı,1,Sıcaklık geri bildirimi
+M15-P02,5 V PTC plaka ve DC sürücü,1,En çok 5 W ısı
+M15-P03,Termostat ve seri sigorta,1,Bağımsız kesme
+M15-P04,İçi yanmaz hazne ile fan ve ızgara,1,Isıyı dağıtma
+M15-P05,Bağımsız referans termometre,1,Kabul ölçümü
+M15-P06,USB UVC kamera ve kılıf,1,Nesne görüntüsü
+M15-P07,Hazır kapak kilitli mini santrifüj ve eş tüpler,1,Su ile denge deneyi

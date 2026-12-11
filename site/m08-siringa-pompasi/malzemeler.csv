@@ -1,0 +1,23 @@
+kod,parca,adet,ders,alternatif,not
+C-P01,ESP32 DevKit V1 (38 pin),1 set,8.2,,"Her modelin beyni: ölçer, hesaplar, Wi-Fi ve Bluetooth ile gönderir."
+C-P02,USB veri kablosu,1 set,8.2,,Program yükleme. Vücuda bağlıyken takılı olmaz (B1 kural 2).
+C-P03,18650 Li-ion hücre ve 2'li yuva,1 set,8.2,,Vücuda dokunan modellerin tek güç kaynağı (B1 kural 1).
+C-P04,Pil koruma kartı (BMS),1 set,8.2,,"Lityum hücreyi aşırı şarj, aşırı deşarj ve kısa devreden korur."
+C-P05,Breadboard 830 delik,1 set,8.2,,Lehimsiz deneme devresi kurma tahtası.
+C-P06,Jumper kablo seti,1 set,8.2,,Breadboard üstünde bağlantı.
+C-P08,Dijital multimetre,1 set,8.2,,"Voltaj, direnç ve süreklilik ölçer."
+C-P14,"1,3"" OLED ekran (I2C)",1 set,8.2,,Ölçüm sonucunu ve 'EĞİTİM MODELİ – TANI İÇİN DEĞİL' yazısını gösterir.
+C-P15,Buck dönüştürücü (voltaj düşürücü),1 set,8.2,,Pil voltajını kartın istediği voltaja indirir.
+C-P17,Koruyucu gözlük,1 set,8.2,,Lehim ve kesim sırasında gözü korur.
+M08-P01,"Pompa gövdesi, 3B baskı (motor yatağı, mil yatağı, şırınga yatağı)",1 set,8.2,,Şırınga ve mil yatakları aynı eksende olmalı.
+M08-P02,"NEMA 17 step motor (1,8°, turda 200 adım)",1 set,8.2,,Sürücü kartının akım aralığıyla eşleştir.
+M08-P03,"M6 vidalı mil (1,0 mm adım), M6 somun, esnek kaplin, 2 kılavuz çubuk",1 set,8.2,,Mil adımını yazılımdaki LEAD_MM ile karşılaştır.
+M08-P04,"İtici blok, 3B baskı",1 set,8.2,,Blok kılavuzlarda sıkışmadan kaymalı.
+M08-P05,20 mL iğnesiz Luer kilitli şırınga ve uzatma hortumu (sadece su),1 set,8.2,,Hortum bağlantısına ve iç çapa bak. İğne kullanma.
+M08-P06,TMC2209 step motor sürücü kartı ve 100 µF kondansatör,1 set,8.2,,STEP ve DIR girişlerinin kart üzerindeki yerini doğrula.
+M08-P07,"Çubuk tipi yük hücresi, 5 kg",1 set,8.2,,Yük yönünü ve iki bağlantı yüzünü kontrol et.
+M08-P08,HX711 yük hücresi yükselteç kartı,1 set,8.2,,"Kart çıkışının 3,3 V girişlerle uyumunu denetle."
+M08-P09,Kollu mikro anahtar (2 adet),2,8.2,,İki uç için birer anahtar.
+M08-P10,"Basmalı düğme (3 adet: BAŞLAT/DUR, HIZ +, HIZ −)",3,8.2,,Düğmelerin çapraz kontaklarını multimetreyle bul.
+M08-P11,Pasif piezo buzzer ve 100 Ω direnç,1 set,8.2,,Direnç seri bağlanır.
+M08-P12,"Hassas terazi (0,01 g okumalı) ve su bardağı",1 set,8.4,,Su ve elektronik kutu için ayrı yer ayır.

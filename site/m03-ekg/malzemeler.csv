@@ -1,0 +1,14 @@
+kod,parca,adet,ders,alternatif,not
+M03-P01,AD8232 EKG ön uç kartı (3.5 mm elektrot soketli),1,3.2,,kartta OUTPUT LO+ LO- 3.3V GND pinleri olsun; kazanç değeri kartın şemasında yazar (DOĞRULANMADI)
+M03-P02,3 uçlu EKG elektrot kablosu (3.5 mm fişli; çıtçıtlı),1,3.2,,kartla aynı satıcıdan al; renk düzeni satıcıya göre değişir (DOĞRULANMADI)
+M03-P03,Tek kullanımlık jelli EKG elektrodu (çıtçıtlı),1 paket,3.3,,her ölçümde yeni elektrot kullan; son kullanma tarihine bak; jel kurursa sinyal bozulur
+M03-P04,Alkollü pamuk veya temizleme mendili,1 paket,3.3,sabun ve su,ciltteki yağı siler
+C-P01,ESP32 DevKit V1 (38 pin),1,3.2,ESP32 DevKit V1 30 pin,önceki modüllerin kartı kullanılabilir
+C-P02,USB veri kablosu,1,3.3,,sadece program yüklerken takılır; elektrotlar vücuttayken takılı olmaz
+C-P03,18650 Li-ion hücre ve 2'li yuva,1 set,3.2,C-P19 4'lü AA pil yuvası (koruma kartı gerekmez),hücreler korumalı ve markalı olsun
+C-P04,Pil koruma kartı (BMS) 2S,1,3.2,,önceki modüllerin kartı kullanılabilir
+C-P15,Buck dönüştürücü (voltaj düşürücü),1,3.2,,çıkışı multimetreyle 5.0 V'a ayarla
+C-P14,"1,3"" OLED ekran (I2C, SH1106)",1,3.2,"0,96"" OLED (SSD1306)",önceki modüllerin ekranı kullanılabilir
+C-P05,Breadboard 830 delik,1,3.2,400 delik breadboard,
+C-P06,Jumper kablo seti (erkek-dişi ve erkek-erkek),1 set,3.2,,
+C-P08,Dijital multimetre,1,3.2,,buck ayarı için

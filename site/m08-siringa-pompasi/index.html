@@ -195,7 +195,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
 <div class="step-label" data-k="ok">BAŞARI KONTROLÜ · Piston ilerlerken neden aynı anda çıkışta su görülmeyebileceğini açıkla.</div>
 <div class="step-label" data-k="fail">OLMAZSA · Yeni şırınga düğmesiyle simülasyonu sıfırla. Pompayı tekrar başlat.</div>
 <p>NEDEN · İtici konumu ile sıvı çıkışı farklı büyüklüklerdir.</p>
-<h2 id="e-kod">e. KOD</h2>
+<details><summary>Deney dosyaları ve bağlantılar</summary><ul><li><a href="malzemeler.csv" download>Malzeme listesini indir (CSV)</a></li><li><a href="baglantilar.html">Bağlantı tablosunu aç</a></li><li><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C/blob/main/notebooks/m08-siringa-pompasi.ipynb">Python notebook</a></li><li><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C/tree/main/firmware/m08-siringa-pompasi">ESP32 programı</a></li></ul></details><h2 id="e-kod">e. KOD</h2>
 <p>Simülatörün pompa modeli ile firmware hesapları ortak referans değerleriyle sınanır. Notebook dosyası: <code>notebooks/m08-siringa-pompasi.ipynb</code>. Devre bağlantıları: <code>hardware/m08-siringa-pompasi/wiring.md</code>.</p>
 <h2 id="f-gercek-cihazla-fark">f. GERÇEK CİHAZLA FARK</h2>
 <p>Simülatörde şırınga çapını değiştirerek hacim hatasını gözleyebilirsin. Bu eğitim modeliyle ilaç verilmez. Fiziksel düzeneğin çıkışı ayrı bir su deneyiyle ölçülmelidir.</p>

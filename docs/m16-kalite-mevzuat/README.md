@@ -16,10 +16,18 @@ Sensör, işlemci, ekran ve besleme için birer tasarım girdisi seç. Risk kont
 
 ## d. YAP
 
+**GEREKENLER** MODÜL 2 rehberi, OX-E01 dosyası ve doğrulama planı.
+
 1. [Örnek tasarım dosyasını](tasarim.md) aç ve U2 ihtiyacını seç.
 2. [Risk tablosunda](riskler.md) prob ayrıldığında oluşan tehlikeli durumu bul.
 3. [Doğrulama planında](dogrulama.md) ilgili testi ve bekleyen kanıtı bul.
 4. Sensör değişikliği öner. Hangi giriş kontrolünün ve hangi testin tekrarlanacağını yaz.
+
+**BAŞARI KONTROLÜ** Bir ihtiyacı ilgili tasarım girdisine, kontrole ve teste bağla.
+
+**OLMAZSA** Test kimliğini risk tablosunun son sütunundan bul.
+
+**NEDEN** İzlenebilirlik, değişiklikten etkilenen testlerin belirlenmesini sağlar.
 
 ## e. KOD
 
@@ -35,4 +43,8 @@ Gerçek bir üretici dosyayı cihaz konfigürasyonu, tedarik kayıtları, imzal�
 
 ## h. KENDİNİ SINA
 
-Prob ayrılması hangi kayda gider? R11 ve V2. CE için çalışır bir prototip yeterli mi? İlgili uygunluk değerlendirmesi ve destekleyici kanıt gerekir. Tasarım değişikliğini kim gözden geçirir? Ürün, klinik, kalite ve mühendislik sorumluları etkisine göre birlikte değerlendirir.
+1. Prob ayrılması hangi kayda gider? R11 ve V2.
+2. CE için çalışır bir prototip yeterli mi? İlgili uygunluk değerlendirmesi ve destekleyici kanıt gerekir.
+3. Tasarım değişikliğini kim gözden geçirir? Ürün, klinik, kalite ve mühendislik sorumluları etkisine göre birlikte değerlendirir.
+4. V6 neyi inceler? Kullanıcının kritik görevleri güvenle tamamlamasını.
+5. Riski kapatmak için ne gerekir? Uygulanan kontrolün kanıtı ve artık risk kararı.

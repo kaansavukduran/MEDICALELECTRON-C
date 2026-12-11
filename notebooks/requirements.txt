@@ -3,3 +3,5 @@ numpy
 scipy
 matplotlib
 jupyterlab
+# VFDB kayıtlarından MODÜL 10 raporunu yeniden üretmek için.
+wfdb

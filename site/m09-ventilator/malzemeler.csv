@@ -1,0 +1,13 @@
+kod,parca,adet,ders,alternatif,not
+C-P01,ESP32 DevKit V1,1,9.2,,iki ayrı I2C birimi
+C-P02,USB veri kablosu,1,9.2,,seri çizici
+C-P05,Breadboard,1,9.2,,yalnız mantık devresi
+C-P06,Bağlantı kabloları,1 set,9.2,,fan gücü için akıma uygun bağlantı kullan
+C-P11,Alarm LED,1,9.2,,seri 330 ohm
+C-P12,Direnç,1,9.2,,330 ohm
+M09-P01,5 V radyal fan ve uygun PWM sürücüsü,1 set,9.2,,fanı doğrudan ESP32 pinine bağlama
+M09-P02,SDP810-500Pa sensör ve uygun bağlantı kartı,2,9.2,,iki ayrı veri yolu
+M09-P03,Test balonu ve hortum ile açık tahliye T bağlantısı,1 set,9.2,,yalnız masaüstü
+M09-P04,Kalibre edilmiş akış direnci ve ölçüm uçları,1,9.2,,iki yönde ölç
+M09-P05,Çalıştırma ve mod anahtarı,2,9.2,,kuru kontak
+C-P15,5 V regülatör ve uygun korumalı pil beslemesi,1 set,9.2,,fanın kalkış akımını karşılamalı

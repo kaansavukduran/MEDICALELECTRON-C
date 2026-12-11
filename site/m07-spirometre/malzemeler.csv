@@ -1,0 +1,18 @@
+kod,parca,adet,ders,alternatif,not
+M07-P01,"Akış borusu, 3B baskı (iki yarım ve iki kelepçe ayağı), ortası ince paslanmaz elekli, iki ölçüm ağızlı",1,7.2,akrilik veya plastik boru; ortadan kesilir ve elek araya konur; ölçüm ağzı yerine 3 mm delik,depoda hazır baskı dosyası yok (ÖNERİ: kendi çizimin); iç çap filtrenin ucuna göre seçilir; elek kenarından hava kaçmaz; yaklaşık 30 g PLA
+M07-P02,Diferansiyel basınç sensörü Sensirion SDP810-500Pa (I2C) ve 2 ince silikon hortum (her biri yaklaşık 15 cm),1 set,7.2,analog MPXV7002DP (firmware I2C sensöre göre yazıldı; değişiklik gerekir),500 Pa sürümünü al; 125 Pa sürümü büyük akışta doyar; adres 0x25 ve ölçek 60 sayı/Pa (DOĞRULANMADI); bağlantı biçimi pin başlığı veya kablolu soket olabilir (DOĞRULANMADI); hortum iç çapı sensörün ağzına uysun
+M07-P03,Tek kullanımlık spirometre filtresi ve ağızlık,kişi başına 1 ve 1 kalibrasyon filtresi,7.2,,her kişi yeni filtre kullanır; filtre paylaşılmaz; kalibrasyon filtresi ağza girmez; filtre ucunun çapını kumpasla ölç ve boruyu buna göre çiz
+M07-P04,Basmalı düğme (TEST; tact switch 6x6 mm),1,7.2,M06-P03 ile aynı tip düğme,D27 ile GND arasına çapraz bacaklardan bağlanır; KALİBRASYON düğmesinden farklı renk başlık seç (ÖNERİ)
+M07-P05,Basmalı düğme (KALİBRASYON; tact switch 6x6 mm),1,7.2,M06-P03 ile aynı tip düğme,D14 ile GND arasına çapraz bacaklardan bağlanır
+M07-P06,3 L kalibrasyon şırıngası (spirometri için),1,7.4,ödünç şırınga (solunum laboratuvarı veya üniversite; ÖNERİ),pahalı bir araçtır; hacim doğruluğu üreticinin belgesinde yazar (DOĞRULANMADI); kaçak sınaması ders 7.4 YAP 1; çıkışı filtreye uymazsa üreticinin adaptörünü kullan
+C-P01,ESP32 DevKit V1 (38 pin),1,7.2,ESP32 DevKit V1 30 pin,30 pinli kartta pin sırası farklıdır; pin adlarına göre bağla
+C-P02,USB veri kablosu,1,7.3,,sadece program yüklerken takılır; ağızlık ağızdayken takılı olmaz
+C-P03,18650 Li-ion hücre ve 2'li yuva,1 set,7.2,C-P19 4'lü AA pil yuvası (koruma kartı gerekmez),hücreler korumalı ve markalı olsun
+C-P04,Pil koruma kartı (BMS) 2S,1,7.2,,önceki modüllerin kartı kullanılabilir
+C-P15,Buck dönüştürücü (voltaj düşürücü),1,7.2,,çıkışı multimetreyle 5.0 V'a ayarla
+C-P14,"1,3"" OLED ekran (I2C, SH1106)",1,7.2,,önceki modüllerin ekranı kullanılabilir; program SH1106 sürücüsünü kullanır; sensörle aynı I2C hattına bağlanır
+C-P05,Breadboard 830 delik,1,7.2,,ESP32 + sensör + iki düğme için
+C-P06,Jumper kablo seti (erkek-dişi ve erkek-erkek),1 set,7.2,,
+C-P12,Direnç seti (2 adet 4.7 kΩ),1 set,7.2,,sadece sensör kartında I2C çekme dirençleri yoksa gerekir (ÖNERİ)
+C-P08,Dijital multimetre,1,7.2,,buck ayarı; düğme ve kısa devre denetimi için
+C-P17,Koruyucu gözlük,1,7.2,,kapağa delik açarken takılır

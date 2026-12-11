@@ -194,7 +194,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
 <div class="step-label" data-k="ok">BAŞARI KONTROLÜ · Sağlam balonda düzenli çevrimler görülür. Kaçak açılınca dönüş hacmi azalır ve alarm belirir.</div>
 <div class="step-label" data-k="fail">OLMAZSA · Varsayılan kompliyansa dön. Kaçak seçimi ile alarm metninin birlikte değiştiğini kontrol et.</div>
 <p>NEDEN · Tek basınç değeri kaçağın yerini veya nedenini göstermez. Hacim dengesi tamamlayıcı bir gözlemdir.</p>
-<h2 id="e-kod">e. KOD</h2>
+<details><summary>Deney dosyaları ve bağlantılar</summary><ul><li><a href="malzemeler.csv" download>Malzeme listesini indir (CSV)</a></li><li><a href="baglantilar.html">Bağlantı tablosunu aç</a></li><li><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C/blob/main/notebooks/m09-ventilator.ipynb">Python notebook</a></li><li><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C/tree/main/firmware/m09-ventilator">ESP32 programı</a></li></ul></details><h2 id="e-kod">e. KOD</h2>
 <p>Tarayıcı modeli 20 ms aralıkla hacim değişimini hesaplar. Firmware iki gerçek sensörü okur. Seri çiziciye ölçülen basıncı, yönlü akışı ve alarm durumunu gönderir. Firmware örnekleme aralığını ve basınç sınırını da denetler.</p>
 <h2 id="f-gercek-cihazla-fark">f. GERÇEK CİHAZLA FARK</h2>
 <p>Modelde oksijen karıştırıcı, nemlendirici, yedek gaz kaynağı ve klinik alarm sistemi bulunmaz. Balonun doğrusal esnekliği akciğerin tüm davranışlarını temsil etmez.</p>
