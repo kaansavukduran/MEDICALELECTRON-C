@@ -277,5 +277,93 @@ function runCpp(header, body) {
   }
 }
 
+// ---------- MODÜL 8 · şırınga pompası: adım hızı, DDA, kompliyans, tıkanma bulucu, bolus, trompet eğrisi ----------
+{
+  const pu = await import(pathToFileURL(join(SIM, "pump.js")));
+  const ref = JSON.parse(readFileSync(join(SIM, "pump-ref.json"), "utf8"));
+  const same = (name, a, b) => { count++; if (a !== b) { fail++; console.log(`HATA ${name}: ${a} ≠ ${b}`); } };
+  const rel = (name, a, b, r = 1e-9) => expect(name, a, b, r * Math.max(1, Math.abs(b)));
+  for (const g of ref.geom) {
+    const n = `m08 geom[${g.syr} mL, ${g.rate} mL/sa]`;
+    rel(`${n}.area`, pu.puArea(g.d), g.area, 1e-12); rel(`${n}.ul_step`, pu.puUlPerStep(g.d), g.ul_step, 1e-12); rel(`${n}.sps`, pu.puSpsOfRate(g.rate, g.d), g.sps, 1e-12);
+    same(`${n}.inc`, pu.puDdaInc(g.sps), g.inc); rel(`${n}.rate_act`, pu.puRateOfInc(g.inc, g.d), g.rate_act, 1e-12);
+    rel(`${n}.c`, pu.puCompliance(g.d), g.c, 1e-12); rel(`${n}.df_alarm`, pu.puDforceAlarm(g.d), g.df_alarm, 1e-12); rel(`${n}.t_alarm`, pu.puAlarmTime(g.rate, g.d), g.t_alarm, 1e-12);
+  }
+  for (const [acc, inc, n, s, a] of ref.dda) { const [s2, a2] = pu.puDdaSteps(acc, inc, n); same(`m08 dda(${acc},${inc},${n}).steps`, s2, s); same(`m08 dda(${acc},${inc},${n}).acc`, a2, a); }
+  for (const r of ref.runs) {
+    const c = r.case, opts = camel(Object.fromEntries(Object.entries(c).filter(([k]) => !["name", "rate", "minutes"].includes(k))));
+    const o = pu.puRun(c.rate, c.minutes, opts), pm = o.pump, n = `m08 run[${c.name}]`;
+    same(`${n}.scale_n`, o.scale.length, r.scale_n); expect(`${n}.scale_last`, o.scale[o.scale.length - 1], r.scale_last, 1e-9);
+    [1, 2, 10, o.scale.length - 1].forEach((j, i) => expect(`${n}.scale[${j}]`, o.scale[j], r.scale_probe[i], 1e-9));
+    expect(`${n}.err`, pu.puVolumeError(o.scale, c.rate, c.minutes), r.err, 1e-7); rel(`${n}.vout`, pm.vout, r.vout, 1e-9); rel(`${n}.delivered`, pm.deliveredMl(), r.delivered, 1e-12);
+    for (const k of ["steps", "end_steps", "run_steps", "state", "alarm"]) same(`${n}.${k}`, { steps: pm.steps, end_steps: pm.endSteps, run_steps: pm.runSteps, state: pm.state, alarm: pm.alarm }[k], r[k]);
+    rel(`${n}.remaining`, pm.remainingMl(), r.remaining, 1e-9); expect(`${n}.t_near`, pm.tNear, r.t_near, 1e-9); expect(`${n}.t_empty`, pm.tEmpty, r.t_empty, 1e-9); expect(`${n}.base`, pm.det.base, r.base, 1e-9);
+    for (const [i, v, p, f, s] of r.probes) { rel(`${n}.vout[${i}]`, o.trace.vout[i], v, 1e-9); expect(`${n}.pres[${i}]`, o.trace.pres[i], p, 1e-7); expect(`${n}.force[${i}]`, o.trace.force[i], f, 1e-9); same(`${n}.state[${i}]`, o.trace.state[i], s); }
+  }
+  for (const o of ref.occ) {
+    const g = pu.puOcclusionRun(camel(o.case)), n = `m08 occ[${JSON.stringify(o.case)}]`;
+    same(`${n}.alarm`, g.alarm, o.alarm); same(`${n}.reason`, g.reason, o.reason);
+    for (const k of ["t_alarm", "p_alarm", "p_release", "bolus", "p_est", "base"]) expect(`${n}.${k}`, g[k], o[k], 1e-6);
+  }
+  for (const [rt, ta, ts, pa, b] of ref.alarm_tbl) {
+    const g = pu.puOcclusionRun({ rate: rt, seed: 7 });
+    expect(`m08 alarm_tbl[${rt}].tahmin`, pu.puAlarmTime(rt, pu.puDiameter(20)), ta, 1e-9); expect(`m08 alarm_tbl[${rt}].t`, g.t_alarm, ts, 1e-6);
+    expect(`m08 alarm_tbl[${rt}].p`, g.p_alarm, pa, 1e-6); expect(`m08 alarm_tbl[${rt}].bolus`, g.bolus, b, 1e-6);
+  }
+  {
+    const o = pu.puRun(10.0, pu.PU_TR_T0_MIN + pu.PU_TR_LEN_MIN, { seed: 8 }, false), tp = pu.puTrumpet(o.scale, 10.0), fc = pu.puFlowCurve(o.scale), t = ref.trumpet;
+    same("m08 trumpet.scale_n", o.scale.length, t.scale_n); expect("m08 trumpet.overall", tp.overall, t.overall, 1e-9);
+    t.emax.forEach((v, i) => { expect(`m08 trumpet.emax[${t.windows[i]}]`, tp.emax[i], v, 1e-9); expect(`m08 trumpet.emin[${t.windows[i]}]`, tp.emin[i], t.emin[i], 1e-9); });
+    [0, 1, 2, 19, fc.length - 1].forEach((j, i) => expect(`m08 trumpet.flow[${j}]`, fc[j], t.flow_probe[i], 1e-9));
+  }
+  const sm = ref.stream;
+  {
+    const pm = new pu.PuPump({ rate: 10.0, occ: [120.0, 1e12], seed: 9, backoff: false });
+    pm.start();
+    const fs = [];
+    while (pm.t < 400.0) { pm.step(); fs.push(pm.force); }
+    same("m08 stream.n", fs.length, sm.forces.length);
+    let bad = 0; for (let i = 0; i < fs.length; i++) if (Math.abs(fs[i] - sm.forces[i]) > 1e-9) bad++;
+    same("m08 stream.forces (farklı örnek)", bad, 0);
+    const det = new pu.PuDetector(pu.puDiameter(20)), st = [], fl = [];
+    let ka = -1;
+    sm.forces.forEach((f, i) => { const s = det.push(f); st.push(s); fl.push(det.filt); if (s === pu.PU_D_ALARM && ka < 0) ka = i; });
+    same("m08 stream.k_alarm", ka, sm.k_alarm); expect("m08 stream.base", det.base, sm.base, 1e-12); same("m08 stream.reason", det.reason, sm.reason); expect("m08 stream.p_est", det.pEst(), sm.p_est, 1e-9);
+    for (const [i, s, f] of sm.probe) { same(`m08 stream.state[${i}]`, st[i], s); expect(`m08 stream.filt[${i}]`, fl[i], f, 1e-12); }
+  }
+  for (const [rt, v] of ref.near) expect(`m08 near(${rt})`, pu.puNearLimit(rt), v, 1e-12);
+  const h = join(ROOT, "firmware", "m08-siringa-pompasi", "include", "pump_math.h");
+  if (gpp && existsSync(h)) {
+    // C++: geometri, DDA (kapalı biçim ve kesme döngüsü), tıkanma bulucu (aynı kuvvet örnekleri), kalan hacim.
+    const P = (x) => `printf("%.17g\\n", (double)(${x}));`;
+    const lines = [];
+    for (const g of ref.geom) lines.push(P(`pump::areaMm2(${g.d})`), P(`pump::ulPerStep(${g.d}, 1.0, 200, 16)`), P(`pump::spsOfRate(${g.rate}, ${g.d}, 1.0, 200, 16)`),
+      P(`pump::ddaInc(pump::spsOfRate(${g.rate}, ${g.d}, 1.0, 200, 16), 20000)`), P(`pump::rateOfInc(${g.inc}u, ${g.d}, 20000, 1.0, 200, 16)`), P(`pump::complianceUl(${g.d})`), P(`pump::dforceAlarm(${g.d}, 300.0)`), P(`pump::alarmTimeS(${g.rate}, ${g.d}, 300.0)`));
+    for (const [acc, inc, n] of ref.dda) {
+      lines.push(`{ uint32_t a = ${acc}u; uint64_t s = pump::ddaSteps(a, ${inc}u, ${n}ull); printf("%llu\\n%u\\n", (unsigned long long)s, a); }`);
+      lines.push(`{ pump::Dda q; q.acc = ${acc}u; q.inc = ${inc}u; unsigned long long s = 0; for (unsigned long long i = 0; i < ${n}ull; i++) if (q.tick()) s++; printf("%llu\\n%u\\n", s, (uint32_t)q.acc); }`);
+    }
+    lines.push(`{ static const double F[] = {${sm.forces.join(",")}}; pump::Detector D; D.begin(19.1, 300.0); long ka = -1; const unsigned N = sizeof(F) / sizeof(F[0]);
+      static int st[${sm.forces.length}]; static double fl[${sm.forces.length}];
+      for (unsigned i = 0; i < N; i++) { st[i] = D.push(F[i]); fl[i] = D.filt; if (st[i] == pump::D_ALARM && ka < 0) ka = i; }
+      printf("%ld\\n%.17g\\n%d\\n%.17g\\n", ka, D.base, D.reason, D.pEst());
+      ${sm.probe.map(([i]) => `printf("%d\\n%.17g\\n", st[${i}], fl[${i}]);`).join(" ")} }`);
+    for (const [rt] of ref.near) lines.push(P(`pump::nearLimitMl(${rt})`));
+    for (const r of ref.runs) lines.push(P(`pump::remainingMl(${r.end_steps}, ${r.steps}, pump::ulPerStep(${pu.puDiameter(r.case.syr ?? 20)}, 1.0, 200, 16))`));
+    const o = runCpp(h, lines.join("\n"));
+    let k = 0;
+    for (const g of ref.geom) {
+      const n = `m08 C++ geom[${g.syr} mL, ${g.rate} mL/sa]`;
+      rel(`${n}.area`, o[k++], g.area, 1e-12); rel(`${n}.ul_step`, o[k++], g.ul_step, 1e-12); rel(`${n}.sps`, o[k++], g.sps, 1e-12); same(`${n}.inc`, o[k++], g.inc);
+      rel(`${n}.rate_act`, o[k++], g.rate_act, 1e-12); rel(`${n}.c`, o[k++], g.c, 1e-12); rel(`${n}.df_alarm`, o[k++], g.df_alarm, 1e-12); rel(`${n}.t_alarm`, o[k++], g.t_alarm, 1e-12);
+    }
+    for (const [acc, inc, n, s, a] of ref.dda) for (const how of ["kapalı", "kesme"]) { same(`m08 C++ dda ${how}(${acc},${inc},${n}).steps`, o[k++], s); same(`m08 C++ dda ${how}(${acc},${inc},${n}).acc`, o[k++], a); }
+    same("m08 C++ stream.k_alarm", o[k++], sm.k_alarm); expect("m08 C++ stream.base", o[k++], sm.base, 1e-12); same("m08 C++ stream.reason", o[k++], sm.reason); expect("m08 C++ stream.p_est", o[k++], sm.p_est, 1e-9);
+    for (const [i, s, f] of sm.probe) { same(`m08 C++ stream.state[${i}]`, o[k++], s); expect(`m08 C++ stream.filt[${i}]`, o[k++], f, 1e-12); }
+    for (const [rt, v] of ref.near) expect(`m08 C++ near(${rt})`, o[k++], v, 1e-12);
+    for (const r of ref.runs) rel(`m08 C++ remaining[${r.case.name}]`, o[k++], r.remaining, 1e-12);
+  }
+}
+
 if (fail) { console.error(`model denetimi: ${fail} / ${count} hata`); process.exit(1); }
 console.log(`model denetimi geçti (${count} karşılaştırma)`);

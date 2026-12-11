@@ -1,0 +1,636 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Şırınga pompası simülatörü · Tıbbi Cihaz Atölyesi</title><script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}:root{--font-sans:"Atkinson Hyperlegible Next",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--text-sm:14px;--text-base:18px;--text-lg:20px;--text-h3:22px;--text-h2:28px;--text-h1:35px;--leading:1.6;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;
+--radius-sm:4px;--radius:8px;--radius-lg:12px;--dur:160ms;--ease:cubic-bezier(.2,.7,.2,1);--color-bg:#0f1514;--color-surface:#162020;--color-surface-2:#1d2928;--color-text:#e2ebe9;--color-text-2:#adbcb9;--color-muted:#93a4a1;
+--color-line:#2a3634;--color-line-strong:#4a5b58;--color-accent:#3fd1bd;--color-accent-ink:#0f1514;--color-accent-soft:#163632;
+--color-danger:#ff8f86;--color-danger-soft:#3a1d1b;--color-ok:#6fdc9d;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#121a19;--scene-grid-1:#34413f;--scene-grid-2:#222c2b;color-scheme:dark}:root[data-theme="light"]{--color-bg:#f5f7f6;--color-surface:#ffffff;--color-surface-2:#eef2f1;--color-text:#1d2b2e;--color-text-2:#4a5a5e;--color-muted:#5b6b6f;
+--color-line:#d3dbda;--color-line-strong:#9fb0ae;--color-accent:#0f766e;--color-accent-ink:#ffffff;--color-accent-soft:#e0f2ef;
+--color-danger:#b42318;--color-danger-soft:#fdecea;--color-ok:#17663a;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#e9eeed;--scene-grid-1:#b9c6c4;--scene-grid-2:#d3dbda;color-scheme:light}.theme-btn{font:inherit;font-size:14px;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);padding:5px 10px;cursor:pointer;white-space:nowrap}.theme-btn:hover{border-color:var(--color-accent)}.iso,.iso[data-theme="light"],.iso[data-theme="dark"]{--anatomy-page:var(--color-bg);--anatomy-card:var(--color-surface);--anatomy-text:var(--color-text);--anatomy-strong:var(--color-text);
+--anatomy-muted:var(--color-muted);--anatomy-faint:var(--color-line);--anatomy-red:var(--color-danger);--anatomy-green:var(--color-ok);
+--anatomy-blue:var(--color-accent);--anatomy-mono:var(--font-mono);}@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation-duration:0s!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--text-base)/var(--leading) var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--color-accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.edu{font:700 12px/1.2 var(--font-mono);letter-spacing:.04em;color:var(--color-muted);border:1px solid var(--color-line);border-radius:var(--radius-sm);padding:3px 6px;white-space:nowrap}
+header.top .brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:16px;padding-bottom:var(--space-3);border-bottom:1px solid var(--color-line)}
+header.top a{text-decoration:none;color:var(--color-text)}
+header.top nav a:hover{color:var(--color-accent)}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--color-text);line-height:1.25;margin:2em 0 .6em;font-weight:700}
+h1{font-size:var(--text-h1);margin-top:.6em}
+h2{font-size:var(--text-h2);border-top:1px solid var(--color-line);padding-top:1.2em}
+h3{font-size:var(--text-h3)}
+p,li{max-width:70ch}
+code{font:.85em var(--font-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:4px solid var(--color-danger);background:var(--color-danger-soft);padding:12px 16px;margin:1em 0;border-radius:0 var(--radius) var(--radius) 0;color:var(--color-text)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 14px/1 var(--font-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:var(--text-lg);color:var(--color-text);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:10px 18px;border-radius:var(--radius);background:var(--color-accent);color:var(--color-accent-ink);text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-4);border-top:1px solid var(--color-line);font-size:var(--text-sm);color:var(--color-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:15px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+.pu .oled{background:#05080c;color:#e8f0f4;border-radius:var(--radius);padding:10px 14px;min-width:210px;font-family:var(--font-mono)}.pu .oled .big{font-size:30px;font-weight:700;line-height:1.15;white-space:nowrap}.pu .oled .amb{font-size:13px;margin-top:4px;min-height:16px}.pu .oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}
+.pu .warn{font:700 12px/1.3 var(--font-mono);color:var(--color-warn-ink);background:var(--color-warn-bg);display:inline-block;padding:3px 8px;border-radius:var(--radius-sm);margin:0 0 8px}
+.abar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border-radius:var(--radius);padding:8px 12px;margin-bottom:10px;font-family:var(--font-mono);border:2px solid var(--color-line);background:var(--color-surface-2);color:var(--color-muted)}
+.abar span{flex:1 1 220px;font-weight:700;font-size:16px}.abar.on{background:var(--color-danger);color:var(--color-bg);border-color:var(--color-danger)}.abar.near{background:var(--color-warn-bg);color:var(--color-warn-ink);border-color:var(--color-warn-bg)}
+.abar button{font:inherit;font-size:13px;padding:4px 10px}
+.pu .irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}.out{flex:1;min-width:240px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--color-line);padding:4px 0}.out b{font-family:var(--font-mono);color:var(--color-text);text-align:right}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.plots>div{min-width:0}.pu canvas{height:240px;margin:0}
+.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.ctl .chk{flex-direction:row;align-items:center;gap:6px}
+.pu .note{margin:6px 0;font-size:14px;color:var(--color-text-2)}.pu .note b{font-family:var(--font-mono);color:var(--color-text)}
+.cap{font-size:13px;color:var(--color-muted);margin:4px 0 0}.pu h3{font-size:16px;margin:12px 0 6px}table.cal{font-size:14px;font-family:var(--font-mono)}
+@media (max-width:720px){.plots{grid-template-columns:1fr}.pu canvas{height:210px}}</style></head><body class="iso" data-theme="dark"><script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
+addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
+b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
+b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script><header class="top"><div class="brand"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span></div><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav></header><main class="">
+<h1>Şırınga pompası simülatörü</h1>
+<p class="lead">Step motor vidalı mili döndürür. Mil itici bloğu ilerletir. İtici şırınganın pistonunu iter ve su hortumdan çıkar. Hız (mL/sa), şırınganın iç çapından ve milin adımından adım hızına çevrilir.</p>
+<p>Hesap <code>notebooks/m08-siringa-pompasi.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m08-siringa-pompasi/index.html">MODÜL 8</a>. Model sadece su ile çalışır. Hortum insana bağlanmaz (B1 kural 5). Sayılar tasarım önerisidir (ÖNERİ); şırınga çapları markaya göre değişir (DOĞRULANMADI).</p>
+<div class="sim pu">
+<p class="warn">EĞİTİM MODELİ – TANI İÇİN DEĞİL · SADECE SU, İNSANA BAĞLANMAZ</p>
+<div id="abar" class="abar off" role="status" aria-live="polite"><span id="a-txt">Alarm yok</span><button id="ack" type="button" disabled>Alarmı onayla (sesi kes)</button></div>
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div id="screen-v" class="big">--</div><div id="screen-l2" class="amb"></div><div id="screen-l3" class="amb"></div><div id="screen-l4" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="off"></div>
+</div>
+<p id="geo" class="note"></p>
+<div class="ctl">
+<label>Hız <output id="v-rate"></output><input id="rate" type="range" min="0.5" max="100" step="0.5" value="10"></label>
+<label>Şırınga <select id="syr"><option value="5">5 mL</option><option value="10">10 mL</option><option value="20" selected>20 mL</option><option value="50">50 mL</option></select></label>
+<label>Şırıngadaki su <output id="v-fill"></output><input id="fill" type="range" min="1" max="20" step="1" value="20"></label>
+<label>Gerçek iç çapın ayardan farkı <output id="v-derr"></output><input id="derr" type="range" min="-3" max="3" step="0.5" value="0"></label>
+<label>Tıkanma eşiği <select id="palarm"><option value="100">100 mmHg</option><option value="300" selected>300 mmHg</option><option value="600">600 mmHg</option></select></label>
+<label class="chk"><input id="approach" type="checkbox" checked> YAKLAŞ: boşluğu kuvvet sensörüyle al</label>
+<label class="chk"><input id="backoff" type="checkbox" checked> Alarmdan sonra geri çek</label>
+<label>Hız çarpanı <select id="speed"><option value="1">gerçek zaman</option><option value="10" selected>10 kat</option><option value="60">60 kat</option><option value="300">300 kat</option></select></label>
+<button id="go" type="button">Başlat</button>
+<button id="clamp" type="button">Hattı tıka (klemp)</button>
+<button id="reset" type="button">Yeni şırınga (sıfırla)</button>
+</div>
+<div class="plots">
+<div><canvas id="vol" aria-label="Verilen hacim ve zaman"></canvas><p class="cap"><b>Verilen hacim.</b> Mavi: hortumdan çıkan gerçek su. Yeşil: ekrandaki hacim (adım sayısından). Gri kesikli: hedef (hız × çalışma süresi).</p></div>
+<div><canvas id="pres" aria-label="Hat basıncı"></canvas><p class="cap"><b>Hat basıncı.</b> Mavi: gerçek basınç. Kırmızı kesikli: kuvvet sensöründen tahmin. Kırmızı bant: tıkanma eşiğinin üstü.</p></div>
+<div><canvas id="flow" aria-label="Başlangıç eğrisi: 30 saniyelik akış"></canvas><p class="cap"><b>Başlangıç eğrisi.</b> Teraziden her 30 s hesaplanan akış (mL/sa). Gri: ayarlanan hız.</p></div>
+<div><canvas id="trumpet" aria-label="Trompet eğrisi"></canvas><p class="cap"><b>Trompet eğrisi.</b> Her pencere boyunda en büyük ve en küçük hacim hatası. Yeşil kesikli: bütün analiz süresinin hatası.</p></div>
+</div>
+<div class="ctl"><button id="trbtn" type="button">Trompet testini seçili ayarla hesapla (70 dk)</button></div>
+<p id="tr-note" class="note"></p>
+<h3>Tıkanmadan alarma süre</h3>
+<p class="note">Hat kapanınca su çıkamaz. Basınç, hattın esnekliğini (kompliyans C = <b id="c-v"></b>) doldurarak yükselir: t = C · P<sub>alarm</sub> / Q. Düşük hızda alarm çok geç gelir. Klemp açılınca sıkışan hacim (C · P) bolus olarak çıkar. Bolus, alarm süresi boyunca verilmesi gereken hacme eşittir: 1 mL/sa hızda alarm 30 dakikada gelir ve bolus 30 dakikalık ilaçtır.</p>
+<div class="tw"><table class="cal"><thead><tr><th>Hız (mL/sa)</th><th>Alarm süresi</th><th>Bolus = C · P (µL)</th></tr></thead><tbody id="atbl"></tbody></table></div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>20 mL şırınga ve 10 mL/sa ile başlat. Hız çarpanını 60 yap. 30. dakikada hacim hatası kaç? Kabul ölçütü %5'tir.</li>
+<li>"YAKLAŞ" kutusunu kaldır ve hızı 1 mL/sa yap. Su ne zaman çıkmaya başlar? Başlangıç eğrisinde ne görürsün?</li>
+<li>Gerçek iç çapı +1,5 % yap. Ekrandaki hacim ile çıkan su arasında fark kaç olur? Neden yaklaşık iki katıdır?</li>
+<li>10 mL/sa'de çalışırken hattı tıka. Alarm kaç saniyede gelir? Sonra 1 mL/sa ile dene. Tabloya bak.</li>
+<li>Alarmdan sonra klempi aç. Kaç µL bolus çıkar? "Geri çek" kutusunu kaldır ve tekrarla.</li>
+<li>Tıkanma eşiğini 100 mmHg yap. Alarm daha erken gelir. Bu ayarın sakıncası ne olabilir?</li>
+<li>Şırıngaya 2 mL su koy. "ŞIRINGA BİTİYOR" uyarısı ve "ŞIRINGA BOŞ" alarmı ne zaman gelir?</li>
+</ol>
+<h2>Bu modelin sınırları</h2>
+<ul>
+<li>Gerçek pompada ilaç kütüphanesi, doz sınırları, çift kontrol ve hava kabarcığı algılama vardır. Bu modelde yoktur.</li>
+<li>Kompliyans, sürtünme ve mil yalpalaması tasarım değerleridir (ÖNERİ). Kendi modelinde notebook bölüm 6 ile ölç.</li>
+<li>Trompet eğrisi IEC 60601-2-24 yöntemine benzetildi. Standardın pencere, süre ve terazi koşulları DOĞRULANMADI.</li>
+</ul></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer><script type="module">// MODÜL 8 · Şırınga pompası hesabı: hız → adım/s, DDA sabit adım hızı, boşluk, mil yalpalaması, kompliyans,
+// tıkanma bulucu (yük hücresi), geri çekme, bolus, "şırınga bitiyor" ve trompet eğrisi.
+// Aynı hesap: notebooks/lib/pump_model.py (Python) ve firmware/m08-siringa-pompasi/include/pump_math.h (C++).
+// Denetim: site/sim/pump-ref.json, node tools/check-models.mjs. Adımların açıklaması Python dosyasındadır.
+// Not: build-site bu dosyayı plot.js ve pump-app.js ile tek betikte birleştirir. Üst düzey adlar PU_ veya pu ön ekiyle başlar.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL. Sadece su. İnsana bağlanmaz (B1 kural 5).
+
+const PU_STEPS_REV = 200, PU_MICROSTEP = 16, PU_LEAD_MM = 1.0, PU_TICK_HZ = 20000, PU_MAX_SPS = 10000;
+const PU_APPROACH_MM_S = 0.2, PU_BACKOFF_MM_S = 0.1, PU_BACKOFF_MAX_MM = 1.0, PU_SLACK_MM = 0.15, PU_WOBBLE_MM = 0.01;
+const PU_RATE_MIN = 0.1, PU_RATE_MAX = 100.0;
+const PU_SYRINGES = [[5, 12.0], [10, 14.5], [20, 19.1], [50, 26.7]];
+const PU_D_REF = 19.1, PU_C_TUBE = 0.3, PU_C_STOP = 1.4, PU_R_OUT = 0.45, PU_F_FRIC = 4.0, PU_FRIC_VAR = 0.05, PU_FRIC_PERIOD = 7.0;
+const PU_MMHG_PA = 133.322, PU_NOISE_N = 0.02, PU_FORCE_SCALE = 1000.0;
+const PU_FORCE_HZ = 10, PU_DT = 0.1, PU_N_AVG = 5, PU_F_CONTACT = 0.5, PU_SETTLE_N = 50, PU_BASE_N = 50, PU_CONFIRM_N = 3, PU_F_MAX_N = 35.0;
+const PU_P_ALARM = 300.0, PU_NEAR_MIN = 5.0, PU_NEAR_ML = 0.5;
+const PU_RHO = 0.998, PU_SCALE_RES = 0.01, PU_SCALE_S = 30.0, PU_TR_T0_MIN = 10.0, PU_TR_LEN_MIN = 60.0, PU_ACCEPT_PCT = 5.0;
+const PU_TR_WINDOWS = [2, 5, 11, 30];
+const PU_IDLE = 0, PU_APPROACH = 1, PU_RUN = 2, PU_ALARM = 3, PU_BACKOFF = 4, PU_EMPTY = 5;
+const PU_STATE_NAME = ["HAZIR", "YAKLAŞ", "ÇALIŞIYOR", "ALARM", "GERİ ÇEKME", "BOŞ"];
+const PU_A_NONE = 0, PU_A_OCC = 1, PU_A_FMAX = 2, PU_A_NEAR = 3, PU_A_EMPTY = 4;
+const PU_ALARM_NAME = ["", "TIKANMA", "KUVVET SINIRI", "ŞIRINGA BİTİYOR", "ŞIRINGA BOŞ"];
+const PU_D_WAIT = 0, PU_D_SETTLE = 1, PU_D_BASE = 2, PU_D_WATCH = 3, PU_D_ALARM = 4;
+const PU_TWO32 = 4294967296;
+
+function puRound(x) { return Math.floor(x + 0.5); }
+function puDiameter(syr) { return PU_SYRINGES.find((s) => s[0] === syr)[1]; }
+function puArea(d) { return (Math.PI * d * d) / 4.0; }
+function puStepsPerMm(lead = PU_LEAD_MM, spr = PU_STEPS_REV, ms = PU_MICROSTEP) { return (spr * ms) / lead; }
+function puUlPerStep(d, lead = PU_LEAD_MM, spr = PU_STEPS_REV, ms = PU_MICROSTEP) { return puArea(d) / puStepsPerMm(lead, spr, ms); }
+function puSpsOfRate(rate, d, lead = PU_LEAD_MM, spr = PU_STEPS_REV, ms = PU_MICROSTEP) { return (rate * 1000.0) / 3600.0 / puUlPerStep(d, lead, spr, ms); }
+function puDdaInc(sps, tickHz = PU_TICK_HZ) {
+  if (sps <= 0) return 0;
+  if (sps > PU_MAX_SPS) sps = PU_MAX_SPS;
+  return puRound((sps * PU_TWO32) / tickHz);
+}
+function puRateOfInc(inc, d, tickHz = PU_TICK_HZ) { return (((inc * tickHz) / PU_TWO32) * puUlPerStep(d) * 3600.0) / 1000.0; }
+// n kesmede atılan adım ve yeni toplayıcı. Sayılar 2^53'ten küçüktür: double ile tam hesap.
+function puDdaSteps(acc, inc, n) { const tot = acc + n * inc, s = Math.floor(tot / PU_TWO32); return [s, tot - s * PU_TWO32]; }
+function puCompliance(d) { return PU_C_TUBE + PU_C_STOP * (d / PU_D_REF) ** 2; }
+function puFriction(d, p = 0.0) { return PU_F_FRIC * (d / PU_D_REF) * (1.0 + PU_FRIC_VAR * Math.sin((2.0 * Math.PI * p) / PU_FRIC_PERIOD)); }
+function puDforceAlarm(d, pAlarm = PU_P_ALARM) { return pAlarm * PU_MMHG_PA * puArea(d) * 1e-6; }
+function puPressureOfForce(df, d) { return df / (puArea(d) * 1e-6) / PU_MMHG_PA; }
+function puAlarmTime(rate, d, pAlarm = PU_P_ALARM) { return (puCompliance(d) * pAlarm) / ((rate * 1000.0) / 3600.0); }
+function puNearLimit(rate) { const a = (rate * PU_NEAR_MIN) / 60.0; return a > PU_NEAR_ML ? a : PU_NEAR_ML; }
+
+class PuDetector {
+  constructor(d, pAlarm = PU_P_ALARM) { this.d = d; this.dfAlarm = puDforceAlarm(d, pAlarm); this.reset(); }
+  reset() {
+    this.buf = new Array(PU_N_AVG).fill(0.0); this.nb = 0; this.ib = 0; this.filt = 0.0;
+    this.state = PU_D_WAIT; this.k = 0; this.sum = 0.0; this.base = 0.0; this.over = 0; this.reason = PU_A_NONE;
+  }
+  push(f) {
+    this.buf[this.ib] = f; this.ib = (this.ib + 1) % PU_N_AVG;
+    if (this.nb < PU_N_AVG) this.nb++;
+    let s = 0.0;
+    for (let i = 0; i < this.nb; i++) s += this.buf[i];
+    this.filt = s / this.nb;
+    if (this.state === PU_D_ALARM) return this.state;
+    if (this.filt > PU_F_MAX_N) { this.state = PU_D_ALARM; this.reason = PU_A_FMAX; return this.state; }
+    if (this.state === PU_D_WAIT) { if (this.filt > PU_F_CONTACT) { this.state = PU_D_SETTLE; this.k = 0; } }
+    else if (this.state === PU_D_SETTLE) { this.k++; if (this.k >= PU_SETTLE_N) { this.state = PU_D_BASE; this.k = 0; this.sum = 0.0; } }
+    else if (this.state === PU_D_BASE) { this.sum += this.filt; this.k++; if (this.k >= PU_BASE_N) { this.base = this.sum / this.k; this.state = PU_D_WATCH; } }
+    else if (this.state === PU_D_WATCH) {
+      if (this.filt - this.base > this.dfAlarm) this.over++; else this.over = 0;
+      if (this.over >= PU_CONFIRM_N) { this.state = PU_D_ALARM; this.reason = PU_A_OCC; }
+    }
+    return this.state;
+  }
+  pEst() { return this.state < PU_D_WATCH ? 0.0 : puPressureOfForce(this.filt - this.base, this.d); }
+}
+
+function puLcg(seed) {
+  let st = seed & 0x7fffffff;
+  return () => { st = Number((1103515245n * BigInt(st) + 12345n) & 0x7fffffffn); return st / 0x7fffffff - 0.5; };
+}
+
+// Pompa + şırınga + hortum + kuvvet sensörü + yazılım. step() 0,1 s ilerletir. Açıklama: pump_model.Pump.
+class PuPump {
+  constructor({ rate = 10.0, syr = 20, dErr = 0.0, fill = null, approach = true, backoff = true, pAlarm = PU_P_ALARM, slack = PU_SLACK_MM, wobble = PU_WOBBLE_MM, noise = PU_NOISE_N, occ = null, seed = 1 } = {}) {
+    this.d = puDiameter(syr); this.dTrue = this.d * (1.0 + dErr); this.aTrue = puArea(this.dTrue);
+    this.ulStep = puUlPerStep(this.d); this.spmm = puStepsPerMm(); this.rate = rate;
+    this.fill = fill === null ? syr : fill; this.approach = approach; this.backoff = backoff;
+    this.slack = slack; this.wobble = wobble; this.noise = noise; this.occ = occ;
+    this.c = puCompliance(this.dTrue); this.rnd = puLcg(seed); this.det = new PuDetector(this.d, pAlarm);
+    this.endSteps = Math.floor((slack + (this.fill * 1000.0) / this.aTrue) * this.spmm);
+    this.t = 0.0; this.k = 0; this.acc = 0; this.steps = 0; this.runSteps = 0; this.backSteps = 0;
+    this.p = slack; this.contact = false; this.pres = 0.0; this.vout = 0.0; this.force = 0.0;
+    this.state = PU_IDLE; this.alarm = PU_A_NONE; this.near = false; this.tAlarm = -1.0; this.tNear = -1.0; this.tEmpty = -1.0; this.pAlarmTrue = 0.0; this.occluded = false;
+  }
+  start() { this.det.reset(); this.alarm = PU_A_NONE; this.state = this.approach ? PU_APPROACH : PU_RUN; }
+  stop() { this.state = PU_IDLE; }
+  remainingMl() { const r = ((this.endSteps - this.steps) * this.ulStep) / 1000.0; return r > 0 ? r : 0.0; }
+  deliveredMl() { return (this.runSteps * this.ulStep) / 1000.0; }
+  step() {
+    const dt = PU_DT, n = puRound(PU_TICK_HZ * dt), st = this.state;
+    let inc = 0, sgn = 0;
+    if (st === PU_APPROACH) { inc = puDdaInc(PU_APPROACH_MM_S * this.spmm); sgn = 1; }
+    else if (st === PU_RUN) { inc = puDdaInc(puSpsOfRate(this.rate, this.d)); sgn = 1; }
+    else if (st === PU_BACKOFF) { inc = puDdaInc(PU_BACKOFF_MM_S * this.spmm); sgn = -1; }
+    let ds = 0, endHit = false;
+    if (inc > 0) {
+      [ds, this.acc] = puDdaSteps(this.acc, inc, n);
+      if (sgn > 0 && this.steps + ds >= this.endSteps) { ds = this.endSteps > this.steps ? this.endSteps - this.steps : 0; endHit = true; }
+      if (sgn < 0) { const lim = puRound(PU_BACKOFF_MAX_MM * this.spmm) - this.backSteps; if (ds > lim) ds = lim; this.backSteps += ds; }
+      this.steps += sgn * ds;
+      if (st === PU_RUN) this.runSteps += ds;
+    }
+    const sMm = this.steps / this.spmm, x = sMm + this.wobble * Math.sin((2.0 * Math.PI * sMm) / PU_LEAD_MM), pOld = this.p;
+    let back = false;
+    if (x >= this.p) { this.p = x; this.contact = true; }
+    else if (this.contact && this.pres * PU_MMHG_PA * this.aTrue * 1e-6 > puFriction(this.dTrue, this.p)) { this.p = x; back = true; }
+    else this.contact = false;
+    const qin = ((this.p - pOld) * this.aTrue) / dt, c = this.c;
+    this.occluded = this.occ !== null && this.occ[0] <= this.t && this.t < this.occ[1];
+    let pNew;
+    if (this.occluded) pNew = this.pres + (qin * dt) / c;
+    else {
+      const e = Math.exp(-dt / (PU_R_OUT * c));
+      pNew = this.pres * e + qin * PU_R_OUT * (1.0 - e);
+      this.vout += qin * dt - c * (pNew - this.pres);
+    }
+    this.pres = pNew;
+    const pa = this.pres * PU_MMHG_PA * this.aTrue * 1e-6, fr = puFriction(this.dTrue, this.p);
+    let f = !this.contact ? 0.0 : back ? (pa > fr ? pa - fr : 0.0) : pa + fr;
+    f += this.noise * this.rnd();
+    this.force = Math.floor(f * PU_FORCE_SCALE + 0.5) / PU_FORCE_SCALE;
+    this.k++; this.t = this.k * dt;
+    if (st === PU_APPROACH || st === PU_RUN || st === PU_BACKOFF) this.det.push(this.force);
+    if (st === PU_APPROACH && this.force > PU_F_CONTACT) this.state = PU_RUN;
+    else if (st === PU_RUN) {
+      if (this.det.state === PU_D_ALARM) { this.alarm = this.det.reason; this.tAlarm = this.t; this.pAlarmTrue = this.pres; this.backSteps = 0; this.state = this.backoff ? PU_BACKOFF : PU_ALARM; }
+      else if (endHit) { this.state = PU_EMPTY; this.alarm = PU_A_EMPTY; this.tEmpty = this.t; }
+      else if (!this.near && this.remainingMl() <= puNearLimit(this.rate)) { this.near = true; this.tNear = this.t; this.alarm = PU_A_NEAR; }
+    } else if (st === PU_BACKOFF) {
+      if (this.force < PU_F_CONTACT || this.backSteps >= puRound(PU_BACKOFF_MAX_MM * this.spmm)) this.state = PU_ALARM;
+    }
+    return this.state;
+  }
+}
+
+function puScaleRead(voutUl) { return Math.floor(((voutUl / 1000.0) * PU_RHO) / PU_SCALE_RES + 0.5) * PU_SCALE_RES; }
+
+// Pompayı başlatır ve süre boyunca çalıştırır. trace: her 0,1 s değerleri (isteğe bağlı).
+function puRun(rate = 10.0, minutes = 30.0, opts = {}, keepTrace = true) {
+  const pm = new PuPump({ rate, ...opts });
+  pm.start();
+  const n = puRound((minutes * 60.0) / PU_DT), every = puRound(PU_SCALE_S / PU_DT), scale = [puScaleRead(0.0)];
+  const trace = { t: [0.0], vout: [0.0], pres: [0.0], force: [0.0], state: [pm.state] };
+  for (let i = 0; i < n; i++) {
+    pm.step();
+    if ((i + 1) % every === 0) scale.push(puScaleRead(pm.vout));
+    if (keepTrace) { trace.t.push(pm.t); trace.vout.push(pm.vout); trace.pres.push(pm.pres); trace.force.push(pm.force); trace.state.push(pm.state); }
+  }
+  return { pump: pm, scale, trace };
+}
+function puVolumeError(scale, rate, minutes) { const v = scale[scale.length - 1] / PU_RHO, target = (rate * minutes) / 60.0; return (100.0 * (v - target)) / target; }
+function puTrumpet(scale, rate, t0 = PU_TR_T0_MIN, length = PU_TR_LEN_MIN, windows = PU_TR_WINDOWS) {
+  const stepMin = PU_SCALE_S / 60.0, v = scale.map((m) => m / PU_RHO), j0 = puRound(t0 / stepMin), j1 = puRound((t0 + length) / stepMin);
+  const emax = [], emin = [];
+  for (const p of windows) {
+    const w = puRound(p / stepMin), target = (rate * p) / 60.0;
+    let hi = -1e9, lo = 1e9;
+    for (let j = j0; j <= j1 - w; j++) { const e = (100.0 * (v[j + w] - v[j] - target)) / target; if (e > hi) hi = e; if (e < lo) lo = e; }
+    emax.push(hi); emin.push(lo);
+  }
+  const tgt = (rate * length) / 60.0;
+  return { windows: [...windows], emax, emin, overall: (100.0 * (v[j1] - v[j0] - tgt)) / tgt };
+}
+function puFlowCurve(scale) { const h = PU_SCALE_S / 3600.0, out = []; for (let j = 1; j < scale.length; j++) out.push((scale[j] - scale[j - 1]) / PU_RHO / h); return out; }
+
+// Tıkanma deneyi: tOcc saniyede klemp kapanır; tRel verilmezse alarmdan 30 s sonra açılır.
+function puOcclusionRun({ rate = 10.0, syr = 20, tOcc = 120.0, tRel = null, minutes = null, backoff = false, pAlarm = PU_P_ALARM, seed = 2, afterS = 20.0 } = {}) {
+  const pm = new PuPump({ rate, syr, backoff, pAlarm, occ: [tOcc, 1e12], seed });
+  pm.start();
+  const tMax = minutes ? minutes * 60.0 : tOcc + 6.0 * puAlarmTime(rate, pm.d, pAlarm) + 120.0;
+  while (pm.t < tMax && pm.tAlarm < 0) pm.step();
+  if (pm.tAlarm < 0) return { alarm: false, t_alarm: -1.0, p_alarm: 0.0, p_release: 0.0, bolus: 0.0, reason: 0 };
+  const rel = tRel === null ? pm.tAlarm + 30.0 : tRel;
+  while (pm.t < rel - 1e-9) pm.step();
+  pm.occ = [tOcc, pm.t];
+  const pRel = pm.pres, v0 = pm.vout;
+  for (let i = 0; i < puRound(afterS / PU_DT); i++) pm.step();
+  return { alarm: true, t_alarm: pm.tAlarm - tOcc, p_alarm: pm.pAlarmTrue, p_release: pRel, bolus: pm.vout - v0, reason: pm.alarm, p_est: pm.det.pEst(), base: pm.det.base };
+}
+
+// Ortak çizim aracı: eksen, ızgara, çizgi, dikey işaret ve gölgeli aralık. Canvas 2D.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+const cssVar = (name) => getComputedStyle(document.body).getPropertyValue(name).trim() || name;
+function plot(canvas, series, { xmin = 0, xmax, xlabel = "", ymin, ymax, ylabel = "", marks = [], bands = [], hbands = [], digits = 1 }) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  const g = canvas.getContext("2d");
+  g.scale(dpr, dpr);
+  const pad = { l: 44, r: 16, t: 16, b: 26 };
+  const X = (v) => pad.l + ((v - xmin) / (xmax - xmin)) * (w - pad.l - pad.r);
+  const Y = (v) => pad.t + (1 - (v - ymin) / (ymax - ymin)) * (h - pad.t - pad.b);
+  g.clearRect(0, 0, w, h);
+  g.font = "11px ui-monospace, Menlo, monospace";
+  for (const b of bands) { g.fillStyle = b.color || "rgba(128,128,128,.18)"; g.fillRect(X(b.from), pad.t, X(b.to) - X(b.from), h - pad.t - pad.b); if (b.label) { g.fillStyle = cssVar("--anatomy-muted"); g.fillText(b.label, X(b.from) + 4, pad.t + 12); } }
+  for (const b of hbands) { g.fillStyle = b.color || "rgba(63,174,90,.18)"; g.fillRect(pad.l, Y(b.to), w - pad.l - pad.r, Y(b.from) - Y(b.to)); }
+  g.strokeStyle = cssVar("--anatomy-faint"); g.fillStyle = cssVar("--anatomy-muted"); g.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const xv = xmin + ((xmax - xmin) * i) / 5, yv = ymin + ((ymax - ymin) * i) / 5;
+    g.beginPath(); g.moveTo(X(xv), pad.t); g.lineTo(X(xv), h - pad.b); g.stroke();
+    g.beginPath(); g.moveTo(pad.l, Y(yv)); g.lineTo(w - pad.r, Y(yv)); g.stroke();
+    g.fillText(xv.toFixed(xmax - xmin < 10 ? 1 : 0), X(xv) - 8, h - 8);
+    g.fillText(yv.toFixed(digits), 2, Y(yv) + 4);
+  }
+  g.fillText(xlabel, w - pad.r - g.measureText(xlabel).width, h - pad.b - 4);
+  if (ylabel) g.fillText(ylabel, pad.l + 4, pad.t - 4);
+  for (const m of marks) {
+    g.strokeStyle = cssVar(m.color || "--anatomy-red"); g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(X(m.at), pad.t); g.lineTo(X(m.at), h - pad.b); g.stroke(); g.setLineDash([]);
+    g.fillStyle = cssVar(m.color || "--anatomy-red"); g.fillText(m.label || "", X(m.at) + 3, pad.t + 24);
+  }
+  for (const s of series) {
+    g.strokeStyle = cssVar(s.color); g.lineWidth = s.width || 1.4; g.setLineDash(s.dash || []); g.beginPath();
+    let started = false;
+    for (let i = 0; i < s.x.length; i++) {
+      if (s.x[i] < xmin || s.x[i] > xmax) continue;
+      const yv = Math.max(ymin, Math.min(ymax, s.y[i]));
+      if (!started) { g.moveTo(X(s.x[i]), Y(yv)); started = true; } else g.lineTo(X(s.x[i]), Y(yv));
+    }
+    g.stroke(); g.setLineDash([]);
+    if (s.label) { // etiket eğrinin en yüksek noktasının üstüne yazılır
+      let k = 0; for (let i = 1; i < s.y.length; i++) if (s.y[i] > s.y[k]) k = i;
+      g.fillStyle = cssVar(s.color); g.fillText(s.label, X(s.x[k]) + 6, Y(Math.max(ymin, Math.min(ymax, s.y[k]))) - 6);
+    }
+  }
+}
+
+// Şırınga pompası simülatörü: hız ve şırınga seç, başlat, verilen hacmi izle, hattı tıka, alarmı ve bolusu gör.
+// Hesap: pump.js (notebook ve firmware ile aynı). Model her 0,1 s bir adım ilerler.
+// Üst düzey adlar PUA ön ekiyle başlar: build-site bu dosyayı pump.js ve plot.js ile tek betikte birleştirir.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL. Sadece su. İnsana bağlanmaz.
+const pu = { puRound, puDiameter, puArea, puStepsPerMm, puUlPerStep, puSpsOfRate, puDdaInc, puRateOfInc, puDdaSteps, puCompliance, puFriction, puDforceAlarm, puPressureOfForce, puAlarmTime, puNearLimit, PuDetector, PuPump, puScaleRead, puRun, puVolumeError, puTrumpet, puFlowCurve, puOcclusionRun, PU_STEPS_REV, PU_MICROSTEP, PU_LEAD_MM, PU_TICK_HZ, PU_MAX_SPS, PU_APPROACH_MM_S, PU_BACKOFF_MM_S, PU_BACKOFF_MAX_MM, PU_SLACK_MM, PU_WOBBLE_MM, PU_RATE_MIN, PU_RATE_MAX, PU_SYRINGES, PU_D_REF, PU_C_TUBE, PU_C_STOP, PU_R_OUT, PU_F_FRIC, PU_FRIC_VAR, PU_FRIC_PERIOD, PU_MMHG_PA, PU_NOISE_N, PU_FORCE_SCALE, PU_FORCE_HZ, PU_DT, PU_N_AVG, PU_F_CONTACT, PU_SETTLE_N, PU_BASE_N, PU_CONFIRM_N, PU_F_MAX_N, PU_P_ALARM, PU_NEAR_MIN, PU_NEAR_ML, PU_RHO, PU_SCALE_RES, PU_SCALE_S, PU_TR_T0_MIN, PU_TR_LEN_MIN, PU_ACCEPT_PCT, PU_TR_WINDOWS, PU_IDLE, PU_APPROACH, PU_RUN, PU_ALARM, PU_BACKOFF, PU_EMPTY, PU_STATE_NAME, PU_A_NONE, PU_A_OCC, PU_A_FMAX, PU_A_NEAR, PU_A_EMPTY, PU_ALARM_NAME, PU_D_WAIT, PU_D_SETTLE, PU_D_BASE, PU_D_WATCH, PU_D_ALARM, PU_TWO32 };
+
+
+const $ = (s) => document.querySelector(s);
+const PUA_IDS = ["rate", "fill", "derr"];
+const PUA_FMT = { rate: (v) => `${v.toFixed(1)} mL/sa`, fill: (v) => `${v.toFixed(0)} mL`, derr: (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)} %` };
+let PUA = null, PUA_P = {}, puaTimer = 0, puaSpeed = 10, puaFrac = 0, puaTr = null;
+
+function puaParams() {
+  const syr = Number($("#syr").value), fill = $("#fill");
+  fill.max = String(syr);
+  if (Number(fill.value) > syr) fill.value = String(syr);
+  for (const id of PUA_IDS) { PUA_P[id] = Number($("#" + id).value); $("#v-" + id).textContent = PUA_FMT[id](PUA_P[id]); }
+  PUA_P.syr = syr; PUA_P.approach = $("#approach").checked; PUA_P.backoff = $("#backoff").checked; PUA_P.palarm = Number($("#palarm").value);
+  const d = pu.puDiameter(syr), sps = pu.puSpsOfRate(PUA_P.rate, d);
+  $("#geo").innerHTML = `İç çap <b>${d.toFixed(1)} mm</b> · alan <b>${pu.puArea(d).toFixed(1)} mm²</b> · bir mikro adım <b>${(pu.puUlPerStep(d) * 1000).toFixed(1)} nL</b> · `
+    + `<b>${sps.toFixed(2)} adım/s</b> · itici hızı <b>${((sps / pu.puStepsPerMm()) * 3600).toFixed(1)} mm/sa</b>`;
+}
+// Yeni şırınga: model baştan kurulur. Hız değişikliği çalışan modele hemen gider.
+function puaReset() {
+  puaStop();
+  puaParams();
+  const pm = new pu.PuPump({ rate: PUA_P.rate, syr: PUA_P.syr, fill: PUA_P.fill, dErr: PUA_P.derr / 100, approach: PUA_P.approach, backoff: PUA_P.backoff, pAlarm: PUA_P.palarm, seed: 11 });
+  PUA = { pm, t: [0], vout: [0], disp: [0], ideal: [0], pres: [0], pest: [0], scale: [0], runT: 0, tOcc: -1, tRel: -1, vRel: 0, bolus: null, ack: false, lastAlarm: 0, marks: [] };
+  puaDraw();
+}
+function puaStep() {
+  const P = PUA, pm = P.pm;
+  const prev = pm.state;
+  pm.step();
+  if (pm.state === pu.PU_RUN || pm.state === pu.PU_APPROACH) P.runT += pu.PU_DT;
+  if (pm.k % 10 === 0) {
+    P.t.push(pm.t / 60); P.vout.push(pm.vout / 1000); P.disp.push(pm.deliveredMl()); P.ideal.push((PUA_P.rate * P.runT) / 3600);
+    P.pres.push(pm.pres); P.pest.push(pm.det.pEst());
+  }
+  if (pm.k % pu.puRound(pu.PU_SCALE_S / pu.PU_DT) === 0) P.scale.push(pu.puScaleRead(pm.vout));
+  if (pm.alarm !== P.lastAlarm && pm.alarm !== pu.PU_A_NONE) { P.ack = false; P.marks.push({ at: pm.t / 60, label: pu.PU_ALARM_NAME[pm.alarm], color: pm.alarm === pu.PU_A_NEAR ? "--color-warn-ink" : "--color-danger" }); }
+  P.lastAlarm = pm.alarm;
+  if (P.tRel >= 0 && P.bolus === null && pm.t - P.tRel >= 20) P.bolus = { v: pm.vout - P.vRel, run: prev === pu.PU_RUN };
+}
+function puaTick() {
+  puaFrac += (puaSpeed * 0.05) / pu.PU_DT;
+  let n = Math.floor(puaFrac);
+  puaFrac -= n;
+  while (n-- > 0) puaStep();
+  puaDraw();
+}
+function puaStart() { if (!puaTimer) puaTimer = setInterval(puaTick, 50); }
+function puaStop() { clearInterval(puaTimer); puaTimer = 0; }
+
+const puaRow = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
+const puaNice = (x, step) => step * Math.ceil(x / step);
+function puaDraw() {
+  const P = PUA, pm = P.pm, tNow = pm.t / 60;
+  const tmax = puaNice(Math.max(5, tNow), tNow > 60 ? 30 : 5);
+  const vmax = puaNice(Math.max(0.5, ...P.ideal, ...P.vout) * 1.1, 0.5);
+  plot($("#vol"), [
+    { x: P.t, y: P.ideal, color: "--color-muted", dash: [4, 3] },
+    { x: P.t, y: P.disp, color: "--color-ok", width: 1.4 },
+    { x: P.t, y: P.vout, color: "--color-accent", width: 2 },
+  ], { xmin: 0, xmax: tmax, ymin: 0, ymax: vmax, xlabel: "zaman (dk)", ylabel: "hacim (mL)", marks: P.marks, digits: vmax < 5 ? 2 : 1 });
+  const pmax = puaNice(Math.max(50, PUA_P.palarm * 1.3, ...P.pres) , 50);
+  plot($("#pres"), [{ x: P.t, y: P.pres, color: "--color-accent", width: 2 }, { x: P.t, y: P.pest, color: "--color-danger", dash: [4, 3] }],
+    { xmin: 0, xmax: tmax, ymin: 0, ymax: pmax, xlabel: "zaman (dk)", ylabel: "basınç (mmHg)", digits: 0, hbands: [{ from: PUA_P.palarm, to: pmax, color: "rgba(230,80,80,.12)" }], marks: P.marks });
+  const fl = pu.puFlowCurve(P.scale), ft = fl.map((_, j) => ((j + 1) * pu.PU_SCALE_S) / 60);
+  const fmax = puaNice(Math.max(PUA_P.rate * 1.6, ...fl.slice(-60)), PUA_P.rate < 5 ? 0.5 : 5);
+  plot($("#flow"), [{ x: [0, tmax], y: [PUA_P.rate, PUA_P.rate], color: "--color-muted", dash: [4, 3] }, { x: ft, y: fl, color: "--color-accent", width: 1.6 }],
+    { xmin: 0, xmax: tmax, ymin: 0, ymax: fmax, xlabel: "zaman (dk)", ylabel: "akış (mL/sa), 30 s", digits: fmax < 5 ? 1 : 0 });
+  // Ekran (OLED benzeri)
+  const st = pm.state, al = pm.alarm, sounding = al !== pu.PU_A_NONE && al !== pu.PU_A_NEAR && !P.ack;
+  $("#screen-v").textContent = `${PUA_P.rate.toFixed(1)} mL/sa`;
+  $("#screen-l2").textContent = al !== pu.PU_A_NONE ? `!! ${pu.PU_ALARM_NAME[al]}` : pu.PU_STATE_NAME[st];
+  $("#screen-l3").textContent = `Verilen ${pm.deliveredMl().toFixed(3)} mL`;
+  $("#screen-l4").textContent = st === pu.PU_RUN || st === pu.PU_ALARM || st === pu.PU_BACKOFF ? `P ${Math.max(0, pm.det.pEst()).toFixed(0)} mmHg  F ${pm.force.toFixed(1)} N` : `Kalan ${pm.remainingMl().toFixed(2)} mL`;
+  const bar = $("#abar");
+  bar.className = "abar " + (sounding ? "on" : al === pu.PU_A_NEAR ? "near" : "off");
+  $("#a-txt").textContent = sounding ? `ALARM: ${pu.PU_ALARM_NAME[al]} – motor durdu` : al === pu.PU_A_NEAR ? "UYARI: ŞIRINGA BİTİYOR" : al !== pu.PU_A_NONE ? `${pu.PU_ALARM_NAME[al]} (onaylandı)` : pm.occluded ? "Hat tıkalı (alarm bekleniyor)" : "Alarm yok";
+  const target = (PUA_P.rate * P.runT) / 3600, w = (P.scale[P.scale.length - 1] || 0) / pu.PU_RHO;
+  let rows = puaRow("Zaman", `${tNow.toFixed(2)} dk`) + puaRow("Durum", pu.PU_STATE_NAME[st]) + puaRow("Hedef hacim (hız × çalışma süresi)", `${target.toFixed(3)} mL`)
+    + puaRow("Çıkan su (gerçek)", `${(pm.vout / 1000).toFixed(3)} mL`) + puaRow("Ekrandaki hacim (adım sayısı)", `${pm.deliveredMl().toFixed(3)} mL`)
+    + puaRow("Terazi (30 s'de bir)", `${(P.scale[P.scale.length - 1] || 0).toFixed(2)} g → ${w.toFixed(2)} mL`)
+    + puaRow("Hacim hatası (gerçek / hedef)", target > 0.01 ? `${((100 * (pm.vout / 1000 - target)) / target).toFixed(2)} %` : "--")
+    + puaRow("Hat basıncı (gerçek)", `${pm.pres.toFixed(1)} mmHg`) + puaRow("Kuvvet sensörü", `${pm.force.toFixed(2)} N (taban ${pm.det.base.toFixed(2)} N)`)
+    + puaRow("Alarm eşiği", `${PUA_P.palarm} mmHg = +${pu.puDforceAlarm(pu.puDiameter(PUA_P.syr), PUA_P.palarm).toFixed(1)} N`)
+    + puaRow("Kalan (yazılım)", `${pm.remainingMl().toFixed(2)} mL`);
+  if (P.tOcc >= 0) rows += puaRow("Tıkanma başladı", `${(P.tOcc / 60).toFixed(2)} dk`) + puaRow("Tıkanmadan alarma", pm.tAlarm >= P.tOcc ? `${(pm.tAlarm - P.tOcc).toFixed(1)} s (tahmin ${pu.puAlarmTime(PUA_P.rate, pu.puDiameter(PUA_P.syr), PUA_P.palarm).toFixed(0)} s)` : "bekleniyor");
+  if (pm.tAlarm >= 0 && pm.alarm === pu.PU_A_OCC) rows += puaRow("Alarm anında basınç", `${pm.pAlarmTrue.toFixed(0)} mmHg`);
+  if (P.bolus) rows += puaRow("Klemp açılınca 20 s'de çıkan", `${(P.bolus.v).toFixed(0)} µL${P.bolus.run ? " (pompa çalışıyordu)" : " = bolus"}`);
+  else if (P.tRel >= 0) rows += puaRow("Bolus", "ölçülüyor (20 s)");
+  $("#out").innerHTML = rows;
+  $("#go").textContent = st === pu.PU_RUN || st === pu.PU_APPROACH ? "Durdur" : "Başlat";
+  $("#clamp").textContent = pm.occ && pm.occ[1] > 1e11 ? "Klempi aç" : "Hattı tıka (klemp)";
+  $("#ack").disabled = !sounding;
+}
+
+// Trompet eğrisi: seçili ayarlarla 70 dakikalık deney hemen hesaplanır (terazi her 30 s).
+function puaTrumpet() {
+  puaParams();
+  const opts = { syr: PUA_P.syr, dErr: PUA_P.derr / 100, approach: PUA_P.approach, seed: 8 };
+  const need = (PUA_P.rate * (pu.PU_TR_T0_MIN + pu.PU_TR_LEN_MIN)) / 60;
+  if (need > PUA_P.syr) { puaTr = { need }; puaTrumpetDraw(); return; }
+  const o = pu.puRun(PUA_P.rate, pu.PU_TR_T0_MIN + pu.PU_TR_LEN_MIN, opts, false);
+  puaTr = { tp: pu.puTrumpet(o.scale, PUA_P.rate), e30: pu.puVolumeError(o.scale.slice(0, 61), PUA_P.rate, 30) };
+  puaTrumpetDraw();
+}
+function puaTrumpetDraw() {
+  if (!puaTr) return;
+  if (!puaTr.tp) {
+    $("#tr-note").textContent = `Bu hızda 70 dakika için ${puaTr.need.toFixed(1)} mL gerekir. Daha büyük şırınga veya daha düşük hız seç.`;
+    plot($("#trumpet"), [], { xmin: 0, xmax: 32, ymin: -10, ymax: 10, xlabel: "pencere (dk)", ylabel: "hata (%)" });
+    return;
+  }
+  const tp = puaTr.tp, lim = puaNice(Math.max(2, ...tp.emax.map(Math.abs), ...tp.emin.map(Math.abs)) * 1.2, 2);
+  plot($("#trumpet"), [
+    { x: tp.windows, y: tp.emax, color: "--color-accent", width: 2 }, { x: tp.windows, y: tp.emin, color: "--color-accent", width: 2 },
+    { x: [0, 32], y: [tp.overall, tp.overall], color: "--color-ok", dash: [4, 3] },
+  ], { xmin: 0, xmax: 32, ymin: -lim, ymax: lim, xlabel: "pencere (dk)", ylabel: "hata (%)" });
+  $("#tr-note").innerHTML = `Analiz ${pu.PU_TR_T0_MIN}–${pu.PU_TR_T0_MIN + pu.PU_TR_LEN_MIN}. dakika. Toplam hata <b>${tp.overall.toFixed(2)} %</b>. `
+    + tp.windows.map((p, i) => `${p} dk: <b>${tp.emin[i].toFixed(1)} … +${tp.emax[i].toFixed(1)} %</b>`).join(" · ")
+    + `. İlk 30 dakikanın hatası (kabul ölçütü) <b>${puaTr.e30.toFixed(2)} %</b>.`;
+}
+// Tıkanmadan alarma süre: t = C · P_alarm / Q (seçili şırınga ve eşik).
+function puaAlarmTable() {
+  const d = pu.puDiameter(PUA_P.syr), c = pu.puCompliance(d);
+  $("#atbl").innerHTML = [0.5, 1, 2, 5, 10, 25, 50, 100].map((r) => {
+    const t = pu.puAlarmTime(r, d, PUA_P.palarm);
+    return `<tr><td>${r}</td><td>${t >= 120 ? (t / 60).toFixed(1) + " dk" : t.toFixed(0) + " s"}</td><td>${(c * PUA_P.palarm).toFixed(0)}</td></tr>`;
+  }).join("");
+  $("#c-v").textContent = `${c.toFixed(2)} µL/mmHg`;
+}
+
+for (const id of PUA_IDS) $("#" + id).addEventListener("input", () => {
+  puaParams();
+  if (id === "rate" && PUA) PUA.pm.rate = PUA_P.rate; // çalışan pompa yeni hıza hemen geçer
+  else if (!puaTimer) puaReset();
+});
+for (const id of ["syr", "approach", "backoff", "palarm"]) $("#" + id).addEventListener("change", () => { puaReset(); puaAlarmTable(); });
+$("#speed").addEventListener("change", (e) => { puaSpeed = Number(e.target.value); });
+$("#go").addEventListener("click", () => {
+  const pm = PUA.pm;
+  if (pm.state === pu.PU_RUN || pm.state === pu.PU_APPROACH) { pm.stop(); puaDraw(); return; }
+  if (pm.state === pu.PU_EMPTY) { puaReset(); }
+  PUA.pm.rate = PUA_P.rate; PUA.pm.start(); PUA.ack = false; PUA.lastAlarm = 0; puaStart(); puaDraw();
+});
+$("#clamp").addEventListener("click", () => {
+  const P = PUA, pm = P.pm;
+  if (pm.occ && pm.occ[1] > 1e11) { pm.occ = [pm.occ[0], pm.t]; P.tRel = pm.t; P.vRel = pm.vout; P.bolus = null; P.marks.push({ at: pm.t / 60, label: "klemp açıldı", color: "--color-ok" }); }
+  else { pm.occ = [pm.t, 1e12]; P.tOcc = pm.t; P.tRel = -1; P.bolus = null; P.marks.push({ at: pm.t / 60, label: "tıkandı", color: "--color-muted" }); }
+  puaStart(); puaDraw();
+});
+$("#ack").addEventListener("click", () => { PUA.ack = true; puaDraw(); });
+$("#reset").addEventListener("click", puaReset);
+$("#trbtn").addEventListener("click", puaTrumpet);
+puaSpeed = Number($("#speed").value);
+puaReset();
+puaAlarmTable();
+puaTrumpet();
+window.addEventListener("resize", () => { puaDraw(); puaTrumpetDraw(); });
+</script></body></html>

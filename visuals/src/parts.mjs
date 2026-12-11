@@ -68,6 +68,18 @@ export const MODULE_PARTS = [
   { kod: "M07-P04", ad: "Basmalı düğme (TEST)", gorev: "Sıfır basıncı alır ve üfleme testini başlatır." },
   { kod: "M07-P05", ad: "Basmalı düğme (KALİBRASYON)", gorev: "3 L şırınga vuruşuyla kazancı ölçer ve kaydeder." },
   { kod: "M07-P06", ad: "3 L kalibrasyon şırıngası (spirometri için)", gorev: "Bilinen hacmi boruya iterek hacim ölçümünü sınar." },
+  { kod: "M08-P01", ad: "Pompa gövdesi, 3B baskı (motor yatağı, mil yatağı, şırınga yatağı)", gorev: "Motoru, mili ve şırıngayı aynı eksende tutar." },
+  { kod: "M08-P02", ad: "NEMA 17 step motor (1,8°, turda 200 adım)", gorev: "Mili küçük ve eşit adımlarla döndürür." },
+  { kod: "M08-P03", ad: "M6 vidalı mil (1,0 mm adım), M6 somun, esnek kaplin, 2 kılavuz çubuk", gorev: "Dönmeyi düz itmeye çevirir." },
+  { kod: "M08-P04", ad: "İtici blok, 3B baskı", gorev: "Mil üstünde kayar ve yük hücresi üstünden pistonu iter." },
+  { kod: "M08-P05", ad: "20 mL iğnesiz Luer kilitli şırınga ve uzatma hortumu (sadece su)", gorev: "İtilen pistonla suyu bardağa iletir." },
+  { kod: "M08-P06", ad: "TMC2209 step motor sürücü kartı ve 100 µF kondansatör", gorev: "Adım sinyalini motor akımına çevirir." },
+  { kod: "M08-P07", ad: "Çubuk tipi yük hücresi, 5 kg", gorev: "Piston kuvvetini ölçer; tıkanmayı algılar." },
+  { kod: "M08-P08", ad: "HX711 yük hücresi yükselteç kartı", gorev: "Yük hücresi sinyalini yükseltir ve sayıya çevirir." },
+  { kod: "M08-P09", ad: "Kollu mikro anahtar (2 adet)", gorev: "Bloğun başlangıç yerini ve şırınganın boşaldığını bildirir." },
+  { kod: "M08-P10", ad: "Basmalı düğme (3 adet: BAŞLAT/DUR, HIZ +, HIZ −)", gorev: "Pompayı başlatır, durdurur ve hızı ayarlar." },
+  { kod: "M08-P11", ad: "Pasif piezo buzzer ve 100 Ω direnç", gorev: "Tıkanma ve şırınga alarmlarında ses verir." },
+  { kod: "M08-P12", ad: "Hassas terazi (0,01 g okumalı) ve su bardağı", gorev: "Pompanın verdiği suyu tartarak hacim hatasını ölçer." },
 ];
 export const ALL_PARTS = [...COMMON, ...MODULE_PARTS];
 export const byCode = (kod) => ALL_PARTS.find((p) => p.kod === kod);

@@ -375,6 +375,7 @@ export const SIMS = [
   { file: "tansiyon.html", ad: "Tansiyon simülatörü", modul: 5, ozet: "Manşon basıncı, salınım zarfı, SYS/MAP/DIA, 200 mmHg güvenlik bekçisi." },
   { file: "monitor.html", ad: "Hasta başı monitörü simülatörü", modul: 6, ozet: "Canlı eğriler, üç öncelikli alarm, onay ve ses duraklaması, alarm yorgunluğu." },
   { file: "spirometre.html", ad: "Spirometre simülatörü", modul: 7, ozet: "Akış-hacim ve hacim-zaman eğrisi, FEV1, FVC, PEF, BTPS, 3 L şırınga kalibrasyonu (±%5)." },
+  { file: "pompa.html", ad: "Şırınga pompası simülatörü", modul: 8, ozet: "Hız (mL/sa), adım hızı, verilen hacim, trompet eğrisi, tıkanma alarmı ve bolus. Sadece su." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -738,6 +739,73 @@ table.cal{font-size:14px;font-family:var(--font-mono)}table.cal td.ok{color:var(
 @media (max-width:720px){.plots{grid-template-columns:1fr}.sp canvas{height:220px}}`;
   written.push(write("sim/spirometre.html", page({ title: "Spirometre simülatörü", depth: 1, body, script: bundle(["spiro.js", "plot.js"], "spiro-app.js"), module: true, extraCss: css })));
 }
+function pompaPage() {
+  const body = `
+<h1>Şırınga pompası simülatörü</h1>
+<p class="lead">Step motor vidalı mili döndürür. Mil itici bloğu ilerletir. İtici şırınganın pistonunu iter ve su hortumdan çıkar. Hız (mL/sa), şırınganın iç çapından ve milin adımından adım hızına çevrilir.</p>
+<p>Hesap <code>notebooks/m08-siringa-pompasi.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m08-siringa-pompasi/index.html">MODÜL 8</a>. Model sadece su ile çalışır. Hortum insana bağlanmaz (B1 kural 5). Sayılar tasarım önerisidir (ÖNERİ); şırınga çapları markaya göre değişir (DOĞRULANMADI).</p>
+<div class="sim pu">
+<p class="warn">EĞİTİM MODELİ – TANI İÇİN DEĞİL · SADECE SU, İNSANA BAĞLANMAZ</p>
+<div id="abar" class="abar off" role="status" aria-live="polite"><span id="a-txt">Alarm yok</span><button id="ack" type="button" disabled>Alarmı onayla (sesi kes)</button></div>
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div id="screen-v" class="big">--</div><div id="screen-l2" class="amb"></div><div id="screen-l3" class="amb"></div><div id="screen-l4" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="off"></div>
+</div>
+<p id="geo" class="note"></p>
+<div class="ctl">
+<label>Hız <output id="v-rate"></output><input id="rate" type="range" min="0.5" max="100" step="0.5" value="10"></label>
+<label>Şırınga <select id="syr"><option value="5">5 mL</option><option value="10">10 mL</option><option value="20" selected>20 mL</option><option value="50">50 mL</option></select></label>
+<label>Şırıngadaki su <output id="v-fill"></output><input id="fill" type="range" min="1" max="20" step="1" value="20"></label>
+<label>Gerçek iç çapın ayardan farkı <output id="v-derr"></output><input id="derr" type="range" min="-3" max="3" step="0.5" value="0"></label>
+<label>Tıkanma eşiği <select id="palarm"><option value="100">100 mmHg</option><option value="300" selected>300 mmHg</option><option value="600">600 mmHg</option></select></label>
+<label class="chk"><input id="approach" type="checkbox" checked> YAKLAŞ: boşluğu kuvvet sensörüyle al</label>
+<label class="chk"><input id="backoff" type="checkbox" checked> Alarmdan sonra geri çek</label>
+<label>Hız çarpanı <select id="speed"><option value="1">gerçek zaman</option><option value="10" selected>10 kat</option><option value="60">60 kat</option><option value="300">300 kat</option></select></label>
+<button id="go" type="button">Başlat</button>
+<button id="clamp" type="button">Hattı tıka (klemp)</button>
+<button id="reset" type="button">Yeni şırınga (sıfırla)</button>
+</div>
+<div class="plots">
+<div><canvas id="vol" aria-label="Verilen hacim ve zaman"></canvas><p class="cap"><b>Verilen hacim.</b> Mavi: hortumdan çıkan gerçek su. Yeşil: ekrandaki hacim (adım sayısından). Gri kesikli: hedef (hız × çalışma süresi).</p></div>
+<div><canvas id="pres" aria-label="Hat basıncı"></canvas><p class="cap"><b>Hat basıncı.</b> Mavi: gerçek basınç. Kırmızı kesikli: kuvvet sensöründen tahmin. Kırmızı bant: tıkanma eşiğinin üstü.</p></div>
+<div><canvas id="flow" aria-label="Başlangıç eğrisi: 30 saniyelik akış"></canvas><p class="cap"><b>Başlangıç eğrisi.</b> Teraziden her 30 s hesaplanan akış (mL/sa). Gri: ayarlanan hız.</p></div>
+<div><canvas id="trumpet" aria-label="Trompet eğrisi"></canvas><p class="cap"><b>Trompet eğrisi.</b> Her pencere boyunda en büyük ve en küçük hacim hatası. Yeşil kesikli: bütün analiz süresinin hatası.</p></div>
+</div>
+<div class="ctl"><button id="trbtn" type="button">Trompet testini seçili ayarla hesapla (70 dk)</button></div>
+<p id="tr-note" class="note"></p>
+<h3>Tıkanmadan alarma süre</h3>
+<p class="note">Hat kapanınca su çıkamaz. Basınç, hattın esnekliğini (kompliyans C = <b id="c-v"></b>) doldurarak yükselir: t = C · P<sub>alarm</sub> / Q. Düşük hızda alarm çok geç gelir. Klemp açılınca sıkışan hacim (C · P) bolus olarak çıkar. Bolus, alarm süresi boyunca verilmesi gereken hacme eşittir: 1 mL/sa hızda alarm 30 dakikada gelir ve bolus 30 dakikalık ilaçtır.</p>
+<div class="tw"><table class="cal"><thead><tr><th>Hız (mL/sa)</th><th>Alarm süresi</th><th>Bolus = C · P (µL)</th></tr></thead><tbody id="atbl"></tbody></table></div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>20 mL şırınga ve 10 mL/sa ile başlat. Hız çarpanını 60 yap. 30. dakikada hacim hatası kaç? Kabul ölçütü %5'tir.</li>
+<li>"YAKLAŞ" kutusunu kaldır ve hızı 1 mL/sa yap. Su ne zaman çıkmaya başlar? Başlangıç eğrisinde ne görürsün?</li>
+<li>Gerçek iç çapı +1,5 % yap. Ekrandaki hacim ile çıkan su arasında fark kaç olur? Neden yaklaşık iki katıdır?</li>
+<li>10 mL/sa'de çalışırken hattı tıka. Alarm kaç saniyede gelir? Sonra 1 mL/sa ile dene. Tabloya bak.</li>
+<li>Alarmdan sonra klempi aç. Kaç µL bolus çıkar? "Geri çek" kutusunu kaldır ve tekrarla.</li>
+<li>Tıkanma eşiğini 100 mmHg yap. Alarm daha erken gelir. Bu ayarın sakıncası ne olabilir?</li>
+<li>Şırıngaya 2 mL su koy. "ŞIRINGA BİTİYOR" uyarısı ve "ŞIRINGA BOŞ" alarmı ne zaman gelir?</li>
+</ol>
+<h2>Bu modelin sınırları</h2>
+<ul>
+<li>Gerçek pompada ilaç kütüphanesi, doz sınırları, çift kontrol ve hava kabarcığı algılama vardır. Bu modelde yoktur.</li>
+<li>Kompliyans, sürtünme ve mil yalpalaması tasarım değerleridir (ÖNERİ). Kendi modelinde notebook bölüm 6 ile ölç.</li>
+<li>Trompet eğrisi IEC 60601-2-24 yöntemine benzetildi. Standardın pencere, süre ve terazi koşulları DOĞRULANMADI.</li>
+</ul>`;
+  const css = `.pu .oled{background:#05080c;color:#e8f0f4;border-radius:var(--radius);padding:10px 14px;min-width:210px;font-family:var(--font-mono)}.pu .oled .big{font-size:30px;font-weight:700;line-height:1.15;white-space:nowrap}.pu .oled .amb{font-size:13px;margin-top:4px;min-height:16px}.pu .oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}
+.pu .warn{font:700 12px/1.3 var(--font-mono);color:var(--color-warn-ink);background:var(--color-warn-bg);display:inline-block;padding:3px 8px;border-radius:var(--radius-sm);margin:0 0 8px}
+.abar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border-radius:var(--radius);padding:8px 12px;margin-bottom:10px;font-family:var(--font-mono);border:2px solid var(--color-line);background:var(--color-surface-2);color:var(--color-muted)}
+.abar span{flex:1 1 220px;font-weight:700;font-size:16px}.abar.on{background:var(--color-danger);color:var(--color-bg);border-color:var(--color-danger)}.abar.near{background:var(--color-warn-bg);color:var(--color-warn-ink);border-color:var(--color-warn-bg)}
+.abar button{font:inherit;font-size:13px;padding:4px 10px}
+.pu .irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}.out{flex:1;min-width:240px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--color-line);padding:4px 0}.out b{font-family:var(--font-mono);color:var(--color-text);text-align:right}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.plots>div{min-width:0}.pu canvas{height:240px;margin:0}
+.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.ctl .chk{flex-direction:row;align-items:center;gap:6px}
+.pu .note{margin:6px 0;font-size:14px;color:var(--color-text-2)}.pu .note b{font-family:var(--font-mono);color:var(--color-text)}
+.cap{font-size:13px;color:var(--color-muted);margin:4px 0 0}.pu h3{font-size:16px;margin:12px 0 6px}table.cal{font-size:14px;font-family:var(--font-mono)}
+@media (max-width:720px){.plots{grid-template-columns:1fr}.pu canvas{height:210px}}`;
+  written.push(write("sim/pompa.html", page({ title: "Şırınga pompası simülatörü", depth: 1, body, script: bundle(["pump.js", "plot.js"], "pump-app.js"), module: true, extraCss: css })));
+}
 function rehberPage() {
   const rows = MODULES.map((m) => `<tr><td>${m.no}</td><td>${m.durum === "hazir" ? `<a href="${m.slug}/index.html">${esc(m.ad)}</a>` : esc(m.ad)}</td><td>${m.durum === "hazir" ? "<b>yazıldı</b>" : "yakında"}</td></tr>`).join("");
   written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` })));
@@ -760,6 +828,7 @@ steteskopPage();
 tansiyonPage();
 monitorPage();
 spiroPage();
+pompaPage();
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");
