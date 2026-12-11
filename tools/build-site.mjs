@@ -383,6 +383,7 @@ export const SIMS = [
   { file: "ritim.html", ad: "Ritim ve iki faz", modul: 10, ozet: "Sentetik ritimleri karşılaştır. Sanal enerji hesabını dene." },
   { file: "sonar.html", ad: "Havada yankı haritası", modul: 11, ozet: "Açıyı ve yankı süresini bir noktaya dönüştür." },
   { file: "optik-bt.html", ad: "Işıkla kesit laboratuvarı", modul: 12, ozet: "Açı sayısını değiştir, sinogramdan kesit oluştur." },
+  { file: "mr.html", ad: "MR kontrast laboratuvarı", modul: 13, ozet: "Doku kontrastı ve eksik k-uzayı satırlarının kesite etkisi." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -865,6 +866,10 @@ written.push(write("sim/optik-bt.html", page({ title: "Işıkla kesit laboratuva
   body: `<h1>Işıkla kesit laboratuvarı</h1><p>Soldan sağa sensörleri, yukarıdan aşağıya açıları oku. Kesitte ek parçanın konumunu bul.</p><div class="lab-controls"><label>Açı sayısı <select id="angles"><option>8</option><option>16</option><option selected>32</option><option>64</option></select></label><label><input type="checkbox" id="ramp" checked> Ramp filtresi</label></div><figure><figcaption>Sinogram</figcaption><canvas id="sinogram" class="lab-image"></canvas></figure><figure><figcaption>Yeniden oluşturulan kesit</figcaption><canvas id="slice" class="lab-image"></canvas></figure><label>Tezgâh CSV kaydı <input id="ctFile" type="file" accept=".csv,text/plain"></label><p id="scanStatus" role="status"></p><p><a href="../m12-bt/index.html">MODÜL 12 rehberi</a></p>`,
   extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
   module: true, script: 'import "./bt-app.js";' })));
+written.push(write("sim/mr.html", page({ title: "MR kontrast laboratuvarı", depth: 1,
+  body: `<h1>MR kontrast laboratuvarı</h1><p>İki dairenin parlaklığını karşılaştır. Ardından merkezden tutulan satır sayısını azalt.</p><div class="lab-controls"><label>Sekans <select id="sequence"><option>T1</option><option>T2</option></select></label><label>k-uzayı satırları <select id="lines"><option>8</option><option>16</option><option selected>32</option></select></label></div><figure><figcaption>k-uzayı · merkezde düşük uzamsal frekanslar</figcaption><canvas class="lab-image" id="spectrum"></canvas></figure><figure><figcaption>Ters Fourier dönüşümünden kesit</figcaption><canvas class="lab-image" id="mrImage"></canvas></figure><p id="contrast" role="status"></p><p><a href="../m13-mri/index.html">MODÜL 13 rehberi</a></p>`,
+  extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
+  module: true, script: 'import "./mr-app.js";' })));
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");
