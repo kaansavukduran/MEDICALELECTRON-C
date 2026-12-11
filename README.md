@@ -46,7 +46,7 @@ Tam metin: `PLAN.md` B1.
 | 5 | Otomatik tansiyon aleti | Poliklinik | Yazıldı |
 | 6 | Hasta başı monitörü | Yoğun bakım | Yazıldı |
 | 7 | Spirometre | Solunum laboratuvarı | Yazıldı |
-| 8 | Şırınga pompası | Yoğun bakım | Giriş dersi, model ve simülatör hazır |
+| 8 | Şırınga pompası | Yoğun bakım | Dersler ve simülatör hazır; su deneyi okuyucuya ait |
 | 9 | Ventilatör modeli | Yoğun bakım | Bekliyor |
 | 10 | Defibrilatör (yazılım) | Acil servis | Bekliyor |
 | 11 | Ultrason | Görüntüleme | Bekliyor |
