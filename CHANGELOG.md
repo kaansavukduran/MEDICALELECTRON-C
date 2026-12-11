@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.19.0 · MODÜL 16 · Kalite ve mevzuat
+
+Nabız oksimetresi için örnek tasarım dosyası. 17 risk, yedi doğrulama görevi, yazılım, üretim, klinik değerlendirme ve mevzuat.
+
 ## 0.18.0 · MODÜL 15 · Ameliyathane ve laboratuvar
 
 Kamera, karşı yük ve ısı kontrolü dersleri. Boş hazne için korumalı PID yazılımı ve bir saatlik değerlendirme.

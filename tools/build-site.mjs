@@ -830,6 +830,12 @@ yapPage();
 kitPages();
 devicePages();
 for (const m of MODULES.filter((x) => x.durum === "hazir")) if (existsSync(join(ROOT, "docs", m.slug))) docPages(m.slug);
+for (const file of readdirSync(join(ROOT, "dhf")).filter(f => f.endsWith(".md"))) {
+  const src = readFileSync(join(ROOT, "dhf", file), "utf8");
+  const title = src.split("\n")[0].replace(/^# /, "");
+  const body = '<p><a href="index.html">MODÜL 16 rehberi</a></p>' + markdown(src, href => href.endsWith(".md") ? href.replace(/\.md$/, ".html") : href);
+  written.push(write("m16-kalite-mevzuat/" + (file === "README.md" ? "tasarim" : file.slice(0,-3)) + ".html", page({title, depth:1, body, wide:false})));
+}
 simPage();
 atesolcerPage();
 oksimetrePage();
