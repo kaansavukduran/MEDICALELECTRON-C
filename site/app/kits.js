@@ -620,8 +620,8 @@ kit({ id: "m12", modul: 12, ad: "BT modeli (görünür ışık)", oda: "goruntul
     ] }) });
 
 // MODÜL 15: sıcaklık kontrollü inkübatör (PID dersi).
-kit({ id: "m15", modul: 15, ad: "İnkübatör modeli (PID kontrol)", oda: "laboratuvar", durum: "oneri",
-  ozet: "Yalıtımlı kutu, ısıtıcı, fan, sıcaklık sensörü, MOSFET kartı ve ESP32. Hedef: 37 °C ± 0,5 °C. Vücuda bağlanmaz.",
+kit({ id: "m15", modul: 15, ad: "İnkübatör modeli (PID kontrol)", oda: "laboratuvar", durum: "hazir",
+  ozet: "Yalıtımlı kutu, ısıtıcı, fan, sıcaklık sensörü, MOSFET kartı ve ESP32. Hedef: 37 °C ± 0,5 °C. Vücuda bağlanmaz.", rehber: "m15-ameliyathane-laboratuvar/index.html",
   parts: (() => {
     const base = boxKit({ W: 20, D: 14, screen: [{ t: "37.0 °C  PID", size: 22, bold: true }, WARN, WARN2], wires: [[[[-1, 2.4, 1.0], [6, 5, -6], [10, 6, -11]], 0x2a9d8f]] });
     return base.concat([
@@ -632,7 +632,7 @@ kit({ id: "m15", modul: 15, ad: "İnkübatör modeli (PID kontrol)", oda: "labor
       { id: "heater", name: "Isıtıcı ve soğutucu plaka", group: "Isı", color: "#e85d04", mass: 0.1, explode: [0, 14, 0], stage: 1, order: 9,
         plain: "Elektrik akımını ısıya çevirir. Plaka ısıyı yayar.", like: "Kalorifer peteği.",
         without: "Hazne ısınmaz.", warn: "UYARI: Isıtıcı sadece haznenin içinde çalışır. Vücuda ısı veren model yapılmaz (B1 kural 3).",
-        detail: "Isıtıcı tipi ve gücü modülde kesinleşir (ÖNERİ). Aşırı ısı koruması gerekir.",
+        detail: "5 V, en çok 5 W PTC plaka kullanılır. Bağımsız termostat ve sigorta seridir. Aşırı ısı koruması gerekir.",
         step: "Isıtıcıyı alüminyum plakaya vidala. Plakayı haznenin tabanına koy.",
         build: () => group(box(6, 0.4, 4, mat(0xb8bec4, 0.35, 0.8), 0, 1.2, -15, 0.05), ...[0, 1, 2, 3, 4].map((i) => box(0.2, 1.2, 4, mat(0xb8bec4, 0.35, 0.8), -2.4 + i * 1.2, 2.0, -15, 0.02)), box(2.5, 0.8, 1.0, mat(0x2b6e3f, 0.5), 0, 2.9, -15, 0.05)) },
       { id: "fanI", name: "Karıştırma fanı", group: "Isı", color: "#f48c06", mass: 0.02, explode: [0, 14, 0], stage: 1, order: 10,
@@ -641,7 +641,7 @@ kit({ id: "m15", modul: 15, ad: "İnkübatör modeli (PID kontrol)", oda: "labor
         build: () => group(box(4, 4, 1, mat(0x2b2d31, 0.5), 0, 9, -19.4, 0.15), rx(cyl(1.6, 0.3, mat(0x444444, 0.5), 0, 9, -18.8))) },
       { id: "temp", name: "Sıcaklık sensörü", group: "Sensör", color: "#4895ef", mass: 0.005, explode: [0, 14, 0], stage: 1, order: 11,
         plain: "Hazne havasının sıcaklığını ölçer. PID bu değere bakarak ısıtıcıyı ayarlar.", like: "Termostat.",
-        without: "Kontrol kör kalır; ısıtıcı ya hep açık ya hep kapalı olur.", detail: "Sensör tipi modülde kesinleşir (ÖNERİ). Kalibrasyon referans termometreyle yapılır.",
+        without: "Kontrol kör kalır; ısıtıcı ya hep açık ya hep kapalı olur.", detail: "TMP117 kartı hazne havasını ölçer. Kalibrasyon referans termometreyle yapılır.",
         step: "Sensörü haznenin arka duvarına kelepçeyle tuttur. Kablosunu breadboard'a bağla.",
         build: () => group(cyl(0.3, 2.5, STEEL, 3, 6, -19.7), wire([[3, 7.3, -19.7], [5, 12.5, -15], [6, 4, -6], [4, 1.6, 2.6]], 0x222222, 0.08)) },
       { id: "mosfet", name: "MOSFET güç kartı", group: "Güç", color: "#d00000", mass: 0.01, explode: [0, 16, 0], stage: 2, order: 12,

@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.18.0 · MODÜL 15 · Ameliyathane ve laboratuvar
+
+Kamera, karşı yük ve ısı kontrolü dersleri. Boş hazne için korumalı PID yazılımı ve bir saatlik değerlendirme.
+
 ## 0.17.0 · MODÜL 14 · Nükleer tıp
 
 Gama kamera görüntüsü, PET çakışma penceresi, odak ve arka plan sayımı.
