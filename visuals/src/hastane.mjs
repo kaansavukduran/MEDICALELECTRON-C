@@ -10,7 +10,7 @@ export const MODULES = [
   { no: 4, slug: "m04-steteskop", ad: "Elektronik steteskop", durum: "hazir" },
   { no: 5, slug: "m05-tansiyon", ad: "Otomatik tansiyon aleti", durum: "hazir" },
   { no: 6, slug: "m06-hasta-basi-monitoru", ad: "Hasta başı monitörü", durum: "hazir" },
-  { no: 7, slug: "m07-spirometre", ad: "Spirometre", durum: "yakinda" },
+  { no: 7, slug: "m07-spirometre", ad: "Spirometre", durum: "hazir" },
   { no: 8, slug: "m08-siringa-pompasi", ad: "Şırınga (infüzyon) pompası", durum: "yakinda" },
   { no: 9, slug: "m09-ventilator", ad: "Ventilatör modeli", durum: "yakinda" },
   { no: 10, slug: "m10-defibrilator", ad: "Defibrilatör (yazılım)", durum: "yakinda" },

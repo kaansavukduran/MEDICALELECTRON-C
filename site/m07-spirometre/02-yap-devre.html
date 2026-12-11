@@ -1,0 +1,298 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>7.2 · Devreyi ve akış borusunu kur · Tıbbi Cihaz Atölyesi</title><script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}:root{--font-sans:"Atkinson Hyperlegible Next",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--text-sm:14px;--text-base:18px;--text-lg:20px;--text-h3:22px;--text-h2:28px;--text-h1:35px;--leading:1.6;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;
+--radius-sm:4px;--radius:8px;--radius-lg:12px;--dur:160ms;--ease:cubic-bezier(.2,.7,.2,1);--color-bg:#0f1514;--color-surface:#162020;--color-surface-2:#1d2928;--color-text:#e2ebe9;--color-text-2:#adbcb9;--color-muted:#93a4a1;
+--color-line:#2a3634;--color-line-strong:#4a5b58;--color-accent:#3fd1bd;--color-accent-ink:#0f1514;--color-accent-soft:#163632;
+--color-danger:#ff8f86;--color-danger-soft:#3a1d1b;--color-ok:#6fdc9d;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#121a19;--scene-grid-1:#34413f;--scene-grid-2:#222c2b;color-scheme:dark}:root[data-theme="light"]{--color-bg:#f5f7f6;--color-surface:#ffffff;--color-surface-2:#eef2f1;--color-text:#1d2b2e;--color-text-2:#4a5a5e;--color-muted:#5b6b6f;
+--color-line:#d3dbda;--color-line-strong:#9fb0ae;--color-accent:#0f766e;--color-accent-ink:#ffffff;--color-accent-soft:#e0f2ef;
+--color-danger:#b42318;--color-danger-soft:#fdecea;--color-ok:#17663a;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#e9eeed;--scene-grid-1:#b9c6c4;--scene-grid-2:#d3dbda;color-scheme:light}.theme-btn{font:inherit;font-size:14px;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);padding:5px 10px;cursor:pointer;white-space:nowrap}.theme-btn:hover{border-color:var(--color-accent)}.iso,.iso[data-theme="light"],.iso[data-theme="dark"]{--anatomy-page:var(--color-bg);--anatomy-card:var(--color-surface);--anatomy-text:var(--color-text);--anatomy-strong:var(--color-text);
+--anatomy-muted:var(--color-muted);--anatomy-faint:var(--color-line);--anatomy-red:var(--color-danger);--anatomy-green:var(--color-ok);
+--anatomy-blue:var(--color-accent);--anatomy-mono:var(--font-mono);}@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation-duration:0s!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--text-base)/var(--leading) var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--color-accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.edu{font:700 12px/1.2 var(--font-mono);letter-spacing:.04em;color:var(--color-muted);border:1px solid var(--color-line);border-radius:var(--radius-sm);padding:3px 6px;white-space:nowrap}
+header.top .brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:16px;padding-bottom:var(--space-3);border-bottom:1px solid var(--color-line)}
+header.top a{text-decoration:none;color:var(--color-text)}
+header.top nav a:hover{color:var(--color-accent)}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--color-text);line-height:1.25;margin:2em 0 .6em;font-weight:700}
+h1{font-size:var(--text-h1);margin-top:.6em}
+h2{font-size:var(--text-h2);border-top:1px solid var(--color-line);padding-top:1.2em}
+h3{font-size:var(--text-h3)}
+p,li{max-width:70ch}
+code{font:.85em var(--font-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:4px solid var(--color-danger);background:var(--color-danger-soft);padding:12px 16px;margin:1em 0;border-radius:0 var(--radius) var(--radius) 0;color:var(--color-text)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 14px/1 var(--font-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:var(--text-lg);color:var(--color-text);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:10px 18px;border-radius:var(--radius);background:var(--color-accent);color:var(--color-accent-ink);text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-4);border-top:1px solid var(--color-line);font-size:var(--text-sm);color:var(--color-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:15px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+</style></head><body class="iso" data-theme="dark"><script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
+addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
+b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
+b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script><header class="top"><div class="brand"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span></div><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav></header><main class="doc"><p><a href="index.html">MODÜL 7 ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-solunum">Hastanedeki odası (3B)</a> · <a href="../yap/m07.html">Modeli parça parça kur (3B)</a></p><h1 id="7-2-devreyi-ve-akis-borusunu-kur">7.2 · Devreyi ve akış borusunu kur</h1>
+<p>EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>
+<p>Bu derste spirometre modelini kurarsın. Kutunun içine pil, ESP32, basınç sensörü ve iki düğme girer. Kapağın üstüne elekli akış borusu ve ağızlık filtresi gelir. İskelet önceki modüllerle aynıdır: ESP32, OLED ekran ve pil.</p>
+<div class="warn">UYARI: Bütün adımlarda pil anahtarı kapalı olsun. USB kablosu takılı olmasın.</div>
+<div class="warn">UYARI: Bu derste boruya ağzınla üfleme. İlk üfleme ders 7.3'tedir.</div>
+<div class="warn">UYARI: Ağızlık ağza değeceği için model sadece pil ile çalışır: en çok 2 adet 18650 hücre veya 4 adet AA pil (B1 kural 1).</div>
+<p>3B görünüm: yapım atölyesi, MODÜL 7 (<code>site/yap/m07.html</code>). Her parçaya tıkla; birleştirme adımı ve uyarısı görünür. Bu dersteki YAP adımları atölyenin &quot;Montaj sırası&quot; sekmesiyle aynı sıradadır.</p>
+<h2 id="parcalar">Parçalar</h2>
+<p>Tam liste: <code>hardware/m07-spirometre/bom.csv</code>. Kablo tablosu: <code>hardware/m07-spirometre/wiring.md</code>.</p>
+<div class="tw"><table><thead><tr><th>Kod</th><th>Parça</th><th>Görev</th></tr></thead><tbody><tr><td>M07-P01</td><td>akış borusu (3B baskı), ortası paslanmaz elekli, iki ölçüm ağızlı</td><td>akışı küçük bir basınç farkına çevirir</td></tr><tr><td>M07-P02</td><td>SDP810-500Pa diferansiyel basınç sensörü ve 2 ince silikon hortum</td><td>eleğin iki yanındaki basınç farkını ölçer</td></tr><tr><td>M07-P03</td><td>tek kullanımlık spirometre filtresi ve ağızlık</td><td>kişiler arası bulaşmayı önler</td></tr><tr><td>M07-P04</td><td>basmalı düğme (TEST)</td><td>sıfırı alır ve testi başlatır</td></tr><tr><td>M07-P05</td><td>basmalı düğme (KALİBRASYON)</td><td>şırınga kalibrasyonunu başlatır ve kazancı kaydeder</td></tr><tr><td>M07-P06</td><td>3 L kalibrasyon şırıngası</td><td>bilinen hacmi boruya iter (ders 7.4)</td></tr><tr><td>C-P01</td><td>ESP32 DevKit V1</td><td>okur, hesaplar, Bluetooth ile gönderir</td></tr><tr><td>C-P14</td><td>1,3&quot; OLED ekran (I2C)</td><td>sonucu ve uyarı yazısını gösterir</td></tr><tr><td>C-P03, C-P04, C-P15</td><td>pil, koruma kartı, buck</td><td>tek güç kaynağı</td></tr><tr><td>C-P05, C-P06</td><td>breadboard ve jumper kablo</td><td>lehimsiz bağlantı</td></tr></tbody></table></div>
+<p>Yeni terimler:</p>
+<ul><li>Diferansiyel basınç sensörü: iki ağzı arasındaki basınç farkını ölçen sensör. Bu sensörün ağızları ince hortumla borunun iki ölçüm ağzına bağlanır.</li><li>Ölçüm ağzı: akış borusunun yanındaki küçük çıkıntılı delik. Biri eleğin önünde, öbürü arkasındadır.</li><li>Silikon hortum: esnek, ince plastik boru. Havayı ölçüm ağzından sensöre taşır.</li><li>I2C hattı: iki kabloyla (SDA veri, SCL saat) birden çok kartın aynı ESP32'ye bağlandığı yol. Her kartın adresi farklıdır. Bu modelde sensör (adres 0x25) ve ekran (adres 0x3C) aynı hattı kullanır (adresler DOĞRULANMADI).</li><li>Tact switch: basılınca iki bacağını birbirine bağlayan küçük düğme. Bırakınca bağlantı açılır.</li></ul>
+<h2 id="kutunun-plani">Kutunun planı</h2>
+<pre><code>        ağızlık filtresi ── akış borusu (elek) ── açık uç      &lt;- kapağın üstünde
+                              ağız 1   ağız 2
+                                │        │   iki hortum kapaktaki deliklerden iner
+             arka               │        │
+   ┌────────────────────────────┼────────┼──┐
+   │ pil   BMS   buck           │        │ [anahtar]   sağ duvar
+   │    ┌────────── breadboard ─┼────────┼─┐ │
+   │    │  ESP32   TEST  KAL   SDP810 (+ −)│ │
+   │    └────────────────────────────────┘ │
+   └────────────────────────────────────────┘
+             ön (kapakta ekran)</code></pre>
+<p>Hava hattı: ağız 1 (filtre tarafı, eleğin önü) sensörün <code>+</code> ağzına gider. Ağız 2 (eleğin arkası) sensörün <code>−</code> ağzına gider.</p>
+<h2 id="yap-1-guc-devresini-hazirla">YAP 1: güç devresini hazırla</h2>
+<div class="warn">UYARI: Hücreleri yuvaya + işaretine göre tak. Hücre uçlarını birbirine değdirme.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>kutu tabanı, C-P03 pil ve yuvası, C-P04 koruma kartı, C-P15 buck, açma-kapama anahtarı</li><li>C-P08 multimetre, küçük düz tornavida</li><li>süre: 10 dakika (güç devresi hazırsa), 30 dakika (değilse)</li></ul>
+<ol><li>Kutu tabanını masaya koy. Delikli yüz yukarı baksın.</li><li>Pil yuvasını tabanın sol arkasına yapıştır.</li><li>Koruma kartını pil yuvasının yanına koy.</li><li>Buck kartını koruma kartının yanına koy.</li><li>Anahtarı kutunun sağ duvarındaki deliğe tak.</li><li>Kabloları MODÜL 1 ders 1.2, YAP 1'deki gibi bağla.</li><li>Hücreleri yuvaya tak.</li><li>Anahtarı aç ve buck çıkışını multimetreyle ölç.</li><li>Anahtarı kapat.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Buck çıkışı 4,9–5,1 V arasındadır.</li><li>Anahtar kapalıyken çıkış 0 V'tur.</li><li>Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Çıkış 0 V ise hücreleri çıkar ve yeniden tak.</li><li>Hücre voltajı 3,3 V altındaysa hücreyi şarj et.</li><li>Çıkış 5 V değilse buck kartının ayar vidasını çevir ve yeniden ölç.</li><li>18650 hücre yoksa C-P19 4'lü AA pil yuvasını kullan. Bu durumda koruma kartı gerekmez.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Ağızlık ağza değer. Bu yüzden model sadece pil ile çalışır (B1 kural 1).</li><li>Buck kartı pilin yaklaşık 8,4 V'unu ESP32'nin istediği 5 V'a indirir.</li></ul>
+<h2 id="yap-2-breadboard-u-ve-esp32-yi-yerlestir">YAP 2: breadboard'u ve ESP32'yi yerleştir</h2>
+<div class="warn">UYARI: Kartı takarken pil anahtarı kapalı olsun.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>C-P05 breadboard, C-P01 ESP32</li><li>süre: 5 dakika</li></ul>
+<ol><li>Breadboard'un arkasındaki bandı soy.</li><li>Breadboard'u tabanın önüne yapıştır.</li><li>ESP32'yi breadboard'un ortasına, oluğun iki yanına bas.</li><li>USB soketi sola baksın.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>ESP32'nin iki pin sırası oluğun iki ayrı yanındadır.</li><li>Kart sallanmaz.</li><li>ESP32'nin sağında sensör ve iki düğme için boş sıra kalır.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Pinler deliğe girmiyorsa kartı çıkar. Eğik pini düzelt ve yeniden bas.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Oluğun iki yanı birbirine bağlı değildir. Kart oluğu aşmazsa iki pin sırası kısa devre olur.</li><li>USB soketi sola bakar. Program yüklerken kablo kutunun sol duvarından girer (ders 7.3).</li></ul>
+<h2 id="yap-3-basinc-sensorunu-yerlestir">YAP 3: basınç sensörünü yerleştir</h2>
+<div class="warn">UYARI: Sensörün iki ağzına üfleme ve sivri bir şey sokma. Sensörün içindeki ölçüm parçası incedir.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>M07-P02 SDP810-500Pa sensör ve 2 ince silikon hortum (her biri yaklaşık 15 cm, aynı boyda)</li><li>4 adet jumper kablo</li><li>süre: 15 dakika</li></ul>
+<ol><li>Sensörün üstündeki yazıyı oku. Yazıda &quot;SDP810&quot; ve &quot;500Pa&quot; olduğunu denetle.</li><li>Sensörün <code>+</code> ve <code>−</code> ağızlarını bul. İşaretleri kâğıda yaz.</li><li>Sensör kartını breadboard'un sağına bas.</li><li>Birinci hortumu sensörün <code>+</code> ağzına tak.</li><li>Hortumun öbür ucuna bir parça bant sar ve &quot;1&quot; yaz.</li><li>İkinci hortumu sensörün <code>−</code> ağzına tak.</li><li>Hortumun öbür ucuna bir parça bant sar ve &quot;2&quot; yaz.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Sensörün türü SDP810-500Pa'dır.</li><li>İki hortum sensörün ağızlarına sıkı oturur. Hafifçe çekince çıkmaz.</li><li>Hortumların uçlarında &quot;1&quot; ve &quot;2&quot; etiketi vardır.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Sensörde pin başlığı yoksa ve sadece kablolu bir soket varsa uyumlu kabloyu kullan. Kablonun uçlarını jumper kabloyla breadboard'a bağla. Soket tipi ürüne göre değişir (DOĞRULANMADI).</li><li>Yazıda &quot;125Pa&quot; varsa bu sensör büyük akışta doyar. 500 Pa sürümünü al.</li><li>Ağızlarda <code>+</code> ve <code>−</code> işareti yoksa satıcının veri sayfasına bak. Yön yanlışsa ders 7.3'te akış eksi çıkar. O zaman hortumları yer değiştirirsin.</li><li>Hortum gevşekse daha dar iç çaplı hortum kullan. Hortum çapı DOĞRULANMADI; sensörün ağız çapını kumpasla ölç.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Güçlü bir üflemede elek yaklaşık 372 Pa fark verir (12 L/s). 500 Pa sürümü bu değeri ölçer. 125 Pa sürümü doyar ve hacmi küçük ölçer.</li><li>Sensörün aralığı, I2C adresi ve ölçeği veri sayfasına göredir: ±500 Pa, 0x25, 60 sayı/Pa (DOĞRULANMADI). Program adresi ders 7.3'te denetler.</li><li>Hortum etiketi YAP 7'de yanlış bağlantıyı önler.</li></ul>
+<h2 id="yap-4-test-ve-kalibrasyon-dugmelerini-yerlestir">YAP 4: TEST ve KALİBRASYON düğmelerini yerleştir</h2>
+<div class="warn">UYARI: Pil anahtarı kapalı olsun. USB kablosu takılı olmasın.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>M07-P04 TEST düğmesi, M07-P05 KALİBRASYON düğmesi (iki farklı renk başlık; ÖNERİ)</li><li>C-P06 jumper kablolar, C-P08 multimetre</li><li>süre: 20 dakika</li></ul>
+<ol><li>Multimetreyi süreklilik (bip) konumuna getir.</li><li>TEST düğmesinin hangi bacaklarının her zaman bağlı olduğunu multimetreyle bul.</li><li>TEST düğmesini breadboard'un oluğunun üstüne, ESP32'nin sağına bas.</li><li>TEST düğmesinin bir bacağını ESP32 <code>D27</code> sırasına bağla.</li><li>Bu bacağın çaprazındaki bacağı ESP32 <code>GND</code> sırasına bağla.</li><li>KALİBRASYON düğmesini TEST düğmesinin sağına bas.</li><li>KALİBRASYON düğmesinin bir bacağını ESP32 <code>D14</code> sırasına bağla.</li><li>Bu bacağın çaprazındaki bacağı ESP32 <code>GND</code> sırasına bağla.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>TEST düğmesine basınca <code>D27</code> sırası ile <code>GND</code> sırası arasında multimetre bip sesi verir. Düğmeyi bırakınca ses kesilir.</li><li>KALİBRASYON düğmesine basınca <code>D14</code> ile <code>GND</code> arasında bip sesi gelir. Bırakınca ses kesilir.</li><li>TEST düğmesi solda, KALİBRASYON düğmesi sağdadır.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Düğmeye basmadan da bip geliyorsa düğmeyi 90 derece çevir ve yeniden bas.</li><li>Bip hiç gelmiyorsa düğmenin oluğun iki yanına bastığını denetle.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Dört bacaklı düğmede karşılıklı iki bacak her zaman bağlıdır. Çapraz bacaklar sadece basınca bağlanır.</li><li>Program düğme pinlerinin iç çekme direncini kullanır. Basınca pin LOW olur. LOW, pinin 0 V'a yakın olmasıdır. Dış direnç gerekmez.</li><li>Ekran &quot;TEST: sol düğme&quot; ve &quot;KALİBRASYON: sağ&quot; yazar. Düğmelerin yeri bu yazıyla aynı olmalıdır.</li></ul>
+<h2 id="yap-5-ekrani-ve-kablolari-bagla">YAP 5: ekranı ve kabloları bağla</h2>
+<div class="warn">UYARI: Pil anahtarı kapalı olsun. USB kablosu takılı olmasın.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>C-P14 ekran, C-P06 jumper kablolar</li><li>kablo tablosu: <code>hardware/m07-spirometre/wiring.md</code> (yazdır ve yanına koy)</li><li>C-P08 multimetre</li><li>süre: 30 dakika</li></ul>
+<ol><li>Ekranı kapağın alt yüzüne, pencerenin altına vidala.</li><li>Sensörün <code>VDD</code> ucunu ESP32 <code>3V3</code> sırasına bağla.</li><li>Sensörün <code>GND</code> ucunu ESP32 <code>GND</code> sırasına bağla.</li><li>Sensörün <code>SDA</code> ucunu ESP32 <code>D21</code> sırasına bağla.</li><li>Sensörün <code>SCL</code> ucunu ESP32 <code>D22</code> sırasına bağla.</li><li>Ekranın dört ucunu bağla: <code>VCC</code> → <code>3V3</code>, <code>GND</code> → <code>GND</code>, <code>SDA</code> → <code>D21</code>, <code>SCL</code> → <code>D22</code>.</li><li>Buck çıkışını ESP32 <code>VIN</code> ve <code>GND</code> uçlarına bağla.</li><li>Bütün kabloları tabloyla tek tek karşılaştır. Her satırı işaretle.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Tablodaki her satır işaretlidir.</li><li><code>3V3</code> ile <code>GND</code> arasında kısa devre yoktur: multimetre süreklilik konumunda bu iki sırada bip sesi vermez.</li><li>Buck <code>OUT+</code> ile <code>GND</code> arasında kısa devre yoktur.</li><li>Sensörün ve ekranın <code>SDA</code> kabloları aynı sıraya (<code>D21</code>) gider.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Ekranın etiketinde <code>GND</code> ve <code>VCC</code> sırası farklı olabilir. Etikete göre bağla.</li><li>Multimetre bip sesi verirse kırmızı ve siyah kabloları tek tek çıkar. Her çıkarmada yeniden ölç.</li><li>30 pinli ESP32 kartında pin sırası farklıdır. Pin adlarına göre bağla.</li><li>Sensör kartında I2C çekme dirençleri yoksa <code>SDA</code> ve <code>SCL</code> sıralarından <code>3V3</code> sırasına birer 4,7 kΩ direnç (C-P12) bağla (ÖNERİ). Kartın şemasına bak (DOĞRULANMADI).</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Sensör ve ekran aynı I2C hattını paylaşır. Adresleri farklıdır. Bu yüzden iki kablo yeter.</li><li>Program hattı 400 kHz hızında kullanır (<code>I2C_HZ</code>). kHz (kilohertz), saniyede bin tekrardır.</li><li>Ölçüm sürerken program ekranı yenilemez. Böylece hat sadece sensöre ayrılır ve örnekler kaçmaz.</li></ul>
+<h2 id="yap-6-kapaga-delik-ac-ve-kutuyu-kapat">YAP 6: kapağa delik aç ve kutuyu kapat</h2>
+<div class="warn">UYARI: Matkapla delik açarken koruyucu gözlük (C-P17) tak. Kapağı mengeneye veya masaya sabitle.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 1–5'teki model, şeffaf kapak</li><li>6 mm ve 5 mm matkap ucu</li><li>kalem</li><li>süre: 20 dakika</li></ul>
+<ol><li>Pil anahtarının kapalı olduğundan emin ol.</li><li>Kapağı kutunun üstüne koy.</li><li>İki düğmenin kapakta denk geldiği yerleri kalemle işaretle.</li><li>Sensörün üstüne denk gelen yerde iki hortum için iki nokta işaretle.</li><li>Kapağı kaldır.</li><li>Düğme işaretlerine birer 6 mm çaplı delik aç (ÖNERİ).</li><li>Hortum işaretlerine birer 5 mm çaplı delik aç (ÖNERİ).</li><li>İki hortumu alttan deliklerden yukarı geçir.</li><li>Kapağı kapat ve dört vidayı tak.</li><li>Anahtarı aç.</li><li>ESP32'nin güç ışığını kapağın penceresinden gör.</li><li>Anahtarı kapat.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Anahtar açıkken ESP32'nin güç ışığı yanar.</li><li>İki düğmeye kapaktaki deliklerden bir kalemin arka ucuyla basılır. Düğmeler basınca geri gelir.</li><li>İki hortum kapağın üstünde serbest durur. Hortumlar kıvrılmaz ve ezilmez.</li><li>Ekrandaki &quot;EĞİTİM MODELİ&quot; ve &quot;TANI İÇİN DEĞİL&quot; satırları program yüklenince görünür (ders 7.3).</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Kapak kapanmazsa kabloları breadboard'a daha yakın kıvır.</li><li>Delik düğmeye denk gelmiyorsa deliği yuvarlak eğeyle genişlet.</li><li>Hortum delikte eziliyorsa deliği biraz genişlet. Hortumu kıvırma.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Kutu pili ve devreyi korur. Kişi sadece ağızlık filtresine dokunur.</li><li>Ezilen veya kıvrılan hortum basıncı sensöre tam iletmez. Akış küçük ölçülür.</li><li>Delik ölçüleri bu modelin önerisidir. Düğme başlığının ve hortumun çapını kumpasla ölç.</li></ul>
+<h2 id="yap-7-akis-borusunu-kapaga-bagla">YAP 7: akış borusunu kapağa bağla</h2>
+<div class="warn">UYARI: Sıcak silikon tabancası ve 3B yazıcı tablası yakar. Sıcak yüzeye dokunma. Elek telinin kenarı keskindir; eldiven tak.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>M07-P01 akış borusu: iki yarım 3B baskı parça ve iki kelepçe ayağı, yaklaşık 30 g PLA</li><li>ince paslanmaz elek teli (borunun iç çapında bir daire)</li><li>YAP 3'teki iki hortum, YAP 6'daki kapalı kutu</li><li>makas, eldiven, sıcak silikon tabancası, kumpas, küçük vidalar</li><li>süre: 3 saat (baskı dahil)</li></ul>
+<ol><li>Kumpasla ağızlık filtresinin boruya takılan ucunun çapını ölç.</li><li>Borunun iç çapını bu ölçüye göre çiz (ÖNERİ). Borunun boyu yaklaşık 16 cm olsun (ÖNERİ).</li><li>Eleğin iki yanına, elekten yaklaşık 1 cm uzağa birer ölçüm ağzı çiz (ÖNERİ).</li><li>Boruyu ortadan iki yarım olarak bas.</li><li>Elek telinden borunun iç çapında bir daire kes.</li><li>Eleği iki yarımın arasına koy.</li><li>İki yarımı birbirine yapıştır. Elek kenarından hava kaçmasın.</li><li>Kelepçe ayaklarını kapağın üstüne koy ve vidala.</li><li>Boruyu kelepçelere oturt. Filtre ucu sola baksın.</li><li>&quot;1&quot; etiketli hortumu soldaki ölçüm ağzına (ağız 1, filtre tarafı) geçir.</li><li>&quot;2&quot; etiketli hortumu sağdaki ölçüm ağzına (ağız 2) geçir.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Elek düz durur ve borunun bütün kesitini kaplar.</li><li>Boru kelepçelerde sallanmaz.</li><li>Ağız 1 sensörün <code>+</code> ağzına, ağız 2 <code>−</code> ağzına gider.</li><li>İki hortum aynı boydadır. Hortumlar ağızlara sıkı oturur.</li><li>Akışın basınç farkı yaptığını ders 7.3, YAP 3'te sınarsın. Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>3B yazıcın yoksa 3B baskı hizmeti kullan. Bu depoda borunun hazır baskı dosyası yok (ÖNERİ: kendi çizimin).</li><li>Baskı yerine akrilik veya plastik boru kullanabilirsin. Boruyu ortadan kes. Eleği iki parçanın arasına koy ve birleşimi sızdırmaz yapıştır.</li><li>Ölçüm ağzı yerine boruya 3 mm delik açabilirsin. Hortumun ucunu deliğe silikonla yapıştır. Hortum borunun içine taşmasın.</li><li>Hortum ağza gevşek oturuyorsa ağzın çevresine bant sar.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Elek akışa küçük bir direnç verir. Bu direnç eleğin iki yanında basınç farkı yapar (ders 7.1). Elek olmazsa fark oluşmaz.</li><li>Elek kenarından kaçan hava eleğe uğramaz. Akış küçük ölçülür.</li><li>Senin eleğin tasarım değerinden (R1 = 25 Pa·s/L, R2 = 0,5 Pa·s²/L²) farklı olabilir. Ders 7.4'teki şırınga kalibrasyonu bu farkı düzeltir.</li><li>Ağız 1 eleğin önündedir. Üfleyince basıncı büyük olur. Sensörün <code>+</code> ağzına gider. Böylece akış artı çıkar.</li></ul>
+<h2 id="yap-8-agizlik-filtresini-tak">YAP 8: ağızlık filtresini tak</h2>
+<div class="warn">UYARI: Her kişi yeni, tek kullanımlık ağızlık filtresi kullanır. Filtreyi başka biriyle paylaşma. Filtre olmadan üfleme.</div>
+<div class="warn">UYARI: Ağızlık ağızdayken USB kablosu bilgisayara takılı olmaz (B1 kural 2).</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>M07-P03 tek kullanımlık filtre ve ağızlık (paketi açılmamış)</li><li>süre: 5 dakika</li></ul>
+<ol><li>Ellerini yıka.</li><li>Filtrenin paketini sadece kullanmadan hemen önce aç.</li><li>Filtreyi borunun sol ucuna, sonuna kadar it.</li><li>Filtrenin ağızlık ucuna dokunma.</li><li>Paketi kullanacak kişinin adıyla birlikte bir kenara koy.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Filtre boruya sıkı oturur. Birleşim yerinden hava kaçmaz.</li><li>Filtrenin ağızlık ucu sola, borudan dışarı bakar.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Filtre boruya oturmuyorsa borunun filtre ucunu YAP 7'deki gibi filtreye göre yeniden ölçülendir.</li><li>Filtre gevşekse birleşime bant sar. Bant ağızlık ucuna değmesin.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Filtre bakteri ve virüslerin boruya ve sonraki kişiye geçişini azaltır.</li><li>Birleşimden kaçan hava eleğe uğramaz. Hacim küçük ölçülür.</li><li>Kullanımdan sonra filtreyi at. Boruyu hortumlardan ayır, yıka ve tamamen kurut. Sensöre su girmesin.</li></ul>
+<h2 id="yap-adimi-ve-montaj-sirasi">YAP adımı ve montaj sırası</h2>
+<p>Yapım atölyesinin &quot;Montaj sırası&quot; sekmesi parçaların <code>order</code> numarasına göre dizilir. Bu tablo YAP adımlarını o numaralarla eşler.</p>
+<div class="tw"><table><thead><tr><th>YAP adımı</th><th>Montaj sırası (<code>order</code>)</th><th>Kit parça kimliği (<code>id</code>)</th><th>Parçalar</th></tr></thead><tbody><tr><td>YAP 1</td><td>1, 2, 3, 4, 5</td><td><code>tray</code>, <code>cells</code>, <code>bms</code>, <code>buck</code>, <code>sw</code></td><td>kutu tabanı, 18650 pil ve yuvası (C-P03), koruma kartı (C-P04), buck (C-P15), anahtar</td></tr><tr><td>YAP 2</td><td>6, 7</td><td><code>bb</code>, <code>esp32</code></td><td>breadboard (C-P05), ESP32 (C-P01)</td></tr><tr><td>YAP 3</td><td>8</td><td><code>dp</code></td><td>SDP810 diferansiyel basınç sensörü ve iki hortum (M07-P02)</td></tr><tr><td>YAP 4</td><td>9, 10</td><td><code>btest</code>, <code>bcal</code></td><td>TEST düğmesi (M07-P04), KALİBRASYON düğmesi (M07-P05)</td></tr><tr><td>YAP 5</td><td>20, 21</td><td><code>oled</code>, <code>wires</code></td><td>OLED ekran (C-P14), jumper kablolar (C-P06)</td></tr><tr><td>YAP 6</td><td>22</td><td><code>lid</code></td><td>şeffaf kapak; iki düğme için 6 mm delik (ÖNERİ)</td></tr><tr><td>YAP 7</td><td>23</td><td><code>tube</code></td><td>akış borusu (M07-P01)</td></tr><tr><td>YAP 8</td><td>24</td><td><code>filter</code></td><td>ağızlık filtresi (M07-P03)</td></tr></tbody></table></div>
+<p>3 L kalibrasyon şırıngası (M07-P06) kitin parçası değildir. Ders 7.4'te kullanılır.</p>
+<p>Sonraki ders: <a href="03-yap-kod.html">7.3 Programı yükle ve hesabı tanı</a>.</p></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>

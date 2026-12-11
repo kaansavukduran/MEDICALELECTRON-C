@@ -62,6 +62,12 @@ export const MODULE_PARTS = [
   { kod: "M06-P01", ad: "Pasif piezo hoparlör (buzzer) ve 100 Ω direnç", gorev: "Alarm önceliğine göre farklı sayıda bip sesi verir." },
   { kod: "M06-P02", ad: "RGB LED, 5 mm, ortak katot, ve 3 adet 220 Ω direnç", gorev: "Alarm önceliğine göre renk ve yanıp sönme hızı gösterir." },
   { kod: "M06-P03", ad: "Basmalı düğme (alarm onayı)", gorev: "Alarm sesini 120 saniye susturur. Işıklı uyarı sürer." },
+  { kod: "M07-P01", ad: "Akış borusu, 3B baskı, ortası paslanmaz elekli, iki ölçüm ağızlı", gorev: "Akışı küçük bir basınç farkına çevirir (pnömotakograf)." },
+  { kod: "M07-P02", ad: "Diferansiyel basınç sensörü Sensirion SDP810-500Pa (I2C) ve 2 ince silikon hortum", gorev: "Eleğin iki yanındaki basınç farkını ölçer." },
+  { kod: "M07-P03", ad: "Tek kullanımlık spirometre filtresi ve ağızlık", gorev: "Kişiler arası bulaşmayı önler. Her kişi yenisini kullanır." },
+  { kod: "M07-P04", ad: "Basmalı düğme (TEST)", gorev: "Sıfır basıncı alır ve üfleme testini başlatır." },
+  { kod: "M07-P05", ad: "Basmalı düğme (KALİBRASYON)", gorev: "3 L şırınga vuruşuyla kazancı ölçer ve kaydeder." },
+  { kod: "M07-P06", ad: "3 L kalibrasyon şırıngası (spirometri için)", gorev: "Bilinen hacmi boruya iterek hacim ölçümünü sınar." },
 ];
 export const ALL_PARTS = [...COMMON, ...MODULE_PARTS];
 export const byCode = (kod) => ALL_PARTS.find((p) => p.kod === kod);

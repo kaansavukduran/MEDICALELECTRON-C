@@ -167,7 +167,7 @@ export const MAKE = {
     { names: ["Tact switch 6×6 mm", "Basmalı düğme"], spec: "4 bacaklı düğmede karşılıklı bacaklar birbirine bağlıdır. Ölçerle kontrol et.", search: ["tact switch 6x6"], where: [ELEK, PAZAR] },
     { connects: ["bb", "esp32"] }),
 
-  // ---------- MODÜL 7 (ÖNERİ) ----------
+  // ---------- MODÜL 7 ----------
   "m07.tube": { mode: "diy", difficulty: 3, time: "3 saat (baskı dahil)",
     why: "Akış borusu basit bir 3B baskı parçasıdır. Elek ve ölçüm ağızları baskıyla birlikte çıkar.",
     materials: ["PLA filament (yaklaşık 30 g)", "İnce paslanmaz elek veya ağ (borunun ortası için)", "2 ince silikon hortum"],
@@ -178,11 +178,17 @@ export const MAKE = {
     source: { names: ["PLA filament", "Paslanmaz elek teli"], search: ["paslanmaz elek teli"], where: [BASKI, HIRDAVAT] },
     safety: "Sıcak silikon yakar. Boruyu her kullanımdan sonra yıka; filtre olmadan üfleme." },
   "m07.dp": buy("Diferansiyel basınç sensörünün zarı ve ölçüm çipi fabrikada üretilir.",
-    { names: ["Diferansiyel basınç sensörü kartı", "Örnek: MPXV7002DP", "Örnek: SDP31"], spec: "Aralığı küçük basınç farklarını kapsasın (birkaç yüz paskal). Seçim modülde kesinleşir (ÖNERİ).", search: ["diferansiyel basınç sensörü"], where: [ELEK] },
-    { connects: ["tube", "bb"] }),
+    { names: ["Sensirion SDP810-500Pa", "SDP810 diferansiyel basınç sensörü"], spec: "±500 Pa sürümünü al; 125 Pa sürümü büyük akışta doyar. I2C çıkışlı olsun. Hortum ağızları 2 ince silikon hortuma uysun. Bazı kartlarda I2C çekme dirençleri yoktur; o zaman 2 adet 4,7 kΩ ekle (ÖNERİ).", search: ["SDP810-500Pa", "SDP810 sensör"], where: [ELEK], alt: "Analog MPXV7002DP de çalışır; ancak firmware I2C sensöre göre yazıldı ve ADC gürültüsü sıfır kaymasını artırır." },
+    { connects: ["tube", "bb", "esp32"] }),
   "m07.filter": buy("Filtre tek kullanımlık tıbbi üründür.",
     { names: ["Tek kullanımlık spirometre filtresi ve ağızlık"], spec: "Filtre ağzı borunun çapına uysun (ÖNERİ: boru ucunu filtreye göre tasarla).", search: ["spirometre filtresi"], where: [MEDIKAL] },
     { connects: ["tube"], qty: "kişi başına 1" }),
+  "m07.btest": buy("Düğmenin yayı ve kontağı fabrikada üretilir.",
+    { names: ["Tact switch 6×6 mm", "Basmalı düğme"], spec: "4 bacaklı düğmede karşılıklı bacaklar birbirine bağlıdır. Ölçerle kontrol et. İki düğmeyi farklı renk başlıklı al (ÖNERİ).", search: ["tact switch 6x6"], where: [ELEK, PAZAR] },
+    { connects: ["bb", "esp32"] }),
+  "m07.bcal": buy("Düğmenin yayı ve kontağı fabrikada üretilir.",
+    { names: ["Tact switch 6×6 mm", "Basmalı düğme"], spec: "TEST düğmesinden farklı renk başlık seç; karıştırma.", search: ["tact switch 6x6"], where: [ELEK, PAZAR] },
+    { connects: ["bb", "esp32"] }),
 
   // ---------- MODÜL 8 (ÖNERİ) ----------
   "m08.frame": { mode: "diy", difficulty: 3, time: "6–8 saat (baskı dahil)",

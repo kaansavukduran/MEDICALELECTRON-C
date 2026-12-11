@@ -1,0 +1,315 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>7.1 · Pnömotakograf: akış, hacim ve spirometri değerleri · Tıbbi Cihaz Atölyesi</title><script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}:root{--font-sans:"Atkinson Hyperlegible Next",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--text-sm:14px;--text-base:18px;--text-lg:20px;--text-h3:22px;--text-h2:28px;--text-h1:35px;--leading:1.6;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;
+--radius-sm:4px;--radius:8px;--radius-lg:12px;--dur:160ms;--ease:cubic-bezier(.2,.7,.2,1);--color-bg:#0f1514;--color-surface:#162020;--color-surface-2:#1d2928;--color-text:#e2ebe9;--color-text-2:#adbcb9;--color-muted:#93a4a1;
+--color-line:#2a3634;--color-line-strong:#4a5b58;--color-accent:#3fd1bd;--color-accent-ink:#0f1514;--color-accent-soft:#163632;
+--color-danger:#ff8f86;--color-danger-soft:#3a1d1b;--color-ok:#6fdc9d;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#121a19;--scene-grid-1:#34413f;--scene-grid-2:#222c2b;color-scheme:dark}:root[data-theme="light"]{--color-bg:#f5f7f6;--color-surface:#ffffff;--color-surface-2:#eef2f1;--color-text:#1d2b2e;--color-text-2:#4a5a5e;--color-muted:#5b6b6f;
+--color-line:#d3dbda;--color-line-strong:#9fb0ae;--color-accent:#0f766e;--color-accent-ink:#ffffff;--color-accent-soft:#e0f2ef;
+--color-danger:#b42318;--color-danger-soft:#fdecea;--color-ok:#17663a;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#e9eeed;--scene-grid-1:#b9c6c4;--scene-grid-2:#d3dbda;color-scheme:light}.theme-btn{font:inherit;font-size:14px;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);padding:5px 10px;cursor:pointer;white-space:nowrap}.theme-btn:hover{border-color:var(--color-accent)}.iso,.iso[data-theme="light"],.iso[data-theme="dark"]{--anatomy-page:var(--color-bg);--anatomy-card:var(--color-surface);--anatomy-text:var(--color-text);--anatomy-strong:var(--color-text);
+--anatomy-muted:var(--color-muted);--anatomy-faint:var(--color-line);--anatomy-red:var(--color-danger);--anatomy-green:var(--color-ok);
+--anatomy-blue:var(--color-accent);--anatomy-mono:var(--font-mono);}@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation-duration:0s!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--text-base)/var(--leading) var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--color-accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.edu{font:700 12px/1.2 var(--font-mono);letter-spacing:.04em;color:var(--color-muted);border:1px solid var(--color-line);border-radius:var(--radius-sm);padding:3px 6px;white-space:nowrap}
+header.top .brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:16px;padding-bottom:var(--space-3);border-bottom:1px solid var(--color-line)}
+header.top a{text-decoration:none;color:var(--color-text)}
+header.top nav a:hover{color:var(--color-accent)}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--color-text);line-height:1.25;margin:2em 0 .6em;font-weight:700}
+h1{font-size:var(--text-h1);margin-top:.6em}
+h2{font-size:var(--text-h2);border-top:1px solid var(--color-line);padding-top:1.2em}
+h3{font-size:var(--text-h3)}
+p,li{max-width:70ch}
+code{font:.85em var(--font-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:4px solid var(--color-danger);background:var(--color-danger-soft);padding:12px 16px;margin:1em 0;border-radius:0 var(--radius) var(--radius) 0;color:var(--color-text)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 14px/1 var(--font-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:var(--text-lg);color:var(--color-text);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:10px 18px;border-radius:var(--radius);background:var(--color-accent);color:var(--color-accent-ink);text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-4);border-top:1px solid var(--color-line);font-size:var(--text-sm);color:var(--color-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:15px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+</style></head><body class="iso" data-theme="dark"><script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
+addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
+b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
+b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script><header class="top"><div class="brand"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span></div><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav></header><main class="doc"><p><a href="index.html">MODÜL 7 ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-solunum">Hastanedeki odası (3B)</a> · <a href="../yap/m07.html">Modeli parça parça kur (3B)</a></p><h1 id="7-1-pnomotakograf-akis-hacim-ve-spirometri-degerleri">7.1 · Pnömotakograf: akış, hacim ve spirometri değerleri</h1>
+<p>EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>
+<p>Bu derste spirometrenin çalışma ilkesini öğrenirsin. Akış borusunun basınç farkından akışı nasıl bulduğunu görürsün. Akıştan hacmi, hacimden FEV1 ve FVC değerlerini hesaplarsın. Bu derste donanım gerekmez.</p>
+<div class="warn">UYARI: Bu dersteki eğriler ve sayılar sentetiktir. Sentetik veri, bilgisayarın bir formülle ürettiği veridir. Kimsenin akciğer ölçümü değildir. Eğrinin biçimine bakarak kendine veya başkasına tanı koyma (B1 kural 7).</div>
+<div class="warn">UYARI: Bu dersteki kalite sınırları bu modelin eğitim seçimidir. ATS/ERS 2019 sınırlarına benzer, ama sayılar DOĞRULANMADI.</div>
+<h2 id="a-klinikte">a. KLİNİKTE</h2>
+<p>Spirometre, kişinin üflediği havanın akışını ve hacmini ölçen cihazdır. Spirometri bu cihazla yapılan testtir. Spirometri en sık yapılan solunum fonksiyon testidir.</p>
+<p>Nerede kullanılır:</p>
+<ul><li>Göğüs hastalıkları polikliniği ve solunum laboratuvarı.</li><li>Aile hekimliği ve iş sağlığı birimi. Örnek: tozlu ortamda çalışanların düzenli kontrolü.</li><li>Ameliyat öncesi değerlendirme.</li><li>İlaç tedavisinin etkisini izleme.</li></ul>
+<p>Kim kullanır: testi eğitimli bir teknisyen veya hemşire yaptırır. Sonucu hekim yorumlar. Hekim sonucu referans değerlerle karşılaştırır. Referans değer, aynı yaş, boy, cinsiyet ve kökendeki sağlıklı kişilerden beklenen değerdir.</p>
+<h3 id="akciger-hacimleri">Akciğer hacimleri</h3>
+<p>Akciğer hiçbir zaman tamamen boşalmaz. Spirometre sadece kişinin içeri alıp dışarı verebildiği havayı ölçer.</p>
+<div class="tw"><table><thead><tr><th>Terim</th><th>Anlamı</th><th>Spirometre ölçer mi</th></tr></thead><tbody><tr><td>Total akciğer kapasitesi</td><td>en derin nefesten sonra akciğerdeki bütün hava</td><td>hayır</td></tr><tr><td>Vital kapasite</td><td>en derin nefesten sonra verilebilen en büyük hacim</td><td>evet</td></tr><tr><td>Rezidüel hacim</td><td>en sonuna kadar soluk verdikten sonra akciğerde kalan hava</td><td>hayır</td></tr><tr><td>FVC</td><td>vital kapasitenin hızlı ve güçlü verilen biçimi</td><td>evet</td></tr></tbody></table></div>
+<h3 id="testin-akisi">Testin akışı</h3>
+<ol><li>Kişi sandalyeye oturur. Burnuna burun klipsi takılır.</li><li>Kişi ağızlığı dudaklarıyla sıkıca kavrar. Hava dudak kenarından kaçmaz.</li><li>Kişi olabildiği kadar derin nefes alır.</li><li>Kişi beklemeden, olabildiği kadar hızlı ve güçlü üfler.</li><li>Kişi havası bitene kadar üflemeyi sürdürür.</li><li>Test en az üç kez yapılır. Teknisyen en iyi ve birbirine yakın testleri seçer.</li></ol>
+<p>Bu harekete zorlu soluk verme denir. Test kişinin çabasına bağlıdır. Yavaş başlayan, öksürükle kesilen veya erken biten test yanlış sonuç verir. Bu yüzden cihaz her testin kalitesini denetler.</p>
+<h3 id="sonuclar">Sonuçlar</h3>
+<div class="tw"><table><thead><tr><th>Değer</th><th>Tam adı</th><th>Birim</th><th>Anlamı</th></tr></thead><tbody><tr><td>FVC</td><td>zorlu vital kapasite</td><td>L</td><td>derin nefesten sonra hızlı ve sonuna kadar verilen havanın hacmi</td></tr><tr><td>FEV1</td><td>birinci saniyedeki zorlu ekspirasyon hacmi</td><td>L</td><td>zorlu soluk vermenin ilk 1 saniyesinde verilen hacim</td></tr><tr><td>FEV1/FVC</td><td>FEV1'in FVC'ye oranı</td><td>oran (0–1)</td><td>havanın ne kadarının ilk saniyede çıktığı</td></tr><tr><td>PEF</td><td>tepe ekspirasyon akışı</td><td>L/s</td><td>üflemedeki en büyük akış</td></tr><tr><td>FET</td><td>zorlu ekspirasyon süresi</td><td>s</td><td>üflemenin süresi</td></tr></tbody></table></div>
+<p>Ekspirasyon soluk vermedir. İnspirasyon soluk almadır.</p>
+<p>Spirometre iki eğri çizer:</p>
+<ul><li><strong>Hacim-zaman eğrisi</strong>: yatay eksen zaman, dikey eksen verilen hacim. Eğri hızla yükselir, sonra düzleşir.</li><li><strong>Akış-hacim eğrisi</strong>: yatay eksen verilen hacim, dikey eksen akış. Tepe (PEF) başta olur. Sonra akış hacimle azalır.</li></ul>
+<h2 id="b-fizik-ve-fizyoloji">b. FİZİK VE FİZYOLOJİ</h2>
+<h3 id="akis-neden-hacimle-azalir">Akış neden hacimle azalır</h3>
+<p>Akciğer boşaldıkça hava yolları daralır. Dar yoldan geçen havanın akışı azalır. Zorlu soluk vermenin ilk kısmında akış kişinin çabasına bağlıdır. Sonraki kısımda daha güçlü üflemek akışı pek artırmaz. Bu yüzden eğrinin son kısmı hava yollarının durumunu yansıtır.</p>
+<p>Eğrinin biçimi bu yüzden önemlidir. Örnek: hava yolları daralınca akış-hacim eğrisi içe çöker ve uzun bir kuyruk yapar. Bu biçimi notebook'taki sentetik B kişisinde görürsün. Biçimi yorumlamak hekimin işidir.</p>
+<h3 id="pnomotakograf">Pnömotakograf</h3>
+<p>Pnömotakograf, akışı ölçen borudur. Bu modelde borunun ortasında ince bir elek vardır. Elek havaya küçük bir direnç verir. Hava akınca eleğin önündeki basınç arkasındakinden biraz büyük olur. Bu farka basınç farkı (dp) denir. Birimi Pa'dır (pascal). 1 Pa çok küçük bir basınçtır: oda havasının basıncı yaklaşık 101 325 Pa'dır.</p>
+<p>Diferansiyel basınç sensörü, iki ağzı arasındaki basınç farkını ölçen sensördür. Sensörün bir ağzı eleğin önüne, öbür ağzı eleğin arkasına ince hortumla bağlanır.</p>
+<p>Elekli pnömotakografa Lilly tipi denir. Fleisch tipinde elek yerine ince kılcal borulardan oluşan bir demet vardır. İkisinin ilkesi aynıdır.</p>
+<h3 id="elek-denklemi">Elek denklemi</h3>
+<pre><code>dp = R1 · Q + R2 · Q · |Q|</code></pre>
+<ul><li>Q: akış (L/s). |Q|: akışın işaretsiz değeri. Bu yazım, ters yöndeki akışta dp'nin eksi çıkmasını sağlar.</li><li>R1: doğrusal terim. Katmanlı akıştan gelir. Katmanlı (laminer) akışta hava düzgün tabakalar hâlinde akar. Basınç farkı akışla orantılıdır.</li><li>R2: karesel terim. Girdaplı akıştan gelir. Girdaplı (türbülanslı) akışta hava düzensiz döner. Basınç farkı akışın karesiyle artar.</li></ul>
+<p>Bu modelde R1 = 25 Pa·s/L ve R2 = 0,5 Pa·s²/L²'dir. Bunlar tasarım değerleridir (ÖNERİ). Senin borun farklı olabilir. Fark kalibrasyonla düzelir (ders 7.4).</p>
+<p>Model dp'den Q'yu geri hesaplar. Denklemin çözümü:</p>
+<pre><code>|Q| = 2 · |dp| / (R1 + kök(R1² + 4 · R2 · |dp|))</code></pre>
+<p>Q'nun işareti dp'nin işaretiyle aynıdır. R2 = 0 ise çözüm <code>Q = dp / R1</code> olur. Buna doğrusal model denir.</p>
+<p>Notebook bölüm 1'in sayıları:</p>
+<div class="tw"><table><thead><tr><th>Gerçek akış</th><th>dp</th><th>Direnç</th><th>Doğrusal model ne okur</th></tr></thead><tbody><tr><td>1 L/s</td><td>25,5 Pa</td><td>0,0255 kPa/(L/s)</td><td>1,02 L/s</td></tr><tr><td>5 L/s</td><td>137,5 Pa</td><td>0,0275 kPa/(L/s)</td><td>5,50 L/s</td></tr><tr><td>10 L/s</td><td>300,0 Pa</td><td>0,0300 kPa/(L/s)</td><td>12,00 L/s</td></tr><tr><td>12 L/s</td><td>372,0 Pa</td><td>0,0310 kPa/(L/s)</td><td>14,88 L/s</td></tr></tbody></table></div>
+<p>kPa (kilopascal) 1000 Pa'dır. Direnç, basınç farkının akışa bölümüdür.</p>
+<p>Bu tablodan iki sonuç çıkar:</p>
+<ol><li>Doğrusal model büyük akışta akışı büyük okur. Hata 10 L/s'de %20'dir.</li><li>12 L/s'de dp 372 Pa'dır. Sensörün aralığı ±500 Pa'dır (SDP810-500Pa; DOĞRULANMADI). Bu yüzden 125 Pa'lık sensör yetmez.</li></ol>
+<p>Direnç küçük olmalıdır. Büyük direnç üfleyeni zorlar ve sonucu değiştirir. ATS/ERS önerisi: toplam direnç 0,15 kPa/(L/s) altında olur (DOĞRULANMADI). Bu tasarımda 12 L/s'de direnç yaklaşık 0,031 kPa/(L/s)'dir.</p>
+<h3 id="hacim-akisin-toplami">Hacim: akışın toplamı</h3>
+<p>Hacim, akışın zamanla toplamıdır. Matematikte buna integral denir:</p>
+<pre><code>V = ∫ Q dt</code></pre>
+<p>Model saniyede 100 örnek alır (100 Hz). İki örnek arasında 0,01 s vardır. Model her adımda iki örneğin ortalamasını 0,01 s ile çarpar ve toplama ekler:</p>
+<pre><code>V[k] = V[k−1] + (Q[k] + Q[k−1]) / 2 · 0,01 s</code></pre>
+<p>Bu yönteme yamuk (trapez) kuralı denir. Hz (hertz), saniyedeki tekrar sayısıdır.</p>
+<h3 id="sifir-kaymasi">Sıfır kayması</h3>
+<p>Sensör akış yokken bile küçük bir değer okur. Bu değere sıfır kayması (ofset) denir. Sıfır kayması ısıyla ve zamanla değişir.</p>
+<p>Hacim akışın toplamı olduğu için küçük bir kayma zamanla büyür. 1 Pa kayma, 1/25 = 0,04 L/s yanlış akıştır. 6 saniyelik üflemede bu yaklaşık 0,24 L'dir. Ayrıca akış hiç sıfıra inmez. Test düzlük bulamaz ve 15 s sınırında biter.</p>
+<p>Model bu yüzden her testten hemen önce 0,5 s sıfır ölçer. Bu sürede kimse üflemez. Ortalama değer sonraki her örnekten çıkarılır.</p>
+<p>Notebook bölüm 7: sıfır ayarından sonra kayma değişirse (sentetik FVC 4,0 L):</p>
+<div class="tw"><table><thead><tr><th>Sıfırdan sonra kayma</th><th>FVC</th><th>Üfleme süresi</th><th>Bitiş</th></tr></thead><tbody><tr><td>0,0 Pa</td><td>3,988 L</td><td>4,3 s</td><td>düzlük</td></tr><tr><td>0,5 Pa</td><td>4,102 L</td><td>5,5 s</td><td>düzlük</td></tr><tr><td>1,0 Pa</td><td>4,584 L</td><td>15,0 s</td><td>15 s süre sınırı</td></tr><tr><td>2,0 Pa</td><td>5,216 L</td><td>15,0 s</td><td>15 s süre sınırı</td></tr></tbody></table></div>
+<h3 id="testin-baslangici-ve-bitisi">Testin başlangıcı ve bitişi</h3>
+<ol><li>Akış 0,2 L/s'yi geçince test başlar.</li><li>Model bu andan geri gider. Akışın 0,05 L/s veya daha küçük olduğu ilk örneği bulur. Bu örnek taban noktasıdır. Hacim buradan sayılır. Model en çok 0,5 s geri gider.</li><li>Hacim son 1 s içinde 25 mL'den az arttıysa test biter. Bu duruma düzlük (plato) denir.</li><li>Düzlük olmazsa test 15 s sonunda biter.</li><li>TEST düğmesinden sonra 10 s içinde üfleme başlamazsa test &quot;ÜFLEME YOK&quot; ile biter.</li></ol>
+<p>mL (mililitre) litrenin binde biridir. Bu sayılar bu modelin seçimidir (ÖNERİ). Düzlük ölçütü ATS/ERS önerisine benzer (DOĞRULANMADI).</p>
+<h3 id="pef">PEF</h3>
+<p>PEF, 80 ms pencereli akışın en büyük değeridir. ms (milisaniye) saniyenin binde biridir. Pencereli akış, 80 ms'lik aralıktaki hacim artışının 0,08 s'ye bölümüdür:</p>
+<pre><code>Q_pencere[k] = (V[k+4] − V[k−4]) / 0,08 s</code></pre>
+<p>Pencere gürültüyü azaltır. Bedeli: çok kısa bir tepe biraz düşük okunur.</p>
+<h3 id="geri-ekstrapolasyon-sifir-zamani-t0">Geri ekstrapolasyon: sıfır zamanı t0</h3>
+<p>Kişi üflemeye bir anda başlamaz. Akış birkaç on milisaniyede yükselir. FEV1 hangi andan sayılır? Cevap: geri ekstrapolasyonla bulunan t0 anından.</p>
+<p>Ekstrapolasyon, bir çizgiyi ölçülen bölgenin dışına uzatmaktır. Yöntem:</p>
+<ol><li>Hacim-zaman eğrisine PEF noktasında bir teğet çiz. Teğet, eğriye o noktada değen düz çizgidir. Eğimi PEF'tir.</li><li>Teğeti geriye, hacim = 0 çizgisine kadar uzat.</li><li>Teğetin hacim = 0 çizgisini kestiği an t0'dır.</li></ol>
+<pre><code>t0 = t_PEF − V_PEF / PEF</code></pre>
+<ul><li>FEV1 = t0 + 1 s anındaki hacim.</li><li>FVC = testteki en büyük hacim.</li><li>BEV (geri ekstrapolasyon hacmi) = t0 anında zaten verilmiş hacim.</li></ul>
+<p>ATS/ERS yöntemi teğeti eğrinin en dik yerine çizer (DOĞRULANMADI). Bu model teğeti PEF noktasına çizer (ÖNERİ). İki nokta çoğu testte birbirine çok yakındır.</p>
+<h3 id="kalite-denetimi">Kalite denetimi</h3>
+<p>Model üç hatayı arar. Biri varsa test geçersizdir.</p>
+<div class="tw"><table><thead><tr><th>Hata</th><th>Nasıl bulunur</th><th>Neden önemli</th></tr></thead><tbody><tr><td>Yavaş başlangıç</td><td>BEV &gt; en büyük(0,05 · FVC, 0,100 L)</td><td>t0 geç bulunur; FEV1 yanlış büyük çıkar</td></tr><tr><td>Öksürük</td><td>ilk 1 s içinde, PEF'ten sonra akış en düşük değerinden 0,5 L/s yeniden yükselir</td><td>FEV1 güvenilmez</td></tr><tr><td>Çok küçük hacim</td><td>FVC &lt; 0,5 L</td><td>üfleme yok veya çok az</td></tr></tbody></table></div>
+<p>Yavaş başlangıç sınırı ATS/ERS 2019 önerisine benzer (DOĞRULANMADI). Öksürük ve küçük hacim sınırları bu modelin seçimidir (ÖNERİ).</p>
+<p>Notebook bölüm 8:</p>
+<div class="tw"><table><thead><tr><th>Sentetik test</th><th>FEV1</th><th>FVC</th><th>FEV1/FVC</th><th>BEV (sınır)</th><th>Sonuç</th></tr></thead><tbody><tr><td>iyi başlangıç</td><td>3,75 L</td><td>4,49 L</td><td>0,834</td><td>79 mL (225 mL)</td><td>geçerli</td></tr><tr><td>yavaş başlangıç (0,6 s)</td><td>4,48 L</td><td>4,50 L</td><td>0,996</td><td>490 mL (225 mL)</td><td>YAVAŞ BAŞLANGIÇ</td></tr><tr><td>öksürük</td><td>3,25 L</td><td>3,99 L</td><td>0,815</td><td>71 mL (200 mL)</td><td>ÖKSÜRÜK</td></tr></tbody></table></div>
+<p>Yavaş başlangıçta FEV1/FVC neredeyse 1'e çıkar. Bu, akciğerin özelliği değildir. Ölçümün hatasıdır. Kalite denetimi bu yüzden vardır.</p>
+<h3 id="btps-duzeltmesi">BTPS düzeltmesi</h3>
+<p>Akciğerdeki hava 37 °C'dir ve su buharına doymuştur. Hava sensöre gelince soğur. Su buharının bir kısmı yoğunlaşır. Aynı hava sensörde daha az yer kaplar.</p>
+<p>İki kısaltma:</p>
+<ul><li><strong>BTPS</strong> (body temperature, pressure, saturated): vücut ısısı (37 °C), ortam basıncı, su buharına doymuş.</li><li><strong>ATPS</strong> (ambient temperature, pressure, saturated): ortam ısısı ve ortam basıncı. Bu modelde sensördeki hava ATPS kabul edilir.</li></ul>
+<p>Spirometri sonucu BTPS olarak yazılır. Model hacmi bir çarpanla büyütür:</p>
+<pre><code>BTPS = (Pb − PH2O) / (Pb − PH2O_37) · (310,15 / (273,15 + T))</code></pre>
+<ul><li>Pb: hava basıncı (hPa). hPa (hektopascal) 100 Pa'dır.</li><li>T: oda ısısı (°C). 273,15 eklenince sıcaklık kelvin (K) olur. 310,15 K = 37 °C.</li><li>PH2O: odadaki su buharı basıncı. PH2O = bağıl nem / 100 · Psat(T).</li><li>PH2O_37: 37 °C'de doymuş su buharı basıncı, yaklaşık 47 mmHg (62,6 hPa). mmHg, milimetre cıva basıncıdır.</li><li>Psat(T): suyun T sıcaklığında doymuş buhar basıncı. Antoine denklemiyle hesaplanır: <code>log10(Psat mmHg) = 8,07131 − 1730,63 / (233,426 + T)</code>. Sabitler su için 1–100 °C aralığında yaygın kullanılan değerlerdir (DOĞRULANMADI).</li></ul>
+<p>Notebook bölüm 5:</p>
+<div class="tw"><table><thead><tr><th>Oda ısısı</th><th>Hava basıncı</th><th>Bağıl nem</th><th>BTPS çarpanı</th></tr></thead><tbody><tr><td>22 °C</td><td>1013,25 hPa</td><td>%50</td><td>1,1055</td></tr><tr><td>20 °C</td><td>1000 hPa</td><td>%30</td><td>1,1208</td></tr><tr><td>25 °C</td><td>1013,25 hPa</td><td>%80</td><td>1,0811</td></tr><tr><td>30 °C</td><td>950 hPa</td><td>%60</td><td>1,0660</td></tr><tr><td>37 °C</td><td>1013,25 hPa</td><td>%100</td><td>1,0000</td></tr></tbody></table></div>
+<p>Örnek: akciğerdeki FVC 4,0 L'dir. Düzeltmesiz model 3,606 L ölçer. BTPS ile 3,988 L ölçer. Fark %10,6'dır.</p>
+<p>Basitleştirme: model havanın sensörde tam oda ısısına indiğini kabul eder. Gerçek cihaz sensördeki havanın ısısını ölçer veya üreticinin düzeltmesini kullanır (ISO 26782; DOĞRULANMADI).</p>
+<p>Kalibrasyon şırıngasındaki hava oda havasıdır. Bu yüzden kalibrasyonda BTPS = 1 kullanılır.</p>
+<h3 id="kalibrasyon-3-l-siringa">Kalibrasyon: 3 L şırınga</h3>
+<p>Kalibrasyon şırıngası, hacmi bilinen büyük bir pistondur. Pistonu bir kez sonuna kadar itince boruya tam 3 L hava gider. Model ölçtüğü hacmi 3 L ile karşılaştırır.</p>
+<pre><code>hata (%) = 100 · (ölçülen − 3 L) / 3 L
+yeni kazanç = eski kazanç · 3 L / ölçülen hacim</code></pre>
+<p>Kazanç, modelin akışı çarptığı düzeltme sayısıdır. Kalibrasyon yapılmadıysa kazanç 1'dir.</p>
+<p>Notebook bölüm 6'da sentetik elek, tasarım değerinden %8 dirençlidir. Kalibrasyon itişi 1 s sürer. Sonra şırınga dört hızda itilir:</p>
+<p>Doğrusal model (R2 = 0), kalibrasyon kazancı 0,8623:</p>
+<div class="tw"><table><thead><tr><th>İtiş süresi</th><th>Tepe akış</th><th>Önce hata</th><th>Sonra hacim</th><th>Sonra hata</th><th>±%5</th></tr></thead><tbody><tr><td>0,5 s</td><td>9,42 L/s</td><td>%23,95</td><td>3,207 L</td><td>%6,88</td><td>KALDI</td></tr><tr><td>1,0 s</td><td>4,71 L/s</td><td>%15,96</td><td>3,000 L</td><td>%0,00</td><td>GEÇTİ</td></tr><tr><td>3,0 s</td><td>1,57 L/s</td><td>%10,56</td><td>2,860 L</td><td>%-4,67</td><td>GEÇTİ</td></tr><tr><td>6,0 s</td><td>0,79 L/s</td><td>%9,10</td><td>2,822 L</td><td>%-5,92</td><td>KALDI</td></tr></tbody></table></div>
+<p>Karesel model (R2 = 0,5), kalibrasyon kazancı 0,9309:</p>
+<div class="tw"><table><thead><tr><th>İtiş süresi</th><th>Tepe akış</th><th>Önce hata</th><th>Sonra hacim</th><th>Sonra hata</th><th>±%5</th></tr></thead><tbody><tr><td>0,5 s</td><td>9,42 L/s</td><td>%7,00</td><td>2,988 L</td><td>%-0,39</td><td>GEÇTİ</td></tr><tr><td>1,0 s</td><td>4,71 L/s</td><td>%7,43</td><td>3,000 L</td><td>%0,00</td><td>GEÇTİ</td></tr><tr><td>3,0 s</td><td>1,57 L/s</td><td>%7,70</td><td>3,008 L</td><td>%0,26</td><td>GEÇTİ</td></tr><tr><td>6,0 s</td><td>0,79 L/s</td><td>%7,66</td><td>3,007 L</td><td>%0,22</td><td>GEÇTİ</td></tr></tbody></table></div>
+<p>Sonuç:</p>
+<ul><li>Kalibrasyon öncesi iki modelde de hata %5'ten büyüktür. Kalibrasyon şarttır.</li><li>Doğrusal model kalibrasyondan sonra sadece kalibrasyon hızında doğrudur. Hızlı itişte hacim büyük, yavaş itişte küçük çıkar. Buna doğrusallık hatası denir.</li><li>Karesel model dört hızda da ±%5 içindedir. Bu yüzden firmware karesel modeli kullanır (<code>TUBE_R2</code>).</li></ul>
+<h3 id="sentetik-egriler">Sentetik eğriler</h3>
+<p>Notebook ve simülatör sentetik üfleme üretir. Akış önce yumuşak bir eğriyle tepeye çıkar. Tepede 50 ms sabit kalır (<code>HOLD</code>). Bu yüzden tepe sivri değil, yuvarlaktır. Sonra akış hacimle azalır. Sentetik veri sadece soluk vermeyi içerir.</p>
+<p>Notebook bölüm 4'teki üç sentetik kişi:</p>
+<div class="tw"><table><thead><tr><th>Kişi</th><th>Sentetik ayar</th><th>FVC</th><th>FEV1</th><th>FEV1/FVC</th><th>PEF</th><th>BEV</th><th>Süre</th><th>Geçerli</th></tr></thead><tbody><tr><td>A</td><td>FVC 4,0, oran 0,80, PEF 8,0</td><td>3,99 L</td><td>3,25 L</td><td>0,815</td><td>7,91 L/s</td><td>71 mL</td><td>4,3 s</td><td>evet</td></tr><tr><td>B</td><td>FVC 3,0, oran 0,55, PEF 4,5</td><td>2,96 L</td><td>1,68 L</td><td>0,568</td><td>4,44 L/s</td><td>40 mL</td><td>8,4 s</td><td>evet</td></tr><tr><td>C</td><td>FVC 2,4, oran 0,92, PEF 6,0</td><td>2,40 L</td><td>2,23 L</td><td>0,930</td><td>5,93 L/s</td><td>53 mL</td><td>2,8 s</td><td>evet</td></tr></tbody></table></div>
+<p>Ölçülen değer sentetik ayardan biraz farklıdır:</p>
+<ul><li>PEF 80 ms pencereli akıştır. Kısa tepe biraz düşük okunur.</li><li>FEV1 t0'dan sayılır. t0 üflemenin gerçek başından biraz sonradır.</li><li>B kişisinin kuyruğu uzundur. Düzlük ölçütü kuyruğun sonunu keser. FVC biraz küçük çıkar.</li></ul>
+<h2 id="c-gercek-cihazin-anatomisi">c. GERÇEK CİHAZIN ANATOMİSİ</h2>
+<p>Gerçek el tipi spirometrenin 3B modeli sanal hastanede, solunum laboratuvarındadır (<code>site/cihaz/spirometre.html</code>). Modeli döndür ve &quot;Parçala&quot; kaydırıcısını kullan.</p>
+<div class="tw"><table><thead><tr><th>Parça</th><th>Görev</th><th>Bu modeldeki karşılığı</th></tr></thead><tbody><tr><td>Gövde</td><td>kartı ve pili taşır; akış borusu üstünde yatar</td><td>kutu tabanı</td></tr><tr><td>Ön kapak</td><td>iç parçaları korur; ekran penceresi vardır</td><td>şeffaf kapak</td></tr><tr><td>Ekran</td><td>sonucu gösterir</td><td>C-P14 OLED ekran</td></tr><tr><td>Kart</td><td>basınç farkını akışa ve hacme çevirir</td><td>C-P01 ESP32</td></tr><tr><td>Pil</td><td>cihazı besler</td><td>C-P03 pil, C-P04 koruma kartı, C-P15 buck</td></tr><tr><td>Basınç sensörü</td><td>eleğin iki yanındaki basınç farkını ölçer</td><td>M07-P02 SDP810-500Pa ve iki hortum</td></tr><tr><td>Akış borusu</td><td>havayı ölçüm noktasından geçirir</td><td>M07-P01 akış borusu</td></tr><tr><td>Elek</td><td>akışa küçük bir direnç verir</td><td>M07-P01'in ortasındaki paslanmaz elek</td></tr><tr><td>Ağızlık filtresi</td><td>bakterinin ve virüsün geçişini azaltır</td><td>M07-P03 tek kullanımlık filtre</td></tr></tbody></table></div>
+<p>Gerçek spirometrelerde başka akış ölçerler de kullanılır:</p>
+<div class="tw"><table><thead><tr><th>Akış ölçer</th><th>İlke</th></tr></thead><tbody><tr><td>Elekli veya kılcal borulu pnömotakograf</td><td>akış basınç farkı yapar (bu model)</td></tr><tr><td>Türbin</td><td>hava küçük bir pervaneyi döndürür; dönme hızı akışı verir</td></tr><tr><td>Ultrason</td><td>ses dalgası akış yönünde hızlı, akışa karşı yavaş gider; süre farkı akışı verir</td></tr><tr><td>Sıcak tel</td><td>akış ısıtılmış bir teli soğutur; teli sıcak tutmak için gereken akım akışı verir</td></tr></tbody></table></div>
+<p>Hangi spirometrenin hangi ölçeri kullandığı üreticiye göre değişir (DOĞRULANMADI).</p>
+<h2 id="yap-simulatorle-yedi-deney">YAP: simülatörle yedi deney</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>tarayıcı (telefon veya bilgisayar)</li><li>sitedeki &quot;Spirometre simülatörü&quot; sayfası (<code>site/sim/spirometre.html</code>)</li><li>süre: 30 dakika</li></ul>
+<ol><li>Simülatör sayfasını aç.</li><li>&quot;Hasta testi (sentetik kişi)&quot; kipinde &quot;Ölçümü başlat&quot; düğmesine bas.</li><li>Ekrandaki FEV1, FVC ve FEV1/FVC değerlerini yaz.</li><li>&quot;Başlangıç süresi&quot; kaydırıcısını 0,60 s yap ve ölçümü yeniden başlat.</li><li>BEV satırını ve ekrandaki yazıyı oku.</li><li>Başlangıç süresini 0,10 s yap. &quot;İlk saniyede öksürük&quot; kutusunu işaretle ve ölçümü başlat.</li><li>Öksürük kutusunun işaretini kaldır. FEV1/FVC kaydırıcısını 0,50 yap ve ölçümü başlat.</li><li>&quot;Kip&quot; listesinden &quot;3 L şırınga ile kalibrasyon&quot; seç.</li><li>&quot;Kazancı 1 yap&quot; düğmesine bas. Şırınga itiş süresini 1,0 s yap ve ölçümü başlat.</li><li>&quot;Kazancı ayarla&quot; düğmesine bas. Ölçümü yeniden başlat.</li><li>İtiş süresini 0,5 s, sonra 6,0 s yap. Her birinde ölçümü başlat.</li><li>&quot;Karesel düzeltme (R2)&quot; kutusunun işaretini kaldır. Adım 9, 10 ve 11'i tekrarla.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Adım 3: FEV1/FVC yaklaşık 0,8'dir. Ekranda &quot;Test kabul edildi&quot; yazar.</li><li>Adım 5: BEV, sınırdan büyüktür. Ekranda &quot;YAVAŞ BAŞLANGIÇ – TEKRARLA&quot; yazar. FEV1/FVC 1'e yakındır.</li><li>Adım 6: ekranda &quot;ÖKSÜRÜK – TEKRARLA&quot; yazar. Akış-hacim eğrisinin başında bir çukur görünür.</li><li>Adım 7: akış-hacim eğrisi içe çöker. Üfleme süresi uzar.</li><li>Adım 9: hata yaklaşık %7'dir ve &quot;KALDI&quot; yazar.</li><li>Adım 10 ve 11: karesel modelde üç itiş hızında da &quot;GEÇTİ&quot; yazar.</li><li>Adım 12: doğrusal modelde 0,5 s ve 6,0 s itişte &quot;KALDI&quot; yazar.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Eğriler boşsa sayfayı yenile.</li><li>&quot;Kazancı ayarla&quot; düğmesi soluk görünüyorsa önce kalibrasyon kipinde bir itiş yap.</li><li>Sayılar bu dersteki tablodan biraz farklıysa bu normaldir. Simülatör her ölçümde gürültüyü yeniden üretir.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Simülatör, notebook ve firmware aynı hesabı kullanır. Simülatörde gördüğün davranışı donanımda da görürsün.</li><li>Simülatörün eleği tasarım değerinden %8 dirençlidir (&quot;Eleğin tasarımdan farkı&quot;). Bu yüzden kalibrasyon öncesi hata vardır.</li></ul>
+<h2 id="yap-notebook-u-calistir">YAP: notebook'u çalıştır</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>MODÜL 0 ders 0.5'te kurduğun Python ve Jupyter</li><li><code>notebooks/m07-spirometre.ipynb</code></li><li>süre: 15 dakika</li></ul>
+<ol><li>Notebook'u aç.</li><li>&quot;Run &gt; Run All Cells&quot; seç.</li><li>Bölüm 1'deki dp tablosunu bu dersteki tabloyla karşılaştır.</li><li>Bölüm 6'daki iki kalibrasyon tablosunu oku.</li><li>Bölüm 7'deki sıfır kayması tablosunu oku.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Bölüm 1 şunu yazar: <code>Q = 12.0 L/s  dp =  372.0 Pa  direnç = 0.0310 kPa/(L/s)  doğrusal hesap  14.88 L/s</code>.</li><li>Bölüm 6 şunu yazar: <code>Yazılım bölümü geçti: sentetik 3 L şırınga, 0,5–6 s itiş, hata ±%5 içinde.</code></li><li>Bölüm 7 şunu yazar: <code>sıfırdan sonra kayma 1.0 Pa  FVC 4.584 L  süre  15.0 s  bitiş: 15 s süre sınırı</code>.</li><li>Bölüm 10 şunu yazar: <code>Python hesabı referans tablosuyla aynı: 6 durum, kalibrasyon tablosu ve akış</code>.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li><code>ModuleNotFoundError</code> hatası çıkarsa Jupyter'i depo klasöründen veya <code>notebooks</code> klasöründen başlat.</li><li>Grafik çıkmazsa matplotlib kurulumunu denetle (MODÜL 0 ders 0.5).</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Sentetik veri tohumlu bir rastgele sayı üreteciyle üretilir. Tohum, üretecin başlangıç sayısıdır. Bu yüzden notebook her çalıştırmada aynı sayıları verir.</li></ul>
+<h2 id="kendini-sina">Kendini sına</h2>
+<ol><li>Pnömotakograf akışı nasıl ölçer?</li><li>Hacim akıştan nasıl bulunur? Model iki örnek arasında kaç saniye kullanır?</li><li>t0 nasıl bulunur? BEV nedir?</li><li>Yavaş başlangıçta FEV1/FVC neden yanlış büyür? Notebook'tan sayı ver.</li><li>Doğrusal model neden hızlı itişte hacmi büyük ölçer?</li></ol>
+<div class="step-label" data-k="key">Cevap anahtarı</div>
+<ol><li>Borunun ortasındaki elek havaya direnç verir. Hava akınca eleğin iki yanında basınç farkı oluşur. Sensör bu farkı ölçer. Model elek denklemini çözer ve akışı bulur.</li><li>Akışın zamanla toplamıyla (integral). Model yamuk kuralını kullanır. İki örnek arasında 0,01 s vardır (100 Hz).</li><li>Hacim-zaman eğrisine PEF noktasında teğet çizilir. Teğetin hacim = 0 çizgisini kestiği an t0'dır. BEV, t0 anında zaten verilmiş hacimdir.</li><li>t0 geç bulunur. FEV1 penceresi üflemenin daha büyük kısmını kapsar. Yavaş başlangıçta BEV 490 mL'dir (sınır 225 mL). FEV1/FVC 0,996 çıkar.</li><li>Gerçek elekte basınç farkı büyük akışta akışın karesiyle de artar. Doğrusal model bu farkı da akış sayar. Kalibrasyondan sonra 0,5 s itişte hata %6,88'dir.</li></ol>
+<p>Sonraki ders: <a href="02-yap-devre.html">7.2 Devreyi ve akış borusunu kur</a>.</p></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>

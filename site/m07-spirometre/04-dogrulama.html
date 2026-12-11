@@ -1,0 +1,296 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>7.4 · Şırınga ile doğrula (kabul ölçütü) · Tıbbi Cihaz Atölyesi</title><script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}:root{--font-sans:"Atkinson Hyperlegible Next",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--text-sm:14px;--text-base:18px;--text-lg:20px;--text-h3:22px;--text-h2:28px;--text-h1:35px;--leading:1.6;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;
+--radius-sm:4px;--radius:8px;--radius-lg:12px;--dur:160ms;--ease:cubic-bezier(.2,.7,.2,1);--color-bg:#0f1514;--color-surface:#162020;--color-surface-2:#1d2928;--color-text:#e2ebe9;--color-text-2:#adbcb9;--color-muted:#93a4a1;
+--color-line:#2a3634;--color-line-strong:#4a5b58;--color-accent:#3fd1bd;--color-accent-ink:#0f1514;--color-accent-soft:#163632;
+--color-danger:#ff8f86;--color-danger-soft:#3a1d1b;--color-ok:#6fdc9d;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#121a19;--scene-grid-1:#34413f;--scene-grid-2:#222c2b;color-scheme:dark}:root[data-theme="light"]{--color-bg:#f5f7f6;--color-surface:#ffffff;--color-surface-2:#eef2f1;--color-text:#1d2b2e;--color-text-2:#4a5a5e;--color-muted:#5b6b6f;
+--color-line:#d3dbda;--color-line-strong:#9fb0ae;--color-accent:#0f766e;--color-accent-ink:#ffffff;--color-accent-soft:#e0f2ef;
+--color-danger:#b42318;--color-danger-soft:#fdecea;--color-ok:#17663a;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#e9eeed;--scene-grid-1:#b9c6c4;--scene-grid-2:#d3dbda;color-scheme:light}.theme-btn{font:inherit;font-size:14px;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);padding:5px 10px;cursor:pointer;white-space:nowrap}.theme-btn:hover{border-color:var(--color-accent)}.iso,.iso[data-theme="light"],.iso[data-theme="dark"]{--anatomy-page:var(--color-bg);--anatomy-card:var(--color-surface);--anatomy-text:var(--color-text);--anatomy-strong:var(--color-text);
+--anatomy-muted:var(--color-muted);--anatomy-faint:var(--color-line);--anatomy-red:var(--color-danger);--anatomy-green:var(--color-ok);
+--anatomy-blue:var(--color-accent);--anatomy-mono:var(--font-mono);}@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation-duration:0s!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--text-base)/var(--leading) var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--color-accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.edu{font:700 12px/1.2 var(--font-mono);letter-spacing:.04em;color:var(--color-muted);border:1px solid var(--color-line);border-radius:var(--radius-sm);padding:3px 6px;white-space:nowrap}
+header.top .brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:16px;padding-bottom:var(--space-3);border-bottom:1px solid var(--color-line)}
+header.top a{text-decoration:none;color:var(--color-text)}
+header.top nav a:hover{color:var(--color-accent)}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--color-text);line-height:1.25;margin:2em 0 .6em;font-weight:700}
+h1{font-size:var(--text-h1);margin-top:.6em}
+h2{font-size:var(--text-h2);border-top:1px solid var(--color-line);padding-top:1.2em}
+h3{font-size:var(--text-h3)}
+p,li{max-width:70ch}
+code{font:.85em var(--font-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:4px solid var(--color-danger);background:var(--color-danger-soft);padding:12px 16px;margin:1em 0;border-radius:0 var(--radius) var(--radius) 0;color:var(--color-text)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 14px/1 var(--font-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:var(--text-lg);color:var(--color-text);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:10px 18px;border-radius:var(--radius);background:var(--color-accent);color:var(--color-accent-ink);text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-4);border-top:1px solid var(--color-line);font-size:var(--text-sm);color:var(--color-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:15px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+</style></head><body class="iso" data-theme="dark"><script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
+addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
+b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
+b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script><header class="top"><div class="brand"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span></div><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav></header><main class="doc"><p><a href="index.html">MODÜL 7 ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-solunum">Hastanedeki odası (3B)</a> · <a href="../yap/m07.html">Modeli parça parça kur (3B)</a></p><h1 id="7-4-siringa-ile-dogrula-kabul-olcutu">7.4 · Şırınga ile doğrula (kabul ölçütü)</h1>
+<p>EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>
+<p>Bu derste PLAN.md'deki kabul ölçütünü sınarsın:</p>
+<ul><li>Model, bilinen hacimli bir şırıngayla ±%5 içinde hacim ölçer.</li></ul>
+<p>Ek ölçüt (ÖNERİ): hata itiş hızına bağlı olmaz. Şırınga hızlı, orta ve yavaş itilince üç sonuç da ±%5 içinde kalır.</p>
+<p>Bütün kabul sınamaları 3 L kalibrasyon şırıngasıyla yapılır. Bu sınamalarda kimse boruya üflemez. Sadece YAP 5 isteğe bağlı olarak kendi üflemeni ölçer.</p>
+<div class="warn">UYARI: Programı yeniden yüklemeden önce pil anahtarını kapat. Sonra USB kablosunu tak. Yükleme bitince USB kablosunu çıkar. (B1 kural 2)</div>
+<div class="warn">UYARI: Modelin sonucu ile kendine veya başkasına tanı koyma (B1 kural 7). Model referans değer kullanmaz ve sonucu yorumlamaz.</div>
+<h2 id="kalibrasyon-siringasi">Kalibrasyon şırıngası</h2>
+<p>Kalibrasyon şırıngası, hacmi bilinen büyük bir pistondur. Bu modülde 3 L şırınga kullanılır (M07-P06). Pistonu bir kez sonuna kadar itince boruya 3 L hava gider. Şırınganın kendi hacim doğruluğu üreticinin belgesinde yazar (DOĞRULANMADI).</p>
+<p>Şırınga pahalı bir araçtır. Satın almak yerine bir solunum laboratuvarından, hastanenin biyomedikal biriminden veya bir üniversiteden ödünç almayı dene (ÖNERİ). Şırınga yoksa donanım ölçütü &quot;OKUYUCU DOĞRULAMASI BEKLİYOR&quot; olarak kalır. Yazılım bölümünü YAP 7'de yine sınarsın.</p>
+<p>Şırıngayı bağlamak için ağza girmeyen ayrı bir filtre kullan. Bu filtreye &quot;kalibrasyon filtresi&quot; de (ÖNERİ). Ölçüm sırasında boruda filtre vardır. Kalibrasyon da aynı düzenle yapılır.</p>
+<h2 id="sinama-sirasi">Sınama sırası</h2>
+<ol><li>Şırıngayı hazırla ve kaçak sına (YAP 1).</li><li>Kalibrasyon itişi ve yeni kazanç (YAP 2).</li><li>Üç hızda kabul ölçütü (YAP 3).</li><li>Hata hıza göre değişirse <code>TUBE_R2</code> ayarı (YAP 4, gerekirse).</li><li>Kendi üflemen (isteğe bağlı, YAP 5).</li><li>Kayıt ve notebook (YAP 6).</li><li>Yazılım sınaması (YAP 7).</li><li>Sonuçları kaydet (YAP 8).</li></ol>
+<h2 id="yap-1-siringayi-hazirla-ve-kacak-sina">YAP 1: şırıngayı hazırla ve kaçak sına</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>M07-P06 3 L kalibrasyon şırıngası</li><li>bir kalibrasyon filtresi (M07-P03 ile aynı ürün; ağza girmez)</li><li>gerekirse şırınga çıkışına uyan bir adaptör ve bant</li><li>süre: 15 dakika</li></ul>
+<ol><li>Şırıngayı modelin bulunduğu odaya koy. 30 dakika bekle.</li><li>Pistonu sonuna kadar dışarı çek.</li><li>Şırınganın çıkışını avucunla sıkıca kapat.</li><li>Pistonu yavaşça itmeye çalış ve 5 saniye bekle.</li><li>Elini çıkar.</li><li>Kalibrasyon filtresini şırınganın çıkışına tak.</li><li>Filtrenin öbür ucunu akış borusunun filtre ucuna tak.</li><li>Birleşim yerlerini kontrol et. Gerekirse bantla sızdırmaz yap.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Adım 4'te çıkış kapalıyken piston ilerlemez.</li><li>Şırınga, filtre ve boru düz bir çizgide durur. Birleşimler sıkıdır.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Çıkış kapalıyken piston ilerliyorsa şırınga kaçırıyordur. Bu şırıngayla kabul sınaması yapma. Sahibine haber ver.</li><li>Şırınga çıkışı filtreye uymuyorsa şırınganın üreticisinin adaptörünü kullan. Adaptör ölçüleri: DOĞRULANMADI.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Şırınga ve model aynı ısıda olmalıdır. Sıcak veya soğuk şırınganın havası boruda ısınır veya soğur ve hacim değişir.</li><li>Kaçak yapan şırınga 3 L'den az hava verir. Model doğru ölçse de hata çıkar.</li><li>Birleşimden kaçan hava eleğe uğramaz.</li></ul>
+<h2 id="yap-2-kalibrasyon-itisi-ve-yeni-kazanc">YAP 2: kalibrasyon itişi ve yeni kazanç</h2>
+<div class="warn">UYARI: Pistonu sadece bekleme ekranında çek. Ölçüm sürerken pistonu geri çekme.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 1'deki düzen, ders 7.3'teki model ve Bluetooth terminali (kayıt açık)</li><li>kronometre veya saniye sayan bir yardımcı</li><li>süre: 15 dakika</li></ul>
+<ol><li>Pil anahtarını aç. Bekleme ekranını gör.</li><li>Pistonun sonuna kadar dışarıda olduğundan emin ol.</li><li>Şırıngayı ve boruyu kıpırdatma.</li><li>KALİBRASYON düğmesine kısa bas.</li><li>Ekranda <code>Şırıngayı bir kez</code> ve <code>düzgün it</code> yazısını bekle.</li><li>Pistonu yaklaşık 1 saniyede, tek ve düzgün bir hareketle sonuna kadar it.</li><li>Pistonu sonda tut. Ekranda sonucu bekle.</li><li>Ekrandaki <code>Hacim</code> ve <code>Hata</code> satırlarını yaz.</li><li>KALİBRASYON düğmesine bir kez daha kısa bas.</li><li>Ekrandaki <code>Kazanç</code> satırını yaz.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Adım 7'den yaklaşık 1–2 s sonra ekranda <code>Hacim</code> ve <code>Hata</code> yazar.</li><li>Adım 9'dan sonra ekranda <code>Yeni kazanç yazıldı</code> yazar.</li><li>Terminalde <code># KALIBRASYON,...</code> ve <code># YENI_KAZANC,...</code> satırları gelir.</li><li>Kazanç 1'den farklıdır. Örnek: notebook'taki sentetik borunun kazancı 0,9309'dur.</li><li>Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Ekranda <code>ÜFLEME YOK/ÇOK AZ</code> yazıyorsa piston 10 s içinde itilmedi veya akış 0,2 L/s'yi geçmedi. YAP 2'yi baştan yap.</li><li>Ekranda <code>Yeni kazanç yazıldı</code> yazmıyorsa ölçülen hacim 0,5 L'den küçüktür. Hortumları ve birleşimleri denetle.</li><li>Hacim çok küçükse (örnek: 1 L) hortumlar ters bağlı olabilir. Ders 7.3, YAP 4'ü tekrarla.</li><li>Hata %30'dan büyükse elek kenarından hava kaçıyor olabilir. Ders 7.2, YAP 7'yi denetle.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Kalibrasyonda BTPS = 1 kullanılır. Şırıngadaki hava oda havasıdır.</li><li>Yeni kazanç = eski kazanç × 3 L / ölçülen hacim. Kazanç kalıcı belleğe yazılır. Pil anahtarını kapatsan da silinmez.</li><li>Notebook bölüm 6'da sentetik elek tasarımdan %8 dirençlidir. Kalibrasyon öncesi hata %7,43, sonrası %0,00'dır.</li><li>Pistonu ölçüm sırasında geri çekersen hava boruda ters yönde akar. Hacim hesabı bozulur.</li></ul>
+<h2 id="yap-3-uc-hizda-kabul-olcutu">YAP 3: üç hızda kabul ölçütü</h2>
+<div class="warn">UYARI: Sonuç ekranında KALİBRASYON düğmesine basma. Basarsan program yeni kazanç hesaplar ve YAP 2'nin kazancını değiştirir.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 2'deki model (yeni kazanç kayıtlı), şırınga ve Bluetooth terminali (kayıt açık)</li><li>kronometre</li><li>süre: 40 dakika</li></ul>
+<p>Bir itişin sırası:</p>
+<ol><li>Pistonu sonuna kadar dışarı çek.</li><li>TEST düğmesine kısa bas.</li><li>1 saniye bekle ve KALİBRASYON düğmesine kısa bas. Bu basış testi iptal eder ve bekleme ekranını getirir.</li><li>KALİBRASYON düğmesine bir kez daha kısa bas.</li><li>Ekranda <code>düzgün it</code> yazısını bekle.</li><li>Pistonu tablodaki sürede, tek hareketle sonuna kadar it.</li><li>Ekrandaki <code>Hacim</code> ve <code>Hata</code> değerlerini tabloya yaz.</li></ol>
+<p>Bu sırayı her hız için üç kez yap:</p>
+<div class="tw"><table><thead><tr><th>İtiş</th><th>Süre (ÖNERİ)</th><th>Tepe akış (yaklaşık)</th><th>Hacim 1</th><th>Hacim 2</th><th>Hacim 3</th><th>En büyük hata</th><th>±%5</th></tr></thead><tbody><tr><td>hızlı</td><td>0,5 s</td><td>9,4 L/s</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>orta</td><td>1 s</td><td>4,7 L/s</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>yavaş</td><td>3 s</td><td>1,6 L/s</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>Hata (%) = 100 × (hacim − 3,000) / 3,000.</p>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Dokuz itişin dokuzunda da hata −%5 ile +%5 arasındadır. Bu, PLAN.md kabul ölçütüdür.</li><li>Hızlı, orta ve yavaş itişin ortalama hatası birbirine yakındır (ek ölçüt, ÖNERİ).</li><li>Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Aynı hızda üç sonuç birbirinden çok farklıysa itişi daha düzgün yap. Pistonu yarıda durdurma.</li><li>Hızlı itişte hata büyük artı, yavaş itişte eksi çıkıyorsa YAP 4'e geç.</li><li>Bütün hızlarda hata aynı yönde ve %5'ten büyükse YAP 2'yi tekrarla. Sonra YAP 3'ü baştan yap.</li><li>Adım 3'te test iptal olmazsa düğmeye daha kısa bas. Uzun basış iki basış sayılır (ders 7.3).</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Gerçek bir üflemede akış 0 ile 10 L/s arasında değişir. Model her akışta doğru ölçmelidir. Tek hızda geçen kalibrasyon bunu kanıtlamaz.</li><li>Notebook bölüm 6: doğrusal model kalibrasyondan sonra 0,5 s itişte %6,88, 6 s itişte %-5,92 hata verir. Karesel model dört hızda da %0,4'ten küçük hata verir.</li><li>Adım 2 ve 3, sonuç ekranından kazancı değiştirmeden çıkmanın yoludur. Pil anahtarını kapatıp açmak da aynı işi yapar. Ancak Bluetooth bağlantısı kopar.</li></ul>
+<h2 id="yap-4-hata-hiza-gore-degisirse-tube-r2-degerini-ayarla-gerekirse">YAP 4: hata hıza göre değişirse <code>TUBE_R2</code> değerini ayarla (gerekirse)</h2>
+<div class="warn">UYARI: USB kablosu takılıyken pil anahtarı kapalı olsun. Program yüklenirken kimse boruya üflemez.</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 3'ün tablosu</li><li>VS Code, <code>firmware/m07-spirometre/include/config.h</code>, C-P02 USB kablosu</li><li>süre: 30 dakika (her deneme)</li></ul>
+<ol><li>YAP 3'ün tablosunda hızlı ve yavaş itişin ortalama hatasını karşılaştır.</li><li>Hızlı itiş yavaştan daha büyük okuyorsa <code>TUBE_R2</code> değerini artır. Örnek: 0.5 yerine 0.7 yaz (ÖNERİ).</li><li>Hızlı itiş yavaştan daha küçük okuyorsa <code>TUBE_R2</code> değerini azalt. Örnek: 0.5 yerine 0.3 yaz (ÖNERİ).</li><li>Dosyayı kaydet.</li><li>Pil anahtarını kapat. Programı ders 7.3, YAP 2'deki gibi yükle.</li><li>USB kablosunu çıkar.</li><li>YAP 2'yi tekrarla. Yeni kazancı kaydet.</li><li>YAP 3'ü tekrarla.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Yeni tabloda hızlı ve yavaş itişin hatası birbirine daha yakındır.</li><li>Dokuz itişin dokuzu ±%5 içindedir.</li><li>Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Fark azalmıyorsa ters yönde değiştir.</li><li>Birkaç denemeden sonra da fark kalıyorsa eleğin düz ve sıkı olduğunu denetle. Kırışık elek kararsız direnç verir.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li><code>TUBE_R2</code> gerçek elekten küçükse model büyük akışı büyük okur. Doğrusal model (<code>TUBE_R2 0</code>) bunun en uç örneğidir.</li><li><code>TUBE_R2</code> değişince kazanç da değişmelidir. Bu yüzden kalibrasyonu yeniden yaparsın.</li><li>Simülatörde &quot;Karesel düzeltme (R2)&quot; kutusunun işaretini kaldırarak aynı davranışı görürsün.</li></ul>
+<h2 id="yap-5-kendi-uflemeni-olc-istege-bagli">YAP 5: kendi üflemeni ölç (isteğe bağlı)</h2>
+<div class="warn">UYARI: Model sadece pil ile çalışır. Ağızlık ağzındayken USB kablosu takılı olmaz. Dizüstü bilgisayar kullanırsan prizden çıkarılmış olsun (B1 kural 1 ve 2).</div>
+<div class="warn">UYARI: Yeni, tek kullanımlık bir ağızlık filtresi tak. Kalibrasyon filtresini ağzına alma. Filtreyi başka biriyle paylaşma.</div>
+<div class="warn">UYARI: Sandalyeye otur. Ayakta üfleme. Başın dönerse, göğsün ağrırsa, nefesin daralırsa veya öksürük durmazsa hemen bırak ve dinlen.</div>
+<div class="warn">UYARI: Şu durumlarda üfleme: yakın zamanda göğüs, karın, göz veya kulak ameliyatı geçirdiysen; göğüs ağrın varsa; kanlı öksürüğün varsa; hekimin zorlu nefes vermeyi yasakladıysa; hamileysen veya kendini iyi hissetmiyorsan. Bu liste tam değildir (ÖNERİ; DOĞRULANMADI).</div>
+<div class="warn">UYARI: Sonucu tanı olarak kullanma (B1 kural 7). Nefes darlığı, göğüs ağrısı veya bayılma hissi olursa acil yardım (112) ara.</div>
+<div class="warn">UYARI: Modeli sadece kendi üflemen için kullan. Başkasını bu modelle ölçme (ÖNERİ).</div>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 3'teki model (kazanç kayıtlı), Bluetooth terminali (kayıt açık)</li><li>yeni, paketi açılmamış bir M07-P03 ağızlık filtresi</li><li>burun klipsi veya parmaklarınla burnunu kapatma (ÖNERİ)</li><li>sandalye</li><li>süre: 20 dakika</li></ul>
+<ol><li>USB kablosunun takılı olmadığından emin ol.</li><li>Kalibrasyon filtresini çıkar. Yeni filtreyi borunun ucuna tak (ders 7.2, YAP 8).</li><li>Sandalyeye otur. Modeli masaya koy. Filtre sana baksın.</li><li>Pil anahtarını aç ve telefonla bağlan.</li><li>Ağızlık ağzından uzaktayken TEST düğmesine bas.</li><li>Ekranda <code>Derin nefes al.</code> yazısını bekle.</li><li>Burnunu kapat.</li><li>Oda havasından olabildiğince derin nefes al.</li><li>Ağızlığı dudaklarınla sıkıca kavra.</li><li>Beklemeden, olabildiğince hızlı ve güçlü üfle.</li><li>Havan bitene kadar üflemeyi sürdür.</li><li>Ağızlığı ağzından çıkar ve normal nefes al.</li><li>Ekrandaki sonucu yaz.</li><li>En az 1 dakika dinlen. Adım 5–13'ü en çok iki kez daha tekrarla.</li><li>Pil anahtarını kapat. Filtreyi çıkar ve at.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Ekranda <code>Test kabul edildi</code> yazar. Bu yazı sadece testin kalitesini söyler. Sağlık durumunu söylemez.</li><li>Kabul edilen iki testin FVC değerleri birbirine yakındır.</li><li>Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li><code>YAVAŞ BAŞLANGIÇ</code> yazarsa üflemeye daha ani başla. Nefes aldıktan sonra beklemeden üfle.</li><li><code>ÖKSÜRÜK - TEKRARLA</code> yazarsa dinlen. Sonra yeniden dene.</li><li><code>ÜFLEME YOK/ÇOK AZ</code> yazarsa TEST düğmesinden sonra 10 s içinde üfle.</li><li>Değerler çok küçükse dudak kenarından hava kaçıyor olabilir. Ağızlığı daha sıkı kavra.</li><li>Başın dönerse testi bırak. O gün yeniden deneme.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Sıfır ayarı ilk 0,5 s'dir. Bu sürede ağızlık ağzında olursa nefesin sıfırı bozar. Bu yüzden düğmeye ağızlık ağzından uzaktayken basarsın.</li><li>Model sadece soluk vermeyi ölçer. Nefesi oda havasından alırsın.</li><li>Burundan kaçan hava boruya girmez. Hacim küçük ölçülür.</li><li>Zorlu üfleme göğüs içi basıncı artırır. Kalbe dönen kan azalır ve baş dönebilir. Bu yüzden otururken üflersin.</li></ul>
+<h2 id="yap-6-kaydi-al-ve-notebook-ile-incele">YAP 6: kaydı al ve notebook ile incele</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 5'te terminalin kaydettiği dosya (tek bir test)</li><li><code>notebooks/m07-spirometre.ipynb</code></li><li>süre: 15 dakika</li></ul>
+<ol><li>Kayıt dosyasını bilgisayara aktar.</li><li>Dosyada sadece bir testin satırları kalsın. Diğer testlerin satırlarını sil.</li><li>Dosyayı <code>data/m07-spirometre/kayit.csv</code> adıyla kaydet.</li><li>Notebook'u aç. Bölüm 9'daki hücrede <code>gain</code> değerine modelin kazancını yaz.</li><li>Aynı hücrede <code>btps_factor</code> içindeki üç sayıya <code>config.h</code> içindeki oda değerlerini yaz.</li><li>&quot;Run &gt; Run All Cells&quot; seç.</li><li>Bölüm 9'un çıktısını modelin ekranıyla karşılaştır.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Bölüm 9 şunu yazar: <code>Senin kaydın: FVC ... L, FEV1 ... L, oran ..., PEF ... L/s, geçerli ... EĞİTİM MODELİ – TANI İÇİN DEĞİL</code>.</li><li>Notebook'un FVC ve FEV1 değeri modelin ekranındaki değerle aynıdır veya çok yakındır.</li><li>Sonuç: OKUYUCU DOĞRULAMASI BEKLİYOR.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Bölüm 9 &quot;Kayıt yok&quot; yazarsa dosyanın yolunu ve adını denetle.</li><li>Değerler farklıysa kazancı ve oda değerlerini denetle. Dosyada iki test varsa notebook sadece ilkini işler.</li><li>Okuma hatasında model önceki örneği kullanır. Kayıtta eksik satır varsa sonuç biraz farklı olabilir.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Notebook <code>dp_Pa</code> sütununu aynı hesapla yeniden işler. Böylece modelin hesabını kendi verinde denetlersin.</li><li>Kayıtta kişisel sağlık verin vardır. Dosyayı kimseyle paylaşma ve depoya gönderme (ÖNERİ).</li></ul>
+<h2 id="yap-7-yazilim-sinamasi-kabul-olcutu-yazilim">YAP 7: yazılım sınaması (kabul ölçütü, yazılım)</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li><code>notebooks/m07-spirometre.ipynb</code></li><li>tarayıcı, <code>site/sim/spirometre.html</code></li><li>süre: 20 dakika</li></ul>
+<ol><li>Notebook'u aç ve &quot;Run &gt; Run All Cells&quot; seç.</li><li>Bölüm 6'nın çıktısını oku.</li><li>Bölüm 10'un çıktısını oku.</li><li>Simülatörde &quot;3 L şırınga ile kalibrasyon&quot; kipini seç.</li><li>&quot;Kazancı 1 yap&quot; düğmesine bas. 1,0 s itişle ölçümü başlat.</li><li>&quot;Kazancı ayarla&quot; düğmesine bas.</li><li>0,5 s, 1,0 s ve 3,0 s itişle birer ölçüm yap. &quot;Şırınga itişleri&quot; tablosunu oku.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Bölüm 6 şunları yazar (Claude Code çalıştırdı, 2026-12-11: GEÇTİ):<ul><li><code>Model: karesel. Kalibrasyon kazancı 0.9309</code></li><li>dört satırda <code>GEÇTİ</code>: hata %-0,39, %-0,00, %0,26, %0,22</li><li><code>Yazılım bölümü geçti: sentetik 3 L şırınga, 0,5–6 s itiş, hata ±%5 içinde.</code></li><li><code>Donanım bölümü: gerçek şırınga ile ölçüm. OKUYUCU DOĞRULAMASI BEKLİYOR.</code></li></ul></li><li>Bölüm 10 şunu yazar: <code>Python hesabı referans tablosuyla aynı: 6 durum, kalibrasyon tablosu ve akış</code>.</li><li>Simülatörün tablosunda üç itiş de <code>GEÇTİ</code> gösterir.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Notebook hata verirse MODÜL 0 ders 0.5'teki kurulumu denetle (numpy, matplotlib).</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Yazılım sınaması, hesabın doğru olduğunu gerçek şırınga olmadan gösterir. Donanım sınaması (YAP 3) borunun, sensörün ve kabloların da doğru olduğunu gösterir.</li><li><code>node tools/check-models.mjs</code> komutu simülatörün (JavaScript) ve firmware'in (C++) aynı hesabı yaptığını <code>site/sim/spiro-ref.json</code> tablosuyla denetler.</li></ul>
+<h2 id="yap-8-isini-kaydet">YAP 8: işini kaydet</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>YAP 1–7'deki tablolar</li><li>süre: 5 dakika</li></ul>
+<ol><li><code>docs/m07-spirometre/README.md</code> dosyasında &quot;Kabul ölçütü durumu&quot; tablosunu aç.</li><li>Senin ölçtüğün satırlarda &quot;OKUYUCU DOĞRULAMASI BEKLİYOR&quot; yerine sonucunu ve tarihi yaz.</li><li>Kazancı, <code>TUBE_R2</code> değerini ve oda değerlerini tablonun altına not et.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Her ölçüt satırında senin sonucun ve tarih yazar.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Bir ölçüt geçmediyse &quot;GEÇMEDİ&quot; yaz. Nedenini not et. Bu da bir sonuçtur.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Kalibrasyon zamanla bozulur. Eleği, hortumu veya sensörü değiştirince yeniden ölçer ve karşılaştırırsın.</li></ul>
+<h2 id="f-gercek-cihazla-fark">f. GERÇEK CİHAZLA FARK</h2>
+<div class="tw"><table><thead><tr><th>Bu modelde</th><th>Gerçek tıbbi cihazda</th></tr></thead><tbody><tr><td>Sadece soluk verme ölçülür</td><td>soluk alma da ölçülür; kapalı akış-hacim halkası çizilir; soluk alma testleri yapılır</td></tr><tr><td>BTPS çarpanı oda değerlerinden bir kez hesaplanır; hava sensörde oda ısısına iner kabul edilir</td><td>sensördeki havanın ısısı ölçülür veya üreticinin soğuma modeli kullanılır; oda ısısı ve basıncı her gün girilir veya ölçülür (DOĞRULANMADI)</td></tr><tr><td>Kalibrasyon tek itişle kazanç bulur; doğrulama okuyucunun tablosundadır</td><td>günlük kalibrasyon sınaması, birkaç akış hızında doğrulama ve kayıt; sınır ATS/ERS'e göre daha dardır (DOĞRULANMADI)</td></tr><tr><td>Elek denklemi iki sabitle (R1, R2) yazılır</td><td>üretici akış ölçerini fabrikada geniş akış aralığında ölçer; düzeltme tablosu kullanır</td></tr><tr><td>Sıfır sadece testten önce 0,5 s ölçülür</td><td>sıfır daha sık ölçülür; ısı kayması düzeltilir</td></tr><tr><td>Referans değer ve yorum yok</td><td>yaş, boy, cinsiyet ve kökene göre referans değer; alt sınır ve z-skoru; yorum yardımcısı (değerler ve denklemler DOĞRULANMADI)</td></tr><tr><td>Kalite: yavaş başlangıç, öksürük, küçük hacim</td><td>ayrıca erken bitiş, test süresi, tekrarlanabilirlik, dudak kaçağı ve glotis kapanması denetimi; testler derecelendirilir</td></tr><tr><td>En çok 15 s üfleme</td><td>uzun üflemeye izin verilir; bitiş ölçütleri daha ayrıntılıdır</td></tr><tr><td>Filtre ve boru her kişide aynıdır; boru elle yıkanır</td><td>tek kullanımlık akış sensörü veya kurallara göre temizlenen sensör; filtrenin direnci ve verimi belgelidir</td></tr><tr><td>Ekran 128 × 64 nokta, eğri yok</td><td>renkli ekran, canlı akış-hacim ve hacim-zaman eğrisi, rapor çıktısı</td></tr><tr><td>Kayıt telefondaki CSV dosyasında</td><td>hasta kaydı ve sonuçlar cihazda veya hastane sisteminde saklanır</td></tr><tr><td>Elektriksel güvenlik ve elektromanyetik uyumluluk sınaması yok</td><td>IEC 60601-1 ve IEC 60601-1-2 sınamaları</td></tr></tbody></table></div>
+<h2 id="g-standart-ve-mevzuat">g. STANDART VE MEVZUAT</h2>
+<ul><li><strong>ISO 26782</strong>: zorlu soluk vermede insan solunum hacmini ölçen spirometrelerin özel gereklilikleri. Hacim ve akış doğruluğunu, sınama yöntemlerini ve sınama dalga biçimlerini tanımlar (içerik ayrıntısı DOĞRULANMADI). Güncel sürüm: DOĞRULANMADI. Bu modelin değerleri standardın metniyle karşılaştırılmadı.</li><li><strong>ATS/ERS 2019 spirometri standardı</strong>: Amerikan Toraks Derneği (ATS) ve Avrupa Solunum Derneği (ERS) teknik bildirisi. Testin yapılışını, kalite ölçütlerini, geri ekstrapolasyonu, kalibrasyon sınamasını ve cihaz direncini anlatır. Bu modelin BEV, düzlük ve direnç değerleri bu belgeye benzer. Sayısal sınırlar: DOĞRULANMADI.</li><li><strong>IEC 60601-1</strong>: tıbbi elektrikli cihazların genel güvenlik standardı. Güncel sürüm: DOĞRULANMADI.</li><li><strong>IEC 60601-1-2</strong>: elektromanyetik uyumluluk. Güncel sürüm: DOĞRULANMADI.</li><li><strong>ISO 10993</strong> serisi: hastaya değen malzemelerin biyolojik değerlendirmesi. Ağızlık ve filtre bu kapsamdadır (sürüm ve bölüm DOĞRULANMADI).</li><li><strong>AB MDR</strong> (Avrupa Birliği Tıbbi Cihaz Tüzüğü) ve Türkiye'de <strong>TİTCK</strong> (Türkiye İlaç ve Tıbbi Cihaz Kurumu): spirometre ve filtresi tıbbi cihazdır. Sınıf ve süreç: DOĞRULANMADI (MODÜL 16'da anlatılır).</li></ul>
+<p>Neden: hekim, spirometri sonucunu referans değerlerle karşılaştırır. Birkaç yüzde hata, sonucu normal sınırın bir yanından öbürüne taşıyabilir. Farklı cihazların aynı kişide aynı sonucu vermesi gerekir. Bu yüzden standart, hacim ve akış doğruluğunu ve kalibrasyon sınamasını tanımlar. Ağızlık kişiden kişiye geçer. Bu yüzden filtre ve temizlik kuralları vardır.</p>
+<p>Bu model bu standartları karşılamaz. Model tıbbi cihaz değildir.</p>
+<h2 id="h-kendini-sina">h. KENDİNİ SINA</h2>
+<ol><li>Kabul ölçütü nedir? Neden üç farklı itiş hızında sınarsın?</li><li>Kalibrasyonda BTPS çarpanı neden 1'dir?</li><li>Sonuç ekranında KALİBRASYON düğmesine yanlışlıkla basarsan ne olur?</li><li>Hızlı itiş yavaş itişten daha büyük okuyorsa <code>TUBE_R2</code> değerini nasıl değiştirirsin? Sonra ne yaparsın?</li><li>Kendi üflemende TEST düğmesine neden ağızlık ağzından uzaktayken basarsın?</li></ol>
+<div class="step-label" data-k="key">Cevap anahtarı</div>
+<ol><li>Model, bilinen hacimli bir şırıngayı ±%5 içinde ölçer. Gerçek üflemede akış geniş bir aralıkta değişir. Doğrusal model tek hızda doğru, hızlı ve yavaş itişte yanlış olabilir (notebook: %6,88 ve %-5,92).</li><li>Şırıngadaki hava oda havasıdır. Isısı ve nemi değişmez.</li><li>Program yeni kazanç hesaplar ve kalıcı belleğe yazar. YAP 2'nin kazancı değişir. YAP 2'yi yeniden yapmak gerekir.</li><li><code>TUBE_R2</code> değerini artırırım. Programı yeniden yüklerim, kalibrasyonu (YAP 2) tekrarlarım ve üç hızı yeniden sınarım.</li><li>Model ilk 0,5 s'de sıfırı ölçer. Bu sürede nefes boruya girerse sıfır bozulur ve hacim yanlış çıkar.</li></ol></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>
