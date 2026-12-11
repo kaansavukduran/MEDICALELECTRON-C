@@ -532,8 +532,8 @@ kit({ id: "m08", modul: 8, ad: "Şırınga pompası modeli", oda: "yogun-bakim",
   })() });
 
 // MODÜL 9: ventilatör modeli (test balonu).
-kit({ id: "m09", modul: 9, ad: "Ventilatör modeli", oda: "yogun-bakim", durum: "oneri",
-  ozet: "Fan, basınç ve akış sensörü, hortum ve test balonu (yapay akciğer). İnsana bağlanmaz.",
+kit({ id: "m09", modul: 9, ad: "Ventilatör modeli", oda: "yogun-bakim", durum: "hazir",
+  ozet: "Fan, basınç ve akış sensörü, hortum ve test balonu (yapay akciğer). İnsana bağlanmaz.", rehber: "m09-ventilator/index.html",
   parts: boxKit({ W: 24, D: 16, display: "tft", screen: [{ t: "PEEP 5  VT 450", size: 22, bold: true }, { t: "~~~~~~", size: 26, color: "#f4d35e" }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [4, 4, -2], [7.5, 2.4, -4]], 0x2a9d8f]],
     extraParts: [
@@ -543,7 +543,7 @@ kit({ id: "m09", modul: 9, ad: "Ventilatör modeli", oda: "yogun-bakim", durum: 
         build: () => at(group(cyl(2.2, 1.5, mat(0x2b2d31, 0.5), 0, 0.75, 0, 36), box(2.2, 1.2, 1.4, mat(0x2b2d31, 0.5), 2.9, 0.75, 0, 0.1)), 9.2, 0.3, -3.0) },
       { id: "sensors", name: "Basınç ve akış sensörü", group: "Sensör", color: "#4895ef", mass: 0.003, explode: [0, 16, 0], stage: 2, order: 9,
         plain: "Hortumdaki basıncı ve akışı ölçer. Yazılım bu değerlerle fanı ayarlar.", like: "Arabanın hız göstergesi.",
-        without: "Basınç sınırı ve alarm çalışmaz.", detail: "Sensör seçimi modülde kesinleşir (ÖNERİ). Basınç-zaman ve akış-zaman eğrileri ekranda çizilir.",
+        without: "Basınç sınırı ve alarm çalışmaz.", detail: "İki ayrı SDP810-500Pa sensörü kullanılır. Biri balon basıncını, diğeri direnç üzerindeki basınç farkını ölçer. Basınç-zaman ve akış-zaman eğrileri ekranda çizilir.",
         step: "Sensör kartını breadboard'un sağ ucuna bas. İnce hortumları ana hortumun ölçüm ağzına bağla.",
         build: () => at(group(board(2.2, 1.6, PCB_BLUE, [[0, 0, 0.7, 0.7]]), cyl(0.15, 0.5, WHITE, 0.6, 0.4, 0)), 6.8, 1.15, 2.6) },
       { id: "circuit", name: "Hasta devresi hortumu", group: "Hava yolu", color: "#90e0ef", mass: 0.03, floating: true, explode: [8, 4, 4], stage: 1, order: 10,

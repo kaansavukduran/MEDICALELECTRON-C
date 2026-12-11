@@ -239,7 +239,7 @@ export const MAKE = {
     { names: ["Radyal fan (blower)", "Örnek: 5 V radyal fan 50 mm"], spec: "Gerilimi pil hattına uysun. Basınç değeri test balonunu şişirmeye yetsin (modülde ölçülür, ÖNERİ).", search: ["radyal fan blower 5V"], where: [ELEK, HOBI] },
     { connects: ["tray", "circuit", "sensors"], safety: "Fan dönerken ağzına parmak sokma." }),
   "m09.sensors": buy("Basınç ve akış sensörünün zarı ve ölçüm çipi fabrikada üretilir.",
-    { names: ["Basınç sensörü kartı", "Akış sensörü veya diferansiyel basınç sensörü"], spec: "Seçim modülde kesinleşir (ÖNERİ).", search: ["diferansiyel basınç sensörü kartı"], where: [ELEK] },
+    { names: ["Basınç sensörü kartı", "Akış sensörü veya diferansiyel basınç sensörü"], spec: "Ayrı I2C hatlarında iki SDP810-500Pa kullanılır. Kartın besleme ve mantık gerilimini kontrol et.", search: ["diferansiyel basınç sensörü kartı"], where: [ELEK] },
     { connects: ["bb", "circuit"] }),
   "m09.circuit": buy("Hortum hazır alınır.",
     { names: ["Silikon hortum (iç çap fan ağzına göre)", "Hortum kelepçesi"], spec: "İç çapı fan ağzına ve balon boğazına uysun.", search: ["silikon hortum"], where: [HIRDAVAT, HOBI] },

@@ -365,5 +365,22 @@ function runCpp(header, body) {
   }
 }
 
+{
+  const { balloonTrace } = await import(pathToFileURL(join(SIM, "vent.js")));
+  const cases = JSON.parse(readFileSync(join(SIM, "vent-ref.json"), "utf8"));
+  for (const c of cases) {
+    const r = balloonTrace(c);
+    expect("m09 basınç tepesi", Math.max(...r.pressure), c.peak, 1e-7);
+    expect("m09 dönüş akışı", Math.min(...r.flow), c.minimum_flow, 1e-7);
+    expect("m09 hacim kaybı", r.loss, c.loss, 1e-7);
+    expect("m09 alarm", +r.alarm, +(c.loss > 0.25), 0);
+  }
+  if (gpp) {
+    const header = join(ROOT,"firmware/m09-ventilator/include/vent_math.h");
+    const results = runCpp(header, cases.map(c => `printf("%d\\n", unreturnedVolume(100.f, ${100*(1-c.loss)}));`).join("\n"));
+    cases.forEach((c,i) => expect("m09 ESP32 alarm", results[i], +(c.loss > 0.25), 0));
+  }
+}
+
 if (fail) { console.error(`model denetimi: ${fail} / ${count} hata`); process.exit(1); }
 console.log(`model denetimi geçti (${count} karşılaştırma)`);

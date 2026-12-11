@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 0.12.0 · 2026-12-11 · MODÜL 9 · Test balonu
+
+- Tek bölmeli balon modeli, basınç ve hacim hedefli dolum, yönlü akış grafiği ve hacim dengesi alarmı eklendi.
+- ESP32 projesi, iki basınç sensörü için bağlantı tablosu ve sentetik kaçak deneyi hazırlandı. Fiziksel ölçüm okuyucu doğrulaması bekliyor.
+
 ## 0.11.1 · 2026-12-11 · Pompa dersleri ve kabul deneyi
 
 - Dört ders, kodlu malzeme listesi ve su deneyi kayıt şablonu eklendi.
