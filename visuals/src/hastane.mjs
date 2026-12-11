@@ -19,7 +19,7 @@ export const MODULES = [
   { no: 13, slug: "m13-mri", ad: "MRI", durum: "hazir" },
   { no: 14, slug: "m14-nukleer-tip", ad: "Nükleer tıp ve PET (simülasyon)", durum: "hazir" },
   { no: 15, slug: "m15-ameliyathane-laboratuvar", ad: "Ameliyathane ve laboratuvar", durum: "hazir" },
-  { no: 16, slug: "m16-kalite-mevzuat", ad: "Kalite ve mevzuat", durum: "yakinda" },
+  { no: 16, slug: "m16-kalite-mevzuat", ad: "Kalite ve mevzuat", durum: "hazir" },
 ];
 
 // col: x ekseni (0 = arka sol), row: y ekseni (0 = arka sağ). Oda planı 130 x 100 birim.
