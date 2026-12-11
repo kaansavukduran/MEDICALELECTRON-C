@@ -6,3 +6,4 @@ C-P12,330 ohm direnç,5,10.2,,her LED ile seri
 C-P05,Breadboard,1,10.2,,düşük gerilimli gösterge
 C-P06,Jumper seti,1,10.2,,GND ortak
 M08-P10,Basmalı düğme,2,10.2,,şarj ve olay
+M10-P01,2.8 inç ILI9341 SPI TFT ekran,1,10.2,,3.3 V lojik
