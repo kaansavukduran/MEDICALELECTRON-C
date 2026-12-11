@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.20.0 · Müfredat yayını
+
+Her sürüm kendi kaynak revizyonundan denetlenir. GitHub Pages, doğrulanan paketleri modül sırasıyla yayımlar. Ritim kiti gerçek VFDB örneğini TFT ekranda gösterir.
+
 ## 0.19.1 · Müfredat ve deney dosyaları
 
 Modül rehberlerinden doğrudan bağlantı çizelgesi, malzeme CSV dosyası, firmware ve notebook erişimi. Kabul tablosu ve beş soruluk değerlendirmeler.

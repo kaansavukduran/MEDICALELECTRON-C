@@ -4,21 +4,46 @@ on:
   push:
     branches: [main, ccr-93646321-ok5b1f]
   workflow_dispatch:
+    inputs:
+      last_published:
+        description: "Toplu yayına devam etmek için son başarılı sürümün commit SHA değeri"
+        type: string
+        required: false
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      revisions: ${{ steps.versions.outputs.revisions }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: versions
+        env:
+          BASE: ${{ github.ref == 'refs/heads/main' && (inputs.last_published || github.event.before) || '' }}
+        run: python3 .github/scripts/release-plan.py
+
   build:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        revision: ${{ fromJSON(needs.plan.outputs.revisions) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -43,11 +68,20 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: pages-${{ matrix.revision }}
           path: site
   firmware-notebook:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        revision: ${{ fromJSON(needs.plan.outputs.revisions) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -67,11 +101,23 @@ jobs:
           done
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: [build, firmware-notebook]
+    needs: [plan, build, firmware-notebook]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/github-script@v7
+        env:
+          REVISIONS: ${{ needs.plan.outputs.revisions }}
+        with:
+          script: |
+            const publish = require('./.github/scripts/publish-pages.cjs');
+            await publish({github, context, core});

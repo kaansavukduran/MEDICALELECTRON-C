@@ -205,7 +205,7 @@ function boxKit({ W = 22, D = 15, power = "18650", display = "oled", screen, wir
   );
   if (display === "oled") parts.push(P(C.oled, { id: "oled", mass: 0.01, explode: [2, 17, 3], stage: 1, order: 20, step: "OLED ekranı kapağın alt yüzüne, pencerenin altına vidala. Dört kablosunu breadboard'a bağla.", build: () => oled(5.5, H - 0.24, 3.2, screen) }));
   if (display === "tft") parts.push(P(C.oled, { id: "oled", name: "2,8\" TFT ekran", kod: undefined, makeKey: "tft", mass: 0.04, explode: [2, 18, 2], stage: 1, order: 20,
-    plain: "Eğrileri ve sayıları renkli gösterir. Her ekranda \"EĞİTİM MODELİ – TANI İÇİN DEĞİL\" yazar.", detail: "SPI hattıyla bağlanır. Kart seçimi modülde kesinleşir (ÖNERİ).",
+    plain: "Eğrileri ve sayıları renkli gösterir. Her ekranda \"EĞİTİM MODELİ – TANI İÇİN DEĞİL\" yazar.", detail: "SPI hattıyla bağlanır. MODÜL 10 ekranı ILI9341 kartıdır. Diğer kitlerde ekranın pin dizilimini bağlantı tablosundan kontrol et.",
     step: "TFT ekranı kapağın penceresine vidala. Kablolarını breadboard'a bağla.", build: () => tft(4.5, H - 0.25, 1.0, screen) }));
   parts.push(
     P(C.wires, { id: "wires", mass: 0.01, floating: true, explode: [0, 13, 0], stage: 1, order: 21, step: "Kabloları kablo tablosuna göre tak. Her kabloyu taktıktan sonra tabloda işaretle.",
@@ -534,7 +534,7 @@ kit({ id: "m08", modul: 8, ad: "Şırınga pompası modeli", oda: "yogun-bakim",
 // MODÜL 9: ventilatör modeli (test balonu).
 kit({ id: "m09", modul: 9, ad: "Ventilatör modeli", oda: "yogun-bakim", durum: "hazir",
   ozet: "Fan, basınç ve akış sensörü, hortum ve test balonu (yapay akciğer). İnsana bağlanmaz.", rehber: "m09-ventilator/index.html",
-  parts: boxKit({ W: 24, D: 16, display: "tft", screen: [{ t: "PEEP 5  VT 450", size: 22, bold: true }, { t: "~~~~~~", size: 26, color: "#f4d35e" }, WARN, WARN2],
+  parts: boxKit({ W: 24, D: 16, display: "tft", screen: [{ t: "TEST BALONU · 90 Pa", size: 22, bold: true }, { t: "~~~~~~", size: 26, color: "#f4d35e" }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [4, 4, -2], [7.5, 2.4, -4]], 0x2a9d8f]],
     extraParts: [
       { id: "fan", name: "Radyal fan (üfleyici)", group: "Hava yolu", color: "#2a9d8f", mass: 0.03, allowOverlap: { tray: "fanın çıkış ağzı kutu duvarındaki delikten çıkar" }, explode: [-3, 10, 0], stage: 2, order: 8,

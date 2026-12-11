@@ -28,6 +28,7 @@ export const COMMON = [
 
 // Modül parçaları. Kod biçimi: M<NN>-P<NN>.
 export const MODULE_PARTS = [
+  { kod: "M10-P01", ad: "2.8 inç ILI9341 SPI ekran", gorev: "Kayıtlı ritmi ve olay durumunu gösterir." },
   { kod: "M15-P01", ad: "TMP117 kartı", gorev: "Sıcaklık geri bildirimi" },
   { kod: "M15-P02", ad: "5 V PTC plaka ve DC sürücü", gorev: "En çok 5 W ısı" },
   { kod: "M15-P03", ad: "Termostat ve seri sigorta", gorev: "Bağımsız kesme" },
