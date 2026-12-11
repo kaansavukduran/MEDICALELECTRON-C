@@ -219,5 +219,63 @@ function runCpp(header, body) {
   }
 }
 
+// ---------- MODÜL 7 · spirometre: akış, hacim, FEV1, FVC, PEF, BTPS, şırınga kalibrasyonu ----------
+{
+  const sp = await import(pathToFileURL(join(SIM, "spiro.js")));
+  const ref = JSON.parse(readFileSync(join(SIM, "spiro-ref.json"), "utf8"));
+  const same = (name, a, b) => { count++; if (a !== b) { fail++; console.log(`HATA ${name}: ${a} ≠ ${b}`); } };
+  const NUM = ["fvc", "fev1", "ratio", "pef", "bev", "t0", "fet", "offset"], BOOL = ["ok", "slow_start", "cough", "small"], INT = ["end_reason", "kb", "ke", "ip"];
+  const cmp = (name, r, w) => {
+    for (const k of NUM) expect(`${name}.${k}`, r[k], w[k], 1e-6);
+    for (const k of BOOL) same(`${name}.${k}`, r[k], w[k]);
+    for (const k of INT) same(`${name}.${k}`, r[k], w[k]);
+  };
+  const dps = [];
+  for (const [i, c] of ref.cases.entries()) {
+    const s = sp.spSynth(camel(c.synth));
+    same(`m07 synth[${i}].n`, s.dp.length, c.n);
+    for (const [k, v] of Object.entries(c.probe)) expect(`m07 synth[${i}] dp[${k}]`, s.dp[k], v, 1e-9);
+    sp.spShape(c.synth.fvc, c.synth.ratio, c.synth.pef, c.synth.rise ?? 0.1).forEach((v, j) => expect(`m07 shape[${i}][${j}]`, v, c.shape[j], 1e-9 * Math.max(1, Math.abs(v))));
+    const r = sp.spRun(s.dp, { btps: c.synth.btps ?? 1.0 });
+    cmp(`m07 run[${i}]`, r, c.res);
+    for (const [j, t, v, q] of c.curve) { expect(`m07 run[${i}].t[${j}]`, r.t[j], t, 1e-6); expect(`m07 run[${i}].vol[${j}]`, r.vol[j], v, 1e-6); expect(`m07 run[${i}].flow[${j}]`, r.flow[j], q, 1e-6); }
+    dps.push([s.dp, c.synth.btps ?? 1.0, c.res]);
+  }
+  for (const [name, r2] of [["linear", 0.0], ["quad", sp.SP_R2]]) {
+    const t = ref.cal[name];
+    const g = sp.spCalGain(sp.spSyringeVolume(1.0, 1.0, r2, 1.08));
+    expect(`m07 cal.${name}.gain`, g, t.gain, 1e-9);
+    for (const row of t.rows) {
+      const v0 = sp.spSyringeVolume(row.dur, 1.0, r2, 1.08), v1 = sp.spSyringeVolume(row.dur, g, r2, 1.08);
+      expect(`m07 cal.${name}[${row.dur}].v_raw`, v0, row.v_raw, 1e-9); expect(`m07 cal.${name}[${row.dur}].v`, v1, row.v, 1e-9);
+      expect(`m07 cal.${name}[${row.dur}].err`, sp.spCalCheck(v1).err, row.err, 1e-7); same(`m07 cal.${name}[${row.dur}].pass`, sp.spCalCheck(v1).pass, row.pass);
+    }
+  }
+  for (const [t, p, h, f] of ref.btps) expect(`m07 btps(${t},${p},${h})`, sp.spBtps(t, p, h), f, 1e-12);
+  for (const [d, fq, fl] of ref.flow) { expect(`m07 flowOf(${d})`, sp.spFlowOf(d), fq, 1e-12); expect(`m07 flowOf(${d}, lineer)`, sp.spFlowOf(d, sp.SP_R1, 0), fl, 1e-12); }
+  cmp("m07 stream", sp.spRun(ref.stream.dp), ref.stream.res);
+  const sy = ref.syringe, rs = sp.spRun(sy.dp, { gain: sy.gain });
+  expect("m07 syringe.fvc", rs.fvc, sy.fvc, 1e-9); expect("m07 syringe.err", sp.spCalCheck(rs.fvc).err, sy.err, 1e-7); expect("m07 syringe.new_gain", sp.spCalGain(rs.fvc, sy.gain), sy.new_gain, 1e-9);
+  const h = join(ROOT, "firmware", "m07-spirometre", "include", "spiro_math.h");
+  if (gpp && existsSync(h)) {
+    // Her durum: C++ aynı sensör örneklerini alır. Çıktı: 8 sayı + 4 bayrak + 4 tamsayı.
+    const all = [[ref.stream.dp, 1.0, 1.0, ref.stream.res], [sy.dp, 1.0, sy.gain, null], ...dps.map(([d, b, r]) => [d, b, 1.0, r])];
+    const runs = all.map(([d, b, g], i) => `{ static const double D${i}[] = {${d.join(",")}};\n S.begin(100, 25.0, 0.5, ${g}, ${b});\n for (unsigned k = 0; k < sizeof(D${i}) / sizeof(D${i}[0]); k++) if (S.push(D${i}[k]) == spiro::DONE) break;\n const spiro::Result& r = S.finish();\n printf("%.12g\\n%.12g\\n%.12g\\n%.12g\\n%.12g\\n%.12g\\n%.12g\\n%.12g\\n%d\\n%d\\n%d\\n%d\\n%d\\n%ld\\n%ld\\n%ld\\n", r.fvc, r.fev1, r.ratio, r.pef, r.bev, r.t0, r.fet, S.offset, (int)r.ok, (int)r.slowStart, (int)r.cough, (int)r.small, r.endReason, r.kb, r.ke, r.ip); }`).join("\n");
+    const extra = [...ref.btps.map(([t, p, hh]) => `printf("%.15g\\n", spiro::btpsFactor(${t}, ${p}, ${hh}));`), ...ref.flow.map(([d]) => `printf("%.15g\\n%.15g\\n", spiro::flowOf(${d}, 25.0, 0.5), spiro::flowOf(${d}, 25.0, 0.0));`),
+      `printf("%.15g\\n%.15g\\n%d\\n", spiro::calError(${sy.fvc}), spiro::calGain(${sy.fvc}, ${sy.gain}), (int)spiro::calPass(${sy.fvc}));`].join("\n");
+    const o = runCpp(h, `static spiro::Spiro S;\n${runs}\n${extra}`);
+    let k = 0;
+    for (const [i, [, , , w]] of all.entries()) {
+      const name = i === 0 ? "m07 C++ stream" : i === 1 ? "m07 C++ syringe" : `m07 C++ case[${i - 2}]`;
+      const r = {}; for (const key of [...NUM, ...BOOL, ...INT]) r[key] = o[k++];
+      if (w) { for (const key of NUM) expect(`${name}.${key}`, r[key], w[key], 1e-6); for (const key of BOOL) same(`${name}.${key}`, r[key], w[key] ? 1 : 0); for (const key of INT) same(`${name}.${key}`, r[key], w[key]); }
+      else expect(`${name}.fvc`, r.fvc, sy.fvc, 1e-9);
+    }
+    for (const [t, p, hh, f] of ref.btps) expect(`m07 C++ btps(${t},${p},${hh})`, o[k++], f, 1e-12);
+    for (const [d, fq, fl] of ref.flow) { expect(`m07 C++ flowOf(${d})`, o[k++], fq, 1e-12); expect(`m07 C++ flowOf(${d}, lineer)`, o[k++], fl, 1e-12); }
+    expect("m07 C++ calError", o[k++], sy.err, 1e-7); expect("m07 C++ calGain", o[k++], sy.new_gain, 1e-9); same("m07 C++ calPass", o[k++], Math.abs(sy.err) <= 5 ? 1 : 0);
+  }
+}
+
 if (fail) { console.error(`model denetimi: ${fail} / ${count} hata`); process.exit(1); }
 console.log(`model denetimi geçti (${count} karşılaştırma)`);

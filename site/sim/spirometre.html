@@ -1,0 +1,600 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spirometre simülatörü · Tıbbi Cihaz Atölyesi</title><script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}:root{--font-sans:"Atkinson Hyperlegible Next",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--text-sm:14px;--text-base:18px;--text-lg:20px;--text-h3:22px;--text-h2:28px;--text-h1:35px;--leading:1.6;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;
+--radius-sm:4px;--radius:8px;--radius-lg:12px;--dur:160ms;--ease:cubic-bezier(.2,.7,.2,1);--color-bg:#0f1514;--color-surface:#162020;--color-surface-2:#1d2928;--color-text:#e2ebe9;--color-text-2:#adbcb9;--color-muted:#93a4a1;
+--color-line:#2a3634;--color-line-strong:#4a5b58;--color-accent:#3fd1bd;--color-accent-ink:#0f1514;--color-accent-soft:#163632;
+--color-danger:#ff8f86;--color-danger-soft:#3a1d1b;--color-ok:#6fdc9d;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#121a19;--scene-grid-1:#34413f;--scene-grid-2:#222c2b;color-scheme:dark}:root[data-theme="light"]{--color-bg:#f5f7f6;--color-surface:#ffffff;--color-surface-2:#eef2f1;--color-text:#1d2b2e;--color-text-2:#4a5a5e;--color-muted:#5b6b6f;
+--color-line:#d3dbda;--color-line-strong:#9fb0ae;--color-accent:#0f766e;--color-accent-ink:#ffffff;--color-accent-soft:#e0f2ef;
+--color-danger:#b42318;--color-danger-soft:#fdecea;--color-ok:#17663a;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#e9eeed;--scene-grid-1:#b9c6c4;--scene-grid-2:#d3dbda;color-scheme:light}.theme-btn{font:inherit;font-size:14px;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);padding:5px 10px;cursor:pointer;white-space:nowrap}.theme-btn:hover{border-color:var(--color-accent)}.iso,.iso[data-theme="light"],.iso[data-theme="dark"]{--anatomy-page:var(--color-bg);--anatomy-card:var(--color-surface);--anatomy-text:var(--color-text);--anatomy-strong:var(--color-text);
+--anatomy-muted:var(--color-muted);--anatomy-faint:var(--color-line);--anatomy-red:var(--color-danger);--anatomy-green:var(--color-ok);
+--anatomy-blue:var(--color-accent);--anatomy-mono:var(--font-mono);}@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation-duration:0s!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--text-base)/var(--leading) var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--color-accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.edu{font:700 12px/1.2 var(--font-mono);letter-spacing:.04em;color:var(--color-muted);border:1px solid var(--color-line);border-radius:var(--radius-sm);padding:3px 6px;white-space:nowrap}
+header.top .brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;width:min(1000px,100% - 32px);margin:20px auto 0;font-size:16px;padding-bottom:var(--space-3);border-bottom:1px solid var(--color-line)}
+header.top a{text-decoration:none;color:var(--color-text)}
+header.top nav a:hover{color:var(--color-accent)}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+main{width:min(1000px,100% - 32px);margin:24px auto 96px}
+main.doc{width:min(760px,100% - 32px)}
+h1,h2,h3,h4{color:var(--color-text);line-height:1.25;margin:2em 0 .6em;font-weight:700}
+h1{font-size:var(--text-h1);margin-top:.6em}
+h2{font-size:var(--text-h2);border-top:1px solid var(--color-line);padding-top:1.2em}
+h3{font-size:var(--text-h3)}
+p,li{max-width:70ch}
+code{font:.85em var(--font-mono);background:var(--anatomy-card);padding:1px 5px;border-radius:4px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre{background:var(--anatomy-card);padding:14px;border-radius:8px;overflow:auto;box-shadow:0 0 0 1px var(--anatomy-faint)}
+pre code{box-shadow:none;padding:0}
+p code,li code,td code{overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;margin:1em 0;min-width:60%}
+th,td{border-bottom:1px solid var(--anatomy-faint);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--anatomy-strong);font-weight:600}
+.warn{border-left:4px solid var(--color-danger);background:var(--color-danger-soft);padding:12px 16px;margin:1em 0;border-radius:0 var(--radius) var(--radius) 0;color:var(--color-text)}
+.quote{border-left:3px solid var(--anatomy-mid);padding:6px 14px;margin:1em 0}
+.step-label{font:700 14px/1 var(--font-mono);letter-spacing:.08em;margin:1.4em 0 .4em;color:var(--anatomy-strong)}
+.step-label[data-k="ok"]{color:var(--anatomy-green)}
+.step-label[data-k="fail"]{color:var(--anatomy-red)}
+.step-label[data-k="why"],.step-label[data-k="key"]{color:var(--anatomy-blue)}
+.lead{font-size:var(--text-lg);color:var(--color-text);max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.room{background:var(--anatomy-card);border-radius:10px;padding:16px 18px;box-shadow:var(--anatomy-lift);scroll-margin-top:60px}
+.room:target{outline:2px solid var(--anatomy-lit)}
+.room h3{margin:0 0 .3em;font-size:17px}
+.room p{font-size:14px;margin:.2em 0 .8em}
+.room ul{list-style:none;padding:0;margin:0;font-size:14px}
+.room li{padding:6px 0;border-top:1px solid var(--anatomy-faint);display:flex;justify-content:space-between;gap:10px}
+.tag{font:11px var(--anatomy-mono);color:var(--anatomy-muted);white-space:nowrap}
+.tag[data-on]{color:var(--anatomy-green)}
+.btn{display:inline-block;padding:10px 18px;border-radius:var(--radius);background:var(--color-accent);color:var(--color-accent-ink);text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cards a{display:block;background:var(--anatomy-card);border-radius:10px;padding:14px 16px;text-decoration:none;box-shadow:var(--anatomy-lift)}
+.cards b{display:block;color:var(--anatomy-strong)}
+.cards span{font-size:13px}
+footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-4);border-top:1px solid var(--color-line);font-size:var(--text-sm);color:var(--color-muted)}
+.iso-figure{margin:0}
+.sim{background:var(--anatomy-card);border-radius:12px;padding:16px;box-shadow:var(--anatomy-lift)}
+.sim canvas{width:100%;height:220px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;margin:14px 0}
+.ctl label{font-size:15px;display:flex;flex-direction:column;gap:2px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
+.ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
+#rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
+.sp .oled{background:#05080c;color:#e8f0f4;border-radius:var(--radius);padding:10px 14px;min-width:210px;font-family:var(--font-mono)}.sp .oled .lbl{font-size:12px}.sp .oled .big{font-size:34px;font-weight:700;line-height:1.15;white-space:nowrap}.sp .oled .amb{font-size:13px;margin-top:6px;min-height:16px}.sp .oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}
+.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.out{flex:1;min-width:240px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--color-line);padding:4px 0}.out b{font-family:var(--font-mono);color:var(--color-text);text-align:right}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.plots>div{min-width:0}.sp canvas{height:260px;margin:0}
+.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.ctl .chk{flex-direction:row;align-items:center;gap:6px}.sp [hidden]{display:none!important}.ctl .note{flex-basis:100%;margin:4px 0;font-size:14px;color:var(--color-text-2)}.ctl .note b{font-family:var(--font-mono);color:var(--color-text)}
+.cap{font-size:13px;color:var(--color-muted);margin:4px 0 0}.sp h3{font-size:16px;margin:12px 0 6px}
+table.cal{font-size:14px;font-family:var(--font-mono)}table.cal td.ok{color:var(--color-ok);font-weight:700}table.cal td.bad{color:var(--color-danger);font-weight:700}
+@media (max-width:720px){.plots{grid-template-columns:1fr}.sp canvas{height:220px}}</style></head><body class="iso" data-theme="dark"><script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
+addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
+b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
+b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script><header class="top"><div class="brand"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span></div><nav><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav></header><main class="">
+<h1>Spirometre simülatörü</h1>
+<p class="lead">Kişi derin nefes alır ve boruya hızlı, güçlü ve sonuna kadar üfler. Borudaki elek küçük bir basınç farkı oluşturur. Model bu farktan akışı, akışın toplamından hacmi hesaplar.</p>
+<p>Hesap <code>notebooks/m07-spirometre.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m07-spirometre/index.html">MODÜL 7</a>. Sentetik veri kullanılır. Bu simülatörün sonucu kimsenin akciğer ölçümü değildir. Eğrinin biçimine bakarak tanı koyma.</p>
+<div class="sim sp">
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div id="screen-lbl" class="lbl">FEV1/FVC (L)</div><div id="screen-v" class="big">--</div><div id="screen-l2" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="off"></div>
+</div>
+<div class="plots">
+<div><canvas id="fv" aria-label="Akış-hacim eğrisi"></canvas><p class="cap"><b>Akış-hacim eğrisi.</b> Tepe (PEF) başta olur. Sonra akış hacimle azalır.</p></div>
+<div><canvas id="vt" aria-label="Hacim-zaman eğrisi"></canvas><p class="cap"><b>Hacim-zaman eğrisi.</b> Kırmızı kesikli çizgi PEF teğetidir. Teğet sıfır zamanını (t0) verir. FEV1, t0'dan 1 s sonraki hacimdir. Kalibrasyonda yeşil bant 3 L ±%5'tir.</p></div>
+</div>
+<div class="ctl">
+<label>Kip <select id="mode"><option value="test" selected>Hasta testi (sentetik kişi)</option><option value="cal">3 L şırınga ile kalibrasyon</option></select></label>
+<label class="pat">Sentetik FVC <output id="v-fvc"></output><input id="fvc" type="range" min="1.5" max="6" step="0.1" value="4"></label>
+<label class="pat">Sentetik FEV1/FVC <output id="v-ratio"></output><input id="ratio" type="range" min="0.4" max="0.95" step="0.01" value="0.8"></label>
+<label class="pat">Sentetik PEF <output id="v-pef"></output><input id="pef" type="range" min="2" max="12" step="0.5" value="8"></label>
+<label class="pat">Başlangıç süresi <output id="v-rise"></output><input id="rise" type="range" min="0.05" max="0.8" step="0.05" value="0.1"></label>
+<label class="chk pat"><input id="cough" type="checkbox"> İlk saniyede öksürük</label>
+<label class="syr" hidden>Şırınga itiş süresi <output id="v-dur"></output><input id="dur" type="range" min="0.4" max="8" step="0.1" value="1"></label>
+<label>Eleğin tasarımdan farkı <output id="v-tube"></output><input id="tube" type="range" min="0.9" max="1.15" step="0.01" value="1.08"></label>
+<label>Sensör gürültüsü <output id="v-noise"></output><input id="noise" type="range" min="0" max="1.5" step="0.05" value="0.3"></label>
+<label class="chk"><input id="quad" type="checkbox" checked> Karesel düzeltme (R2)</label>
+<label>Hız <select id="speed"><option value="1" selected>gerçek zaman</option><option value="3">3 kat hızlı</option></select></label>
+<button id="go" type="button">Ölçümü başlat</button>
+</div>
+<div class="ctl pat">
+<label>Oda ısısı <output id="v-tamb"></output><input id="tamb" type="range" min="15" max="35" step="1" value="22"></label>
+<label>Hava basıncı <output id="v-pamb"></output><input id="pamb" type="range" min="850" max="1050" step="1" value="1013"></label>
+<label>Bağıl nem <output id="v-rh"></output><input id="rh" type="range" min="10" max="100" step="5" value="50"></label>
+<p class="note">BTPS çarpanı: <b id="btps-v"></b>. Akciğerdeki 37 °C nemli hava, sensörde soğur ve az yer kaplar. Model hacmi bu çarpanla büyütür. Kalibrasyonda çarpan 1'dir.</p>
+</div>
+<div class="ctl">
+<p class="note">Kazanç: <b id="gain-v"></b>. Kalibrasyon itişinden sonra "Kazancı ayarla" düğmesi yeni kazancı hesaplar: eski kazanç × 3 L / ölçülen hacim.</p>
+<button id="setgain" type="button" disabled>Kazancı ayarla</button>
+<button id="resetgain" type="button">Kazancı 1 yap</button>
+</div>
+<h3>Şırınga itişleri</h3>
+<div class="tw"><table class="cal"><thead><tr><th>İtiş</th><th>Tepe akış (L/s)</th><th>Model</th><th>Kazanç</th><th>Hacim (L)</th><th>Hata (%)</th><th>±%5</th></tr></thead><tbody id="calrows"></tbody></table></div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>Hasta testini başlat. FEV1, FVC ve FEV1/FVC kaç çıkar? Sentetik ayarla karşılaştır. Fark neden oluşur?</li>
+<li>Başlangıç süresini 0,6 s yap. BEV ne olur? Ekranda ne yazar? FEV1/FVC neden yanlış büyür?</li>
+<li>"İlk saniyede öksürük" kutusunu işaretle. Akış-hacim eğrisinde ne görürsün?</li>
+<li>FEV1/FVC'yi 0,5 yap. Akış-hacim eğrisinin biçimi nasıl değişir? Üfleme ne kadar sürer?</li>
+<li>Oda ısısını 15 °C ve 35 °C yap. BTPS çarpanı ve FVC nasıl değişir?</li>
+<li>Kalibrasyon kipine geç. Kazanç 1 iken şırıngayı 1 s'de it. Hata kaç? "Kazancı ayarla" düğmesine bas ve tekrar it.</li>
+<li>Şırıngayı 0,5 s ve 6 s'de it. Sonra "Karesel düzeltme" kutusunu kaldır, kalibrasyonu yenile ve aynı hızları dene. Hangisi ±%5 içinde kalır?</li>
+</ol>
+<h2>Bu modelin sınırları</h2>
+<ul>
+<li>Model sadece soluk vermeyi (ekspirasyon) ölçer. Gerçek spirometre soluk almayı da ölçer ve kapalı akış-hacim halkası çizer.</li>
+<li>Yorum için yaş, boy ve cinsiyete göre referans değer gerekir. Bu model referans değer kullanmaz ve yorum yapmaz.</li>
+<li>BTPS hesabı havanın sensörde oda ısısına indiğini kabul eder. Gerçek cihaz sensördeki ısıyı ölçer (ISO 26782; DOĞRULANMADI).</li>
+</ul></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer><script type="module">// MODÜL 7 · Spirometre hesabı: akış borusu (pnömotakograf), sıfır, hacim, başlangıç ve bitiş, FEV1, FVC, PEF, BTPS, kalibrasyon.
+// Aynı hesap: notebooks/lib/spiro_model.py (Python) ve firmware/m07-spirometre/include/spiro_math.h (C++).
+// Denetim: site/sim/spiro-ref.json, node tools/check-models.mjs. Adımların açıklaması Python dosyasındadır.
+// Not: build-site bu dosyayı plot.js ve spiro-app.js ile tek betikte birleştirir. Üst düzey adlar SP_ veya sp ön ekiyle başlar.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
+const SP_FS = 100, SP_R1 = 25.0, SP_R2 = 0.5, SP_DP_MAX = 500.0, SP_DP_SCALE = 60.0, SP_ZERO_S = 0.5;
+const SP_START_FLOW = 0.2, SP_BASE_FLOW = 0.05, SP_BACK_S = 0.5, SP_HALF_W = 4, SP_PLATEAU_L = 0.025, SP_MAX_S = 15.0, SP_WAIT_S = 10.0;
+const SP_BEV_FRAC = 0.05, SP_BEV_MIN = 0.1, SP_COUGH_RISE = 0.5, SP_MIN_FVC = 0.5, SP_SYRINGE_L = 3.0, SP_CAL_TOL = 5.0;
+const SP_HOLD = 0.05, SP_TAU1 = 0.15, SP_Q_STOP = 0.002;
+const SP_ZERO = 0, SP_WAIT = 1, SP_BLOW = 2, SP_DONE = 3;
+const SP_STATE_NAME = ["SIFIR", "BEKLE", "ÜFLE", "BİTTİ"];
+
+// Basınç farkından akış (L/s): dp = r1·Q + r2·Q·|Q| denkleminin çözümü.
+function spFlowOf(dp, r1 = SP_R1, r2 = SP_R2) {
+  if (r2 <= 0) return dp / r1;
+  const a = Math.abs(dp), q = (2.0 * a) / (r1 + Math.sqrt(r1 * r1 + 4.0 * r2 * a));
+  return dp >= 0 ? q : -q;
+}
+function spDpOf(q, r1 = SP_R1, r2 = SP_R2) { return r1 * q + r2 * q * Math.abs(q); }
+function spPsatHpa(t) { return 1.333224 * 10.0 ** (8.07131 - 1730.63 / (233.426 + t)); }
+// ATPS → BTPS hacim çarpanı. t ortam ısısı (°C), p ortam basıncı (hPa), rh bağıl nem (%).
+function spBtps(t = 22.0, p = 1013.25, rh = 50.0) {
+  const ph2o = (rh / 100.0) * spPsatHpa(t);
+  return ((p - ph2o) / (p - spPsatHpa(37.0))) * (310.15 / (273.15 + t));
+}
+function spInterp(arr, x) {
+  if (x <= 0) return arr[0];
+  const i = Math.floor(x);
+  if (i >= arr.length - 1) return arr[arr.length - 1];
+  return arr[i] + (x - i) * (arr[i + 1] - arr[i]);
+}
+
+class SpSpiro {
+  constructor(fs = SP_FS, r1 = SP_R1, r2 = SP_R2, gain = 1.0, btps = 1.0) {
+    this.fs = fs; this.r1 = r1; this.r2 = r2; this.gain = gain; this.btps = btps;
+    this.dt = 1.0 / fs; this.zeroN = Math.round(SP_ZERO_S * fs);
+    this.zsum = 0; this.zcount = 0; this.offset = 0; this.state = SP_ZERO;
+    this.q = []; this.v = []; this.kStart = -1; this.endReason = 0; this.res = null;
+  }
+  push(dp) {
+    if (this.state === SP_DONE) return SP_DONE;
+    if (this.state === SP_ZERO) {
+      this.zsum += dp; this.zcount++;
+      if (this.zcount >= this.zeroN) { this.offset = this.zsum / this.zcount; this.state = SP_WAIT; }
+      return this.state;
+    }
+    const q = this.gain * spFlowOf(dp - this.offset, this.r1, this.r2) * this.btps;
+    const n = this.q.length;
+    const vol = n === 0 ? 0.0 : this.v[n - 1] + (q + this.q[n - 1]) * 0.5 * this.dt;
+    this.q.push(q); this.v.push(vol);
+    const i = n;
+    if (this.state === SP_WAIT) {
+      if (q >= SP_START_FLOW) { this.state = SP_BLOW; this.kStart = i; }
+      else if (i >= Math.round(SP_WAIT_S * this.fs)) { this.endReason = 3; this.finish(); }
+    } else if (this.state === SP_BLOW) {
+      if (i - this.kStart >= this.fs && this.v[i] - this.v[i - this.fs] < SP_PLATEAU_L) { this.endReason = 1; this.finish(); }
+      else if (i - this.kStart >= Math.round(SP_MAX_S * this.fs)) { this.endReason = 2; this.finish(); }
+    }
+    return this.state;
+  }
+  finish() {
+    if (this.res) return this.res;
+    this.state = SP_DONE;
+    if (this.endReason === 0) this.endReason = 2;
+    this.res = spEvaluate(this.q, this.v, this.kStart, this.fs, this.endReason);
+    return this.res;
+  }
+}
+
+function spEvaluate(q, v, ks, fs, endReason) {
+  const out = { ok: false, fvc: 0, fev1: 0, ratio: 0, pef: 0, bev: 0, t0: 0, fet: 0, slow_start: false, cough: false, small: false, end_reason: endReason, kb: 0, ke: 0, ip: 0, vbase: 0 };
+  const n = q.length, w = SP_HALF_W;
+  if (ks < 0 || n - ks < 2 * w + 2) { out.small = true; return out; }
+  let kb = ks;
+  const back = Math.round(SP_BACK_S * fs);
+  while (kb > 0 && q[kb] > SP_BASE_FLOW && ks - kb < back) kb--;
+  const ke = n - 1, vb = v[kb];
+  let vmax = vb;
+  for (let k = kb; k <= ke; k++) if (v[k] > vmax) vmax = v[k];
+  const fvc = vmax - vb;
+  let pef = -1e9, ip = -1;
+  for (let k = kb + w; k <= ke - w; k++) { const qk = (v[k + w] - v[k - w]) / ((2 * w) / fs); if (qk > pef) { pef = qk; ip = k; } }
+  if (ip < 0 || pef <= 0) { out.small = true; return out; }
+  const vp = v[ip] - vb, t0 = ip / fs - vp / pef, x0 = t0 * fs;
+  const bev = x0 <= kb ? 0.0 : spInterp(v, x0) - vb;
+  let fev1 = spInterp(v, x0 + fs) - vb;
+  if (fev1 > fvc) fev1 = fvc;
+  let cough = false, lo = pef;
+  const kend = Math.min(ke - w, Math.floor(x0 + fs));
+  for (let k = ip + 1; k <= kend; k++) {
+    const qk = (v[k + w] - v[k - w]) / ((2 * w) / fs);
+    if (qk < lo) lo = qk;
+    if (qk - lo > SP_COUGH_RISE) { cough = true; break; }
+  }
+  const slow = bev > Math.max(SP_BEV_FRAC * fvc, SP_BEV_MIN), small = fvc < SP_MIN_FVC;
+  Object.assign(out, { fvc, fev1, ratio: fvc > 0 ? fev1 / fvc : 0, pef, bev, t0, fet: ke / fs - t0, slow_start: slow, cough, small, kb, ke, ip, vbase: vb });
+  out.ok = !(slow || cough || small);
+  return out;
+}
+
+// Bütün kaydı işler. Sonuç ve eğriler (t: t0'dan saniye, vol: L, flow: L/s).
+function spRun(dp, { fs = SP_FS, r1 = SP_R1, r2 = SP_R2, gain = 1.0, btps = 1.0 } = {}) {
+  const s = new SpSpiro(fs, r1, r2, gain, btps);
+  for (const x of dp) if (s.push(x) === SP_DONE) break;
+  const r = { ...s.finish(), offset: s.offset, t: [], vol: [], flow: [] };
+  if (!r.small || r.ke > r.kb) for (let k = r.kb; k <= r.ke; k++) { r.t.push(k / fs - r.t0); r.vol.push(s.v[k] - r.vbase); r.flow.push(s.q[k]); }
+  return r;
+}
+function spCalCheck(vMeas, vSyr = SP_SYRINGE_L) { const err = (100.0 * (vMeas - vSyr)) / vSyr; return { err, pass: Math.abs(err) <= SP_CAL_TOL }; }
+function spCalGain(vMeas, gain = 1.0, vSyr = SP_SYRINGE_L) { return (gain * vSyr) / vMeas; }
+
+// ---------- sentetik veri (açıklama: spiro_model.synth) ----------
+function spLcg(seed) {
+  let st = seed & 0x7fffffff;
+  return () => { st = Number((1103515245n * BigInt(st) + 12345n) & 0x7fffffffn); return st / 0x7fffffff - 0.5; };
+}
+function spU(tau, a, k) {
+  if (a > 1.0 - 1e-9) return Math.exp(-k * tau);
+  const b = 1.0 - (1.0 - a) * k * tau;
+  return b > 0 ? b ** (1.0 / (1.0 - a)) : 0.0;
+}
+function spAfter(s, pef, a, w, t2, k) {
+  if (w > 0) return pef * (w * Math.exp(-s / SP_TAU1) + (1.0 - w) * Math.exp(-s / t2));
+  return pef * spU(s, a, k) ** a;
+}
+function spShape(fvc, ratio, pef, rise) {
+  const rv = (pef * rise) / 2.0 + pef * SP_HOLD;
+  let rr = fvc - rv;
+  if (rr < 0.1 * fvc) rr = 0.1 * fvc;
+  const k = pef / rr, tt = 1.0 - rise - SP_HOLD;
+  const rExp = (rv + rr * (1.0 - Math.exp(-k * tt))) / fvc;
+  let a = 1.0, w = 0.0, t2 = 1.0 / k;
+  if (ratio >= rExp) {
+    let lo = 0.2, hi = 1.0;
+    for (let i = 0; i < 60; i++) { a = 0.5 * (lo + hi); if ((rv + rr * (1.0 - spU(tt, a, k))) / fvc > ratio) lo = a; else hi = a; }
+    a = 0.5 * (lo + hi);
+  } else {
+    let lo = 0.0, hi = 0.97;
+    for (let i = 0; i < 60; i++) {
+      w = 0.5 * (lo + hi); t2 = (rr / pef - w * SP_TAU1) / (1.0 - w);
+      const f1 = rv + pef * (w * SP_TAU1 * (1.0 - Math.exp(-tt / SP_TAU1)) + (1.0 - w) * t2 * (1.0 - Math.exp(-tt / t2)));
+      if (f1 / fvc > ratio) lo = w; else hi = w;
+    }
+    w = 0.5 * (lo + hi); t2 = (rr / pef - w * SP_TAU1) / (1.0 - w);
+  }
+  return [a, w, t2, k, rr];
+}
+function spBlowTime(pef, rise, sh) {
+  const [a, w, t2, k] = sh;
+  const d = w <= 0 && a < 1.0 - 1e-9 ? rise + SP_HOLD + 1.0 / ((1.0 - a) * k) : rise + SP_HOLD + t2 * Math.log(pef > SP_Q_STOP ? pef / SP_Q_STOP : 1.0);
+  return d < 14.0 ? d : 14.0;
+}
+function spTrueFlow(t, pef, rise, cough, sh) {
+  if (t < 0) return 0.0;
+  let q;
+  if (t < rise) q = (pef * (1.0 - Math.cos((Math.PI * t) / rise))) / 2.0;
+  else if (t < rise + SP_HOLD) q = pef;
+  else q = spAfter(t - rise - SP_HOLD, pef, sh[0], sh[1], sh[2], sh[3]);
+  if (cough > 0) { const d = t - (rise + 0.25); if (d >= 0 && d < 0.24) q += -cough * Math.sin((2.0 * Math.PI * d) / 0.24); }
+  return q;
+}
+function spSensor(qs, noise, offset, tubeK, r1, r2, rnd) {
+  const out = [];
+  for (const q of qs) {
+    let d = tubeK * spDpOf(q, r1, r2) + offset + noise * rnd();
+    if (d > SP_DP_MAX) d = SP_DP_MAX;
+    if (d < -SP_DP_MAX) d = -SP_DP_MAX;
+    out.push(Math.floor(d * SP_DP_SCALE + 0.5) / SP_DP_SCALE);
+  }
+  return out;
+}
+// Zorlu soluk verme (sentetik). Döner: sensör okuması dp (Pa). Ayrıca gerçek akış (qs, L/s ATPS) ve süre.
+function spSynth({ fvc = 4.0, ratio = 0.8, pef = 8.0, rise = 0.1, cough = 0.0, noise = 0.3, offset = 0.8, btps = 1.0, tubeK = 1.0, r1 = SP_R1, r2 = SP_R2, pre = 1.0, post = 1.5, fs = SP_FS, seed = 1 } = {}) {
+  const sh = spShape(fvc, ratio, pef, rise), dur = spBlowTime(pef, rise, sh);
+  const n = Math.trunc((pre + dur + post) * fs), qs = [];
+  for (let i = 0; i < n; i++) { const t = i / fs - pre; qs.push((t < dur ? spTrueFlow(t, pef, rise, cough, sh) : 0.0) / btps); }
+  return { dp: spSensor(qs, noise, offset, tubeK, r1, r2, spLcg(seed)), qs, dur };
+}
+function spSynthSyringe({ volume = SP_SYRINGE_L, dur = 1.0, noise = 0.3, offset = 0.8, tubeK = 1.0, r1 = SP_R1, r2 = SP_R2, pre = 1.0, fs = SP_FS, seed = 1 } = {}) {
+  const n = Math.trunc((pre + dur + 1.5) * fs), qs = [];
+  for (let i = 0; i < n; i++) { const t = i / fs - pre; qs.push(t >= 0 && t < dur ? ((volume * Math.PI) / (2.0 * dur)) * Math.sin((Math.PI * t) / dur) : 0.0); }
+  return { dp: spSensor(qs, noise, offset, tubeK, r1, r2, spLcg(seed)), qs };
+}
+function spSyringeVolume(dur, gain = 1.0, r2Model = SP_R2, tubeK = 1.0, noise = 0.3, seed = 1) {
+  return spRun(spSynthSyringe({ dur, tubeK, noise, seed }).dp, { r2: r2Model, gain }).fvc;
+}
+
+// Ortak çizim aracı: eksen, ızgara, çizgi, dikey işaret ve gölgeli aralık. Canvas 2D.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL
+const cssVar = (name) => getComputedStyle(document.body).getPropertyValue(name).trim() || name;
+function plot(canvas, series, { xmin = 0, xmax, xlabel = "", ymin, ymax, ylabel = "", marks = [], bands = [], hbands = [], digits = 1 }) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  const g = canvas.getContext("2d");
+  g.scale(dpr, dpr);
+  const pad = { l: 44, r: 16, t: 16, b: 26 };
+  const X = (v) => pad.l + ((v - xmin) / (xmax - xmin)) * (w - pad.l - pad.r);
+  const Y = (v) => pad.t + (1 - (v - ymin) / (ymax - ymin)) * (h - pad.t - pad.b);
+  g.clearRect(0, 0, w, h);
+  g.font = "11px ui-monospace, Menlo, monospace";
+  for (const b of bands) { g.fillStyle = b.color || "rgba(128,128,128,.18)"; g.fillRect(X(b.from), pad.t, X(b.to) - X(b.from), h - pad.t - pad.b); if (b.label) { g.fillStyle = cssVar("--anatomy-muted"); g.fillText(b.label, X(b.from) + 4, pad.t + 12); } }
+  for (const b of hbands) { g.fillStyle = b.color || "rgba(63,174,90,.18)"; g.fillRect(pad.l, Y(b.to), w - pad.l - pad.r, Y(b.from) - Y(b.to)); }
+  g.strokeStyle = cssVar("--anatomy-faint"); g.fillStyle = cssVar("--anatomy-muted"); g.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const xv = xmin + ((xmax - xmin) * i) / 5, yv = ymin + ((ymax - ymin) * i) / 5;
+    g.beginPath(); g.moveTo(X(xv), pad.t); g.lineTo(X(xv), h - pad.b); g.stroke();
+    g.beginPath(); g.moveTo(pad.l, Y(yv)); g.lineTo(w - pad.r, Y(yv)); g.stroke();
+    g.fillText(xv.toFixed(xmax - xmin < 10 ? 1 : 0), X(xv) - 8, h - 8);
+    g.fillText(yv.toFixed(digits), 2, Y(yv) + 4);
+  }
+  g.fillText(xlabel, w - pad.r - g.measureText(xlabel).width, h - pad.b - 4);
+  if (ylabel) g.fillText(ylabel, pad.l + 4, pad.t - 4);
+  for (const m of marks) {
+    g.strokeStyle = cssVar(m.color || "--anatomy-red"); g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(X(m.at), pad.t); g.lineTo(X(m.at), h - pad.b); g.stroke(); g.setLineDash([]);
+    g.fillStyle = cssVar(m.color || "--anatomy-red"); g.fillText(m.label || "", X(m.at) + 3, pad.t + 24);
+  }
+  for (const s of series) {
+    g.strokeStyle = cssVar(s.color); g.lineWidth = s.width || 1.4; g.setLineDash(s.dash || []); g.beginPath();
+    let started = false;
+    for (let i = 0; i < s.x.length; i++) {
+      if (s.x[i] < xmin || s.x[i] > xmax) continue;
+      const yv = Math.max(ymin, Math.min(ymax, s.y[i]));
+      if (!started) { g.moveTo(X(s.x[i]), Y(yv)); started = true; } else g.lineTo(X(s.x[i]), Y(yv));
+    }
+    g.stroke(); g.setLineDash([]);
+    if (s.label) { // etiket eğrinin en yüksek noktasının üstüne yazılır
+      let k = 0; for (let i = 1; i < s.y.length; i++) if (s.y[i] > s.y[k]) k = i;
+      g.fillStyle = cssVar(s.color); g.fillText(s.label, X(s.x[k]) + 6, Y(Math.max(ymin, Math.min(ymax, s.y[k]))) - 6);
+    }
+  }
+}
+
+// Spirometre simülatörü: sentetik üfleme veya 3 L şırınga → sensör (dp) → sıfır, akış, hacim → FEV1, FVC, PEF ve kalite.
+// Hesap: spiro.js (notebook ve firmware ile aynı). Akış-hacim ve hacim-zaman eğrisi canlı çizilir.
+// Üst düzey adlar SPA ön ekiyle başlar: build-site bu dosyayı spiro.js ve plot.js ile tek betikte birleştirir.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL.
+const sp = { spFlowOf, spDpOf, spPsatHpa, spBtps, SpSpiro, spEvaluate, spRun, spCalCheck, spCalGain, spShape, spBlowTime, spTrueFlow, spSynth, spSynthSyringe, spSyringeVolume, SP_FS, SP_R1, SP_R2, SP_DP_MAX, SP_DP_SCALE, SP_ZERO_S, SP_START_FLOW, SP_BASE_FLOW, SP_BACK_S, SP_HALF_W, SP_PLATEAU_L, SP_MAX_S, SP_WAIT_S, SP_BEV_FRAC, SP_BEV_MIN, SP_COUGH_RISE, SP_MIN_FVC, SP_SYRINGE_L, SP_CAL_TOL, SP_HOLD, SP_TAU1, SP_Q_STOP, SP_ZERO, SP_WAIT, SP_BLOW, SP_DONE, SP_STATE_NAME };
+
+
+const $ = (s) => document.querySelector(s);
+const SPA_IDS = ["fvc", "ratio", "pef", "rise", "noise", "dur", "tube", "tamb", "pamb", "rh"];
+const SPA_FMT = {
+  fvc: (v) => `${v.toFixed(1)} L`, ratio: (v) => v.toFixed(2), pef: (v) => `${v.toFixed(1)} L/s`, rise: (v) => `${v.toFixed(2)} s`,
+  noise: (v) => `${v.toFixed(2)} Pa`, dur: (v) => `${v.toFixed(1)} s`, tube: (v) => `%${((v - 1) * 100).toFixed(0)}`,
+  tamb: (v) => `${v.toFixed(0)} °C`, pamb: (v) => `${v.toFixed(0)} hPa`, rh: (v) => `%${v.toFixed(0)}`,
+};
+let SPA_P = {}, SPA = null, spaTimer = 0, spaSpeed = 1, spaSeed = 1, spaGain = 1.0, spaLastCal = null;
+const spaCalRows = [];
+
+function spaParams() {
+  for (const id of SPA_IDS) { SPA_P[id] = Number($("#" + id).value); $("#v-" + id).textContent = SPA_FMT[id](SPA_P[id]); }
+  SPA_P.btps = sp.spBtps(SPA_P.tamb, SPA_P.pamb, SPA_P.rh);
+  SPA_P.cal = $("#mode").value === "cal";
+  SPA_P.r2 = $("#quad").checked ? sp.SP_R2 : 0.0;
+  $("#btps-v").textContent = SPA_P.btps.toFixed(4);
+  $("#gain-v").textContent = spaGain.toFixed(4);
+  document.querySelectorAll(".pat").forEach((e) => { e.hidden = SPA_P.cal; });
+  document.querySelectorAll(".syr").forEach((e) => { e.hidden = !SPA_P.cal; });
+}
+// Yeni ölçüm: sensör örnekleri baştan üretilir, model onları 100 Hz hızında tek tek alır.
+function spaReset() {
+  spaParams();
+  spaSeed++;
+  const common = { noise: SPA_P.noise, tubeK: SPA_P.tube, seed: spaSeed };
+  const dp = SPA_P.cal ? sp.spSynthSyringe({ dur: SPA_P.dur, ...common }).dp
+    : sp.spSynth({ fvc: SPA_P.fvc, ratio: SPA_P.ratio, pef: SPA_P.pef, rise: SPA_P.rise, cough: $("#cough").checked ? 2.5 : 0, btps: SPA_P.btps, ...common }).dp;
+  // Kalibrasyonda şırıngadaki hava oda havasıdır: BTPS = 1.
+  SPA = { dp, i: 0, cal: SPA_P.cal, s: new sp.SpSpiro(sp.SP_FS, sp.SP_R1, SPA_P.r2, spaGain, SPA_P.cal ? 1.0 : SPA_P.btps), res: null };
+  spaDraw();
+}
+function spaStep() {
+  if (SPA.i >= SPA.dp.length) { SPA.res = SPA.s.finish(); return; }
+  if (SPA.s.push(SPA.dp[SPA.i++]) === sp.SP_DONE) SPA.res = SPA.s.res;
+  if (SPA.res && SPA.cal) {
+    const c = sp.spCalCheck(SPA.res.fvc);
+    spaLastCal = SPA.res.small ? null : SPA.res.fvc;
+    if (!SPA.res.small) spaCalRows.unshift({ dur: SPA_P.dur, peak: (sp.SP_SYRINGE_L * Math.PI) / (2 * SPA_P.dur), v: SPA.res.fvc, err: c.err, pass: c.pass, gain: spaGain, model: SPA_P.r2 > 0 ? "karesel" : "doğrusal" });
+    spaCalRows.length = Math.min(spaCalRows.length, 8);
+  }
+}
+// Eğriler: test bitince t0 ve taban noktasına göre; ölçüm sürerken başlangıç örneğine göre.
+function spaCurves() {
+  const s = SPA.s, r = SPA.res, fs = sp.SP_FS;
+  if (r && !r.small) {
+    const t = [], v = [], q = [];
+    for (let k = r.kb; k <= r.ke; k++) { t.push(k / fs - r.t0); v.push(s.v[k] - r.vbase); q.push(s.q[k]); }
+    return { t, v, q };
+  }
+  const k0 = s.kStart >= 0 ? Math.max(0, s.kStart - 5) : Math.max(0, s.q.length - 200), base = s.v[k0] || 0, t0 = s.kStart >= 0 ? s.kStart / fs : k0 / fs;
+  const t = [], v = [], q = [];
+  for (let k = k0; k < s.q.length; k++) { t.push(k / fs - t0); v.push(s.v[k] - base); q.push(s.q[k]); }
+  return { t, v, q };
+}
+const spaRow = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
+function spaDraw() {
+  const s = SPA.s, r = SPA.res, c = spaCurves();
+  // Eksen sınırları yuvarlak sayılardır: ızgara çizgileri okunaklı olur.
+  const vmax = 5 * Math.ceil(Math.max(SPA.cal ? 3.5 : 5, ...c.v.map((x) => x + 0.3)) / 5), qmax = 2.5 * Math.ceil(Math.max(SPA.cal ? 10 : 12.5, ...c.q.map((x) => x + 0.5)) / 2.5);
+  const tmax = 5 * Math.ceil(Math.max(SPA.cal ? SPA_P.dur + 2 : 5, c.t.length ? c.t[c.t.length - 1] : 0) / 5);
+  const vt = [{ x: c.t, y: c.v, color: "--color-accent", width: 2 }], marks = [];
+  if (r && !r.small && !SPA.cal) {
+    const tp = r.ip / sp.SP_FS - r.t0, vp = s.v[r.ip] - r.vbase;
+    vt.push({ x: [-0.2, tp + 0.4], y: [vp + r.pef * (-0.2 - tp), vp + r.pef * (0.4 - tp)], color: "--color-danger", dash: [4, 3] });
+    marks.push({ at: 0, label: "t0", color: "--color-muted" }, { at: 1, label: `FEV1 ${r.fev1.toFixed(2)} L`, color: "--color-ok" });
+  }
+  const hb = SPA.cal ? [{ from: sp.SP_SYRINGE_L * 0.95, to: sp.SP_SYRINGE_L * 1.05, color: "rgba(111,220,157,.22)" }] : [];
+  plot($("#vt"), vt, { xmin: 0, xmax: tmax, ymin: 0, ymax: vmax, xlabel: "t0'dan zaman (s)", ylabel: "hacim (L)", marks, hbands: hb });
+  plot($("#fv"), [{ x: c.v, y: c.q, color: "--color-accent", width: 2 }], { xmin: 0, xmax: vmax, ymin: 0, ymax: qmax, xlabel: "hacim (L)", ylabel: "akış (L/s)",
+    marks: SPA.cal ? [{ at: sp.SP_SYRINGE_L, label: "3 L", color: "--color-ok" }] : [] });
+  // Ekran (OLED benzeri) ve sonuç tablosu
+  const st = r ? "BİTTİ" : sp.SP_STATE_NAME[s.state];
+  let big = "--", l2 = { SIFIR: "Sıfır ayarı: üfleme", BEKLE: SPA.cal ? "Şırıngayı it" : "Derin nefes al, üfle", ÜFLE: SPA.cal ? "İtiliyor" : "Sonuna kadar üfle", BİTTİ: "" }[st];
+  let rows = spaRow("Durum", st) + spaRow("Sıfır kayması", `${s.offset.toFixed(2)} Pa`) + spaRow("Akış (şimdi)", `${(s.q.length ? s.q[s.q.length - 1] : 0).toFixed(2)} L/s`)
+    + spaRow("Kazanç", spaGain === 1 ? "1.0000 (kalibrasyon yok)" : spaGain.toFixed(4));
+  if (r && r.small) { big = "---"; l2 = "ÜFLEME YOK – TEKRARLA"; }
+  else if (r && SPA.cal) {
+    const k = sp.spCalCheck(r.fvc);
+    big = `${r.fvc.toFixed(3)} L`; l2 = `Hata ${k.err >= 0 ? "+" : ""}${k.err.toFixed(1)}% ${k.pass ? "GEÇTİ" : "KALDI"}`;
+    rows += spaRow("Ölçülen hacim", `${r.fvc.toFixed(3)} L`) + spaRow("Hata (±%5 kabul)", `${k.err.toFixed(2)} %`) + spaRow("Sonuç", k.pass ? "GEÇTİ" : "KALDI") + spaRow("Şırınga tepe akışı", `${((sp.SP_SYRINGE_L * Math.PI) / (2 * SPA_P.dur)).toFixed(1)} L/s`);
+  } else if (r) {
+    big = `${r.fev1.toFixed(2)}/${r.fvc.toFixed(2)}`;
+    l2 = r.ok ? "Test kabul edildi" : r.slow_start ? "YAVAŞ BAŞLANGIÇ – TEKRARLA" : "ÖKSÜRÜK – TEKRARLA";
+    rows += spaRow("FVC", `${r.fvc.toFixed(2)} L`) + spaRow("FEV1", `${r.fev1.toFixed(2)} L`) + spaRow("FEV1/FVC", r.ratio.toFixed(3)) + spaRow("PEF", `${r.pef.toFixed(2)} L/s`)
+      + spaRow("BEV (sınır)", `${(1000 * r.bev).toFixed(0)} mL (${(1000 * Math.max(sp.SP_BEV_FRAC * r.fvc, sp.SP_BEV_MIN)).toFixed(0)} mL)`) + spaRow("Üfleme süresi", `${r.fet.toFixed(1)} s`)
+      + spaRow("Bitiş", r.end_reason === 1 ? "düzlük (1 s'de < 25 mL)" : "süre veya kayıt sonu");
+  } else if (s.state === sp.SP_BLOW && c.v.length) rows += spaRow("Hacim (şimdi)", `${c.v[c.v.length - 1].toFixed(2)} L`);
+  $("#screen-lbl").textContent = SPA.cal ? "KALİBRASYON 3 L" : "FEV1/FVC (L)";
+  $("#screen-v").textContent = big; $("#screen-l2").textContent = l2;
+  $("#out").innerHTML = rows;
+  $("#setgain").disabled = !(spaLastCal && SPA.cal && r);
+  $("#calrows").innerHTML = spaCalRows.map((x) => `<tr><td>${x.dur.toFixed(1)} s</td><td>${x.peak.toFixed(1)}</td><td>${x.model}</td><td>${x.gain.toFixed(4)}</td><td>${x.v.toFixed(3)}</td><td>${x.err >= 0 ? "+" : ""}${x.err.toFixed(2)}</td><td class="${x.pass ? "ok" : "bad"}">${x.pass ? "GEÇTİ" : "KALDI"}</td></tr>`).join("")
+    || `<tr><td colspan="7">Henüz şırınga itişi yok.</td></tr>`;
+}
+function spaTick() {
+  const n = Math.round((sp.SP_FS / 20) * spaSpeed);
+  for (let i = 0; i < n && !SPA.res; i++) spaStep();
+  spaDraw();
+  if (SPA.res) spaStop();
+}
+function spaStart() { spaStop(); spaReset(); spaTimer = setInterval(spaTick, 50); }
+function spaStop() { clearInterval(spaTimer); spaTimer = 0; }
+
+for (const id of SPA_IDS) $("#" + id).addEventListener("input", () => { spaParams(); if (!spaTimer && !SPA.res) spaReset(); });
+for (const id of ["mode", "quad", "cough"]) $("#" + id).addEventListener("change", () => { spaStop(); spaLastCal = null; spaReset(); });
+$("#speed").addEventListener("change", (e) => { spaSpeed = Number(e.target.value); });
+$("#go").addEventListener("click", spaStart);
+$("#setgain").addEventListener("click", () => {
+  if (!spaLastCal) return;
+  spaGain = sp.spCalGain(spaLastCal, spaGain); spaLastCal = null; // yeni kazanç = eski · 3 L / ölçülen
+  spaParams(); spaDraw();
+});
+$("#resetgain").addEventListener("click", () => { spaGain = 1.0; spaLastCal = null; spaParams(); spaDraw(); });
+spaSpeed = Number($("#speed").value);
+spaReset();
+window.addEventListener("resize", spaDraw);
+</script></body></html>

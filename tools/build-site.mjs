@@ -374,6 +374,7 @@ export const SIMS = [
   { file: "steteskop.html", ad: "Elektronik steteskop simülatörü", modul: 4, ozet: "Kalp sesleri, canlı spektrogram, S1 ve S2 ayırma, üfürüm." },
   { file: "tansiyon.html", ad: "Tansiyon simülatörü", modul: 5, ozet: "Manşon basıncı, salınım zarfı, SYS/MAP/DIA, 200 mmHg güvenlik bekçisi." },
   { file: "monitor.html", ad: "Hasta başı monitörü simülatörü", modul: 6, ozet: "Canlı eğriler, üç öncelikli alarm, onay ve ses duraklaması, alarm yorgunluğu." },
+  { file: "spirometre.html", ad: "Spirometre simülatörü", modul: 7, ozet: "Akış-hacim ve hacim-zaman eğrisi, FEV1, FVC, PEF, BTPS, 3 L şırınga kalibrasyonu (±%5)." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -670,6 +671,73 @@ function monitorPage() {
 @media (max-width:720px){.mgrid{grid-template-columns:1fr}.lists{grid-template-columns:1fr}.tile b{font-size:26px}}`;
   written.push(write("sim/monitor.html", page({ title: "Hasta başı monitörü simülatörü", depth: 1, body, script: bundle(["alarm.js", "plot.js"], "monitor-app.js"), module: true, extraCss: css })));
 }
+function spiroPage() {
+  const body = `
+<h1>Spirometre simülatörü</h1>
+<p class="lead">Kişi derin nefes alır ve boruya hızlı, güçlü ve sonuna kadar üfler. Borudaki elek küçük bir basınç farkı oluşturur. Model bu farktan akışı, akışın toplamından hacmi hesaplar.</p>
+<p>Hesap <code>notebooks/m07-spirometre.ipynb</code> ve firmware ile aynıdır. Rehber: <a href="../m07-spirometre/index.html">MODÜL 7</a>. Sentetik veri kullanılır. Bu simülatörün sonucu kimsenin akciğer ölçümü değildir. Eğrinin biçimine bakarak tanı koyma.</p>
+<div class="sim sp">
+<div class="irtop">
+<div class="oled" role="img" aria-label="Modelin ekranı"><div id="screen-lbl" class="lbl">FEV1/FVC (L)</div><div id="screen-v" class="big">--</div><div id="screen-l2" class="amb"></div><div class="w">EĞİTİM MODELİ<br>TANI İÇİN DEĞİL</div></div>
+<div id="out" class="out" aria-live="off"></div>
+</div>
+<div class="plots">
+<div><canvas id="fv" aria-label="Akış-hacim eğrisi"></canvas><p class="cap"><b>Akış-hacim eğrisi.</b> Tepe (PEF) başta olur. Sonra akış hacimle azalır.</p></div>
+<div><canvas id="vt" aria-label="Hacim-zaman eğrisi"></canvas><p class="cap"><b>Hacim-zaman eğrisi.</b> Kırmızı kesikli çizgi PEF teğetidir. Teğet sıfır zamanını (t0) verir. FEV1, t0'dan 1 s sonraki hacimdir. Kalibrasyonda yeşil bant 3 L ±%5'tir.</p></div>
+</div>
+<div class="ctl">
+<label>Kip <select id="mode"><option value="test" selected>Hasta testi (sentetik kişi)</option><option value="cal">3 L şırınga ile kalibrasyon</option></select></label>
+<label class="pat">Sentetik FVC <output id="v-fvc"></output><input id="fvc" type="range" min="1.5" max="6" step="0.1" value="4"></label>
+<label class="pat">Sentetik FEV1/FVC <output id="v-ratio"></output><input id="ratio" type="range" min="0.4" max="0.95" step="0.01" value="0.8"></label>
+<label class="pat">Sentetik PEF <output id="v-pef"></output><input id="pef" type="range" min="2" max="12" step="0.5" value="8"></label>
+<label class="pat">Başlangıç süresi <output id="v-rise"></output><input id="rise" type="range" min="0.05" max="0.8" step="0.05" value="0.1"></label>
+<label class="chk pat"><input id="cough" type="checkbox"> İlk saniyede öksürük</label>
+<label class="syr" hidden>Şırınga itiş süresi <output id="v-dur"></output><input id="dur" type="range" min="0.4" max="8" step="0.1" value="1"></label>
+<label>Eleğin tasarımdan farkı <output id="v-tube"></output><input id="tube" type="range" min="0.9" max="1.15" step="0.01" value="1.08"></label>
+<label>Sensör gürültüsü <output id="v-noise"></output><input id="noise" type="range" min="0" max="1.5" step="0.05" value="0.3"></label>
+<label class="chk"><input id="quad" type="checkbox" checked> Karesel düzeltme (R2)</label>
+<label>Hız <select id="speed"><option value="1" selected>gerçek zaman</option><option value="3">3 kat hızlı</option></select></label>
+<button id="go" type="button">Ölçümü başlat</button>
+</div>
+<div class="ctl pat">
+<label>Oda ısısı <output id="v-tamb"></output><input id="tamb" type="range" min="15" max="35" step="1" value="22"></label>
+<label>Hava basıncı <output id="v-pamb"></output><input id="pamb" type="range" min="850" max="1050" step="1" value="1013"></label>
+<label>Bağıl nem <output id="v-rh"></output><input id="rh" type="range" min="10" max="100" step="5" value="50"></label>
+<p class="note">BTPS çarpanı: <b id="btps-v"></b>. Akciğerdeki 37 °C nemli hava, sensörde soğur ve az yer kaplar. Model hacmi bu çarpanla büyütür. Kalibrasyonda çarpan 1'dir.</p>
+</div>
+<div class="ctl">
+<p class="note">Kazanç: <b id="gain-v"></b>. Kalibrasyon itişinden sonra "Kazancı ayarla" düğmesi yeni kazancı hesaplar: eski kazanç × 3 L / ölçülen hacim.</p>
+<button id="setgain" type="button" disabled>Kazancı ayarla</button>
+<button id="resetgain" type="button">Kazancı 1 yap</button>
+</div>
+<h3>Şırınga itişleri</h3>
+<div class="tw"><table class="cal"><thead><tr><th>İtiş</th><th>Tepe akış (L/s)</th><th>Model</th><th>Kazanç</th><th>Hacim (L)</th><th>Hata (%)</th><th>±%5</th></tr></thead><tbody id="calrows"></tbody></table></div>
+</div>
+<h2>Dene</h2>
+<ol>
+<li>Hasta testini başlat. FEV1, FVC ve FEV1/FVC kaç çıkar? Sentetik ayarla karşılaştır. Fark neden oluşur?</li>
+<li>Başlangıç süresini 0,6 s yap. BEV ne olur? Ekranda ne yazar? FEV1/FVC neden yanlış büyür?</li>
+<li>"İlk saniyede öksürük" kutusunu işaretle. Akış-hacim eğrisinde ne görürsün?</li>
+<li>FEV1/FVC'yi 0,5 yap. Akış-hacim eğrisinin biçimi nasıl değişir? Üfleme ne kadar sürer?</li>
+<li>Oda ısısını 15 °C ve 35 °C yap. BTPS çarpanı ve FVC nasıl değişir?</li>
+<li>Kalibrasyon kipine geç. Kazanç 1 iken şırıngayı 1 s'de it. Hata kaç? "Kazancı ayarla" düğmesine bas ve tekrar it.</li>
+<li>Şırıngayı 0,5 s ve 6 s'de it. Sonra "Karesel düzeltme" kutusunu kaldır, kalibrasyonu yenile ve aynı hızları dene. Hangisi ±%5 içinde kalır?</li>
+</ol>
+<h2>Bu modelin sınırları</h2>
+<ul>
+<li>Model sadece soluk vermeyi (ekspirasyon) ölçer. Gerçek spirometre soluk almayı da ölçer ve kapalı akış-hacim halkası çizer.</li>
+<li>Yorum için yaş, boy ve cinsiyete göre referans değer gerekir. Bu model referans değer kullanmaz ve yorum yapmaz.</li>
+<li>BTPS hesabı havanın sensörde oda ısısına indiğini kabul eder. Gerçek cihaz sensördeki ısıyı ölçer (ISO 26782; DOĞRULANMADI).</li>
+</ul>`;
+  const css = `.sp .oled{background:#05080c;color:#e8f0f4;border-radius:var(--radius);padding:10px 14px;min-width:210px;font-family:var(--font-mono)}.sp .oled .lbl{font-size:12px}.sp .oled .big{font-size:34px;font-weight:700;line-height:1.15;white-space:nowrap}.sp .oled .amb{font-size:13px;margin-top:6px;min-height:16px}.sp .oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}
+.irtop{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}.out{flex:1;min-width:240px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--color-line);padding:4px 0}.out b{font-family:var(--font-mono);color:var(--color-text);text-align:right}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.plots>div{min-width:0}.sp canvas{height:260px;margin:0}
+.ctl select{font:inherit;padding:4px}.ctl button{font:inherit;padding:6px 14px;align-self:end;height:auto}.ctl .chk{flex-direction:row;align-items:center;gap:6px}.sp [hidden]{display:none!important}.ctl .note{flex-basis:100%;margin:4px 0;font-size:14px;color:var(--color-text-2)}.ctl .note b{font-family:var(--font-mono);color:var(--color-text)}
+.cap{font-size:13px;color:var(--color-muted);margin:4px 0 0}.sp h3{font-size:16px;margin:12px 0 6px}
+table.cal{font-size:14px;font-family:var(--font-mono)}table.cal td.ok{color:var(--color-ok);font-weight:700}table.cal td.bad{color:var(--color-danger);font-weight:700}
+@media (max-width:720px){.plots{grid-template-columns:1fr}.sp canvas{height:220px}}`;
+  written.push(write("sim/spirometre.html", page({ title: "Spirometre simülatörü", depth: 1, body, script: bundle(["spiro.js", "plot.js"], "spiro-app.js"), module: true, extraCss: css })));
+}
 function rehberPage() {
   const rows = MODULES.map((m) => `<tr><td>${m.no}</td><td>${m.durum === "hazir" ? `<a href="${m.slug}/index.html">${esc(m.ad)}</a>` : esc(m.ad)}</td><td>${m.durum === "hazir" ? "<b>yazıldı</b>" : "yakında"}</td></tr>`).join("");
   written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` })));
@@ -691,6 +759,7 @@ ekgPage();
 steteskopPage();
 tansiyonPage();
 monitorPage();
+spiroPage();
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");
