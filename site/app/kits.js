@@ -559,9 +559,9 @@ kit({ id: "m09", modul: 9, ad: "Ventilatör modeli", oda: "yogun-bakim", durum: 
     ] }) });
 
 // MODÜL 10: defibrilatör (sadece yazılım ve düşük voltaj).
-kit({ id: "m10", modul: 10, ad: "Defibrilatör modeli (yüksek voltaj yok)", oda: "acil", durum: "oneri",
-  ozet: "ESP32, TFT ekran, LED şarj göstergesi ve düğmeler. Kalp ritmi kayıtlı veriden okunur. Vücuda hiçbir enerji verilmez.",
-  parts: boxKit({ shift: 2, display: "tft", screen: [{ t: "RİTİM: VF (veri)", size: 22, bold: true }, { t: "ŞOK ÖNERİLİR", size: 20, color: "#ff6b6b" }, WARN, WARN2],
+kit({ id: "m10", modul: 10, ad: "Defibrilatör modeli (yüksek voltaj yok)", oda: "acil", durum: "hazir",
+  ozet: "ESP32, TFT ekran, LED şarj göstergesi ve düğmeler. Kalp ritmi kayıtlı veriden okunur. Vücuda hiçbir enerji verilmez.", rehber: "m10-defibrilator/index.html",
+  parts: boxKit({ shift: 2, display: "tft", screen: [{ t: "RİTİM: VF (veri)", size: 22, bold: true }, { t: "RİTİM ÖRNEĞİ", size: 20, color: "#ff6b6b" }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [3, 3.5, 4], [5.0, 1.4, 5.3]], 0x2a9d8f]],
     extraParts: [
       { id: "leds", name: "LED şarj göstergesi", kod: "C-P11", group: "Ekran", color: "#c77dff", mass: 0.002, explode: [0, 16, 0], stage: 4, order: 8,

@@ -166,7 +166,7 @@
 addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
 b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
 b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script>
-<nav class="topnav" aria-label="Site"><strong>Tıbbi Cihaz Atölyesi · Yapım atölyesi</strong><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span><a href="../yap.html">Bütün modeller</a><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav>
+<nav class="topnav" aria-label="Site"><strong>Tıbbi Cihaz Atölyesi · Yapım atölyesi</strong><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span><a href="../yap.html">Bütün modeller</a><a href="../index.html">Sanal hastane (3B)</a><a href="../rehber.html">Rehber</a><a href="../sim/ritim.html">Simülatör</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav>
 <div class="workbench"><div id="stage">
   <canvas id="c" aria-label="Döndürülebilir 3B model. Parçaları aşağıdaki listeden de seçebilirsin."></canvas>
   <header><h1 id="title"></h1><p>Döndürmek için sürükle. İncelemek için parçaya dokun.</p></header>
@@ -185,7 +185,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
 </div>
 <div id="learn">
   <nav id="partsCol" aria-label="Parçalar">
-    <div id="info"><p>ESP32, TFT ekran, LED şarj göstergesi ve düğmeler. Kalp ritmi kayıtlı veriden okunur. Vücuda hiçbir enerji verilmez.</p><p class="oneri">MODÜL 10 henüz yazılmadı. Bu kitin parça seçimi ÖNERİ'dir. Modül yazılınca kesinleşir.</p></div>
+    <div id="info"><p>ESP32, TFT ekran, LED şarj göstergesi ve düğmeler. Kalp ritmi kayıtlı veriden okunur. Vücuda hiçbir enerji verilmez.</p><p>Adım adım yapım: <a href="../m10-defibrilator/index.html">MODÜL 10 rehberi</a>. Montaj sırası sekmesi rehberdeki sırayı izler.</p></div>
     <h2>Parçalar</h2>
     <p id="summary"></p>
     <ul id="parts"></ul>
