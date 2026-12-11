@@ -1,6 +1,7 @@
 // EĞİTİM MODELİ – TANI İÇİN DEĞİL. Yalnız test balonu.
 #include <Arduino.h>
 #include <Wire.h>
+#include <esp_arduino_version.h>
 #include "config.h"
 #include "vent_math.h"
 
@@ -33,13 +34,26 @@ unsigned long start, previous;
 float inspired, expired;
 int cycle;
 float pwm;
+void writeFan(uint8_t duty) {
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  ledcWrite(FAN_PIN, duty);
+#else
+  ledcWrite(0, duty);
+#endif
+}
 void setup() {
   Serial.begin(115200);
   pinMode(RUN_PIN, INPUT_PULLUP); pinMode(MODE_PIN, INPUT_PULLUP);
   pinMode(ALARM_PIN, OUTPUT);
-  ledcSetup(0, 2000, 8); ledcAttachPin(FAN_PIN, 0); ledcWrite(0, 0);
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  const bool driverReady = ledcAttach(FAN_PIN, 2000, 8);
+#else
+  const bool driverReady = ledcSetup(0, 2000, 8) > 0;
+  ledcAttachPin(FAN_PIN, 0);
+#endif
+  writeFan(0);
   Wire.begin(PRESSURE_SDA, PRESSURE_SCL); flowBus.begin(FLOW_SDA, FLOW_SCL);
-  ready = startSensor(Wire) && startSensor(flowBus);
+  ready = driverReady && startSensor(Wire) && startSensor(flowBus);
   Serial.println("EGITIM MODELI - TANI ICIN DEGIL");
 }
 void loop() {
@@ -70,7 +84,7 @@ void loop() {
     pwm = constrain(pwm + 2.f * error * dt, 0.f, 220.f);
     if (filling && volumeMode && inspired >= 112.f) pwm = 0;
   } else pwm = 0;
-  ledcWrite(0, pwm);
+  writeFan(pwm);
   digitalWrite(ALARM_PIN, fault || leakAlarm || !valid);
   Serial.printf("P_Pa:%.2f,Q_mL_s:%.2f,Alarm:%d\n", pressure, flow, fault || leakAlarm || !valid);
 }
