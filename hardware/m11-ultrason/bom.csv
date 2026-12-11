@@ -1,0 +1,8 @@
+kod,parca,adet,ders,alternatif,not
+C-P01,ESP32 DevKit,1,11.2,,3.3 V giriş
+C-P02,USB veri kablosu,1,11.2,,seri kayıt
+M11-P01,HC-SR04 mesafe sensörü,1,11.2,,40 kHz havada ölçüm
+M11-P02,Mikro servo ve kol,1,11.2,,hareket yolunu kablolardan ayır
+C-P12,1 kohm ve 1.8 kohm direnç,1 set,11.2,,Echo için bölücü
+C-P06,Jumper kablo,1 set,11.2,,ortak GND
+C-P15,5 V regülatör ve korumalı pil paketi,1 set,11.2,,servo kalkış akımını karşılamalı

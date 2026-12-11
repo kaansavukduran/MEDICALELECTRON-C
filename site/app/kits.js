@@ -576,8 +576,8 @@ kit({ id: "m10", modul: 10, ad: "Defibrilatör modeli (yüksek voltaj yok)", oda
     ] }) });
 
 // MODÜL 11: Ultrason I (havada 40 kHz sonar + servo).
-kit({ id: "m11", modul: 11, ad: "Ultrason I modeli (havada sonar)", oda: "goruntuleme", durum: "oneri",
-  ozet: "40 kHz sonar modülü, servo motor, ESP32 ve pil. Servo döndükçe yankı süreleri 2B bir harita çizer (B-mod).",
+kit({ id: "m11", modul: 11, ad: "Ultrason I modeli (havada sonar)", oda: "goruntuleme", durum: "hazir",
+  ozet: "40 kHz sonar modülü, servo motor, ESP32 ve pil. Servo döndükçe yankı süreleri 2B bir harita çizer (B-mod).", rehber: "m11-ultrason/index.html",
   parts: boxKit({ shift: 2, screen: [{ t: "B-MOD 42 cm", size: 22, bold: true }, WARN, WARN2],
     wires: [[[[-1, 2.4, 1.0], [4, 6, 0], [7, 5.6, -2]], 0x2a9d8f]],
     extraParts: [

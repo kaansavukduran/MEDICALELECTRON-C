@@ -28,6 +28,8 @@ export const COMMON = [
 
 // Modül parçaları. Kod biçimi: M<NN>-P<NN>.
 export const MODULE_PARTS = [
+  { kod: "M11-P01", ad: "40 kHz sonar modülü", gorev: "Gidiş ve dönüş süresini ölçer." },
+  { kod: "M11-P02", ad: "Mikro servo ve kol", gorev: "Sonarı tarama açısına döndürür." },
   { kod: "M09-P01", ad: "5 V radyal fan ve uygun PWM sürücüsü", gorev: "fanı doğrudan ESP32 pinine bağlama" },
   { kod: "M09-P02", ad: "SDP810-500Pa sensör ve uygun bağlantı kartı", gorev: "iki ayrı veri yolu" },
   { kod: "M09-P03", ad: "Test balonu ve hortum ile açık tahliye T bağlantısı", gorev: "yalnız masaüstü" },
