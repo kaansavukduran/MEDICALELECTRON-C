@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 0.13.0 · MODÜL 10 · Ritim tanıma
+
+- Ritim penceresi, hata tablosu, sanal iki fazlı eğri ve enerji hesabı. ESP32 yalnız LED'leri ve seri olay kaydını sürer.
+- PhysioNet VFDB 1.0.0 için kayıt bazlı değerlendirme aracı eklendi. Gerçek veri raporu ayrı üretilir.
+
 ## 0.12.0 · 2026-12-11 · MODÜL 9 · Test balonu
 
 - Tek bölmeli balon modeli, basınç ve hacim hedefli dolum, yönlü akış grafiği ve hacim dengesi alarmı eklendi.

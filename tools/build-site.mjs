@@ -380,6 +380,7 @@ export const SIMS = [
   { file: "monitor.html", ad: "Hasta başı monitörü simülatörü", modul: 6, ozet: "Canlı eğriler, üç öncelikli alarm, onay ve ses duraklaması, alarm yorgunluğu." },
   { file: "spirometre.html", ad: "Spirometre simülatörü", modul: 7, ozet: "Akış-hacim ve hacim-zaman eğrisi, FEV1, FVC, PEF, BTPS, 3 L şırınga kalibrasyonu (±%5)." },
   { file: "pompa.html", ad: "Şırınga pompası simülatörü", modul: 8, ozet: "Hız (mL/sa), adım hızı, verilen hacim, trompet eğrisi, tıkanma alarmı ve bolus. Sadece su." },
+  { file: "ritim.html", ad: "Ritim ve iki faz", modul: 10, ozet: "Sentetik ritimleri karşılaştır. Sanal enerji hesabını dene." },
 ];
 // ES modüllerini tek betikte birleştirir. "import * as ad from './x.js'" satırı ad = { dışa aktarılanlar } nesnesine dönüşür.
 function bundle(files, app) {
@@ -843,6 +844,14 @@ written.push(write("sim/ventilator.html", page({ title: "Test balonu", depth: 1,
   <a href="../m09-ventilator/index.html">Test balonu dersi</a>`,
   extraCss: "#balloon-settings{display:flex;flex-wrap:wrap;gap:12px}canvas{width:100%;height:200px;display:block}",
   module: true, script: 'import "./vent-app.js";' })));
+written.push(write("sim/ritim.html", page({ title: "Ritim ve iki faz", depth: 1,
+  body: `<h1>Ritim ve iki faz</h1><p>Sentetik örüntüleri karşılaştır. Ekrandaki sınıf yalnız eğitim içindir.</p>
+<label>Örüntü <select id="ritim"><option value="normal">Düzenli</option><option value="hizli">Hızlı ventriküler örnek</option></select></label>
+<canvas id="ritimPlot" class="lab-plot" aria-label="Dört saniyelik ritim"></canvas><p id="sinif" role="status"></p>
+<h2>Sanal enerji hesabı</h2><label>Sanal gerilim (V) <input id="sanalV" type="range" min="0" max="20" value="10"></label> <output id="joule"></output>
+<p>Hesapta kapasitans 1 mF. Grafik iki fazın işaretini gösterir.</p><canvas id="ikiFaz" class="lab-plot" aria-label="İki fazlı örnek dalga"></canvas><p><a href="../m10-defibrilator/index.html">MODÜL 10 rehberi</a></p>`,
+  extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
+  module: true, script: 'import "./ritim-app.js";' })));
 simIndexPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");
