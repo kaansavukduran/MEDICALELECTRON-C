@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## 0.20.1 · ESP32 ve yayın doğrulaması
+
+Ventilatör fanı ve sonar servosu hem eski hem yeni Arduino ESP32 zamanlayıcı arayüzleriyle çalışır. Her sürümde yayımlanan adresin beklenen kaynak revizyonunu sunduğu denetlenir.
+
 ## 0.20.0 · Müfredat yayını
 
 Her sürüm kendi kaynak revizyonundan denetlenir. GitHub Pages, doğrulanan paketleri modül sırasıyla yayımlar. Ritim kiti gerçek VFDB örneğini TFT ekranda gösterir.

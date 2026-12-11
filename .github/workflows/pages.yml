@@ -65,6 +65,8 @@ jobs:
           node tools/physics.mjs --jobs 2
       - name: Kamera testi (yakınlaştırma ve kaydırma sınırları)
         run: node tools/camera.mjs
+      - name: Site paketine doğrulanan sürümü yaz
+        run: git rev-parse HEAD > site/build-version.txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -99,7 +101,7 @@ jobs:
             echo "== $d"
             if ! pio run -d "$d" > "$RUNNER_TEMP/pio.log" 2>&1; then
               tail -60 "$RUNNER_TEMP/pio.log"
-              python .github/scripts/compiler-errors.py "$d" "$RUNNER_TEMP/pio.log"
+              awk -v module="$d" 'tolower($0) ~ /error:|undefined reference|exception:/ && shown++ < 8 {gsub(/%/,"%25"); print "::error::" module " " $0}' "$RUNNER_TEMP/pio.log"
               failed=1
             fi
           done

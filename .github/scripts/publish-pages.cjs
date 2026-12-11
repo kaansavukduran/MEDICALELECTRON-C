@@ -24,6 +24,22 @@ module.exports = async function publish({github, context, core}) {
       if (fatal.has(status)) throw Error(sha+" · "+status);
       if (status === "succeed") break;
     }
+    const marker = new URL("build-version.txt", data.page_url.endsWith("/") ? data.page_url : data.page_url+"/");
+    marker.searchParams.set("release",sha);
+    let served = false;
+    for (let attempt=0; attempt<24; attempt++) {
+      try {
+        const response = await fetch(marker, {cache:"no-store",signal:AbortSignal.timeout(10000)});
+        if (response.ok && (await response.text()).trim() === sha) {
+          served = true;
+          break;
+        }
+      } catch (error) {
+        core.info("Yayın adresi yeniden denenecek: "+error.message);
+      }
+      await delay(5000);
+    }
+    if (!served) throw Error("Yayın adresinde beklenen sürüm okunamadı: "+sha);
     core.info("Yayımlandı "+sha+" · "+id);
     core.setOutput("page_url", data.page_url);
     await core.summary.addRaw("✓ <code>"+sha.slice(0,10)+"</code> · Pages "+id+"<br>").write();
