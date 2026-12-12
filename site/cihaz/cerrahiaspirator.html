@@ -47,7 +47,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
   </nav>
   <div class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</div>
   <button class="theme-btn" type="button" data-tema-btn>Açık tema</button>
-  <a class="guide" href="../rehber.html#ekipman">Rehber</a>
+  <a class="guide" href="../rehber.html#bolum-cerrahi">Rehber</a>
   <a class="guide" href="../kullanim.html">Dersler</a>
 </header>
 <main>
@@ -371,7 +371,7 @@ function resetView() {
     && S.sel !== "kol" && S.sel !== "hasta_kablolari";
   grid.position.y = close ? 117 : .01;
   controls.minDistance = fitDist(radius) * (close ? .09 : .45);
-  if (page.ward && S.step!==null && S.sel) {
+  if (page.ward && (S.step!==null || S.tab==="use") && S.sel) {
     const part=P.get(S.sel);
     const aim=all.clone().union(boundsOf(part.obj).translate(part.dir.clone().multiplyScalar(S.explodeGoal).sub(part.obj.position)));
     const target=aim.getCenter(new THREE.Vector3());

@@ -9,11 +9,37 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COMMON, ALL_PARTS } from "../visuals/src/parts.mjs";
 import { MODULES, ROOMS } from "../visuals/src/hastane.mjs";
+import { directory, additions } from "../site/app/wards/index.js";
+import { fabrication } from "../site/app/wards/materials.js";
+import { clinical, workshop } from "./lessons.mjs";
 import * as d from "../site/sim/dsp.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const codes = new Set(ALL_PARTS.map((p) => p.kod));
 const problems = [];
+
+// 2.0 hastane envanteri. Her ders tek odaya ve doğru model parçalarına bağlı olmalı.
+const hospital = [...ROOMS,...directory];
+const roomIds = hospital.map(r=>r.id);
+const devices = hospital.flatMap(r=>r.cihazlar.map(c=>c.id).filter(Boolean));
+if (new Set(roomIds).size!==roomIds.length || new Set(devices).size!==devices.length)
+  problems.push("Yinelenen oda veya cihaz adresi");
+if (additions.length<54 || Object.keys(clinical).length<76) problems.push("2.0 cihaz envanteri eksik");
+for (const id of Object.keys({...clinical,...workshop})) {
+  if (!devices.includes(id)) problems.push(id+" için hastanede oda yok");
+}
+for (const {id,parts,lesson} of additions) {
+  if (clinical[id]!==lesson || lesson.contexts.length<2 || lesson.steps.length!==parts.length ||
+      !parts.some(p=>p.key===lesson.scenario.part)) problems.push(id+" için kullanım adımları eksik");
+  for (const [i,p] of parts.entries()) {
+    if (!fabrication(p.shape)?.process || lesson.steps[i][0]!==p.key ||
+        (i && !parts.slice(0,i).some(parent=>parent.key===p.parent))) problems.push(id+" bağlantı veya üretim bilgisi eksik "+p.name);
+  }
+  for (const question of [lesson.scenario,lesson]) {
+    if (!question.why || !question.question || !question.answers[question.correct] ||
+        new Set(question.answers).size!==2) problems.push(id+" karar sorusu eksik");
+  }
+}
 const files = [];
 (function walk(dir) { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(md|csv)$/.test(f)) files.push(p); } })(join(ROOT, "docs"));
 (function walk(dir) { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(md|csv)$/.test(f)) files.push(p); } })(join(ROOT, "hardware"));

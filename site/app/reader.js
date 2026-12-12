@@ -86,7 +86,7 @@ if (search) {
   const label = search.querySelector("[role=status]");
   const groups = [...main.querySelectorAll(".cards")];
   const cards = groups.flatMap(group=>[...group.querySelectorAll("a")]);
-  const texts = cards.map(card=>norm(card.innerText));
+  const texts = cards.map(card=>norm(card.innerText+" "+(card.dataset.place || "")));
   function updateProgress() {
     showProgress(cards, main.querySelector("[data-count]"));
     book.show(book.index);

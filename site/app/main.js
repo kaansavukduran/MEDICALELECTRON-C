@@ -337,7 +337,7 @@ function panel(title,html,back) {
   $("#place").focus({preventScroll:true});
 }
 function moduleLink(no, label = `Modül ${no} rehberi`) {
-  if (no===undefined) return '<a href="rehber.html#ekipman">Rehber</a>';
+  if (no===undefined) return `<a href="rehber.html#bolum-${state.room}">Rehber</a>`;
   const m = moduleOf(no);
   return m.durum === "hazir" ? `<a href="${m.slug}/index.html">${label}</a>` : "";
 }
@@ -372,7 +372,7 @@ function deviceHtml(id, size) {
   const d = DEVICES[id];
   const dims = [size.x,size.y,size.z].map(v=>v>=1 ? v.toFixed(1)+" m" : Math.round(v*100)+" cm").join(" × ");
   return `<label class="slider">Parçaları ayır <input id="explode" type="range" min="0" max="100" value="0"></label>
-<div class="dimensions">Yaklaşık ölçüler · ${dims}</div>
+<div class="dimensions">${floor ? "Şematik model" : "Yaklaşık ölçüler"} · ${dims}</div>
 <div id="part-info" aria-live="polite">${esc(d.klinikte)}</div>
 <div class="actions"><a class="action primary" href="cihaz/${id}.html#kullanim">Kullanımı öğren</a>
 <a class="action" href="cihaz/${id}.html#montaj">Montajı yap</a></div>

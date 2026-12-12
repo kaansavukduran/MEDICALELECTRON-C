@@ -1,5 +1,11 @@
 # Sürüm geçmişi
 
+## 2.0.0 · Dört katta 80 etkileşimli ders
+
+- 29 odada 76 hastane cihazını ve dört elektronik atölye aracını keşfet. Üç yeni katta 54 cihazın 224 parçasını sanal ortamda birleştir.
+- Kullanım derslerini kata veya bölüme göre ara. Kat planından odaya, cihazdan o bölüme ait rehbere dön.
+- Kapnograf, Holter, EEG, EMG, uyku testi ve NST ekranlarında ayrı şematik izleri karşılaştır. Bunlar klinik veri veya gerçek cihaz kurulum talimatı değildir.
+
 ## 1.9.0 · Diş, göz, KBB ve fizik tedavi
 
 - On bir cihazla dört yeni oda açıldı. Diş üniti, biyomikroskop, odyometre, CPM ve diğer modelleri parçalarına ayırarak incele.

@@ -2,7 +2,7 @@
 
 EĞİTİM MODELİ – TANI İÇİN DEĞİL
 
-Bu depo hastane cihazlarını sıfırdan, yaparak öğretir. Her cihazın çalışma ilkesini küçük ve güvenli bir eğitim modeliyle kurarsın. Sonra gerçek cihazla farkı ve gerçek üretimin standartlarını öğrenirsin.
+Bu depo hastane cihazlarını sıfırdan, yaparak öğretir. Cihazların parçalarını üç boyutlu eğitim modellerinde birleştirirsin. Her parçanın görevini, üretim örneğini ve kullanımda nelere dikkat edileceğini öğrenirsin.
 
 Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz.
 
@@ -10,7 +10,20 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 
 - Elektronik ve kodlama bilgisi sıfır olan, tıbba ilgili bir yetişkin için.
 - Tüm kod hazırdır. Sen kod yazmazsın. Sen parçaları alırsın, kurarsın ve kodu yüklersin.
-- Donanım almadan da öğrenebilirsin. Her cihazın tarayıcı simülatörü vardır.
+- Donanım almadan da öğrenebilirsin. Tüm cihazları tarayıcıda inceleyebilirsin. Seçili derslerde ayrıca elektronik kit ve sayısal simülasyon vardır.
+
+## 2.0.0 ile dört katta 29 oda
+
+[Kat planında](https://kaansavukduran.github.io/MEDICALELECTRON-C/harita.html) odaları bul. [Kullanım derslerinde](https://kaansavukduran.github.io/MEDICALELECTRON-C/kullanim.html) cihaz, bölüm, kat veya kullanım alanı ara. Örneğin `3. kat diyaliz` yaz.
+
+| Kat | Odalar | Hastane cihazı |
+| --- | --- | ---: |
+| [Giriş](https://kaansavukduran.github.io/MEDICALELECTRON-C/#kat-0) | Elektronik atölyesi dahil ilk dokuz oda | 22 |
+| [1. kat](https://kaansavukduran.github.io/MEDICALELECTRON-C/#kat-1) | Muayene, temel ölçüm, hava yolu, solunum desteği, kardiyoloji, nöroloji | 17 |
+| [2. kat](https://kaansavukduran.github.io/MEDICALELECTRON-C/#kat-2) | Kritik bakım, röntgen, girişimsel görüntüleme, mikroskopi, klinik analiz, sterilizasyon | 15 |
+| [3. kat](https://kaansavukduran.github.io/MEDICALELECTRON-C/#kat-3) | Yenidoğan, kadın doğum, diyaliz, cerrahi donanım, diş hekimliği, göz, KBB, fizik tedavi | 22 |
+
+76 hastane cihazı ve dört atölye aracı için toplam 80 ders var. Üst katlardaki 54 yeni cihazın 224 parçası işlevsel alt sistemleri temsil eder. Küçük araçlar odada görülebilmeleri için büyütülmüştür. Ölçüler, bağlantılar, malzemeler ve ekran izleri şematiktir. Bunlar üretici tarafından doğrulanmış montaj veya klinik kullanım talimatı değildir. Gerçek cihazlarda üreticinin güncel kılavuzu, kurum protokolleri ve yetkili eğitim esas alınır.
 
 ## Nasıl başlanır
 

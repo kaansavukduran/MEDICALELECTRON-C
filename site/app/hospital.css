@@ -72,7 +72,7 @@ html,body{height:100%;margin:0;overflow:hidden}
   .resources{gap:2px;font-size:13px}
   .app:not([data-mode=cihaz]) #panel-body{display:flex;align-items:center;justify-content:space-around}
 }
-@media(pointer:coarse){#markers a{min-height:40px}#tip{display:none}}
+@media(pointer:coarse){#markers a{min-height:44px;min-width:44px}#tip{display:none}}
 @media(max-width:800px),(orientation:portrait) and (pointer:coarse){
   .bar,.context{padding-inline:12px;gap:6px}
   .bar .brand strong{font-size:14px}

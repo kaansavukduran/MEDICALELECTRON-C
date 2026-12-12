@@ -4,7 +4,7 @@ import { fabrication } from "./materials.js";
 
 // Her alt sistemin kendi yerel sınırları var. Bağlantı yüzleri düz kalır.
 // Şekil koordinatları cihaz şemasındaki santimetre değerlerine göre ölçeklenir.
-function draw({shape,size:[w,h,d],position}) {
+function draw({shape,size:[w,h,d],position},id) {
   const g = new THREE.Group();
   function block(mat,W=1,H=1,D=1,x=0,y=0,z=0,r=.07) {
     g.add(box(w*W,h*H,d*D,M[mat],w*x,h*y,d*z,Math.min(w*W,h*H,d*D)*r));
@@ -17,8 +17,8 @@ function draw({shape,size:[w,h,d],position}) {
     m.position.set(w*x,h*y,d*z);
     g.add(m);
   }
-  const bar=(mat,W,H,x,y)=>block(mat,W,H,.02,x,y,.49);
-  const dial=(mat,W,H,x,y)=>drum(mat,W,H,.06,x,y,.47,"z");
+  const bar=(mat,W,H,x,y)=>block(mat,W,H,.02,x,y,.49+.018/d);
+  const dial=(mat,W,H,x,y,layer=0)=>drum(mat,W,H,.06,x,y,.47+layer*.006/d,"z");
   const keys=()=>[-.25,0,.25].forEach((x,i)=>dial(i===2?"teal":"grey",.12,.09,x,-.32));
   switch(shape) {
     case "grip": case "rod": case "bottle": case "tank":
@@ -49,12 +49,26 @@ function draw({shape,size:[w,h,d],position}) {
       block("black",.91,.86,.02,0,0,.47);
       if(shape==="scan") {
         dial("zinc",.62,.72,0,0);
-        dial("dark",.42,.49,0,0);
-        dial("grey",.2,.26,.05,.04);
+        dial("dark",.42,.49,0,0,1);
+        dial("grey",.2,.26,.05,.04,2);
       } else if(shape==="wave") {
-        const trace=[0,0,1,0,0,-1,4,-2,0,0,1,1,0,0,0,1,0,-1,4,-2,0,0,1,0];
-        trace.forEach((v,i)=>bar("ledGreen",.033,.03+.045*Math.abs(v-trace[i-1]||0),i*.032-.37,v*.065));
-        bar("teal",.43,.04,-.13,-.26);
+        // Şematik izler, ölçülmüş hasta verisi değildir.
+        function trace(samples,y,gain,color="ledGreen"){
+          const step=.78/samples.length;
+          samples.forEach((v,i)=>{
+            const prev=samples[i-1]??v;
+            bar(color,step,.027+gain*Math.abs(v-prev),step*(i+.5)-.39,y+(v+prev)*gain/2);
+          });
+        }
+        if(id==="kapnograf") trace([0,0,0,0,3,3.2,3.3,3.4,3.5,0,0,0,0,0,3,3.2,3.3,3.4,3.5,0,0,0],-.19,.11);
+        else if(id==="emg") trace([0,.1,-.1,0,1,-2,3,-3,2,-1,0,.1,0,0,1,-3,2,-2,1,0,0,0],0,.091);
+        else if(id==="eeg" || id==="uykutesti" || id==="nst"){
+          trace(id==="nst" ? [0,1,0,1,0,-1,0,1,2,3,2,1,0,1,0,1,-1,0,1,0] :
+            [0,1,-2,1,0,2,-1,0,-2,-1,2,3,1,-1,2,0,1,-2,0,1,0],.14,.048);
+          trace(id==="nst" ? [0,0,0,0,0,1,3,4,4,3,1,0,0,0,0] :
+            id==="uykutesti" ? [0,1,2,1,0,-1,-2,-1,0,1,2,1,0,-1,-2,-1] :
+            [0,-1,1,2,0,1,-1,2,0,-1,-2,1,0,-1,1,0,2,1,0],-.21,.044,"teal");
+        } else trace([0,0,1,0,0,-1,4,-2,0,0,1,1,0,0,0,1,0,-1,4,-2,0,0,1,0],-.06,.08);
       } else {
         for(let i=0;i<3;i++) bar(i===1?"ledGreen":"teal",.65-i*.1,.085,-.06-i*.05,.22-i*.21);
         bar("orange",.09,.085,.32,-.2);
@@ -62,6 +76,7 @@ function draw({shape,size:[w,h,d],position}) {
       break;
     case "lamp":
       block("dark");block("teal",1.04,.12,.74,0,-.26);
+      dial("steel",.72,.72,0,0,1);dial("lampLight",.5,.5,0,0,2);
       for(const sign of [-1,1])drum("zinc",.06,.4,.51,sign*.51,0,0,"x");
       break;
     case "load": block("steel");break;
@@ -79,8 +94,8 @@ function draw({shape,size:[w,h,d],position}) {
       } else if(shape==="rack") {
         for(let i=0;i<3;i++){bar("grey",.88,.025,0,.3*i-.18);bar("teal",.26,.035,0,.3*i-.29);}
       } else {
-        dial("dark",.74,.76,0,0);dial("teal",.49,.52,0,0);
-        if(shape==="pump") for(let i=-1;i<=1;i++)dial("steel",.13,.13,.21*i,i?-.1:.2);
+        dial("dark",.74,.76,0,0);dial("teal",.49,.52,0,0,1);
+        if(shape==="pump") for(let i=-1;i<=1;i++)dial("steel",.13,.13,.21*i,i?-.1:.2,2);
         else bar("white",.04,.23,0,.13);
       }
       break;
@@ -270,7 +285,7 @@ export function model(item) {
     const parent=parts.find(a=>a.key===p.parent);
     const material=fabrication(p.shape);
     info.parts[p.key]=[p.name,p.plain];
-    const joins=parent ? "Modelde “"+parent.name+"” parçasının "+p.face+" yüzündeki bağlantı noktasını bul. “"+p.name+"” parçasını işaretle hizala ve yerine oturt." :
+    const joins=parent ? "“"+parent.name+"” parçasının "+p.face+" yüzünü bul. “"+p.name+"” parçasını işaretle hizala ve yerine oturt." :
       "Modeli bu parçadan başlat. Tabanı çalışma düzlemine oturt ve yönünü kontrol et.";
     q[p.key]={group:material.family,order:i+1,color:colors[i],stage:0,action:p.name,
       make:{mode:"buy",qty:1,joins,connects:parent?[parent.key]:[],why:material.note,
@@ -280,7 +295,7 @@ export function model(item) {
   function build(){
     const root=new THREE.Group();
     for(const p of parts){
-      const group=draw(p);
+      const group=draw(p,id);
       group.scale.setScalar(.01);group.position.multiplyScalar(.01);
       part(root,p.key,group,p.out.map(v=>v*.01));
     }

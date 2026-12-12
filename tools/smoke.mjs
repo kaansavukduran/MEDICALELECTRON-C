@@ -52,6 +52,21 @@ async function checkHospital(page) {
   await page.mouse.click(...point);
   await settle("cihaz");
   if (!samePose(first,await pose())) throw Error("Cihaz ve ad bağlantısı farklı");
+
+  // Farklı kattaki bir cihazı aç ve geri dönüşlerde katın korunduğunu doğrula.
+  await page.evaluate(()=>window.__hastane.go("#kat-1"));
+  await settle("hastane");
+  await marker("kardiyo").click();
+  await settle("oda");
+  await marker("holter").click();
+  await settle("cihaz");
+  if (!page.url().endsWith("#cihaz-holter")) throw Error("Holter açılamadı");
+  await page.locator("#back").click();
+  await settle("oda");
+  await page.locator("#back").click();
+  await settle("hastane");
+  if (await page.locator("#floors [aria-current]").getAttribute("href")!=="#kat-1")
+    throw Error("Kat seçimi kayboldu");
 }
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
@@ -155,6 +170,8 @@ for (const width of [1280, 390]) {
       const matches = page.locator(".cards a:not([hidden])");
       await search.fill("Yogun bakim");
       if (await matches.count() < 2) errors.push("Türkçe kullanım alanı bulunamadı");
+      await search.fill("3. kat diyaliz");
+      if (await matches.count()<2) errors.push("Kat ve bölüm araması başarısız");
       await search.fill("MONITOR");
       if (await matches.count()!==1 || !(await matches.first().getAttribute("href")).includes("monitor.html"))
         errors.push("Monitör araması başarısız");

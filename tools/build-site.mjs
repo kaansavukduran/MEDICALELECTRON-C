@@ -218,7 +218,7 @@ function qPage({ item, title, info, content }) {
     .replace("__CRUMB__", item.parts ? crumb : crumb + " · Modül " + item.modul)
     .replace('href="__SIM__">Simülatör',item.parts ? 'href="../kullanim.html">Dersler' : 'href="__SIM__">Simülatör')
     .replace("__SIM__", sim ? "../sim/" + sim.file : "../sim/index.html")
-    .replace("__GUIDE__", item.parts ? "../rehber.html#ekipman" : guide ? "../" + guide + "/index.html" : "../rehber.html")
+    .replace("__GUIDE__", item.parts ? "../rehber.html#bolum-"+room.id : guide ? "../" + guide + "/index.html" : "../rehber.html")
     .replace("__INFO__", info).replace("__CONTENT__", content)
     .replace("__LESSON__", JSON.stringify(data).replaceAll("<", "\\u003c"));
 }
@@ -272,15 +272,23 @@ function searchBox(placeholder) {
   <p id="no-match" hidden>Eşleşme yok. Daha kısa bir sözcük dene.</p>`;
 }
 function usagePage() {
-  const cards = group => Object.entries(group).map(([id, lesson], i) => {
-    const d = DEVICE_META.find(d => d.id === id);
-    return `<a data-lesson="${id}" href="cihaz/${id}.html#kullanim"><b>${i + 1}. ${esc(d.ad)}</b><span>${lesson.contexts.map(([name]) => esc(name)).join(" · ")}</span><small hidden></small></a>`;
-  }).join("");
+  function cards(group) {
+    const sections = new Map();
+    Object.entries(group).forEach(([id,lesson],i)=>{
+      const room = ROOMS.find(r=>r.cihazlar.some(c=>c.id===id));
+      const place = (room.floor ? room.floor+". kat" : "Giriş katı")+" · "+room.ad;
+      const heading = group===workshop ? "Elektronik atölyesi" : room.floor ? room.floor+". kat" : "Giriş katı";
+      if (!sections.has(heading)) sections.set(heading,[]);
+      const d = DEVICE_META.find(d=>d.id===id);
+      sections.get(heading).push(`<a data-place="${esc(place)}" data-lesson="${id}" href="cihaz/${id}.html#kullanim"><b>${i + 1}. ${esc(d.ad)}</b><span>${lesson.contexts.map(([name]) => esc(name)).join(" · ")}</span><small hidden></small></a>`);
+    });
+    return [...sections].map(([title,links])=>`<h2>${title}</h2><div class="cards">${links.join("")}</div>`).join("");
+  }
   const body = `<h1>Kullanım dersleri <small data-count="lesson"></small></h1>
-${searchBox("Cihaz veya kullanım alanı ara")}
+${searchBox("Cihaz, bölüm veya kullanım alanı ara")}
 <p class="intro">Klinikte yalnız yetkili personel, üretici kılavuzunu ve kurum protokolünü izler. <a href="olcum.html">Ölçümün sınırları</a></p>
-<h2>Hastane</h2><div class="cards">${cards(clinical)}</div>
-<h2>Elektronik atölyesi</h2><div class="cards">${cards(workshop)}</div>`;
+${cards(clinical)}
+${cards(workshop)}`;
   written.push(write("kullanim.html", page({ title: "Kullanım dersleri", body })));
 }
 function yapPage() {
@@ -331,8 +339,11 @@ ${THEME_HEAD}<style>${ISO_CSS}${tokensCss("")}${PAGE_CSS}</style><link rel="styl
 <script type="module" src="app/main.js"></script></body></html>`;
   written.push(write("index.html", html));
   const plate = hastanePlate();
-  const body = `<h1>Kat planı (2B)</h1><p class="lead">Hastanenin izometrik kat planı. 3B sanal hastane için <a href="index.html">ana sayfaya</a> dön.</p>${plate.body.replace(/href="#oda-/g, 'href="index.html#oda-')}`;
-  written.push(write("harita.html", page({ title: "Kat planı", body, script: kitScript() + plate.live.replace(/location\.hash = "oda-" \+ current/, 'location.href = "index.html#oda-" + current'), module: true, extraCss: plate.css })));
+  const body = `<h1>Kat planı (2B)</h1><p class="lead">Giriş katındaki odalara plandan, üst katlardaki odalara listeden ulaşabilirsin. <a href="index.html">3B hastaneye dön</a></p>
+  <p>${[1,2,3].map(n=>`<a href="#plan-${n}">${n}. kat</a>`).join(" · ")}</p><h2>Giriş katı</h2>${plate.body.replace(/href="#oda-/g, 'href="index.html#oda-')}
+  ${[1,2,3].map(n=>`<h2 id="plan-${n}"><a href="index.html#kat-${n}">${n}. kat</a></h2>
+  <div class="cards">${directory.filter(r=>r.floor===n).map(r=>`<a href="index.html#oda-${r.id}"><b>${esc(r.ad)}</b><span>${r.cihazlar.map(c=>esc(c.ad)).join(" · ")}</span></a>`).join("")}</div>`).join("")}`;
+  written.push(write("harita.html", page({ title: "Kat planı", body, script: kitScript() + plate.live.replace(/location\.hash = "oda-" \+ current/, 'location.href = "index.html#oda-" + current'), module: true, extraCss: plate.css + "\n@media(max-width:860px),(max-height:530px) and (pointer:coarse){h2[id^=plan-]{break-before:column}}" })));
 }
 
 // Yapım atölyesindeki kit kimlikleri (kits.js metninden okunur; dosya Three.js ister, Node'da çalışmaz).
@@ -900,8 +911,8 @@ function measurementPage() {
 }
 
 function directoryHtml() {
-  return '<h2 id="ekipman">Katlara göre cihazlar</h2>'+directory.map(room=>
-    `<h3><a href="index.html#oda-${room.id}">${room.floor}. kat · ${esc(room.ad)}</a></h3><div class="cards">${room.cihazlar.map(d=>`<a href="cihaz/${d.id}.html#kullanim"><b>${esc(d.ad)}</b><span>${esc(clinical[d.id].contexts[0][1])}</span></a>`).join("")}</div>`
+  return '<h2 id="ekipman">Üst katlardaki cihazlar</h2><p>Şematik modellerdeki ölçüler ve bağlantılar temsilidir. Gerçek cihazın kurulumu ve kullanımı için üretici kılavuzuna ve kurum protokolüne başvur.</p>'+directory.map(room=>
+    `<h3 id="bolum-${room.id}"><a href="index.html#oda-${room.id}">${room.floor}. kat · ${esc(room.ad)}</a></h3><div class="cards">${room.cihazlar.map(d=>`<a href="cihaz/${d.id}.html#kullanim"><b>${esc(d.ad)}</b><span>${esc(clinical[d.id].contexts[0][1])}</span></a>`).join("")}</div>`
   ).join("");
 }
 function rehberPage() {
