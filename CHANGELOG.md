@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 1.3.0 · Kardiyoloji ve nöroloji
+
+- Ritim Holteri, efor testi, ekokardiyografi, ambulatuvar basınç ölçümü, EEG, EMG ve polisomnografi eklendi.
+- Kayıtların zamanı, kanallar arasındaki ilişki ve hareket parazitleri üzerine yedi vaka ve yedi pratik sorusu hazır.
+
 ## 1.2.0 · Acil servis ve solunum desteği
 
 - Tıbbi aspiratör, laringoskop, manuel resüsitatör, nebulizatör ve oksijen konsantratörü eklendi.

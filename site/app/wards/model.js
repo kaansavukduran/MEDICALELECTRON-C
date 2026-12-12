@@ -69,8 +69,8 @@ function draw({shape,size:[w,h,d],position}) {
       block("shell",1,1,.94,0,0,-.03);
       if(shape==="case") {
         block("white",.95,.94,.06,0,0,.47);
-        block("teal",1.005,.1,.94,0,-.32,-.03);
-        for(let i=0;i<4;i++)block("grey",.05,.21,.02,.14+i*.08,.05,.498);
+        block("teal",1,.1,.939,0,-.32,-.03);
+        for(let i=0;i<4;i++)block("grey",.05,.21,.02,.14+i*.08,.05,.4903);
       } else if(shape==="console") {
         block("dark",.86,.49,.035,0,.14,.455);
         bar("teal",.53,.065,-.06,.22);bar("ledGreen",.38,.055,-.14,.08);
@@ -120,6 +120,29 @@ function draw({shape,size:[w,h,d],position}) {
       block("grey");drum("dark",.84,.84,.04,0,0,.49,"z");
       for(let i=0;i<5;i++)block("zinc",.62,.035,.035,0,i*.12-.24,.5);
       break;
+    case "belt": case "cuff":
+      drum("dark");drum("teal",1.008,.16,1.008,0,.29);
+      block("grey",.3,.49,.08,0,0,.47);
+      break;
+    case "cap":
+      { const m=new THREE.Mesh(new THREE.SphereGeometry(.5,32,16,0,2*Math.PI,0,Math.PI/2),M.white);
+        m.scale.set(w,h*2,d);m.position.y=-h/2;g.add(m);
+        for(let i=0;i<10;i++)drum(i%2?"blue":"teal",.1,.08,.1,.438*Math.sin(i*.628),-.09,.438*Math.cos(i*.628)); }
+      break;
+    case "keyboard":
+      block("grey",1,.88,1,0,-.06);
+      for(let i=0;i<6;i++)for(let j=0;j<3;j++)block(j===1&&i===4?"teal":"white",.12,.12,.21,.15*i-.375,.44,.28*j-.28);
+      break;
+    case "ports":
+      block("white",1,1,.93,0,0,-.035);
+      for(let i=0;i<4;i++)for(let j=0;j<2;j++)dial(["blue","teal","red","dark"][i],.15,.27,.22*i-.33,.39*j-.195);
+      break;
+    case "tread":
+      block("grey",1,.79,1,0,-.105);
+      block("rubber",.79,.21,.97,0,.395);
+      for(const x of [-.45,.45])block("teal",.083,.2,.98,x,.395);
+      break;
+    case "stop": block("red",1,1,1,0,0,0,.32);break;
     default: throw Error("Geometri bulunamadı "+shape);
   }
   g.position.set(...position);

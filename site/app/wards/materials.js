@@ -4,7 +4,7 @@ function family(shapes,family,spec,process,check) {
   for(const shape of shapes.split(" ")) families.set(shape,{family,spec,process,check,
     note:spec+". Üretici parçayı cihazın bağlantı ölçülerine ve güvenlik koşullarına göre doğrular."});
 }
-family("grip case button arm base","Gövde","Darbeye dayanıklı polimer",
+family("grip stop keyboard case button arm base","Gövde","Darbeye dayanıklı polimer",
   "Kalıptaki plastik soğurken büzülür. Duvar kalınlığının dengeli olması bağlantı yüzeyinin eğilmesini azaltır.",
   "Köşelerde çatlak veya birleşim çizgisinde açıklık var mı?");
 family("column blade rod slider cart table","Taşıyıcı","Alüminyum profil veya paslanmaz çelik",
@@ -25,10 +25,10 @@ family("screen meter wave scan","Gösterge","Cam panel ve baskı devre",
 family("console vent fan dial rack pump","İşlev modülü","Metal taşıyıcı ve yalıtılmış gövde",
   "Alt birimler referans yüzeylerine göre sabitlenir. Gövdenin açıklıkları gösterge ve denetimlere göre hizalanır.",
   "Kumanda veya erişim yüzeyini örten bir parça var mı?");
-family("strip lead","Bağlantı","Yalıtkan taşıyıcı ve iletken temas alanı",
+family("strip ports lead","Bağlantı","Yalıtkan taşıyıcı ve iletken temas alanı",
   "İletken yollar yalıtkan üzerinde biçimlendirilir. Temas alanı, karşı bağlantıya oturacak yerde açık bırakılır.",
   "Temas yüzeyinin yönü ve yuva düzeni eşleşiyor mu?");
-family("bulb ball hammer roller pad","Esnek yüzey","Elastomer veya kaplı sünger",
+family("bulb belt cuff cap tread ball hammer roller pad","Esnek yüzey","Elastomer veya kaplı sünger",
   "Esnek katman şekillendirilir. Malzeme sertliği ve kalınlık, bası kalktıktan sonra biçime dönüşü etkiler.",
   "Esnek yüzeyde yırtık veya kalıcı çökme görülüyor mu?");
 export function fabrication(shape) {

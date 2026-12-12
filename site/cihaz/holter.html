@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritim Holteri</title>
+<link rel="icon" href="../favicon.ico">
+<!-- exploded-3d-q şablonu (skill: .claude/skills/exploded-3d-q, assets/starter.html). Üretici: tools/build-site.mjs.
+     Proje ekleri (motorda): uyarı çubuğu ve gezinme, parça kodu (kod), kamera sınırı (tools/camera.mjs), sayfa bilgisi (#info).
+     Bu dosyayı elle değiştirme; şablon tools/q-template.html dosyasıdır. -->
+<script type="importmap">
+{ "imports": {
+  "three": "../vendor/three/three.module.js",
+  "three/addons/": "../vendor/three/addons/"
+} }
+</script>
+<style>
+  @font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}:root{--font-sans:system-ui,-apple-system,"Segoe UI",Ubuntu,Cantarell,"Noto Sans",sans-serif;--font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--text-sm:14px;--text-base:15px;--text-lg:17px;--text-h3:18px;--text-h2:20px;--text-h1:26px;--leading:1.5;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;
+--radius-sm:4px;--radius:8px;--radius-lg:12px;--dur:160ms;--ease:cubic-bezier(.2,.7,.2,1);--color-bg:#0f1514;--color-surface:#162020;--color-surface-2:#1d2928;--color-text:#e2ebe9;--color-text-2:#adbcb9;--color-muted:#93a4a1;
+--color-line:#2a3634;--color-line-strong:#4a5b58;--color-accent:#3fd1bd;--color-accent-ink:#0f1514;--color-accent-soft:#163632;
+--color-danger:#ff8f86;--color-danger-soft:#3a1d1b;--color-ok:#6fdc9d;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#121a19;--scene-grid-1:#34413f;--scene-grid-2:#222c2b;color-scheme:dark}:root[data-theme="light"]{--color-bg:#f5f7f6;--color-surface:#ffffff;--color-surface-2:#eef2f1;--color-text:#1d2b2e;--color-text-2:#4a5a5e;--color-muted:#5b6b6f;
+--color-line:#d3dbda;--color-line-strong:#9fb0ae;--color-accent:#0f766e;--color-accent-ink:#ffffff;--color-accent-soft:#e0f2ef;
+--color-danger:#b42318;--color-danger-soft:#fdecea;--color-ok:#17663a;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
+--scene-bg:#e9eeed;--scene-grid-1:#b9c6c4;--scene-grid-2:#d3dbda;color-scheme:light}.theme-btn{font:inherit;font-size:14px;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius);padding:5px 10px;cursor:pointer;white-space:nowrap}.theme-btn:hover{border-color:var(--color-accent)}.iso,.iso[data-theme="light"],.iso[data-theme="dark"]{--anatomy-page:var(--color-bg);--anatomy-card:var(--color-surface);--anatomy-text:var(--color-text);--anatomy-strong:var(--color-text);
+--anatomy-muted:var(--color-muted);--anatomy-faint:var(--color-line);--anatomy-red:var(--color-danger);--anatomy-green:var(--color-ok);
+--anatomy-blue:var(--color-accent);--anatomy-mono:var(--font-mono);}@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation-duration:0s!important}}
+</style>
+<link rel="stylesheet" href="../app/workbench.css">
+<script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script>
+</head>
+<body>
+<script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
+addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
+b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
+b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script>
+<header class="top">
+  <a class="brand" href="../index.html"><span data-icon="pulse"></span>Tıbbi Cihaz Atölyesi</a>
+  <nav id="tabs" aria-label="Ders">
+    <a href="../index.html#cihaz-holter" class="home" aria-label="Cihaza dön" data-icon="back"><span>Cihaza dön</span></a>
+    <button id="tabBuild" aria-controls="build">Montaj</button>
+    <button id="tabUse" aria-controls="use">Kullanım</button>
+    <button id="tabPart" aria-controls="partsCol">Parçalar</button>
+    <button id="tabBom" aria-controls="bom">Malzeme</button>
+  </nav>
+  <div class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</div>
+  <button class="theme-btn" type="button" data-tema-btn>Açık tema</button>
+  <a class="guide" href="../rehber.html#ekipman">Rehber</a>
+  <a class="guide" href="../kullanim.html">Dersler</a>
+</header>
+<main>
+  <section id="learn" aria-label="Ders">
+    <div class="p-head">
+      <div class="crumb" data-icon="back"><a href="../index.html#oda-kardiyo">Kardiyoloji</a></div>
+      <h1 id="title">Ritim Holteri</h1>
+      <div class="progress-row">
+        <button id="practice" hidden aria-pressed="false">Kendin kur</button>
+        <div class="prog"><input id="progress" type="range" min="1" step="1" aria-label="Ders adımını seç"><span id="counter" role="status"></span></div>
+        <button id="toList" data-icon="list" hidden>Listeye dön</button>
+        <span id="sheet" role="status"></span>
+      </div>
+    </div>
+    <div id="main" class="sheets">
+      <div id="partsCol">
+        <div id="card" aria-live="polite"></div>
+        <div id="summary"></div><ul id="parts"></ul>
+        <div id="info"><p>Gündelik yaşam sırasında uzun süreli EKG kaydeder. Çarpıntı zamanıyla ritim kaydını eşleştirmeye yardım eder.</p><p>Bağlantılar, malzemeler ve boyutlar şematiktir. Yalnızca sanal maket üzerinde çalış.</p></div>
+      </div>
+      <div id="bom" hidden></div>
+      <div id="build" aria-live="polite" hidden></div>
+      <div id="use" aria-live="polite" hidden></div>
+    </div>
+    <div class="actions" role="group" aria-label="Ders akışı">
+      <button id="prev" data-step="prev" data-icon="left">Önceki</button>
+      <button id="resume" hidden>Derse dön</button>
+      <button id="retry" hidden>Tekrar dene</button>
+      <span id="hint" role="status" hidden>Bir yanıt seç</span>
+      <button id="next" data-step="next"><span></span><i data-icon="right"></i></button>
+    </div>
+  </section>
+  <div class="desk">
+    <section class="win" aria-label="3B model">
+      <div class="bar">
+        <span data-icon="cube">3B görünüm</span>
+        <span class="spacer"></span>
+
+          <div class="view-options">
+            <button id="btnColor" aria-pressed="false" title="Renk kodu (C)">Renk</button>
+            <button id="btnLabels" aria-pressed="true" title="Etiketler (L)">Etiket</button>
+            <button id="btnIsolate" aria-pressed="false" title="Sadece seçili (I)">Tek parça</button>
+            <button id="btnMotion" aria-pressed="false" title="M" hidden>Hareket</button>
+          </div>
+
+        <button id="btnReset" data-icon="refresh" title="Görünümü sıfırla (R)" aria-label="Görünümü sıfırla"></button>
+        <button id="full" data-icon="expand" title="Görünümü büyüt" aria-label="Görünümü büyüt" aria-pressed="false"></button>
+      </div>
+      <div id="stage">
+        <canvas id="c" tabindex="0" aria-label="3B model. Döndürmek için sürükle. Model odaktayken E ile parçaları ayır, R ile görünümü sıfırla. Parçaları listeden de seçebilirsin."></canvas>
+        <button id="socket" hidden title="Buraya yerleştir" aria-label="İşaretli yere tak">+</button>
+        <div id="labels" aria-hidden="true"></div>
+        <svg id="direction" aria-hidden="true" hidden><path d="M-22 0H22M14 -7L22 0L14 7"/></svg>
+        <span class="help" data-icon="mouse">Sürükleyerek döndür</span>
+        <div id="bar" role="group" aria-label="Görünüm">
+          <button id="zoomOut" data-icon="minus" aria-label="Uzaklaştır"></button>
+          <button id="zoomIn" data-icon="plus" aria-label="Yakınlaştır"></button>
+          <button id="btnExplode" data-icon="layers" title="E"><span>Parçaları ayır</span></button>
+          <input id="explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="Parçalara ayırma miktarı">
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="tip" hidden></div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+/* =====================================================================
+   CONTENT: tools/build-site.mjs bu bölümü sayfaya göre yazar.
+   ===================================================================== */
+import { devicePartsQ } from "../app/device-make.js";
+const TITLE = "Ritim Holteri: gerçek cihazın parçaları";
+const PARTS = devicePartsQ("holter");
+const MOTIONS = [];
+const page = {"id":"holter","kit":false,"ward":true,"ad":"Ritim Holteri","lesson":{"contexts":[["Kardiyoloji","Gündelik yaşam sırasında uzun süreli EKG kaydeder."],["Ritim kliniği","Çarpıntı zamanıyla ritim kaydını eşleştirmeye yardım eder."]],"steps":[["unit1","Kayıtçı","Sanal dosyadaki hasta koduyla kayıt saatini karşılaştır."],["unit2","Elektrot girişi","Kaydın başlangıcında her kanaldaki sinyal kalitesini incele."],["unit3","Durum ekranı","Örnek dalga kaybolduğunda bağlantı uyarısını kontrol et."],["unit4","Olay düğmesi","Günlükteki çarpıntı saatiyle olay işaretini eşleştir."]],"scenario":{"part":"unit4","question":"Günlük saati kayıtçıdan farklı. Neyi araştırırsın?","answers":["Saat farkını","Kılıf rengini"],"correct":0,"why":"Zaman farkı yanlış ritim kesitinin yorumlanmasına yol açabilir."},"question":"Kısa aralıklı çarpıntıda uzun kaydın yararı nedir?","answers":["Basınç ölçer","Geçici olayı yakalayabilir"],"correct":1,"why":"Belirti kısa EKG sırasında ortaya çıkmayabilir."},"clinical":true,"next":{"id":"efor","ad":"Efor testi sistemi"},"nextKit":null};
+for (const part of PARTS) {
+  const entry = production(page.kit ? page.kitId : page.id,part.id);
+  if (!entry?.process || !entry?.check) throw Error("Üretim örneği eksik: "+part.id);
+}
+import { icon, lessonPanel, quantity } from "../app/lesson-panel.js";
+import { production } from "../app/production.js";
+
+/* =====================================================================
+   ENGINE: same for every model.
+   ===================================================================== */
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const MODES = { diy: { t: "Kendin yap", long: "Bu parçayı kendin yapabilirsin." },
+                mod: { t: "Hazırı uyarla", long: "Hazır bir parça al ve onu değiştir ya da ona bir parça ekle." },
+                buy: { t: "Hazır al", long: "Bu parçayı evde yapmanın pratik bir yolu yok. Satın al." } };
+const canvas = $("#c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.shadowMap.enabled = true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+// Proje eki: sahne zemini ve ızgara rengi CSS tokenlarından okunur. Tema düğmesi sayfayı yeniden yükler.
+const cssColor = (v) => new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#15171a");
+scene.background = cssColor("--scene-bg");
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.6;
+const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 2000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+scene.add(new THREE.HemisphereLight(0xfff4e0, 0x202020, 0.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(60, 100, 80); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80 }); sun.shadow.bias = -0.0004;
+scene.add(sun);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 64), new THREE.ShadowMaterial({ opacity: 0.25 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const grid = new THREE.GridHelper(200, 40, cssColor("--scene-grid-1"), cssColor("--scene-grid-2"));
+grid.position.y = 0.01;
+grid.material.transparent = true;
+grid.material.opacity = .38;
+scene.add(grid);
+
+
+$("#title").textContent = page.ad;
+for (const el of document.querySelectorAll("[data-icon]")) el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
+document.title = TITLE;
+
+// Build parts. Every mesh gets its own material copies so highlight and fade touch one part only.
+const base = new THREE.Group(); scene.add(base);   // motions may move this (e.g. a robot walking)
+const root = new THREE.Group(); base.add(root);
+const P = new Map(); // id -> state
+const maxStage = Math.max(...PARTS.map((p) => p.stage || 0));
+for (const def of PARTS) {
+  const obj = def.build();
+  const code = new THREE.MeshStandardMaterial({ color: def.color, roughness: 0.55, metalness: 0.05 });
+  const meshes = [];
+  obj.traverse((o) => {
+    o.userData.part = def.id;
+    if (o.isMesh) { o.material = o.material.clone(); o.material.userData.baseOpacity = o.material.transparent ? o.material.opacity : 1; o.userData.real = o.material; o.userData.code = code.clone(); meshes.push(o); }
+  });
+  root.add(obj);
+  P.set(def.id, { def, obj, meshes, home: obj.position.clone(), dir: new THREE.Vector3(...(def.explode || [0, 0, 0])), t: 0, vis: true, fade: 1 });
+}
+
+// Assembly order: def.order if given; else carriers (explode 0) first, then the inner stages before the outer ones.
+const ORDER = PARTS.map((d, i) => ({ d, i })).sort((a, b) => {
+  const oa = a.d.order ?? ((a.d.explode || [0, 0, 0]).every((v) => v === 0) ? -1 : 100 - (a.d.stage || 0));
+  const ob = b.d.order ?? ((b.d.explode || [0, 0, 0]).every((v) => v === 0) ? -1 : 100 - (b.d.stage || 0));
+  return oa - ob || a.i - b.i;
+}).map((x) => x.d.id);
+
+const ctx = { base, root, P, THREE };
+for (const m of MOTIONS) m.apply(0, ctx); // rest pose before anything is measured
+
+// Frame the whole model once.
+const box3 = new THREE.Box3();
+function boundsOf(obj) { obj.updateWorldMatrix(true, true); return box3.setFromObject(obj).clone(); }
+function fitDist(r) { const v = THREE.MathUtils.degToRad(camera.fov / 2), h = Math.atan(Math.tan(v) * camera.aspect); return (r / Math.sin(Math.min(v, h))) * 1.08; }
+const VIEW_DIR = new THREE.Vector3(1.1, 0.75, 1.6).normalize();
+const all = boundsOf(root), center = all.getCenter(new THREE.Vector3());
+const radius = all.getSize(new THREE.Vector3()).length() * 0.5;
+for (const [, p] of P) p.obj.position.copy(p.home).add(p.dir);
+const allOut = boundsOf(root);
+for (const [, p] of P) p.obj.position.copy(p.home);
+const radiusOut = allOut.getSize(new THREE.Vector3()).length() * 0.5, centerOut = allOut.getCenter(new THREE.Vector3());
+controls.minDistance = fitDist(radius) * 0.45; controls.maxDistance = radiusOut * 8;
+// Proje eki: dönme merkezi, toplu ve ayrılmış modelin sınır kutusu içinde kalır (tools/camera.mjs).
+const boxIn = all.clone(), boxOut = all.clone().union(allOut), limitBox = new THREE.Box3(), clampTmp = new THREE.Vector3();
+function clampView() {
+  const k = Math.min(Math.max(S.explode, 0), 1), m = radius * 0.15;
+  limitBox.min.lerpVectors(boxIn.min, boxOut.min, k).subScalar(m);
+  limitBox.max.lerpVectors(boxIn.max, boxOut.max, k).addScalar(m);
+  clampTmp.copy(controls.target).clamp(limitBox.min, limitBox.max).sub(controls.target);
+  if (clampTmp.lengthSq() > 0) { controls.target.add(clampTmp); camera.position.add(clampTmp); }
+  if (camera.position.y < 1) camera.position.y = 1;
+} controls.maxPolarAngle = Math.PI * 0.495;
+let camGoal = null;
+function overview(out) {
+  const c = out ? centerOut : center, r = out ? radiusOut : radius;
+  const dir = camera.position.clone().sub(controls.target); if (dir.lengthSq() < 1e-6) dir.copy(VIEW_DIR); dir.normalize();
+  camGoal = { pos: c.clone().addScaledVector(dir, fitDist(r)), target: c.clone(), t0: performance.now() };
+}
+
+const S = { explode: 0, explodeGoal: 0, color: false, labels: true, isolate: false, sel: null, hover: null,
+  motion: MOTIONS[0] || null, mt: 0, playing: false, audit: false, step: null, tab: "card" };
+// Durağan modelde çizim ve gölge geçişi gerekmez. Denetim doğrudan poz atayabilir.
+let repaint = true;
+function applyExplode(T, dt = 0) {
+  const span = maxStage + 1;
+  for (const [, p] of P) {
+    const local = S.step !== null ? (S.sel === p.def.id ? T : 0) : Math.min(Math.max(T * (span * 0.5 + 0.5) - (p.def.stage || 0) * 0.5, 0), 1);
+    // Önceki parça yuvasına kayar. Denetimde ve doğrudan poz atamasında bekleme yok.
+    p.t = S.step !== null && dt && !reduced && !S.audit ? follow(p.t, ease(local), 12, dt) : ease(local);
+    if (p.t !== ease(local)) repaint = true;
+    p.obj.position.copy(p.home).addScaledVector(p.dir, p.t);
+  }
+}
+function follow(cur, goal, rate, dt) {
+  const delta = (cur-goal) * Math.exp(-rate*dt);
+  return Math.abs(delta)<1e-5 ? goal : goal+delta;
+}
+const ease = (t) => t * t * (3 - 2 * t);
+
+// ---------- part list ----------
+const counts = { diy: 0, mod: 0, buy: 0 };
+for (const d of PARTS) counts[d.make?.mode] = (counts[d.make?.mode] || 0) + 1;
+$("#summary").textContent = `${PARTS.length} parça: ${counts.diy} kendin yap · ${counts.mod} uyarla · ${counts.buy} hazır al`;
+const list = $("#parts");
+let lastGroup = null;
+for (const def of PARTS) {
+  if (def.group !== lastGroup) { lastGroup = def.group; const g = document.createElement("li"); g.className = "grp"; g.textContent = def.group; list.append(g); }
+  const mode = def.make?.mode || "buy";
+  const li = document.createElement("li");
+  li.innerHTML = `<input type="checkbox" checked aria-label="${esc(def.name)} görünür"><span class="sw" style="background:${def.color}"></span><button class="name"><span>${esc(def.name)}</span><span class="tag ${mode}">${MODES[mode].t}</span></button>`;
+  li.querySelector("input").addEventListener("change", (e) => { P.get(def.id).vis = e.target.checked; });
+  const b = li.querySelector("button.name");
+  b.addEventListener("click", () => { showTab("card"); select(def.id); });
+  b.addEventListener("mouseenter", () => (S.hover = def.id));
+  b.addEventListener("mouseleave", () => (S.hover = null));
+  P.get(def.id).btn = b;
+  list.append(li);
+}
+
+// Floating labels
+const labelsEl = $("#labels");
+for (const [, p] of P) {
+  const label = document.createElement("div");
+  label.className = "lbl";
+  label.textContent = p.def.name;
+  const mode = document.createElement("small");
+  mode.textContent = MODES[p.def.make?.mode || "buy"].t;
+  label.append(mode);
+
+  labelsEl.append(label);
+  p.lbl = label;
+}
+
+// ---------- explanation card ----------
+const ul = (a) => a?.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">Yok.</p>`;
+const ol = (a) => a?.length ? `<ol>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : "";
+function cardHTML(d) {
+  const m = d.make || {}, mode = m.mode || "buy", i = PARTS.indexOf(d);
+  const example = production(page.kit ? page.kitId : page.id, d.id);
+  const neighbours = (m.connects || []).map((id) => P.get(id)?.def).filter(Boolean);
+  let h = `<h2><span class="sw" style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${d.color}"></span>${esc(d.name)}<span class="tag ${mode}">${MODES[mode].t}</span></h2>
+  <div class="meta">${m.difficulty ? `<span>Zorluk: ${m.difficulty}/5</span>` : ""}${m.time ? `<span>Süre: ${esc(m.time)}</span>` : ""}${m.qty ? `<span>Adet: ${esc(m.qty)}</span>` : ""}${d.kod ? `<span class="kod">Kod: ${esc(d.kod)}</span>` : ""}<span>${PARTS.length} parçanın ${i + 1}.'si</span></div>
+  <section><h3>Ne işe yarar</h3><p>${esc(d.plain)}</p>${d.like ? `<p class="like">Benzetme: ${esc(d.like)}</p>` : ""}${d.without ? `<p class="without">Bu parça olmazsa: ${esc(d.without)}</p>` : ""}
+    ${d.detail ? `<p>${esc(d.detail)}</p>` : ""}</section>
+  <section><h3>Üretim örneği</h3><p>${esc(example.process)}</p><p><b>Kalite kontrolü</b> · ${esc(example.check)}</p></section>
+  <section><h3>Yapılabilir mi?</h3><p><b>${MODES[mode].t}.</b> ${esc(m.why || MODES[mode].long)}</p></section>`;
+  if (mode !== "buy" || m.steps?.length) {
+    h += `<section><h3>${mode === "mod" ? "Nasıl uyarlanır" : "Nasıl yapılır"}</h3>
+      <div class="two"><div><h4>Malzeme</h4>${ul(m.materials)}</div><div><h4>Araç</h4>${ul(m.tools)}</div></div>
+      ${m.steps?.length ? `<h4 style="margin:12px 0 4px;font-size:13px;color:var(--dim)">Adımlar</h4>${ol(m.steps)}` : ""}
+      ${m.check ? `<p style="margin-top:8px"><b>Doğru oldu mu:</b> ${esc(m.check)}</p>` : ""}</section>`;
+  }
+  const s = m.source;
+  if (s) {
+    h += `<section><h3>${mode === "diy" ? "Malzemeyi nereden bulursun" : "Nereden temin edilir"}</h3>
+      ${s.names?.length ? `<p><b>Piyasadaki adı:</b> ${s.names.map(esc).join(" · ")}</p>` : ""}
+      ${s.spec ? `<p><b>Alırken bak:</b> ${esc(s.spec)}</p>` : ""}
+      ${s.search?.length ? `<p class="muted" style="margin-bottom:0">Arama terimleri (dokun: kopyala)</p><div class="chips">${s.search.map((q) => `<button class="chip" data-copy="${esc(q)}">${esc(q)}</button>`).join("")}</div>` : ""}
+      ${s.where?.length ? `<p style="margin-bottom:2px"><b>Nerelerde bulunur:</b></p>${ul(s.where)}` : ""}
+      ${s.alt ? `<p style="margin-top:8px"><b>Alternatif:</b> ${esc(s.alt)}</p>` : ""}
+      ${s.links?.length ? `<p style="margin-top:8px">${s.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(" · ")}</p>` : ""}</section>`;
+  }
+
+  if (m.joins || neighbours.length) h += `<section><h3>Nasıl bağlanır</h3>${m.joins ? `<p>${esc(m.joins)}</p>` : ""}
+      ${neighbours.length ? `<div class="chips">${neighbours.map((n) => `<button class="chip" data-go="${n.id}" style="border-color:${n.color}">${esc(n.name)}</button>`).join("")}</div>` : ""}</section>`;
+  if (m.safety) h += `<section class="safety"><h3>Güvenlik</h3><p>${esc(m.safety)}</p></section>`;
+  h += `<div class="nav"><button data-nav="-1" ${i === 0 ? "disabled" : ""}>Önceki parça</button><button data-nav="1" ${i === PARTS.length - 1 ? "disabled" : ""}>Sonraki parça</button></div>`;
+  return h;
+}
+const card = $("#card");
+
+card.addEventListener("click", async (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.nav) { const i = PARTS.findIndex((d) => d.id === S.sel) + +t.dataset.nav; if (PARTS[i]) select(PARTS[i].id); }
+  else if (t.dataset.go) select(t.dataset.go);
+  else if (t.dataset.copy) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Kopyalandı"; setTimeout(() => (t.textContent = t.dataset.copy), 1200); } catch { /* clipboard blocked: the text is still visible */ } }
+});
+
+function select(id) {
+  repaint = true;
+  S.sel = id;
+  for (const [k, p] of P) p.btn.setAttribute("aria-current", k === id ? "true" : "false");
+  const reading = S.tab === "card" && !!id;
+  card.hidden = !reading;
+  for (const partList of [list, $("#summary"), $("#info")]) partList.hidden = reading;
+  if (!id) { if (S.tab === "card") { panel.refresh(); panel.save(); } return; }
+  const part = P.get(id);
+  part.vis = true;
+  part.btn.closest("li").querySelector("input").checked = true;
+  if (reading) {
+    card.innerHTML = cardHTML(part.def);
+    panel.refresh();
+    panel.save();
+  }
+}
+
+// ---------- bill of materials ----------
+function bomHTML() {
+  const rows = PARTS.map((d) => { const m = d.make || {}, mode = m.mode || "buy";
+    const what = mode === "buy" ? (m.source?.names || []).join(" · ") : (m.materials || []).slice(0, 3).join(", ");
+    const qty = quantity(m.qty);
+    return `<tr class="pick" data-id="${d.id}"><td><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${d.color};margin-right:6px"></span><button type="button">${esc(d.name)}</button></td>
+      <td class="kod">${esc(d.kod || "")}</td><td><span class="tag ${mode}">${MODES[mode].t}</span></td><td class="${qty.length>10 ? "long" : ""}">${esc(qty)}</td><td>${esc(what)}</td></tr>`; }).join("");
+  return `<p class="muted">Malzeme listesi</p>
+  <table><thead><tr><th>Parça</th><th>Kod</th><th>Yol</th><th>Adet</th><th>Ne gerekir</th></tr></thead><tbody>${rows}</tbody></table>
+  ${TOOLS_ALL.length ? `<h3 style="margin:18px 0 6px;font-size:15px">Bütün iş için araçlar</h3><div class="chips">${TOOLS_ALL.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}`;
+}
+const TOOLS_ALL = [...new Set(PARTS.flatMap((d) => d.make?.tools || []))];
+$("#bom").innerHTML = bomHTML();
+$("#bom").addEventListener("click", (e) => { const r = e.target.closest("tr[data-id]"); if (r) { showTab("card"); select(r.dataset.id); } });
+
+const stepIndex = new Map(ORDER.map((id, n) => [id, n]));
+function setStep(n) { panel.open(n === null ? "card" : "build", n); }
+function showTab(name) { panel.open(name); }
+
+function resetView() {
+  const close = page.id === "monitor" && !page.kit && ["build","use"].includes(S.tab)
+    && S.sel !== "kol" && S.sel !== "hasta_kablolari";
+  grid.position.y = close ? 117 : .01;
+  controls.minDistance = fitDist(radius) * (close ? .09 : .45);
+  if (page.ward && S.step!==null && S.sel) {
+    const part=P.get(S.sel);
+    const aim=all.clone().union(boundsOf(part.obj).translate(part.dir.clone().multiplyScalar(S.explodeGoal).sub(part.obj.position)));
+    const target=aim.getCenter(new THREE.Vector3());
+    const view=VIEW_DIR.clone();
+    if (part.dir.z<0) view.z*=-1;
+    if (part.dir.x<0) view.x*=-1;
+    const distance=fitDist(aim.getSize(new THREE.Vector3()).length()*.54);
+    camGoal={pos:target.clone().addScaledVector(view,distance),target,t0:performance.now()};
+  } else if (close) {
+    const target = new THREE.Vector3(S.sel === "olcum_modulleri" ? 7 : 1,135,0);
+    const dir = new THREE.Vector3(.48,.25,1).normalize();
+    camGoal = {pos:target.clone().addScaledVector(dir,Math.max(90,122/camera.aspect)),target,t0:performance.now()};
+  } else {
+    overview(S.explodeGoal > .5 && S.step === null);
+    const distance = camGoal.pos.distanceTo(camGoal.target);
+    camGoal.pos.copy(camGoal.target).addScaledVector(VIEW_DIR,distance);
+  }
+}
+
+// Picking: drag > 6 px is a rotate, not a click. Hidden parts are skipped.
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function pick(ev) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  for (const h of ray.intersectObject(root, true)) {
+    const p = P.get(h.object.userData.part);
+    if (!p || !p.obj.visible || p.fade < 0.3) continue;
+    return h.object.userData.part;
+  }
+  return null;
+}
+let downAt = null;
+canvas.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; camGoal = null; });
+canvas.addEventListener("pointerup", (e) => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
+  if (S.drill==="pick" || S.drill==="fit") {
+    if (document.body.classList.contains("expanded")) $("#full").click();
+    return panel.hint();
+  }
+  const id = pick(e);
+  if (!id && S.tab !== "card") return;
+  if (id && document.body.classList.contains("expanded")) $("#full").click();
+  if (id) showTab("card");
+  select(id);
+});
+const tip = $("#tip");
+canvas.addEventListener("pointermove", (e) => {
+  if (e.buttons) { tip.hidden = true; return; }
+  const id = pick(e); S.hover = id;
+  canvas.style.cursor = id ? "pointer" : "grab";
+  if (id) { tip.hidden = false; tip.textContent = `${P.get(id).def.name} · ${MODES[P.get(id).def.make?.mode || "buy"].t}`; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 12 + "px"; }
+  else tip.hidden = true;
+});
+canvas.addEventListener("pointerleave", () => { tip.hidden = true; S.hover = null; });
+
+// Toolbar
+const slider = $("#explode");
+function showSeparation() {
+  const choosing = S.drill==="pick" || S.drill==="fit";
+  const fixed = S.step!==null && !P.get(S.sel).dir.lengthSq();
+  slider.disabled = fixed || choosing;
+  $("#socket").hidden = S.drill!=="fit";
+  if (choosing) {
+    $("#btnExplode").disabled = S.drill==="pick";
+    $("#btnExplode span").textContent = S.drill==="fit" ? "Yerleştir" : "Parçayı seç";
+    return;
+  }
+  $("#btnExplode").disabled = fixed;
+  $("#btnExplode span").textContent = fixed ? "Sabit parça" : S.explodeGoal > .5 ? "Birleştir" : "Parçaları ayır";
+}
+const toggle = (btn, key) => { S[key] = !S[key]; btn.setAttribute("aria-pressed", S[key]); };
+slider.addEventListener("input", () => { S.explodeGoal = +slider.value; showSeparation(); });
+$("#btnExplode").addEventListener("click", () => {
+  if (S.drill==="fit") return panel.place();
+  S.explodeGoal = S.explodeGoal > 0.5 ? 0 : 1; slider.value = S.explodeGoal; showSeparation(); if (!S.sel) overview(S.explodeGoal > 0.5); });
+slider.addEventListener("change", () => { if (!S.sel) overview(S.explodeGoal > 0.5); });
+$("#btnColor").addEventListener("click", (e) => toggle(e.currentTarget, "color"));
+$("#btnLabels").addEventListener("click", (e) => toggle(e.currentTarget, "labels"));
+$("#btnIsolate").addEventListener("click", (e) => toggle(e.currentTarget, "isolate"));
+if (MOTIONS.length) { const b = $("#btnMotion"); b.hidden = false; b.textContent = MOTIONS[0].name || "Hareket";
+  b.addEventListener("click", () => { S.playing = !S.playing; b.setAttribute("aria-pressed", S.playing); }); }
+$("#btnReset").addEventListener("click", () => {
+  if (S.tab === "card") select(null);
+  slider.value = 0; S.explodeGoal = 0;
+  showSeparation();
+  resetView();
+});
+for (const [id, k] of [["zoomIn",.82],["zoomOut",1/.82]]) {
+  $("#"+id).onclick = () => {
+    camGoal = null;
+    camera.position.sub(controls.target).multiplyScalar(k).add(controls.target);
+  };
+}
+$("#full").onclick = () => {
+  const expanded = document.body.classList.toggle("expanded");
+  $(".top").inert = expanded;
+  $("#learn").inert = expanded;
+  $("#full").setAttribute("aria-pressed", expanded);
+  $("#full").title = expanded ? "Derse dön" : "Görünümü büyüt";
+  $("#full").setAttribute("aria-label", $("#full").title);
+};
+
+addEventListener("keydown", (e) => {
+  if (e.target.closest("input[type=range]") || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "escape") {
+    if (document.body.classList.contains("expanded")) $("#full").click();
+    else $("#btnReset").click();
+  }
+  else if (!document.body.classList.contains("expanded") && ["arrowright","arrowleft"].includes(k)) $(k === "arrowright" ? "#next" : "#prev").click();
+  else if (e.target !== canvas) return;
+  else if (k === "e") $("#btnExplode").click();
+  else if (k === "c") $("#btnColor").click();
+  else if (k === "l") $("#btnLabels").click();
+  else if (k === "i") $("#btnIsolate").click();
+  else if (k === "r") $("#btnReset").click();
+  else if (k === "m" && MOTIONS.length) $("#btnMotion").click();
+
+});
+
+function resize() {
+  repaint = true;
+  const r = canvas.parentElement.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+}
+new ResizeObserver(() => { resize(); if (!S.audit) resetView(); }).observe(canvas.parentElement); resize();
+camera.position.copy(center).addScaledVector(VIEW_DIR, fitDist(radius)); controls.target.copy(center);
+
+// Frame loop
+const tmp = new THREE.Vector3(), HL = new THREE.Color();
+let last = performance.now();
+const invalidate = () => { repaint = true; };
+controls.addEventListener("change", invalidate);
+for (const event of ["input","click","change","visibilitychange"]) document.addEventListener(event,invalidate,true);
+canvas.addEventListener("pointerleave",invalidate);
+document.fonts.ready.then(invalidate);
+let lastHover;
+function frame(now) {
+  const dt = Math.max(0, Math.min((now - last) / 1000, 0.05)); last = now;
+  if (document.hidden || S.audit) { repaint=true; requestAnimationFrame(frame); return; } // the audit owns the pose while it runs
+  const moving = camGoal || S.explode!==S.explodeGoal || (S.motion && S.playing && !reduced);
+  const rate = reduced ? 1e3 : 1;
+  S.explode = follow(S.explode, S.explodeGoal, 3.2 * rate, dt);
+  if (camGoal) {
+    camera.position.lerp(camGoal.pos, 1 - Math.exp(-4 * rate * dt));
+    controls.target.lerp(camGoal.target, 1 - Math.exp(-4 * rate * dt));
+    if (camera.position.distanceTo(camGoal.pos) < 0.2 || now - camGoal.t0 > 2200) {
+      camera.position.copy(camGoal.pos);
+      controls.target.copy(camGoal.target);
+      camGoal = null;
+    }
+  }
+  controls.update();
+  clampView();
+  if (!repaint && !moving && lastHover===S.hover) {
+    requestAnimationFrame(frame);
+    return;
+  }
+  lastHover = S.hover;
+  repaint = false;
+  if (S.motion && S.playing && !reduced) { S.mt = (S.mt + dt / (S.motion.duration || 4)) % 1; S.motion.apply(S.mt, ctx); }
+  applyExplode(S.explode, dt);
+  const shown = [];
+  const r = canvas.getBoundingClientRect();
+  if (S.drill==="fit") {
+    const p = P.get(S.sel);
+    // Hedef, parçanın takılı konumdaki sınır kutusunun merkezini izler.
+    const pos = boundsOf(p.obj).getCenter(tmp).sub(p.obj.position).add(p.home).project(camera);
+    const target = $("#socket"), w = canvas.clientWidth, h = canvas.clientHeight;
+    target.hidden = Math.abs(pos.x)>1 || Math.abs(pos.y)>1 || Math.abs(pos.z)>1;
+    target.style.left = Math.max(23, Math.min(w-23,(pos.x+1)*w/2))+"px";
+    target.style.top = Math.max(23, Math.min(h-23,(1-pos.y)*h/2))+"px";
+  }
+  for (const [id, p] of P) {
+    // assembly step: parts after the current step are not on the model yet
+    const built = S.step === null || stepIndex.get(id) <= S.step;
+    const fadeGoal = (!p.vis && S.tab === "card") || !built ? 0 : S.step !== null || S.tab === "use" ? (S.isolate && S.sel && S.sel !== id ? 0 : 1)
+      : S.sel && S.sel !== id ? (S.isolate ? 0 : 0.28) : 1;
+    p.fade = follow(p.fade, fadeGoal, 8 * rate, dt);
+    if (p.fade !== fadeGoal) repaint = true;
+    p.obj.visible = built && p.fade > 0.02;
+    const hot = S.hover === id || S.sel === id;
+    for (const m of p.meshes) {
+      const mt = S.color ? m.userData.code : m.userData.real;
+      if (m.material !== mt) m.material = mt;
+      const bo = mt.userData.baseOpacity ?? 1; // proje eki: şeffaf malzeme (kapak) kendi saydamlığını korur
+      const tr = p.fade < 0.99 || bo < 1; if (mt.transparent !== tr) { mt.transparent = tr; mt.needsUpdate = true; } // three.js recompiles only on needsUpdate
+      mt.opacity = p.fade * bo; mt.depthWrite = p.fade > 0.6 && bo >= 1;
+      HL.set(p.def.color).multiplyScalar(hot ? (S.hover === id ? 0.3 : 0.16) : 0);
+      if (mt.emissive) mt.emissive.copy(HL); // proje eki: ekran malzemesi (MeshBasicMaterial) emissive taşımaz
+    }
+    const show = S.drill!=="pick" && S.drill!=="fit" && S.labels && p.obj.visible && p.fade > 0.5 && ((S.explode > 0.35 && S.step === null) || S.sel === id || S.hover === id);
+    if (show) {
+      p.lbl.classList.toggle("active", S.sel === id);
+      const b = boundsOf(p.obj); tmp.set((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2).project(camera);
+      if (S.sel === id && Math.abs(tmp.y) > 1) b.getCenter(tmp).project(camera);
+      const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
+
+      if (vis) shown.push({ p, x: ((tmp.x + 1) / 2) * r.width, y: ((1 - tmp.y) / 2) * r.height, pri: S.sel === id ? 0 : S.hover === id ? 1 : 2 });
+      else p.lbl.style.opacity = 0;
+    } else p.lbl.style.opacity = 0;
+  }
+  // Ok, parçanın mevcut ve takılı konumları arasındaki izdüşümü izler.
+  const arrow = $("#direction");
+  arrow.setAttribute("hidden","");
+  if (!S.drill && S.step !== null && S.sel && S.labels && S.explode > .1) {
+    const p = P.get(S.sel);
+    const a = boundsOf(p.obj).getCenter(new THREE.Vector3());
+    const b = a.clone().sub(p.obj.position).add(p.home).project(camera);
+    a.project(camera);
+    const w = canvas.clientWidth/2, h = canvas.clientHeight/2;
+    const dx = (b.x-a.x)*w, dy = (a.y-b.y)*h;
+    if (Math.hypot(dx,dy) > 55) {
+      arrow.removeAttribute("hidden");
+      arrow.style.left = ((1+a.x)*w + dx*.56)+"px";
+      arrow.style.top = ((1-a.y)*h + dy*.56)+"px";
+      arrow.style.transform = "translate(-50%,-50%) rotate("+Math.atan2(dy,dx)+"rad)";
+    }
+  }
+  shown.sort((a, b) => a.pri - b.pri);
+  const placed = [];
+  // Boyutların tümünü oku, sonra konumları yaz.
+  for (const L of shown) {
+    L.w = L.p.lbl.offsetWidth || 80;
+    L.hh = L.p.lbl.offsetHeight;
+  }
+  for (const L of shown) {
+    const {w,hh} = L;
+    L.x = Math.max(w/2+4, Math.min(r.width-w/2-4, L.x));
+    L.y = Math.max(hh+4, Math.min(r.height-56, L.y - (L.pri ? 4 : Math.min(60, r.height*.10))));
+    L.p.lbl.style.left = L.x + "px"; L.p.lbl.style.top = L.y + "px";
+    const bx = { x0: L.x - w / 2, x1: L.x + w / 2, y0: L.y - hh, y1: L.y };
+    const hit = placed.some((q) => bx.x0 < q.x1 && bx.x1 > q.x0 && bx.y0 < q.y1 && bx.y1 > q.y0);
+    L.p.lbl.style.opacity = hit ? 0 : 1; if (!hit) placed.push(bx);
+  }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+const panel = lessonPanel({page, ORDER, P, S, select, resetView, slider, showSeparation, esc});
+panel.load();
+addEventListener("hashchange", panel.load);
+requestAnimationFrame(frame);
+window.__exploded = { S, P, PARTS, ORDER, select, setStep, showTab, camera, controls, root, base, ctx, applyExplode, MOTIONS, THREE }; // test and audit hook
+</script>
+</body>
+</html>
