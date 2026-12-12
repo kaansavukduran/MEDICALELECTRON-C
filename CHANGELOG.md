@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 1.6.0 · Laboratuvar ve sterilizasyon
+
+- Işık mikroskobu, hemogram, biyokimya ve kan gazı analizörleri ile iki yıkama sistemi eklendi.
+- Örnek raporlarda yöntem, ölçü birimi ve izlenebilirlik bilgilerini bul. Temizlik, dezenfeksiyon ve sterilizasyon amaçlarını karşılaştır.
+
 ## 1.5.0 · Dijital radyoloji ve girişimsel görüntüleme
 
 - Sabit ve mobil röntgen, mamografi, anjiyografi ve mobil floroskopi modelleri eklendi.

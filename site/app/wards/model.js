@@ -165,6 +165,28 @@ function draw({shape,size:[w,h,d],position}) {
       break;
     }
     case "paddle": block("glass",1,1,1,0,0,0,.15);block("teal",1,1,.08,0,0,-.46);break;
+    case "eyepiece":
+      drum("dark",.84,1,.84);drum("rubber",1,.26,1,0,.36);
+      drum("lens",.66,.1,.66,0,.456); break;
+    case "objectives":
+      drum("grey",1,.28,1,0,.36);
+      for(const [x,z,mat] of [[0,.24,"blue"],[-.24,-.16,"red"],[.24,-.16,"yellow"]]){
+        drum("steel",.28,.72,.28,x,-.14,z);drum(mat,.29,.08,.29,x,-.32,z);
+      }
+      break;
+    case "door":
+      block("steel",1,1,.8,0,0,-.1);
+      block("dark",.85,.81,.16,0,0,.38);
+      block("glass",.74,.72,.04,0,0,.48);
+      block("zinc",.06,.42,.2,.45,0,.4);
+      break;
+    case "bath":
+      block("steel",1,.12,1,0,-.44);
+      for(const s of [-1,1]){
+        block("steel",1,.88,.06,0,.06,s*.47);
+        block("steel",.05,.88,.88,s*.475,.06);
+      }
+      break;
     default: throw Error("Geometri bulunamadı "+shape);
   }
   if(shape==="source") g.rotation.z=Math.PI;

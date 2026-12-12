@@ -7,10 +7,10 @@ function family(shapes,family,spec,process,check) {
 family("grip stop keyboard case button arm base","Gövde","Darbeye dayanıklı polimer",
   "Kalıptaki plastik soğurken büzülür. Duvar kalınlığının dengeli olması bağlantı yüzeyinin eğilmesini azaltır.",
   "Köşelerde çatlak veya birleşim çizgisinde açıklık var mı?");
-family("column bow blade rod slider cart table","Taşıyıcı","Alüminyum profil veya paslanmaz çelik",
+family("column door bath bow blade rod slider cart table","Taşıyıcı","Alüminyum profil veya paslanmaz çelik",
   "Profil kesilir, temas yüzeyleri işlenir. Kesit biçimi yük altındaki esnemeyi etkiler.",
   "Yükü taşıyan yüzeylerle bağlantı noktaları aynı hizada mı?");
-family("lens paddle glass","Optik","Saydam polimer veya optik cam",
+family("lens eyepiece objectives paddle glass","Optik","Saydam polimer veya optik cam",
   "Yüzeyler biçimlendirilip parlatılır. Yüzey eğriliği ve pürüzler ışığın izlediği yolu etkiler.",
   "Saydam yüzeyde görüşü engelleyen çizik ya da bulanıklık var mı?");
 family("beam source detector tubehead probe load lamp","Algılama ve enerji","Yalıtılmış dönüştürücü ve koruyucu kılıf",

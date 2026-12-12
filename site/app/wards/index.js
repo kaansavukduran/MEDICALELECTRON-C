@@ -1,9 +1,10 @@
+import laboratory from "./laboratory.js";
 import imaging from "./imaging.js";
 import critical from "./critical.js";
 import cardio from "./cardio.js";
 import emergency from "./emergency.js";
 import exam from "./exam.js";
 
-export const wards = [...exam,...emergency,...cardio,...critical,...imaging];
+export const wards = [...exam,...emergency,...cardio,...critical,...imaging,...laboratory];
 export const additions = wards.flatMap(room=>room.items);
 export const directory = wards.map(({items,...room})=>room);
