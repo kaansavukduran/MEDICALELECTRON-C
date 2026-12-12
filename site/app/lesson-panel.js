@@ -28,7 +28,8 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   // Katalogdan açılan derste geri oku, filtrelenmiş listeye döndürür.
   const origin = document.referrer ? new URL(document.referrer) : null;
   const list = new URL(kit ? "../yap.html" : "../kullanim.html",location.href);
-  const fromList = origin?.origin===list.origin && origin.pathname===list.pathname;
+  // Tema değişikliği sayfayı yeniler ve document.referrer artık dersin kendisi olur.
+  const fromList = history.state?.fromList ?? (origin?.origin===list.origin && origin.pathname===list.pathname);
   if (fromList) {
     const link = $(".home");
     link.href = list.href;
@@ -46,7 +47,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     const suffix = S.tab === "build" ? "/" + (build+1) :
       S.tab === "use" ? mode() + "/" + (use+1) : "";
     const hash = panes[S.tab][2]+suffix;
-    history.replaceState({build, use, answer, resume, route, resumeSheet, source, sheet:book.index, part:S.tab==="card" ? S.sel : null}, "", "#"+hash);
+    history.replaceState({fromList, build, use, answer, resume, route, resumeSheet, source, sheet:book.index, part:S.tab==="card" ? S.sel : null}, "", "#"+hash);
     if (reading()) return;
     if (S.tab==="use" && use===last && answer===correct) {
       remember(next() ? {name:next().ad, path:nextPath()+"/1/0",step:1,count:1,upNext:true} : null);

@@ -117,6 +117,18 @@ for (const width of [1280, 390]) {
       await search.fill("MONITOR");
       if (await matches.count()!==1 || !(await matches.first().getAttribute("href")).includes("monitor.html"))
         errors.push("Monitör araması başarısız");
+      else {
+        // Tema değişikliğindeki yeniden yükleme, filtrelenmiş listeyi unutturmamalı.
+        await matches.first().click();
+        await page.waitForURL("**/cihaz/monitor.html*");
+        await page.waitForFunction(() => !!window.__exploded);
+        await page.reload();
+        await page.waitForFunction(() => !!window.__exploded);
+        await page.locator(".home").click();
+        await page.waitForURL("**/kullanim.html");
+        if (await search.inputValue()!=="MONITOR" || await matches.count()!==1)
+          errors.push("Yenilemeden sonra aramaya dönülemedi");
+      }
       await search.fill("xyzxyz");
       if (!await page.isVisible("#no-match")) errors.push("Boş arama bildirimi yok");
       await page.locator(".lesson-search button").click();
