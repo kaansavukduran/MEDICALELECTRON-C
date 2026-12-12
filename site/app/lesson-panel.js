@@ -238,7 +238,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
         `<section class="context"><h2>${esc(name)}</h2><p>${esc(purpose)}</p></section>`).join("") +
         `<p class="caution">${page.clinical ? "Klinikte yalnız yetkili personel, üretici kılavuzunu ve kurum protokolünü izler." : "Eğitim devresini hastaya bağlama."}</p>`;
     } else if (step) {
-      body = `<h2>${esc(step[1])}</h2><p>${esc(step[2])}</p>${use===1?demoHTML(id):""}${part(P.get(step[0]).def)}`;
+      body = `<h2>${esc(step[1])}</h2><p>${esc(step[2])}</p>${demoHTML(id,use)}${part(P.get(step[0]).def)}`;
     } else {
       const {question,answers,why,correct:expected} = inCase() ? scenario : lesson;
       const response = inCase() ? caseAnswer : answer;

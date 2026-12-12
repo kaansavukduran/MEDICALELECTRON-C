@@ -126,7 +126,7 @@ import { devicePartsQ } from "../app/device-make.js";
 const TITLE = "Yıkayıcı dezenfektör: gerçek cihazın parçaları";
 const PARTS = devicePartsQ("yikayicidezenfektor");
 const MOTIONS = [];
-const page = {"id":"yikayicidezenfektor","kit":false,"ward":true,"ad":"Yıkayıcı dezenfektör","lesson":{"contexts":[["Sterilizasyon birimi","Uygun ekipmanda kontrollü yıkama ve dezenfeksiyon sağlar."],["Kalite yönetimi","Çevrim kayıtlarının izlenmesini destekler."]],"steps":[["unit1","İşlem kabini","Örnek ekipman kaydıyla cihaz kimliğini karşılaştır."],["unit2","Kapı","Sanal ekranda kapı uyarısıyla tamamlanma işaretini ayırt et."],["unit3","Kayıt paneli","Örnek raporda eksik kayıt varsa sorumlu birime bildir."]],"scenario":{"part":"unit3","question":"Çevrim kimliği okunamıyor. Hangi bilgi kaybolur?","answers":["Cihaz boyutu","Yük ile rapor eşleşmesi"],"correct":1,"why":"İzlenebilirlik için işlem kaydının ilgili yükle eşleşmesi gerekir."},"question":"Dezenfeksiyon kaydı sterilizasyon kanıtı mı?","answers":["Hayır","Evet"],"correct":0,"why":"Her aşama kendi doğrulama kaydını gerektirir."},"clinical":true,"next":{"id":"kuvoz","ad":"Bebek küvözü"},"nextKit":null};
+const page = {"id":"yikayicidezenfektor","kit":false,"ward":true,"ad":"Yıkayıcı dezenfektör","lesson":{"contexts":[["Sterilizasyon birimi","Uygun ekipmanda kontrollü yıkama ve dezenfeksiyon sağlar."],["Kalite yönetimi","Çevrim kayıtlarının izlenmesini destekler."]],"steps":[["unit1","İşlem kabini","Örnek ekipman kaydıyla cihaz kimliğini karşılaştır."],["unit2","Kapı","Sanal ekranda kapı uyarısıyla tamamlanma işaretini ayırt et."],["unit3","Kayıt paneli","Örnek raporda eksik kayıt varsa sorumlu birime bildir."]],"scenario":{"part":"unit3","question":"Çevrim kimliği okunamıyor. Hangi bilgi kaybolur?","answers":["Cihaz boyutu","Yük ile rapor eşleşmesi"],"correct":1,"why":"İzlenebilirlik için işlem kaydının ilgili yükle eşleşmesi gerekir."},"question":"Dezenfeksiyon kaydı sterilizasyon kanıtı mı?","answers":["Hayır","Evet"],"correct":0,"why":"Her aşama kendi doğrulama kaydını gerektirir."},"clinical":true,"next":{"id":"cerrahimikroskop","ad":"Ameliyat mikroskobu"},"nextKit":null};
 for (const part of PARTS) {
   const entry = production(page.kit ? page.kitId : page.id,part.id);
   if (!entry?.process || !entry?.check) throw Error("Üretim örneği eksik: "+part.id);
@@ -327,7 +327,7 @@ function cardHTML(d) {
 
   const other = PARTS.slice(i+1).concat(PARTS.slice(0,i)).find(o=>o.name!==d.name && o.plain!==d.plain);
   if (other) {
-    const options = i%2 ? [other,d] : [d,other];
+    const options = Math.random()<.5 ? [other,d] : [d,other];
     h += `<section data-challenge><h3>Parçayı bul</h3><p>${esc(d.plain)}</p><p class="muted">Modelde dokun veya adını seç.</p>
       ${options.map((o,j)=>`<button class="answer" data-guess="${esc(o.id)}"><span>${j?"B":"A"}</span>${esc(o.name)}</button>`).join("")}
       <p role="status"></p></section>`;

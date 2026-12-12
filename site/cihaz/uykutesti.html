@@ -126,7 +126,7 @@ import { devicePartsQ } from "../app/device-make.js";
 const TITLE = "Polisomnografi: gerçek cihazın parçaları";
 const PARTS = devicePartsQ("uykutesti");
 const MOTIONS = [];
-const page = {"id":"uykutesti","kit":false,"ward":true,"ad":"Polisomnografi","lesson":{"contexts":[["Uyku laboratuvarı","Solunum, beyin etkinliği ve oksijenlenmeyi birlikte izler."],["Göğüs hastalıkları","Uyku sırasında solunum olaylarını değerlendirmeye yardım eder."]],"steps":[["unit1","Çok kanallı kayıtçı","Örnek gece kaydının başlangıç saatini doğrula."],["unit2","Solunum kemeri","Efor izini hava akımıyla birlikte oku."],["unit3","Oksimetre kanalı","Kayıp sinyal ile gerçek düşüşü ayırmak için kaliteye bak."],["unit4","Kayıt göstergesi","Uyku evresi ve olay işaretlerinin hizasını kontrol et."]],"scenario":{"part":"unit2","question":"Efor kanalı kesilmiş. Solunum olayı nasıl raporlanır?","answers":["Kanal kaybı belirtilir","Efor yok sayılır"],"correct":0,"why":"Kayıp kanal fizyolojik hareketsizlik kanıtı değildir."},"question":"Neden ortak zaman kullanılır?","answers":["Grafik rengini belirlemek için","Eşzamanlı değişimleri karşılaştırmak için"],"correct":1,"why":"Olaylar farklı sinyallerde gecikmeli görünebilir."},"clinical":true,"next":{"id":"kapnograf","ad":"Kapnograf"},"nextKit":null};
+const page = {"id":"uykutesti","kit":false,"ward":true,"ad":"Polisomnografi","lesson":{"contexts":[["Uyku laboratuvarı","Solunum, beyin etkinliği ve oksijenlenmeyi birlikte izler."],["Göğüs hastalıkları","Uyku sırasında solunum olaylarını değerlendirmeye yardım eder."]],"steps":[["unit1","Çok kanallı kayıtçı","Örnek gece kaydının başlangıç saatini doğrula."],["unit2","Solunum kemeri","Efor izini hava akımıyla birlikte oku."],["unit3","Oksimetre kanalı","Kayıp sinyal ile gerçek düşüşü ayırmak için kaliteye bak."],["unit4","Kayıt göstergesi","Uyku evresi ve olay işaretlerinin hizasını kontrol et."]],"scenario":{"part":"unit2","question":"Efor kanalı kesilmiş. Solunum olayı nasıl raporlanır?","answers":["Kanal kaybı belirtilir","Efor yok sayılır"],"correct":0,"why":"Kayıp kanal fizyolojik hareketsizlik kanıtı değildir."},"question":"Neden ortak zaman kullanılır?","answers":["Grafik rengini belirlemek için","Eşzamanlı değişimleri karşılaştırmak için"],"correct":1,"why":"Olaylar farklı sinyallerde gecikmeli görünebilir."},"clinical":true,"next":{"id":"dermatoskop","ad":"Dermatoskop"},"nextKit":null};
 for (const part of PARTS) {
   const entry = production(page.kit ? page.kitId : page.id,part.id);
   if (!entry?.process || !entry?.check) throw Error("Üretim örneği eksik: "+part.id);
@@ -327,7 +327,7 @@ function cardHTML(d) {
 
   const other = PARTS.slice(i+1).concat(PARTS.slice(0,i)).find(o=>o.name!==d.name && o.plain!==d.plain);
   if (other) {
-    const options = i%2 ? [other,d] : [d,other];
+    const options = Math.random()<.5 ? [other,d] : [d,other];
     h += `<section data-challenge><h3>Parçayı bul</h3><p>${esc(d.plain)}</p><p class="muted">Modelde dokun veya adını seç.</p>
       ${options.map((o,j)=>`<button class="answer" data-guess="${esc(o.id)}"><span>${j?"B":"A"}</span>${esc(o.name)}</button>`).join("")}
       <p role="status"></p></section>`;

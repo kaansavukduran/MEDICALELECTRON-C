@@ -312,3 +312,10 @@ body[data-view=card] .progress-row{min-height:44px}
   #card [data-challenge] .muted{display:none}
   #card [data-challenge] h3::after{content:" · Dokun veya seç"}
 }
+
+.experiment .rays,.experiment .slide{stroke:var(--acc)}
+.experiment.active .slide{transform:translateX(144px)}
+@media(prefers-reduced-motion:no-preference){
+  .experiment .slide{transition:transform .6s}
+  .experiment .lost{transition:opacity .45s}
+}

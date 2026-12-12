@@ -28,6 +28,11 @@ async function checkHospital(page) {
   });
   const samePose = (a,b) => a.every((value,i) => Math.abs(value-b[i]) < 1e-7);
   await settle("hastane");
+  const viewDir = () => page.evaluate(()=>{
+    const {camera,controls}=window.__hastane;
+    return camera.position.clone().sub(controls.target).normalize().toArray();
+  });
+  const entryDir=await viewDir();
   await marker("yogun-bakim").press("Enter");
   await settle("oda");
   await marker("monitor").click();
@@ -56,6 +61,7 @@ async function checkHospital(page) {
   // Farklı kattaki bir cihazı aç ve geri dönüşlerde katın korunduğunu doğrula.
   await page.evaluate(()=>window.__hastane.go("#kat-1"));
   await settle("hastane");
+  if (!samePose(entryDir,await viewDir())) throw Error("Kat değiştirirken kamera açısı değişti");
   await marker("kardiyo").click();
   await settle("oda");
   await marker("holter").click();

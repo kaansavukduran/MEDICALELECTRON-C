@@ -18,13 +18,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const codes = new Set(ALL_PARTS.map((p) => p.kod));
 const problems = [];
 
-// 2.0 hastane envanteri. Her ders tek odaya ve doğru model parçalarına bağlı olmalı.
+// 2.2 hastane envanteri. Her ders tek odaya ve doğru model parçalarına bağlı olmalı.
 const hospital = [...ROOMS,...directory];
 const roomIds = hospital.map(r=>r.id);
 const devices = hospital.flatMap(r=>r.cihazlar.map(c=>c.id).filter(Boolean));
 if (new Set(roomIds).size!==roomIds.length || new Set(devices).size!==devices.length)
   problems.push("Yinelenen oda veya cihaz adresi");
-if (additions.length<54 || Object.keys(clinical).length<76) problems.push("2.0 cihaz envanteri eksik");
+if (additions.length<64 || Object.keys(clinical).length<86) problems.push("2.2 cihaz envanteri eksik");
 for (const id of Object.keys({...clinical,...workshop})) {
   if (!devices.includes(id)) problems.push(id+" için hastanede oda yok");
 }

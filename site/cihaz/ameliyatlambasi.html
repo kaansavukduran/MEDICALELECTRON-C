@@ -327,7 +327,7 @@ function cardHTML(d) {
 
   const other = PARTS.slice(i+1).concat(PARTS.slice(0,i)).find(o=>o.name!==d.name && o.plain!==d.plain);
   if (other) {
-    const options = i%2 ? [other,d] : [d,other];
+    const options = Math.random()<.5 ? [other,d] : [d,other];
     h += `<section data-challenge><h3>Parçayı bul</h3><p>${esc(d.plain)}</p><p class="muted">Modelde dokun veya adını seç.</p>
       ${options.map((o,j)=>`<button class="answer" data-guess="${esc(o.id)}"><span>${j?"B":"A"}</span>${esc(o.name)}</button>`).join("")}
       <p role="status"></p></section>`;

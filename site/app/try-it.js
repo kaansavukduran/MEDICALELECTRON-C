@@ -26,15 +26,34 @@ const trace = {
     <path class="plot" d="M48 46h11l8-6 8 6h8l4 11 6-37 7 43 6-17h12q8-14 16 0h20l8-6 8 6h8l4 11 6-37 7 43 6-17h9q8-14 16 0h5"/>
     <path class="lost" d="M130 33l18 18m0-18l-18 18"/>`
 };
+const measure = {
+  start:"Çeneyi aç", stop:"Sıfıra dön",
+  off:"Çeneler bitişik. Başlangıç değeri 0 mm.", on:"Açıklık 18 mm. Santimetreye çevirmek için 10’a böl.",
+  drawing:`<path d="M19 12h238v21H19Z M30 33v40h8V33"/>
+    ${Array.from({length:28},(_,i)=>`<path d="M${38+8*i} 12v${i%5 ? 5 : 11}"/>`).join("")}
+    <g class="slide"><path d="M38 33v40h8V33M32 8h22v29H32Z"/></g>
+    <path class="lost" d="M42 54h136m-130-6-6 6 6 6m124-12 6 6-6 6"/>`
+};
+const stereo = {
+  start:"İkinci açıyı ekle", stop:"Tek açıya dön",
+  off:"Tek kameradan bakınca noktanın derinliği belirsiz.", on:"İki eşleşen görüş ışınının kesişimi, noktanın yerini verir.",
+  drawing:`<rect x="15" y="6" width="30" height="16" rx="4"/><path class="rays" d="M30 22l126 55"/>
+    <g class="lost"><rect x="231" y="6" width="30" height="16" rx="4"/>
+    <path d="M246 22L138 69"/><circle cx="138" cy="69" r="6"/></g>`
+};
 const demos = new Map();
 for (const [demo,ids] of [
-  [light,"laringoskop otoskop oftalmoskop ameliyatlambasi baslambasi woods dermatoskop"],
+  [measure,"kumpas"], [stereo,"yuztarayici"],
+  [light,"laringoskop otoskop oftalmoskop ameliyatlambasi baslambasi dermatoskop"],
   [lens,"mikroskop biyomikroskop lup trikoskop cerrahimikroskop"],
   [flow,"volumetrik aspirator cerrahiaspirator yuksekakis pompa konsantrator nebulizator"],
   [trace,"holter ekg efor monitor"]
 ]) for (const key of ids.split(" ")) demos.set(key,demo);
 
-export function demoHTML(id) {
+// Kullanım adımlarında şemayı ilgili bileşenle birlikte göster.
+const demoStep={kumpas:3,yuztarayici:5,lup:2,baslambasi:3,cerrahimikroskop:5,trikoskop:2};
+export function demoHTML(id,step) {
+  if (step!==undefined && step!==(demoStep[id] || 1)) return "";
   const demo=demos.get(id);
   if (!demo) return "";
   return `<div class="experiment"><svg viewBox="0 0 276 84" aria-hidden="true">${demo.drawing}</svg>

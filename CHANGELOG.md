@@ -1,5 +1,11 @@
 # Sürüm geçmişi
 
+## 2.2.0 · Estetik ve plastik cerrahi, mikrocerrahi ve dermatoloji
+
+- Üç oda ve on cihaz eklendi. Hastanede 86 cihaz ve dört elektronik atölye aracı için 90 ders bulunuyor.
+- Üçüncü katta cerrahi lup, baş lambası, kumpas ve 3B yüz tarayıcıyı incele. Şemalarda çeneyi hareket ettir veya ikinci bakış açısının derinlik bilgisine katkısını gör.
+- Dört katta aynı çapraz kamera yönünü ve parça turunda ilerlemeyi denetleyen testler eklendi. Modeller ve örnek veriler yalnızca eğitim içindir.
+
 ## 2.1.0 · Parçaları keşfet ve modelde bul
 
 - Parça kartlarını tek konulu adımlara böldük. Parçayı yakından gör, bağlantıyı 3B modelde izle ve öğrendiğin parçayı modelde ya da seçeneklerde bul.

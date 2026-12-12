@@ -21,6 +21,71 @@ function draw({shape,size:[w,h,d],position},id) {
   const dial=(mat,W,H,x,y,layer=0)=>drum(mat,W,H,.06,x,y,.47+layer*.006/d,"z");
   const keys=()=>[-.25,0,.25].forEach((x,i)=>dial(i===2?"teal":"grey",.12,.09,x,-.32));
   switch(shape) {
+    case "headband": case "ring": case "spectacles": {
+      const shape2d=new THREE.Shape();
+      shape2d.absarc(0,0,.5,0,2*Math.PI,false);
+      const hole=new THREE.Path();
+      hole.absarc(0,0,shape==="headband"?.46:.41,0,2*Math.PI,true);
+      shape2d.holes.push(hole);
+      const rim=new THREE.ExtrudeGeometry(shape2d,{depth:1,bevelEnabled:false,curveSegments:24});
+      rim.translate(0,0,-.5);
+      if(shape==="headband") rim.rotateX(Math.PI/2);
+      const glasses=shape==="spectacles";
+      for(const x of glasses ? [-.215,.215] : [0]) {
+        const m=new THREE.Mesh(rim,shape==="ring"?M.steel:M.dark);
+        m.scale.set(glasses?w*.43:w,h,d);
+        m.position.x=w*x; g.add(m);
+        if(glasses) drum("glass",.36,.86,.2,x,0,.4,"z");
+      }
+      if(glasses){
+        block("teal",.18,.16,.85,0,.1);
+        for(const s of [-1,1])block("dark",.09,.19,.85,s*.455,.04);
+      } else if(shape==="headband")block("teal",.23,.8,.09,0,0,-.455);
+      break;
+    }
+    case "loupe":
+      drum("dark",1,1,.26,0,0,-.37,"z");
+      drum("steel",.77,.77,.5,0,0,.01,"z");
+      drum("teal",.81,.81,.07,0,0,.19,"z");
+      drum("rubber",.95,.95,.22,0,0,.37,"z");
+      drum("lens",.77,.77,.02,0,0,.49,"z");
+      break;
+    case "polar":
+      drum("dark",1,1,.92,0,0,-.04,"z");
+      drum("lens",.9,.9,.08,0,0,.46,"z");
+      break;
+    case "ruler":
+      block("steel",1,1,.94,0,0,-.03);
+      for(let i=0;i<41;i++)block("dark",.004,i%5?.22:.45,.06,i*.024-.48,.18,.47);
+      break;
+    case "jaw":
+      block("steel",1,.75,1,0,-.125);block("grey",.6,.25,1,0,.375);break;
+    case "binocular":
+      for(const x of [-.25,.25]){
+        drum("steel",.5,1,.78,x,0,-.11,"z");
+        drum("rubber",.5,1,.18,x,0,.37,"z");
+        drum("lens",.37,.74,.04,x,0,.48,"z");
+      }
+      break;
+    case "spring":
+      block("zinc",1,1,.13,0,0,-.435);
+      for(const x of [-.4,.4]){
+        block("steel",.2,.92,.87,x,0,.065);
+        for(let i=0;i<8;i++)block("grey",.2,.08,.018,x,.46,i*.041-.2);
+      }
+      break;
+    case "tip":
+      block("steel",1,1,.65,0,0,-.175);
+      block("zinc",.55,.66,.35,0,0,.325);
+      break;
+    case "joint":
+      block("steel",1,.88,1);drum("grey",.45,.06,.7,0,.47);break;
+    case "clamp":
+      for(const x of [-.22,.22]){
+        block("steel",.42,1,.66,x,0,-.17);
+        block("grey",.27,.76,.34,x*.7,0,.33);
+      }
+      break;
     case "grip": case "rod": case "bottle": case "tank":
       drum(shape==="grip"?"dark":shape==="rod"?"steel":"clear",.97,1,.97);
       drum("teal",1,.085,1,0,.425);
