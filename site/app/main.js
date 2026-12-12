@@ -102,13 +102,10 @@ function pose(target, dir, halfWidth, halfHeight) {
   return [target.clone().addScaledVector(dir.normalize(),distance),target];
 }
 function overviewPose() {
-  if(floor) {
-    const cols=Math.min(3,activeRooms.length), rows=Math.ceil(activeRooms.length/cols);
-    return pose(new THREE.Vector3(0,.6,.2),new THREE.Vector3(0,2,1),cols*3.6,rows*2.55+1.7);
-  }
-  const narrow = camera.aspect < 1.05;
-  return pose(new THREE.Vector3(0,.18,1.22), narrow ? new THREE.Vector3(0,2.6,1) : new THREE.Vector3(.64,1.32,1),
-    narrow ? 11.1 : 13.6, narrow ? 10.9 : 10.65);
+  // Tüm katlarda bakış yönü aynı. İki sıralı katlar biraz daha yakına sığar.
+  const compact = floor && activeRooms.length <= 6;
+  return pose(new THREE.Vector3(0,.18,1.22),new THREE.Vector3(.64,1.32,1),
+    compact ? 12.35 : 13.6, compact ? 9 : 10.65);
 }
 function roomPose(id) {
   const c = rooms[id].center.clone();
@@ -450,6 +447,14 @@ renderer.setAnimationLoop(() => {
   const lim = state.mode === "cihaz" ? VIEW_LIMIT.cihaz : VIEW_LIMIT.hastane;
   limTmp.copy(controls.target).clamp(lim.min, lim.max).sub(controls.target);
   if (limTmp.lengthSq() > 0) { controls.target.add(limTmp); camera.position.add(limTmp); }
+  // Uzak planda 1 cm'lik sabit yakın düzlem, 4 mm'lik atölye matıyla ahşabı
+  // aynı derinliğe yuvarlayabiliyor. Cihaz incelemesinde yakın görüşü koru.
+  const near = state.mode === "cihaz" ? 0.01 : controls.getDistance() / 20;
+  if (camera.near !== near) {
+    camera.near = near;
+    camera.updateProjectionMatrix();
+    repaint = true;
+  }
   camera.updateMatrixWorld();
   const moved = !lastView.equals(camera.matrixWorld);
   markers.update(camera,moved || repaint);

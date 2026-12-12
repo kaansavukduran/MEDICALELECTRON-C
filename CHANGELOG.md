@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 2.0.1 · Kat görünümü ve atölye masası
+
+- Giriş ve üst katlar artık aynı çapraz açıyla açılıyor.
+- Hastanede kamerayı döndürürken veya uzaklaştırırken turkuaz matın içinden ahşap yüzeyin görünmesine yol açan derinlik hatası düzeltildi. Matın kalınlığı ve cihazların konumları korundu.
+
 ## 2.0.0 · Dört katta 80 etkileşimli ders
 
 - 29 odada 76 hastane cihazını ve dört elektronik atölye aracını keşfet. Üç yeni katta 54 cihazın 224 parçasını sanal ortamda birleştir.

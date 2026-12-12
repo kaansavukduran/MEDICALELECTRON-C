@@ -40,6 +40,24 @@ for (const [name, url, width, height, touch] of CASES) {
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(BASE + url);
   await page.waitForTimeout(2500);
+  if (url === "index.html") {
+    // En uzak planda da mat ile altındaki ahşap 24 bitlik derinlik
+    // tamponunda birkaç basamakla ayrılmalı. Ardından yakınlaşmayı sına.
+    const gap = await page.evaluate(async () => {
+      const {camera, controls, devices} = window.__hastane;
+      const start = camera.position.clone();
+      camera.position.sub(controls.target).setLength(controls.maxDistance).add(controls.target);
+      await new Promise(requestAnimationFrame);
+      const mat = devices.esp32.getWorldPosition(camera.position.clone());
+      const wood = mat.clone();
+      wood.y -= 0.004;
+      const steps = (wood.project(camera).z - mat.project(camera).z) * 0.5 * (2 ** 24 - 1);
+      camera.position.copy(start);
+      await new Promise(requestAnimationFrame);
+      return steps;
+    });
+    if (!(gap >= 4)) errors.push("Atölye matı ile ahşap yeterince ayrılmıyor: " + gap);
+  }
   const box = await (await page.$("canvas")).boundingBox();
   await page.evaluate(() => scrollTo(0, 0));
   const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
