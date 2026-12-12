@@ -85,6 +85,8 @@ for (const width of [1280, 390]) {
     await page.goto(BASE + relative(SITE, file));
     await page.waitForTimeout(rel0(file) === "index.html" || /^(yap|cihaz)\//.test(rel0(file)) ? 2500 : 400);
     const info = await page.evaluate(() => ({
+      fold: !!document.querySelector("details"),
+      tall: innerWidth <= 860 && document.documentElement.scrollHeight > innerHeight + 1,
       side: document.documentElement.scrollWidth > innerWidth + 1,
       warn: document.body.innerText.includes("EĞİTİM MODELİ – TANI İÇİN DEĞİL"),
       links: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")).filter((h) => !/^(https?:|#|mailto:)/.test(h)),
@@ -94,8 +96,21 @@ for (const width of [1280, 390]) {
       const target = join(dirname(file), h.split("#")[0]);
       if (!existsSync(target)) errors.push("kırık bağlantı: " + h);
     }
+    if (info.fold) errors.push("Açılır ayrıntı bulundu");
+    if (info.tall) errors.push("Sayfa telefon ekranından taşıyor");
     if (info.side) errors.push("yatay kaydırma var");
     if (!info.warn) errors.push("'EĞİTİM MODELİ – TANI İÇİN DEĞİL' yazısı yok");
+    if (width===390 && rel==="kullanim.html") {
+      const works = await page.evaluate(() => {
+        const main = document.querySelector("main");
+        const [prev,,next] = document.querySelector(".reader-controls").children;
+        next.click();
+        const moved = main.scrollLeft >= main.clientWidth;
+        prev.click();
+        return moved && main.scrollLeft===0;
+      });
+      if (!works) errors.push("Kullanım listesinin sayfaları arasında geçilemiyor");
+    }
     if (/^(yap|cihaz)\//.test(rel)) {
       const lesson = lessons[rel.split("/")[1].slice(0,-5)];
       if (rel.startsWith("cihaz/") && !lesson) errors.push("Kullanım dersi bulunamadı");
@@ -111,27 +126,42 @@ for (const width of [1280, 390]) {
           const r = next.getBoundingClientRect();
           return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1;
         };
+        const finishPage = () => {
+          for (let n=0; n<20 && next.textContent.includes("Devam"); n++) {
+            if (!visible() || next.disabled) { problems.push("Devam görünmüyor"); break; }
+            next.click();
+          }
+          if ($("#main").scrollHeight > $("#main").clientHeight + 1) problems.push("Ders taşması");
+        };
         $("#tabBuild").click();
         api.setStep(ORDER.length - 1);
+        finishPage();
         if (!visible() || next.disabled || !next.textContent.includes("Kullanıma geç")) problems.push("Montajdan çıkılamıyor");
         $("#tabBom").click();
         $("tr.pick button").click();
-        next.click();
+        if ($("#resume").hidden || !$("#card h2")) problems.push("Parça bilgisi veya dönüş eksik");
+        $("#resume").click();
+        finishPage();
         if (S.step !== ORDER.length - 1) problems.push("Parça kartından dönüşte adım kayboldu");
         if (!lesson) return problems;
         next.click();
         if (S.tab !== "use") return problems.concat("Kullanım dersi açılmadı");
-        $('[data-place="1"]').click();
-        if ($(".context").textContent !== lesson.contexts[1][1]) problems.push("Kullanım amacı değişmedi");
+        const contexts = [...document.querySelectorAll(".context p")];
+        if (lesson.contexts.some(([,text],i)=>contexts[i]?.textContent!==text)) problems.push("Kullanım amacı doğrudan gösterilmedi");
+        finishPage();
         for (const [id] of lesson.steps) {
           next.click();
           if (S.sel !== id || !P.has(id)) problems.push("Ders parçası bulunamadı: " + id);
+          finishPage();
         }
         next.click();
         if (!$(".answer")) return problems.concat("Pratik sorusu eksik");
         $('[data-answer="'+(1-lesson.correct)+'"]').click();
+        finishPage();
         if (!next.disabled || !$(".feedback")) problems.push("Yanlış yanıta geri bildirim yok");
+        $("#retry").click();
         $('[data-answer="'+lesson.correct+'"]').click();
+        finishPage();
         if (!visible() || next.disabled) problems.push("Sonraki derse geçilemiyor");
         return problems;
       }, lesson);

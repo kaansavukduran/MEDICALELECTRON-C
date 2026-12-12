@@ -1,3 +1,4 @@
+import { sheets } from "./sheets.js";
 const symbols={
 pulse:'M0 12h6l3-9 5 18 3-9h7',info:'M12 7h.01M12 11v6M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0',sun:'M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 0-10 0 5 5 0 0 0 10 0',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',back:'M20 12H4m7-7-7 7 7 7',right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',cube:'M12 2 2.5 7.2V17L12 22l9.5-5V7.2ZM2.5 7.2 12 12.5l9.5-5.3M12 12.5V22M7.3 4.7l9.5 5',done:'M6 12l4 4 8-9M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0',list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',refresh:'M3 3v6h6M3.5 9a9 9 0 1 1 .5 8',expand:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6',minus:'M5 12h14',plus:'M12 5v14M5 12h14',layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM12 6v4'};
 export const icon = id => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${symbols[id]}"/></svg>`;
@@ -12,15 +13,17 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
   const {lesson, kit, id, kitId} = page;
   const {contexts, steps, question, answers, correct, why} = lesson;
   const last = steps.length + 1;
-  let build = 0, use = 0, place = 0, answer = null, resume = "build";
-  let route = "montaj";
+  let build = 0, use = 0, answer = null, resume = "build";
+  let route = "montaj", resumeSheet = 0;
+  let source = null;
+
   const hasKit = () => route === "kit" && kitId;
   const next = () => hasKit() ? page.nextKit : page.next;
   const mode = () => hasKit() ? "-kit" : route === "montaj" ? "-montaj" : "";
   function save() {
     const suffix = S.tab === "build" ? "/" + (build+1) :
       S.tab === "use" ? mode() + "/" + (use+1) : "";
-    history.replaceState({build, use, place, answer, resume, route}, "", "#"+panes[S.tab][2]+suffix);
+    history.replaceState({build, use, answer, resume, route, resumeSheet, source, sheet:book.index, part:S.tab==="card" ? S.sel : null}, "", "#"+panes[S.tab][2]+suffix);
   }
   function load() {
     const [hash, index] = location.hash.slice(1).split("/");
@@ -30,20 +33,46 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
     build = state.build ?? (hash === "kullanim-montaj" ? ORDER.length-1 : 0);
     use = state.use ?? 0;
     answer = state.answer ?? null;
-    place = state.place ?? 0;
+
     resume = state.resume || resume;
+    resumeSheet = state.resumeSheet || 0;
     open(hash === "montaj" ? "build" : hash.startsWith("kullanim") ? "use" : hash === "malzemeler" ? "bom" : "card", n);
+    source = state.source || null;
+    if (S.tab==="card" && P.has(state.part)) select(state.part);
+    book.show(state.sheet || 0);
+    save();
   }
   function progress(n, count) {
     $("#progress").max = count;
     $("#progress").value = n+1;
+    $("#progress").setAttribute("aria-valuetext", (n+1)+" / "+count);
     $("#counter").textContent = "Adım "+(n+1)+" / "+count;
   }
   const part = d => `<button class="part" data-part="${esc(d.id)}">${icon("cube")}${esc(d.name)}<small>${S.tab === "build" ? esc(d.make?.qty || 1)+" adet" : "İncele"}</small></button>`;
-  function list(labels, active) {
-    return `<details class="step-list"><summary>${S.tab === "build" ? "Montaj sırası" : "Kullanım sırası"}</summary>
-      ${labels.map((name,i)=>`<button class="les" data-index="${i}" aria-current="${i === active ? "step" : "false"}">
-      ${i<active ? icon("done") : '<span class="dot"></span>'}${esc(name)}</button>`).join("")}</details>`;
+  $("#progress").oninput = e => open(S.tab, Number(e.target.value)-1);
+  const reading = () => S.tab==="card" || S.tab==="bom";
+  const book = sheets($("#main"), (n,total) => {
+    const more = n < total-1;
+    const inList = reading();
+    const quiz = S.tab==="use" && use===last;
+    const step = S.tab==="build" ? build : use;
+    $("#sheet").textContent = total>1 ? (inList ? "Sayfa " : "Bölüm ")+(n+1)+" / "+total : "";
+    $("#resume").hidden = !inList;
+    $("#resume").textContent = resume==="use" ? "Kullanıma dön" : (build ? "Montaja dön" : "Montaja başla");
+    const backToList = S.tab==="card" && S.sel && source;
+    $("#prev").disabled = n===0 && ((inList && !backToList) || (S.tab==="build" && !step));
+    $("#prev").lastChild.textContent = backToList && !n ? "Liste" : n || step || S.tab!=="use" ? "Önceki" : (route==="kullanim" ? "Dersler" : "Montaj");
+    $("#next").hidden = inList && total===1;
+    $("#next").disabled = !more && (inList || (quiz && answer!==correct));
+    $("#next span").textContent = inList ? "İleri" : more ? "Devam" :
+      S.tab==="build" ? (build===ORDER.length-1 ? "Kullanıma geç" : "Sonraki adım") :
+      quiz ? (next() ? "Sıradaki ders" : "Derslere dön") : use===last-1 ? "Pratik yap" : "Sonraki adım";
+  });
+  function refresh() {
+    $("#title").textContent = page.ad;
+    $(".prog").hidden = reading();
+    document.body.dataset.view = S.tab;
+    book.show(0);
   }
   function assembly() {
     const d = P.get(ORDER[build]).def, m = d.make || {};
@@ -51,17 +80,14 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
     select(d.id);
     progress(build,ORDER.length);
     const warnings = [...new Set([d.warn,m.safety].filter(Boolean))];
-    $("#build").innerHTML = `<div class="label task">Bu adımda</div>
+    $("#build").innerHTML = `
       <h2>${esc(d.action || d.name)}</h2>
       <p>${esc(d.step || m.joins || d.plain)}</p>
       ${part(d)}
       ${d.step && m.joins && d.step !== m.joins ? "<p>"+esc(m.joins)+"</p>" : ""}
       ${m.check ? "<p>"+esc(m.check)+"</p>" : ""}
       ${warnings.map(t => `<p class="caution">${esc(t)}</p>`).join("")}
-      ${list(ORDER.map(id=>P.get(id).def.name),build)}
-      <button id="materials">${icon("list")} Malzeme listesi ${icon("right")}</button>`;
-    $("#prev").disabled = build === 0;
-    $("#next span").textContent = build < ORDER.length-1 ? "Sonraki adım" : "Kullanıma geç";
+      `;
   }
   function usage() {
     const step = steps[use-1];
@@ -69,25 +95,20 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
     progress(use,last+1);
     let body;
     if (!use) {
-      body = `<h2>Nerede, ne için kullanılır?</h2>
-        <div class="contexts">${contexts.map(([name],i)=>`<button data-place="${i}" aria-pressed="${place===i}">${esc(name)}</button>`).join("")}</div>
-        <p class="context">${esc(contexts[place][1])}</p>
-        <p class="caution">${page.clinical ? "Bu çalışma bir simülasyondur. Gerçek cihazı yalnız eğitimli ve yetkili personel, üretici kılavuzu ve kurum protokolüne göre kullanır." : "Bu bir eğitim aracıdır. Deney devresini hastaya bağlama."}</p>`;
+      body = contexts.map(([name,purpose]) =>
+        `<section class="context"><h2>${esc(name)}</h2><p>${esc(purpose)}</p></section>`).join("") +
+        `<p class="caution">${page.clinical ? "Klinikte yalnız yetkili personel, üretici kılavuzunu ve kurum protokolünü izler." : "Eğitim devresini hastaya bağlama."}</p>`;
     } else if (step) {
       body = `<h2>${esc(step[1])}</h2><p>${esc(step[2])}</p>${part(P.get(step[0]).def)}`;
     } else {
-      body = `<h2>${esc(question)}</h2>
+      body = answer===null ? `<h2>${esc(question)}</h2>
         ${answers.map((a,i)=>`<button class="answer" data-answer="${i}" aria-pressed="${answer===i}">${esc(a)}</button>`).join("")}
-        ${answer === null ? "<p>Bir yanıt seç.</p>" : `<p class="feedback"><b>${answer===correct ? "Doğru." : "Tekrar dene."}</b> ${esc(why)}</p>`}
-        ${answer===correct ? `<p>${next() ? "Sıradaki ders · "+esc(next().ad) : "Bu dizinin son dersini tamamladın."}</p>
-        <button id="repeat">Dersi tekrarla</button>` : ""}`;
+        ` : `<h2>${answer===correct ? "Doğru!" : "Tekrar dene"}</h2>
+          <p class="feedback">${esc(why)}</p>
+          ${answer===correct ? `<p>${next() ? "Sıradaki ders · "+esc(next().ad) : "Bu dizinin son dersini tamamladın."}</p>
+          <button id="repeat">Dersi tekrarla</button>` : '<button class="answer" id="retry">Soruya dön</button>'}`;
     }
-    $("#use").innerHTML = `<div class="label task">${use === last ? "Pratik" : "Kullanım"}</div>`+body+
-      list(["Kullanım alanları", ...steps.map(s=>s[1]),"Pratik"],use);
-    $("#prev").disabled = false;
-    $("#prev").lastChild.textContent = !use ? (route==="kullanim" ? "Dersler" : "Montaj") : "Önceki";
-    $("#next span").textContent = use === last ? (next() ? "Sıradaki ders" : "Derslere dön") : use === last-1 ? "Pratik yap" : "Sonraki adım";
-    $("#next").disabled = use === last && answer !== correct;
+    $("#use").innerHTML = body;
   }
   function open(name,n) {
     if (name === "use" && kit) {
@@ -99,15 +120,15 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
       S.isolate = false;
       $("#btnIsolate").setAttribute("aria-pressed", false);
     }
+    if (name==="card" && reading() && !S.sel) source = {tab:S.tab, sheet:book.index};
+    else if (name!=="card" || S.tab!=="card") source = null;
+    if (!reading()) resumeSheet = book.index;
     S.tab = name;
     S.step = null;
     for (const [key,[button,pane]] of Object.entries(panes)) {
       $("#"+button).setAttribute("aria-pressed",key===name);
       $("#"+pane).hidden = key!==name;
     }
-    $(".prog").hidden = !["build","use"].includes(name);
-    $("#prev").lastChild.textContent = "Önceki";
-    $("#next").disabled = $("#prev").disabled = false;
     if (name === "build") {
       route = "montaj";
       build = Math.min(ORDER.length-1, n ?? build);
@@ -117,13 +138,11 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
       usage();
     } else {
       select(null);
-      $("#prev").lastChild.textContent = name==="bom" ? "Parçalar" : "Malzeme";
-      $("#next span").textContent = resume === "use" ? "Kullanıma dön" : (build ? "Montaja dön" : "Montaja başla");
     }
     S.explodeGoal = name === "build" && build && P.get(S.sel).dir.lengthSq() ? .58 : 0;
     slider.value = S.explodeGoal;
     $("#btnExplode").setAttribute("aria-pressed",S.explodeGoal > .5);
-    $("#main").scrollTop = 0;
+    refresh();
     resetView();
     save();
   }
@@ -136,26 +155,39 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
     if (!b) return;
     const data = b.dataset;
     if (data.part) { open("card"); select(data.part); }
-    if (b.id==="materials") open("bom");
-    if (data.index !== undefined) open(S.tab,+data.index);
-    if (data.place !== undefined || data.answer !== undefined) {
-      if (data.place !== undefined) place = +data.place;
-      else answer = +data.answer;
-      usage();
-      save();
-      $(data.place !== undefined ? '[data-place="'+place+'"]' : '[data-answer="'+answer+'"]').focus({preventScroll:true});
+    if (data.answer !== undefined || b.id==="retry") {
+      answer = b.id==="retry" ? null : Number(data.answer);
+      open("use", last);
+      $("#use h2").tabIndex = -1;
+      $("#use h2").focus({preventScroll:true});
     }
     if (b.id==="repeat") { answer=null; open("use",0); }
   });
+  function turn(n) {
+    book.show(n);
+    save();
+  }
+  $("#resume").onclick = () => {
+    open(resume);
+    turn(resumeSheet);
+  };
   $("#prev").onclick = () => {
+    if (book.index) return turn(book.index-1);
+    if (S.tab==="card" && S.sel && source) {
+      const {tab, sheet} = source;
+      open(tab);
+      return turn(sheet);
+    }
     if (S.tab==="build") open("build",Math.max(0,build-1));
-    else if (S.tab!=="use") open(S.tab==="card"?"bom":"card");
+    else if (reading()) return;
     else if (use) open("use",use-1);
     else if (hasKit()) location.href = "../yap/"+kitId+".html#montaj/son";
     else if (route==="montaj") open("build");
     else location.href = "../kullanim.html";
+    if (book.count>1) turn(book.count-1);
   };
   $("#next").onclick = () => {
+    if (book.index+1 < book.count) return turn(book.index+1);
     if (S.tab==="build") {
       if (build===ORDER.length-1) open("use",0);
       else open("build",build+1);
@@ -167,5 +199,5 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
       else location.href = next().id+".html#"+route;
     }
   };
-  return {load,open};
+  return {load,open,refresh,save};
 }

@@ -182,7 +182,7 @@ footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-
 .ctl label.chk{flex-direction:row;align-items:center;gap:8px}
 .ctl output{font:12px var(--anatomy-mono);color:var(--anatomy-strong)}
 #rms{font:13px var(--anatomy-mono);color:var(--anatomy-strong);margin:8px 0}
-</style></head><body class="iso" data-theme="dark"><script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
+</style><link rel="stylesheet" href="../app/reader.css"><script type="module" src="../app/reader.js"></script></head><body class="iso" data-theme="dark"><script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
 addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
 b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
 b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script><header class="top"><div class="brand"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span></div><nav><a href="../index.html">Hastane</a><a href="../yap.html">Montaj</a><a href="../kullanim.html">Kullanım</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav></header><main class="doc"><p><a href="index.html">MODÜL 14 ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-nukleer">Hastanedeki odası (3B)</a></p><h1 id="modul-14-tek-fotondan-cakisma-dogrusuna">MODÜL 14 · Tek fotondan çakışma doğrusuna</h1>
@@ -199,7 +199,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
 <p><strong>BAŞARI KONTROLÜ</strong> Odak kesitte görünür ve geniş pencere daha fazla rastlantısal çift kabul eder.</p>
 <p><strong>OLMAZSA</strong> Başlangıç zamanını seç ve sayımları tekrar incele.</p>
 <p><strong>NEDEN</strong> Konum doğrudan ölçülmez. Farklı doğrulardaki olayların ortak bölgesi tahmin edilir.</p>
-<details><summary>Deney dosyaları ve bağlantılar</summary><ul><li><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C/blob/main/notebooks/m14-nukleer-tip.ipynb">Python notebook</a></li></ul></details><h2 id="e-kod">e. KOD</h2>
+<section><h3>Deney dosyaları ve bağlantılar</h3><ul><li><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C/blob/main/notebooks/m14-nukleer-tip.ipynb">Python notebook</a></li></ul></section><h2 id="e-kod">e. KOD</h2>
 <p>Her olay için bilinen aktivite dağılımından bir konum çekilir. Rastgele doğrultu, konumu sinogram kutusuna taşır. Eşleme gecikmesi seçilen pencereyi geçerse çift atılır. Notebook eşit büyüklükte iki bölgenin sayımını karşılaştırır.</p>
 <h2 id="f-gercek-cihazla-fark">f. GERÇEK CİHAZLA FARK</h2>
 <p>İki boyutlu model eşlenik fotonların doğrultusunu ideal kabul eder. Klinik PET, zayıflama, saçılma, rastlantısal olay ve ölü zaman düzeltmeleri kullanır. Buradaki gama ve PET görselleri aynı sentetik dağılıma ait iki ayrı ölçüm senaryosudur.</p>

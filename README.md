@@ -21,6 +21,8 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 5. **Pratik yap** ile soruyu yanıtla. Gerekçeyi incele ve **Sıradaki ders** ile devam et.
 6. Yalnızca kullanım çalışmak için [Kullanım dersleri](https://kaansavukduran.github.io/MEDICALELECTRON-C/kullanim.html) sayfasından başla. Elektronik atölyesi ayrı bir dizidir.
 
+Telefonda uzun içerikler ekran boyuna göre sayfalara ayrılır. **Devam** aynı adımın kalanını gösterir. **Sonraki adım** derste ilerletir. Parça kartındaki **Liste** ile geldiğin sayfaya, **Montaja dön** veya **Kullanıma dön** ile kaldığın derse dönersin. Renk ve etiket ayarları 3B modelin tam ekran görünümündedir.
+
 ## Güvenlik kuralları (değişmez)
 
 1. Vücuda dokunan her devre sadece pil ile çalışır.

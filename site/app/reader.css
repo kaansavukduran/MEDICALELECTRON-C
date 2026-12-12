@@ -1,0 +1,56 @@
+.reader-controls{display:none}
+.paged body{display:flex;flex-direction:column;height:100vh;height:100dvh;margin:0}
+.paged header.top{padding:0 12px;gap:0;font-size:14px;min-height:0;flex:none}
+.paged header.top .brand{width:100%;justify-content:space-between;flex-wrap:nowrap;gap:8px}
+.paged header.top .brand a,.paged header.top nav a[href^=https]{display:none}
+.paged header.top .edu{font-size:10px;white-space:normal;max-width:60%}
+.paged header.top nav{width:100%;justify-content:space-between;gap:0;flex-wrap:nowrap;font-size:13px}
+.paged header.top nav a,.paged header.top button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:2px 3px}
+.paged header.top button{font-size:12px;position:absolute;top:0;right:12px;border:0}
+.paged header.top .brand{height:44px}
+.paged main{position:relative;margin:12px 16px;flex:1;min-height:0;min-width:0;width:auto;column-count:1;column-gap:24px;column-fill:auto;overflow:hidden;overflow-anchor:none;overflow-wrap:anywhere;font-size:16px;line-height:1.5}
+.paged footer{width:auto;margin:16px 0 0;padding:12px 0 0}
+.paged :is(h1,h2,h3,h4,.step-label){break-after:avoid;text-wrap:balance;margin:.65em 0 .45em;padding-top:0;border:0}
+.paged main>:first-child{margin-top:0}
+.paged h1{font-size:22px}
+.paged h2{font-size:19px}
+.paged h3,.paged .lead{font-size:17px}
+.paged :is(p,li,tr,.warn,.cards a,.tile,footer,label,button,.iso-figure,canvas,textarea){break-inside:avoid}
+.paged :is(.cards,.rooms,.ctl,.plots,.mgrid,.lists,.lab-controls){display:block}
+.paged .cards a,.paged .room{margin:0 0 10px;padding:10px 12px}
+.paged .cards a span{font-size:14px}
+.paged main :is(pre,.tw){overflow:visible}
+.paged pre{white-space:break-spaces;padding:6px 8px;font-size:14px}
+.paged table{width:100%;table-layout:fixed;font-size:14px}
+.paged .labelled,.paged .labelled tbody,.paged .labelled tr{display:block}
+.paged .labelled tr{border-bottom:1px solid var(--color-line);padding:6px 0}
+.paged .labelled td{display:block;padding:3px 0;border:none;line-height:1.4}
+.paged .labelled td:before{content:attr(data-title) " · ";color:var(--color-muted);font-size:13px}
+.paged .labelled thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;top:0;left:0}
+.paged :is(.lab-controls label,.ctl label){display:block;margin-block:6px}
+.paged main :is(img,svg,textarea,button,input,select,canvas){max-width:100%}
+.paged main :is(img,svg,canvas){max-height:55dvh;object-fit:contain}
+.paged main :is(button,select){min-height:44px;white-space:normal}
+.paged .reader-controls{display:flex;align-items:center;justify-content:space-between;padding:7px 12px max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--color-line);background:var(--color-surface);font:14px var(--font-sans);color:var(--color-text-2)}
+.reader-controls button{cursor:pointer;min-height:44px;font:600 14px var(--font-sans);padding:6px 14px;color:var(--color-text);background:none;border:1px solid var(--color-line);border-radius:8px}
+.reader-controls button:last-child{background:var(--color-accent);color:var(--color-accent-ink)}
+.reader-controls button:disabled{opacity:.45;cursor:default}
+@media(max-width:360px){.paged header.top nav{font-size:12px}.paged header.top nav a{padding-inline:1px}}
+@media(max-height:530px) and (min-width:560px){
+  .paged header.top{flex-wrap:nowrap;gap:8px}
+  .paged header.top .brand{width:150px}.paged header.top .edu{max-width:none}
+  .paged header.top button{position:static}
+  .paged main{margin-block:8px}
+}
+.paged .room li{flex-wrap:wrap;gap:4px}
+.paged .room .tag{white-space:normal}
+.paged main pre code{white-space:inherit;overflow-wrap:anywhere}
+.paged .iso-plate-corner[data-corner=readout]{white-space:normal;max-width:100%;line-height:1.2}
+.paged .iso-plate-corner[data-corner=hint]{bottom:30px}
+main label[hidden]{display:none!important}
+main .settings{border:0;padding:0;margin:6px 0;min-width:0;max-width:100%;break-inside:avoid}
+main .settings legend{font-size:15px;padding:0;margin:0 0 4px}
+main .settings button{font:inherit;font-size:14px;text-align:left;line-height:1.35;min-height:44px;max-width:100%;padding:6px 10px;cursor:pointer;border:1px solid var(--color-line);border-radius:8px;margin:0 4px 4px 0;background:var(--color-bg);color:var(--color-text)}
+main .settings button[aria-pressed=true]{background:var(--color-accent-soft);border-color:var(--color-accent);color:var(--color-accent)}
+header.top nav a[aria-current=page]{color:var(--color-accent);box-shadow:inset 0 -2px var(--color-accent);border-radius:0}
+.paged main input[type=range]{display:block;min-height:36px;width:100%;accent-color:var(--color-accent)}

@@ -171,7 +171,7 @@ footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-
 
 function page({ title, depth = 0, body, script = "", module = false, extraCss = "", wide = true }) {
   const up = "../".repeat(depth);
-  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="${up}favicon.ico"><title>${esc(title)} · Tıbbi Cihaz Atölyesi</title>${THEME_HEAD}<style>${ISO_CSS}${tokensCss(up)}${PAGE_CSS}${extraCss}</style></head><body class="iso" data-theme="dark">${THEME_BODY}<header class="top"><div class="brand"><a href="${up}index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">${WARN}</span></div><nav><a href="${up}index.html">Hastane</a><a href="${up}yap.html">Montaj</a><a href="${up}kullanim.html">Kullanım</a><a href="${up}rehber.html">Rehber</a><a href="${up}sim/index.html">Simülatörler</a><a href="${REPO}">GitHub</a>${THEME_BTN}</nav></header><main class="${wide ? "" : "doc"}">${body}</main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</footer>${script ? `<script type="${module ? "module" : "text/javascript"}">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
+  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="${up}favicon.ico"><title>${esc(title)} · Tıbbi Cihaz Atölyesi</title>${THEME_HEAD}<style>${ISO_CSS}${tokensCss(up)}${PAGE_CSS}${extraCss}</style><link rel="stylesheet" href="${up}app/reader.css"><script type="module" src="${up}app/reader.js"></script></head><body class="iso" data-theme="dark">${THEME_BODY}<header class="top"><div class="brand"><a href="${up}index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">${WARN}</span></div><nav><a href="${up}index.html">Hastane</a><a href="${up}yap.html">Montaj</a><a href="${up}kullanim.html">Kullanım</a><a href="${up}rehber.html">Rehber</a><a href="${up}sim/index.html">Simülatörler</a><a href="${REPO}">GitHub</a>${THEME_BTN}</nav></header><main class="${wide ? "" : "doc"}">${body}</main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</footer>${script ? `<script type="${module ? "module" : "text/javascript"}">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
 }
 
 function write(rel, html) {
@@ -292,14 +292,7 @@ ${THEME_HEAD}<style>${ISO_CSS}${tokensCss("")}${PAGE_CSS}</style><link rel="styl
   <header class="bar">
     <a href="#" class="brand" id="btn-home"><strong>Tıbbi Cihaz Atölyesi</strong></a>
     <span class="edu" role="note">${WARN}</span>
-    <details class="menu">
-      <summary>Menü <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></summary>
-      <nav aria-label="Uygulama">
-        <a href="#">Hastane</a><a href="yap.html">Montaj</a><a href="kullanim.html">Kullanım dersleri</a>
-        <a href="sim/index.html">Simülatörler</a><a href="rehber.html">Rehber</a><a href="harita.html">Kat planı</a>
-        ${THEME_BTN}
-      </nav>
-    </details>
+    ${THEME_BTN}
   </header>
   <div class="context">
     <a id="back" href="#" hidden></a>
@@ -371,7 +364,7 @@ function docPages(slug) {
       if (nb) resources.push('<a href="' + REPO + '/blob/main/notebooks/' + nb + '">Python notebook</a>');
       const fw = readdirSync(join(ROOT, "firmware")).find(file => file.startsWith(prefix));
       if (fw) resources.push('<a href="' + REPO + '/tree/main/firmware/' + fw + '">ESP32 programı</a>');
-      if (resources.length) body = body.replace(/<h2 id="e-kod">/, '<details><summary>Deney dosyaları ve bağlantılar</summary><ul>' + resources.map(h => '<li>'+h+'</li>').join("") + '</ul></details>$&');
+      if (resources.length) body = body.replace(/<h2 id="e-kod">/, '<section><h3>Deney dosyaları ve bağlantılar</h3><ul>' + resources.map(h => '<li>'+h+'</li>').join("") + '</ul></section>$&');
       body = body.replace(/<h2 id="a-klinikte">/, `<div class="cards">${[...lessons, ...sims, ...kitCard].join("")}</div>$&`);
     }
     const nav = `<p><a href="index.html">MODÜL ${no} ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-${room}">Hastanedeki odası (3B)</a>${KIT_IDS.has(kitId) ? ` · <a href="../yap/${kitId}.html">Modeli parça parça kur (3B)</a>` : ""}</p>`;
@@ -915,7 +908,7 @@ written.push(write("sim/sonar.html", page({ title: "Havada yankı haritası", de
   body: `<h1>Havada yankı haritası</h1><p>Noktalar ilk yankının geldiği yüzeyi gösterir. Kutuyu hareket ettir veya ESP32 taramanı aç.</p>
 <div class="lab-controls"><label>Nesne konumu (cm) <input id="ofset" type="range" min="-12" max="28" value="9"></label><label>İncelenen açı (°) <input id="aci" type="range" min="-60" max="60" value="0"></label></div>
 <canvas id="harita" width="600" height="255" style="width:100%;height:auto" aria-label="Masa nesnelerinin üstten yankı haritası"></canvas><p id="yanki" role="status"></p>
-<details><summary>Kendi seri kaydımı aç</summary><label>Açı ve süre, satır başına bir çift <textarea id="kayit" rows="5"></textarea></label><button type="button" id="yukle">Kaydı çiz</button><button type="button" id="ornek">Örnek taramaya dön</button><p id="kayitDurumu" role="status"></p></details><p><a href="../m11-ultrason/index.html">MODÜL 11 rehberi</a></p>`,
+<section><h3>Kendi seri kaydımı aç</h3><label>Açı ve süre, satır başına bir çift <textarea id="kayit" rows="5"></textarea></label><button type="button" id="yukle">Kaydı çiz</button><button type="button" id="ornek">Örnek taramaya dön</button><p id="kayitDurumu" role="status"></p></section><p><a href="../m11-ultrason/index.html">MODÜL 11 rehberi</a></p>`,
   extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
   module: true, script: 'import "./sonar-app.js";' })));
 written.push(write("sim/optik-bt.html", page({ title: "Işıkla kesit laboratuvarı", depth: 1,
@@ -931,7 +924,7 @@ written.push(write("sim/emisyon.html", page({ title: "Gama kamera ve PET", depth
   extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
   module: true, script: 'import "./pet-app.js";' })));
 written.push(write("sim/isi.html", page({ title: "Isı haznesi laboratuvarı", depth: 1,
-  body: `<h1>Isı haznesi laboratuvarı</h1><p>İlk saat ısınmayı, ikinci saat kabul ölçümünü gösterir. Grafik tek kütleli boş hazne modelinden hesaplanır.</p><div class="lab-controls"><label>Oda sıcaklığı <select id="ambient"><option>18</option><option selected>22</option><option>26</option></select> °C</label><label><input id="door" type="checkbox"> 75. dakikada kapağı bir dakika aç</label></div><canvas id="thermalPlot" class="lab-plot" aria-label="İki saat boyunca hazne sıcaklığı"></canvas><p id="thermalResult" role="status"></p><details><summary>Bağımsız termometre kaydını değerlendir</summary><p>Kararlı duruma ulaştıktan sonraki bir saati yükle. İlk sütun tam saniyeyi, ikinci sütun bağımsız probun °C değerini içerir. Dosyanın başlığı <code>second,reference_c</code> olmalı. Ondalık ayırıcı olarak nokta kullan.</p><label>Referans CSV dosyası <input id="referenceLog" type="file" accept=".csv,text/csv,text/plain"></label><p id="referenceResult" role="status"></p></details><p><a href="../m15-ameliyathane-laboratuvar/index.html">MODÜL 15 rehberi</a></p>`,
+  body: `<h1>Isı haznesi laboratuvarı</h1><p>İlk saat ısınmayı, ikinci saat kabul ölçümünü gösterir. Grafik tek kütleli boş hazne modelinden hesaplanır.</p><div class="lab-controls"><label>Oda sıcaklığı <select id="ambient"><option>18</option><option selected>22</option><option>26</option></select> °C</label><label><input id="door" type="checkbox"> 75. dakikada kapağı bir dakika aç</label></div><canvas id="thermalPlot" class="lab-plot" aria-label="İki saat boyunca hazne sıcaklığı"></canvas><p id="thermalResult" role="status"></p><section><h3>Bağımsız termometre kaydını değerlendir</h3><p>Kararlı duruma ulaştıktan sonraki bir saati yükle. İlk sütun tam saniyeyi, ikinci sütun bağımsız probun °C değerini içerir. Dosyanın başlığı <code>second,reference_c</code> olmalı. Ondalık ayırıcı olarak nokta kullan.</p><label>Referans CSV dosyası <input id="referenceLog" type="file" accept=".csv,text/csv,text/plain"></label><p id="referenceResult" role="status"></p></section><p><a href="../m15-ameliyathane-laboratuvar/index.html">MODÜL 15 rehberi</a></p>`,
   extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
   module: true, script: 'import "./incubator-app.js";' })));
 simIndexPage();

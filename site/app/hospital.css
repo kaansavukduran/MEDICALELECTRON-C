@@ -10,21 +10,13 @@ html,body{height:100%;margin:0;overflow:hidden}
 }
 .app [hidden],#tip[hidden]{display:none!important}
 .app a{color:inherit;text-decoration:none}
-.app button,.app summary,.app .action,#back{display:inline-flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:14px;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 14px;min-height:40px}
-.app :is(button,summary,.action,#back):hover,.app button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.app button,.app .action,#back{display:inline-flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:14px;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 14px;min-height:40px}
+.app :is(button,.action,#back):hover,.app button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .app :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.app summary{list-style:none}
-.app summary::-webkit-details-marker{display:none}
 .app svg:not(#leaders){width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bar,.context,.choices{display:flex;align-items:center;gap:12px}
 .bar{background:var(--surface);border-bottom:1px solid var(--line);padding:6px 20px;z-index:5}
 .bar .edu{margin-left:auto}
-.bar .menu summary{min-height:36px;padding:5px 10px}
-.menu,.choices details{position:relative}
-.app details nav{position:absolute;right:0;top:calc(100% + 8px);width:220px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0003;padding:6px;max-height:calc(100dvh - 80px);overflow:auto;font-size:14px}
-.app details nav a,.app .resources a{display:block;border-radius:7px;padding:10px 12px}
-.app details nav a:hover,.app .resources a:hover{background:var(--color-accent-soft);color:var(--accent)}
-.menu .theme-btn{width:100%;margin-top:6px}
 .context{display:grid;grid-template-columns:1fr auto 1fr;padding:10px 20px 0}
 #place{grid-column:2;grid-row:1;margin:0;font-size:clamp(18px,1.6vw,23px);letter-spacing:-.02em;text-align:center;outline:none}
 #reset-view{grid-column:3;grid-row:1;justify-self:end;padding:8px;min-width:40px;border-radius:50%;color:var(--muted)}
@@ -50,7 +42,6 @@ html,body{height:100%;margin:0;overflow:hidden}
 #tip{position:fixed;z-index:2;font-size:12px;min-height:26px}
 #panel{padding:8px 14px max(20px,env(safe-area-inset-bottom))}
 .choices{justify-content:center}
-.choices details nav{width:min(300px,90vw);top:auto;bottom:calc(100% + 8px);left:0;right:auto;max-height:65dvh}
 .app .primary,.app .primary:hover{background:var(--accent);color:var(--color-accent-ink);border-color:transparent;font-weight:650}
 .app .primary:hover{filter:brightness(1.08)}
 .app .primary:after{content:"→";font-size:18px;line-height:1}
@@ -62,23 +53,30 @@ html,body{height:100%;margin:0;overflow:hidden}
 #panel p{margin:0 0 16px;color:var(--muted)}
 #panel .actions{display:flex;gap:8px;flex-wrap:wrap}
 #panel .actions a{flex:auto}
-.slider{display:flex;gap:12px;align-items:center;margin:22px 0 12px;color:var(--muted);font-size:14px}
+.slider{display:flex;gap:12px;align-items:center;margin:0;color:var(--muted);font-size:14px}
 .slider input{flex:1;min-width:0;accent-color:var(--accent)}
-#panel .fold{border-top:1px solid var(--line)}
-#panel .fold summary{width:100%;border:none;justify-content:space-between;background:none;font-weight:600;padding:12px 0}
-#panel .fold summary:after{content:"+"}
-#panel .fold[open] summary:after{content:"−"}
-.parts{display:grid;gap:4px;padding:0 0 12px}
-.parts button{justify-content:flex-start;text-align:left}
-#part-info{margin:14px 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface);font-size:14px}
+#part-info{margin:10px 0 14px;font-size:14px}
 #part-info b{display:block;margin-bottom:4px}
-.resources{font-size:14px}
+.dimensions{font-size:12px;color:var(--muted)}
+.resources{font-size:14px;display:flex;justify-content:center;gap:clamp(4px,2vw,18px);color:var(--muted);margin-top:4px}
+.resources a{display:flex;align-items:center;min-height:44px;padding-inline:4px}
+.resources a:hover{color:var(--accent)}
+.app .action,.app .theme-btn,.slider input{min-height:44px}
+.app .theme-btn{padding:0 8px;font-size:13px}
+.app #panel{padding-bottom:max(4px,env(safe-area-inset-bottom))}
+@media(max-width:370px){.resources{font-size:13px}#panel .action{padding:6px;font-size:13px}.bar .theme-btn{padding:0 3px;font-size:12px}}
+@media(max-height:410px) and (min-width:560px){
+  .app[data-mode=cihaz] #panel{padding:0 8px}
+  #part-info{font-size:13px;margin:4px 0}
+  #panel .actions a{font-size:13px;padding:5px}
+  .resources{gap:2px;font-size:13px}
+  .app:not([data-mode=cihaz]) #panel-body{display:flex;align-items:center;justify-content:space-around}
+}
 @media(pointer:coarse){#markers a{min-height:40px}#tip{display:none}}
 @media(max-width:800px),(orientation:portrait) and (pointer:coarse){
   .bar,.context{padding-inline:12px;gap:6px}
   .bar .brand strong{font-size:14px}
   .bar .edu{font-size:9px;white-space:normal;max-width:110px}
-  .app .menu summary{font-size:0;gap:0;min-width:40px}
   #place{font-size:17px}
   #back{font-size:0;gap:0;padding:8px;min-width:40px}
   .context{grid-template-columns:44px 1fr 44px}
@@ -86,13 +84,13 @@ html,body{height:100%;margin:0;overflow:hidden}
   .app[data-mode=oda] #markers a{max-width:38vw}
   .app[data-mode=cihaz]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
   .app[data-mode=cihaz] .view{grid-column:1;grid-row:3}
-  .app[data-mode=cihaz] #panel{grid-column:1;grid-row:4;max-height:42dvh;padding:12px 16px;background:var(--color-bg);border-top:1px solid var(--line)}
+  .app[data-mode=cihaz] #panel{grid-column:1;grid-row:4;padding:0 14px env(safe-area-inset-bottom);background:var(--color-bg);border-top:1px solid var(--line)}
   #panel p{font-size:14px;margin-bottom:10px}
-  .slider{margin:12px 0}
+  .slider{margin:0}
   .choices{gap:8px}
-  .choices>*,.choices .action,.choices summary{font-size:13px;padding-inline:9px}
+  .choices>*,.choices .action{font-size:13px;padding-inline:9px}
 }
-@media(max-width:365px){.bar .brand strong:before{display:none}#markers a{font-size:11px}.choices details{padding:0}}
+@media(max-width:365px){.bar .brand strong:before{display:none}#markers a{font-size:11px}}
 @media(max-height:500px) and (min-width:560px){
   .app[data-mode=cihaz]{grid-template-columns:45% 55%;grid-template-rows:auto auto minmax(0,1fr)}
   .app[data-mode=cihaz] .view{grid-row:3;grid-column:2}

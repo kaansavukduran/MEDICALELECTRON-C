@@ -1,5 +1,11 @@
 # Sürüm geçmişi
 
+## 0.23.0 · Telefonda adım adım
+
+- Hastanede oda ve cihaz adları doğrudan seçilir. Açılır menüler ve ayrıntı kutuları kaldırıldı.
+- Telefonda model, adım ve geçiş düğmeleri aynı ekranda kalır. Uzun metinler, malzeme listeleri ve rehberler ekran boyuna göre sayfalara ayrılır.
+- Parça kartından listeye ve derse kaldığın yerden dönebilirsin. Simülatör seçenekleri doğrudan görünür.
+
 ## 0.22.0 · Odadan cihaza
 
 - Dokuz oda ve 26 cihazın adları haritada tıklanabilir. Seçilen odada yalnız o odanın cihaz etiketleri görünür.

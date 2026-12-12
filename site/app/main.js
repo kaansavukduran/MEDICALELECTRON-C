@@ -278,11 +278,6 @@ function showDevice(id) {
   panel(info.ad,deviceHtml(id,size),room ? ["#oda-"+room.id,room.ad] : ["#","Hastane"]);
   frameView();
   $("#explode").addEventListener("input", (e) => { state.explodeGoal = Number(e.target.value) / 100; });
-  document.querySelectorAll("[data-part]").forEach((b) => {
-    b.addEventListener("click", () => selectPart(b.dataset.part));
-    b.addEventListener("pointerenter", () => { const p = state.inspect.parts.find((x) => x.userData.part === b.dataset.part); if (p && p !== state.selPart) highlight(p, true); });
-    b.addEventListener("pointerleave", () => { const p = state.inspect.parts.find((x) => x.userData.part === b.dataset.part); if (p && p !== state.selPart) highlight(p, false); });
-  });
 }
 function selectPart(key) {
   if (!state.inspect) return;
@@ -294,9 +289,7 @@ function selectPart(key) {
   new THREE.Box3().setFromObject(p).getCenter(labelAnchor);
   p.worldToLocal(labelAnchor);
   modelLabel.textContent = info[0];
-  $("#part-info").hidden = false;
   $("#part-info").innerHTML = `<b>${info[0]}</b><span>${info[1]}</span>`;
-  document.querySelectorAll("[data-part]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.part === key));
   if (state.explodeGoal < 0.5) { state.explodeGoal = 0.7; $("#explode").value = 70; }
 }
 
@@ -316,19 +309,21 @@ function panel(title,html,back) {
   $("#panel").scrollTop = 0;
   $("#place").focus({preventScroll:true});
 }
-function moduleLink(no) {
+function moduleLink(no, label = `Modül ${no} rehberi`) {
   const m = moduleOf(no);
-  return m.durum === "hazir" ? `<a href="${m.slug}/index.html">Modül ${no} rehberi</a>` : "";
+  return m.durum === "hazir" ? `<a href="${m.slug}/index.html">${label}</a>` : "";
+}
+function shortcuts() {
+  return `<nav class="resources" aria-label="Çalışmalar">
+    <a href="yap.html">Kitler</a><a href="rehber.html">Rehber</a>
+    <a href="sim/index.html">Simülatörler</a><a href="harita.html">Kat planı</a></nav>`;
 }
 function overviewHtml() {
-  return `<div class="choices"><details><summary>Odalar</summary>
-    <nav aria-label="Oda listesi">${ROOMS.map(r=>`<a href="#oda-${r.id}">${esc(r.ad)}</a>`).join("")}</nav></details>
-    <a class="action primary" href="cihaz/numunekabi.html#montaj">İlk montaja başla</a></div>`;
+  return `<div class="choices"><a class="action" href="kullanim.html">Kullanım dersleri</a>
+    <a class="action primary" href="cihaz/numunekabi.html#montaj">İlk montaja başla</a></div>${shortcuts()}`;
 }
 function roomHtml(room) {
-  return `<div class="choices"><details><summary>Cihaz listesi</summary>
-    <nav aria-label="Odadaki cihazlar">${room.cihazlar.map(c=>c.id ? `<a href="#cihaz-${c.id}">${esc(c.ad)}</a>` : moduleLink(c.modul)).join("")}</nav></details>
-    <span>Bir cihaz seç</span></div>`;
+  return `<div class="choices">Bir cihaz seç ${room.cihazlar.filter(c=>!c.id).map(c=>moduleLink(c.modul)).join("")}</div>${shortcuts()}`;
 }
 // Cihazın tarayıcı simülatörü (site/sim/). Her modül yazılınca buraya eklenir.
 const SIM_OF = { inkubator: "isi.html", gamaKamera: "emisyon.html", pet: "emisyon.html", mri: "mr.html", bt: "optik-bt.html", ultrason: "sonar.html", defibrilator: "ritim.html", ventilator: "ventilator.html", atesolcer: "atesolcer.html", oksimetre: "oksimetre.html", ekg: "ekg.html", monitor: "monitor.html", steteskop: "steteskop.html", tansiyon: "tansiyon.html", spirometre: "spirometre.html", pompa: "pompa.html", esp32: "sinyal.html", multimetre: "sinyal.html" };
@@ -336,17 +331,15 @@ const KIT_OF = { atesolcer: "m01", oksimetre: "m02", ekg: "m03", steteskop: "m04
 function deviceHtml(id, size) {
   const d = DEVICES[id];
   const dims = [size.x,size.y,size.z].map(v=>v>=1 ? v.toFixed(1)+" m" : Math.round(v*100)+" cm").join(" × ");
-  return `<p>${esc(d.klinikte)}</p>
+  return `<label class="slider">Parçaları ayır <input id="explode" type="range" min="0" max="100" value="0"></label>
+<div class="dimensions">Yaklaşık ölçüler · ${dims}</div>
+<div id="part-info" aria-live="polite">${esc(d.klinikte)}</div>
 <div class="actions"><a class="action primary" href="cihaz/${id}.html#kullanim">Kullanımı öğren</a>
 <a class="action" href="cihaz/${id}.html#montaj">Montajı yap</a></div>
-<label class="slider">Parçaları ayır <input id="explode" type="range" min="0" max="100" value="0"></label>
-<div id="part-info" aria-live="polite" hidden></div>
-<details class="fold"><summary>Parçalar</summary><div class="parts">${Object.entries(d.parts).map(([k,[ad]])=>`<button data-part="${k}" aria-pressed="false">${esc(ad)}</button>`).join("")}</div></details>
-<details class="fold"><summary>Diğer çalışmalar</summary>
-<div class="resources"><a href="cihaz/${id}.html">Parça kartları</a>
-${KIT_OF[id] ? `<a href="yap/${KIT_OF[id]}.html#montaj">Eğitim kitini kur</a>` : ""}
-${SIM_OF[id] ? `<a href="sim/${SIM_OF[id]}">Simülatörü aç</a>` : ""}
-${moduleLink(d.modul)}</div><p>Yaklaşık ölçüler · ${dims}</p></details>`;
+<nav class="resources" aria-label="Cihaz kaynakları"><a href="cihaz/${id}.html">Parçalar</a>
+${KIT_OF[id] ? `<a href="yap/${KIT_OF[id]}.html#montaj">Kit</a>` : ""}
+${SIM_OF[id] ? `<a href="sim/${SIM_OF[id]}">Simülatör</a>` : ""}
+${moduleLink(d.modul,"Rehber")}</nav>`;
 }
 
 // ---------- adres (hash) yönlendirme ----------
@@ -358,16 +351,16 @@ function route() {
   else showHospital();
 }
 addEventListener("hashchange", route);
-$("#reset-view").addEventListener("click",frameView);
-document.addEventListener("click",e=>{
-  for (const menu of document.querySelectorAll(".menu[open],.choices details[open]")) {
-    if (!menu.contains(e.target) || e.target.closest("a")) menu.open = false;
+$("#reset-view").addEventListener("click",()=>{
+  if (state.inspect && state.mode === "cihaz") {
+    if (state.selPart) highlight(state.selPart,false);
+    state.selPart = null;
+    state.explodeGoal = 0;
+    $("#explode").value = 0;
+    $("#part-info").textContent = DEVICES[state.device].klinikte;
+    modelLabel.hidden = true;
   }
-});
-document.addEventListener("keydown",e=>{
-  if (e.key !== "Escape") return;
-  const menu = document.querySelector("details[open]");
-  if (menu) { menu.open = false; menu.querySelector("summary").focus(); }
+  frameView();
 });
 
 // ---------- boyut ----------
