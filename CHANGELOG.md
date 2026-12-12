@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 0.29.0 · Hastane odalarını yakından incele
+
+- Odalar zemin bordürleri, pencere çerçeveleri ve bölme detayları kazandı. Acil servis ve yoğun bakımda yatak korkulukları, çekmeceler ve servis paneli yer alıyor.
+- Sabit inceleme tablasının kenarını turkuaz bir halkayla belirginleştirdim.
+
 ## 0.28.0 · Parçanın üretimini keşfet
 
 - 383 parça kaydına işleviyle eşleşen üretim ve kalite kontrol örnekleri eklendi.

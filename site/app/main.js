@@ -55,7 +55,11 @@ stage.visible = false;
 const turntable = new THREE.Group();
 const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(.86,.89,.055,64), new THREE.MeshStandardMaterial({ color: 0x486863, roughness: 0.7 }));
 pedestal.position.y = -.0275; pedestal.receiveShadow = true;
-stage.add(pedestal, turntable);
+const rim = new THREE.Mesh(new THREE.RingGeometry(.808,.822,96),
+  new THREE.MeshStandardMaterial({color:0x72e1cf,roughness:.55}));
+rim.rotation.x = -Math.PI/2;
+rim.position.y = .001;
+stage.add(pedestal, rim, turntable);
 scene.add(stage);
 
 const VIEW_LIMIT = { hastane: new THREE.Box3(new THREE.Vector3(-10, 0, -8.5), new THREE.Vector3(10, 3, 8.5)), cihaz: new THREE.Box3(new THREE.Vector3(-1.2, 0, -1.2), new THREE.Vector3(1.2, 1.8, 1.2)) };

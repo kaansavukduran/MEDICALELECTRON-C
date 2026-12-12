@@ -41,13 +41,23 @@ function bed(w = 1.0, d = 2.1) {
   g.add(box(w * 0.6, 0.1, 0.35, M.sheet, 0, 0.7, -d / 2 + 0.3, 0.05));
   g.add(box(w + 0.04, 0.5, 0.05, M.white, 0, 0.7, -d / 2, 0.02), box(w + 0.04, 0.35, 0.05, M.white, 0, 0.62, d / 2, 0.02));
   g.add(box(0.03, 0.2, d * 0.45, M.zinc, -w / 2 - 0.02, 0.75, -d * 0.12, 0.01), box(0.03, 0.2, d * 0.45, M.zinc, w / 2 + 0.02, 0.75, -d * 0.12, 0.01));
+  for (const side of [-1,1]) {
+    const x = side * (w/2+.015);
+    for (const z of [-.36,.36]) g.add(cyl(.016,.016,.32,M.zinc,x,.63,z,10));
+    g.add(box(.052,.074,.82,M.teal,x,.79,0,.022));
+  }
+  g.add(box(w-.13,.026,.14,M.mattress,0,.672,-d*.11,.01));
   return g;
 }
 function cart(w, d, h, mat = M.white, drawers = 4) {
   const g = new THREE.Group();
   for (const [x, z] of [[-w / 2 + 0.04, -d / 2 + 0.04], [w / 2 - 0.04, -d / 2 + 0.04], [-w / 2 + 0.04, d / 2 - 0.04], [w / 2 - 0.04, d / 2 - 0.04]]) g.add(cyl(0.035, 0.035, 0.03, M.rubber, x, 0.04, z, 14));
   g.add(box(w, h, d, mat, 0, 0.08 + h / 2, 0, 0.02));
-  for (let i = 0; i < drawers; i++) g.add(box(w - 0.06, 0.004, 0.01, M.grey, 0, 0.08 + (h * (i + 0.5)) / drawers, d / 2 + 0.002));
+  for (let i = 0; i < drawers; i++) {
+    const y = .08+h*(i+.5)/drawers;
+    g.add(box(w-.04,h/drawers-.017,.012,mat,0,y,d/2+.006));
+    g.add(box(.21,.022,.027,M.steel,0,y+.022,d/2+.023,.006));
+  }
   g.add(box(w + 0.04, 0.03, d + 0.04, M.grey, 0, 0.1 + h, 0, 0.01));
   return g;
 }
@@ -78,6 +88,56 @@ const FURN = {
   cabinet: () => { const g = new THREE.Group(); g.add(box(1.0, 1.9, 0.5, M.grey, 0, 0.95, 0, 0.02), box(0.004, 1.8, 0.01, M.dark, 0, 0.95, 0.252), box(0.03, 0.15, 0.02, M.dark, 0.06, 1.0, 0.26), box(0.03, 0.15, 0.02, M.dark, -0.06, 1.0, 0.26)); return [g, 4.8, 0.4, 0]; },
 };
 
+// Tek doku dokuz katta da kullanılır. Derzler ve bordürler seçim yüzeyini değiştirmez.
+function flooring() {
+  const tile = document.createElement("canvas");
+  tile.width = 768; tile.height = 640;
+  const ctx = tile.getContext("2d");
+  ctx.fillStyle = "white";
+  ctx.fillRect(0,0,768,640);
+  ctx.fillStyle = "#e2eaeb";
+  for (let i=64;i<768;i+=64) ctx.fillRect(i,0,2,640);
+  for (let i=64;i<640;i+=64) ctx.fillRect(0,i,768,2);
+  ctx.strokeStyle="#bed7d6";
+  ctx.lineWidth=10;
+  ctx.strokeRect(23,23,722,594);
+  const map = new THREE.CanvasTexture(tile);
+  map.colorSpace = THREE.SRGBColorSpace;
+  return map;
+}
+
+function trim(frame, room, ph, wallMat) {
+  // Kesitte kapı açıklığını koru. Oda görünümünde korkuluk ve pencere pervazları.
+  for (const side of [-1,1]) {
+    const x = RW*(.5+side*.31), z = RD*(.5+side*.31);
+    frame.add(box(RW*.38,.055,.145,M.teal,x,ph+.028,0),
+      box(.145,.055,RD*.38,M.teal,0,ph+.028,z),
+      box(RW*.38,.1,.031,M.grey,x,.19,.065),
+      box(.031,.1,RD*.38,M.grey,.065,.19,z));
+  }
+  if (!room.col) {
+    for (const z of [1.3,3.7]) {
+      frame.add(box(.075,1.02,1.95,wallMat,0,ph+.51,z),
+        box(.025,.86,1.81,M.mattress,.05,ph+.51,z),
+        box(.036,.88,.052,M.white,.08,ph+.51,z),
+        box(.16,.048,1.96,M.white,.04,ph+.05,z));
+    }
+  }
+  if (room.id==="yogun-bakim" || room.id==="acil") {
+    frame.add(box(RW*.24,ph,.1,wallMat,RW/2,ph/2,0),
+      box(RW*.24,.055,.145,M.teal,RW/2,ph+.028,0));
+    // Yatak başı servis paneli, tıbbi cihazlarla aynı seçim katmanında değildir.
+    const x=room.id==="acil" ? 2.4 : 2.6;
+    frame.add(box(1.36,.88,.09,wallMat,x,.89,.1,.03),
+      box(1.24,.19,.06,M.grey,x,1.09,.166,.015),
+      box(1.24,.042,.085,M.lampLight,x,1.24,.17,.015));
+    for (let i=0;i<3;i++) {
+      const port=cyl(.052,.052,.035,[M.dark,M.blue,M.teal][i],x-.39+i*.17,1.09,.207,16);
+      port.rotation.x=Math.PI/2;
+      frame.add(port);
+    }
+  }
+}
 export function buildHospital(ROOMS) {
   const root = new THREE.Group();
   const rooms = {};
@@ -94,11 +154,14 @@ export function buildHospital(ROOMS) {
   const windowMat = std2(0x80b2bb);
   for (let n=0;n<3;n++) {
     for (const f of [.3,.7]) {
+      shell.add(box(.06,1.13,.04,M.white,X0+(n+f)*RW,1.58,Z0+.047));
+      shell.add(box(.04,1.13,.06,M.white,X0+.047,1.58,Z0+(n+f)*RD));
       shell.add(box(1.6,1.12,.04,windowMat,X0+(n+f)*RW,1.58,Z0+.01));
       shell.add(box(.04,1.12,1.4,windowMat,X0+.01,1.58,Z0+(n+f)*RD));
     }
   }
   root.add(shell);
+  const floorTexture = flooring();
   // Odalar.
   for (const room of ROOMS) {
     const lay = LAYOUT[room.id];
@@ -106,6 +169,7 @@ export function buildHospital(ROOMS) {
     g.position.set(X0 + room.col * RW, 0, Z0 + room.row * RD);
     g.userData.room = room.id;
     const floorMat = std2(lay.tint, 0.85);
+    floorMat.map = floorTexture;
     const floor = box(RW - 0.04, 0.02, RD - 0.04, floorMat, RW / 2, 0.01, RD / 2);
     floor.userData.floor = room.id;
     g.add(floor);
@@ -131,6 +195,7 @@ export function buildHospital(ROOMS) {
     frame.add(box(RW+.04,.04,RD+.04,M.teal,RW/2,-.22,RD/2,.015));
     if (!room.col) frame.add(box(.1,ph,RD,wallMat,0,ph/2,RD/2));
     if (!room.row) frame.add(box(RW,ph,.1,wallMat,RW/2,ph/2,0));
+    trim(frame, room, ph, wallMat);
     frame.visible = false;
     g.add(frame);
     root.add(g);
