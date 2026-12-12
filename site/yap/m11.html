@@ -39,7 +39,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
 <header class="top">
   <a class="brand" href="../index.html"><span data-icon="pulse"></span>Tıbbi Cihaz Atölyesi</a>
   <nav id="tabs" aria-label="Ders">
-    <a href="../index.html" class="home" aria-label="Hastane" data-icon="back"><span>Hastane</span></a>
+    <a href="../yap.html" class="home" aria-label="Kitler" data-icon="back"><span>Kitler</span></a>
     <button id="tabBuild" aria-controls="build">Montaj</button>
     <button id="tabUse" aria-controls="use">Kullanım</button>
     <button id="tabPart" aria-controls="partsCol">Parçalar</button>
@@ -56,7 +56,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
       <div class="crumb" data-icon="back"><a href="../yap.html">Yapım atölyesi</a> · Modül 11</div>
       <h1 id="title">MODÜL 11 · Ultrason I modeli (havada sonar)</h1>
       <div class="progress-row">
-        <div class="prog"><input id="progress" type="range" min="1" step="1" aria-label="Ders adımını seç"><span id="counter"></span></div>
+        <div class="prog"><input id="progress" type="range" min="1" step="1" aria-label="Ders adımını seç"><span id="counter" role="status"></span></div>
         <span id="sheet" role="status"></span>
       </div>
     </div>
@@ -73,6 +73,8 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
     <div class="actions">
       <button id="prev" data-step="prev" data-icon="left">Önceki</button>
       <button id="resume" hidden>Derse dön</button>
+      <button id="retry" hidden>Tekrar dene</button>
+      <span id="hint" role="status" hidden>Bir yanıt seç</span>
       <button id="next" data-step="next"><span></span><i data-icon="right"></i></button>
     </div>
   </section>
@@ -100,7 +102,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
         <div id="bar" role="group" aria-label="Görünüm">
           <button id="zoomOut" data-icon="minus" aria-label="Uzaklaştır"></button>
           <button id="zoomIn" data-icon="plus" aria-label="Yakınlaştır"></button>
-          <button id="btnExplode" data-icon="layers" aria-pressed="false" title="E">Parçaları ayır</button>
+          <button id="btnExplode" data-icon="layers" title="E"><span>Parçaları ayır</span></button>
           <input id="explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="Parçalara ayırma miktarı">
         </div>
       </div>
@@ -385,6 +387,7 @@ canvas.addEventListener("pointerup", (e) => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
   const id = pick(e);
   if (!id && S.tab !== "card") return;
+  if (id && document.body.classList.contains("expanded")) $("#full").click();
   if (id) showTab("card");
   select(id);
 });
@@ -400,9 +403,15 @@ canvas.addEventListener("pointerleave", () => { tip.hidden = true; S.hover = nul
 
 // Toolbar
 const slider = $("#explode");
+function showSeparation() {
+  const fixed = S.step!==null && !P.get(S.sel).dir.lengthSq();
+  slider.disabled = fixed;
+  $("#btnExplode").disabled = fixed;
+  $("#btnExplode span").textContent = fixed ? "Sabit parça" : S.explodeGoal > .5 ? "Birleştir" : "Parçaları ayır";
+}
 const toggle = (btn, key) => { S[key] = !S[key]; btn.setAttribute("aria-pressed", S[key]); };
-slider.addEventListener("input", () => { S.explodeGoal = +slider.value; $("#btnExplode").setAttribute("aria-pressed", S.explodeGoal > 0.5); });
-$("#btnExplode").addEventListener("click", () => { S.explodeGoal = S.explodeGoal > 0.5 ? 0 : 1; slider.value = S.explodeGoal; $("#btnExplode").setAttribute("aria-pressed", S.explodeGoal > 0.5); if (!S.sel) overview(S.explodeGoal > 0.5); });
+slider.addEventListener("input", () => { S.explodeGoal = +slider.value; showSeparation(); });
+$("#btnExplode").addEventListener("click", () => { S.explodeGoal = S.explodeGoal > 0.5 ? 0 : 1; slider.value = S.explodeGoal; showSeparation(); if (!S.sel) overview(S.explodeGoal > 0.5); });
 slider.addEventListener("change", () => { if (!S.sel) overview(S.explodeGoal > 0.5); });
 $("#btnColor").addEventListener("click", (e) => toggle(e.currentTarget, "color"));
 $("#btnLabels").addEventListener("click", (e) => toggle(e.currentTarget, "labels"));
@@ -412,7 +421,7 @@ if (MOTIONS.length) { const b = $("#btnMotion"); b.hidden = false; b.textContent
 $("#btnReset").addEventListener("click", () => {
   if (S.tab === "card") select(null);
   slider.value = 0; S.explodeGoal = 0;
-  $("#btnExplode").setAttribute("aria-pressed", false);
+  showSeparation();
   resetView();
 });
 for (const [id, k] of [["zoomIn",.82],["zoomOut",1/.82]]) {
@@ -423,6 +432,8 @@ for (const [id, k] of [["zoomIn",.82],["zoomOut",1/.82]]) {
 }
 $("#full").onclick = () => {
   const expanded = document.body.classList.toggle("expanded");
+  $(".top").inert = expanded;
+  $("#learn").inert = expanded;
   $("#full").setAttribute("aria-pressed", expanded);
   $("#full").title = expanded ? "Derse dön" : "Görünümü büyüt";
   $("#full").setAttribute("aria-label", $("#full").title);
@@ -435,7 +446,7 @@ addEventListener("keydown", (e) => {
     if (document.body.classList.contains("expanded")) $("#full").click();
     else $("#btnReset").click();
   }
-  else if (["arrowright","arrowleft"].includes(k)) $(k === "arrowright" ? "#next" : "#prev").click();
+  else if (!document.body.classList.contains("expanded") && ["arrowright","arrowleft"].includes(k)) $(k === "arrowright" ? "#next" : "#prev").click();
   else if (k === "e") $("#btnExplode").click();
   else if (k === "c") $("#btnColor").click();
   else if (k === "l") $("#btnLabels").click();
@@ -447,6 +458,7 @@ addEventListener("keydown", (e) => {
 
 function resize() {
   const r = canvas.parentElement.getBoundingClientRect();
+  if (!r.width || !r.height) return;
   renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
 }
 new ResizeObserver(() => { resize(); if (!S.audit) resetView(); }).observe(canvas.parentElement); resize();
@@ -534,7 +546,7 @@ function frame(now) {
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-const panel = lessonPanel({page, ORDER, P, S, select, resetView, slider, esc});
+const panel = lessonPanel({page, ORDER, P, S, select, resetView, slider, showSeparation, esc});
 panel.load();
 addEventListener("hashchange", panel.load);
 requestAnimationFrame(frame);

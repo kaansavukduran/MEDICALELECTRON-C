@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { lastLesson } from "./bookmark.js";
 import { mapMarkers } from "./markers.js";
 import { buildHospital } from "./hospital.js";
 import { DEVICES, tickScreens } from "./devices.js";
@@ -319,9 +320,21 @@ function shortcuts() {
     <a href="sim/index.html">Simülatörler</a><a href="harita.html">Kat planı</a></nav>`;
 }
 function overviewHtml() {
-  return `<div class="choices"><a class="action" href="kullanim.html">Kullanım dersleri</a>
-    <a class="action primary" href="cihaz/numunekabi.html#montaj">İlk montaja başla</a></div>${shortcuts()}`;
+  const mark = lastLesson();
+  const kind = mark?.path.includes("#montaj") ? "Montaj" : "Kullanım";
+  const last = mark ? `<a class="continue" href="${esc(mark.path)}">
+    <div><strong>${esc(mark.name)}</strong><span>${mark.upNext ? "Sıradaki ders" : kind+" · Adım "+mark.step+" / "+mark.count}</span></div>
+    <b>${mark.upNext ? "Başla" : "Devam et"} →</b>
+    ${mark.upNext ? "" : `<progress aria-label="Ders adımı" max="${mark.count}" value="${mark.step}"></progress>`}
+  </a>` : "";
+  return `${last}<div class="choices">
+    <a class="action" href="kullanim.html">Kullanım dersleri</a>
+    <a class="action${mark ? "" : " primary"}" href="cihaz/numunekabi.html#montaj">İlk montaja başla</a></div>${shortcuts()}`;
 }
+// Geri önbelleğinden dönerken tarayıcı hastane sayfasını yeniden çalıştırmaz.
+addEventListener("pageshow", event => {
+  if (event.persisted && state.mode==="hastane") $("#panel-body").innerHTML = overviewHtml();
+});
 function roomHtml(room) {
   return `<div class="choices">Bir cihaz seç ${room.cihazlar.filter(c=>!c.id).map(c=>moduleLink(c.modul)).join("")}</div>${shortcuts()}`;
 }

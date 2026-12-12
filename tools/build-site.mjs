@@ -211,6 +211,8 @@ function qPage({ item, title, info, content }) {
   return Q_TEMPLATE.replace("__TOKENS__", tokensCss("../")).replace("__THEME_HEAD__", THEME_HEAD)
     .replace("__THEME_BODY__", THEME_BODY).replaceAll("__TITLE__", esc(title)).replaceAll("__BASE__", "../")
     .replace("__THEME_BTN__", THEME_BTN).replace("__WARN__", WARN)
+    .replace("__RETURN__", kit ? "../yap.html" : "../index.html#cihaz-"+id)
+    .replaceAll("__RETURN_LABEL__", kit ? "Kitler" : "Cihaza dön")
     .replace("__CRUMB__", crumb + " · Modül " + item.modul)
     .replace("__SIM__", sim ? "../sim/" + sim.file : "../sim/index.html")
     .replace("__GUIDE__", guide ? "../" + guide + "/index.html" : "../rehber.html")
@@ -257,14 +259,22 @@ const MOTIONS = [];`;
     written.push(write(`cihaz/${d.id}.html`, qPage({ item: d, title: d.ad, info, content })));
   }
 }
+function searchBox(placeholder) {
+  return `<search class="lesson-search" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" placeholder="${placeholder}" aria-label="${placeholder}" maxlength="80" autocomplete="off" enterkeyhint="search">
+    <span role="status"></span><button type="button" aria-label="Aramayı temizle" hidden>×</button>
+  </search>
+  <p id="no-match" hidden>Eşleşme yok. Daha kısa bir sözcük dene.</p>`;
+}
 function usagePage() {
   const cards = group => Object.entries(group).map(([id, lesson], i) => {
     const d = DEVICE_META.find(d => d.id === id);
     return `<a href="cihaz/${id}.html#kullanim"><b>${i + 1}. ${esc(d.ad)}</b><span>${lesson.contexts.map(([name]) => esc(name)).join(" · ")}</span></a>`;
   }).join("");
   const body = `<h1>Kullanım dersleri</h1>
-<p class="lead">Bir cihaz seç. Hastanedeki görevini öğren, model üzerinde adımları izle ve örnek bir durum için karar ver.</p>
-<p>Bu dersler eğitim amaçlıdır. Gerçek cihazlarda yetkilendirme, üreticinin kullanım kılavuzu ve kurum protokolü esastır.</p>
+${searchBox("Cihaz veya kullanım alanı ara")}
+<p class="intro">Klinikte yalnız yetkili personel, üretici kılavuzunu ve kurum protokolünü izler.</p>
 <h2>Hastane</h2><div class="cards">${cards(clinical)}</div>
 <h2>Elektronik atölyesi</h2><div class="cards">${cards(workshop)}</div>`;
   written.push(write("kullanim.html", page({ title: "Kullanım dersleri", body })));
@@ -273,10 +283,10 @@ function yapPage() {
   const kitLink = (k) => `<a href="yap/${k.id}.html#montaj"><b>MODÜL ${k.modul} · ${esc(k.ad)}</b><span>${esc(k.ozet)}${k.durum === "oneri" ? " (parça seçimi ÖNERİ)" : ""}</span></a>`;
   const sims = SIM_ONLY.map((x) => `<li><b>MODÜL ${x.modul} · ${esc(x.ad)}</b>: ${esc(x.not)}</li>`).join("");
   const body = `<h1>Yapım atölyesi</h1>
-<p class="lead">Bir model seç. Malzemeleri incele ve montajda her parçayı sırayla yerine koy.</p>
+${searchBox("Kit veya modül ara")}
 ${[[0, 2, "Temel devre ve sensörler"], [3, 8, "Sinyal, ölçüm ve kontrol"], [9, 15, "İleri cihaz modelleri"]].map(([lo, hi, title]) =>
   `<h2>${title}</h2><div class="cards">${KIT_META.filter(k => k.modul >= lo && k.modul <= hi).map(kitLink).join("")}</div>`).join("")}
-<h2>Yapılacak donanımı olmayan modüller</h2><ul>${sims}</ul>`;
+<section class="other-modules"><h2>Simülasyon ve kuram</h2><ul>${sims}</ul></section>`;
   // Eski adres yap.html#m03 yeni sayfaya gider.
   const script = `if (/^#m\\d\\d$/.test(location.hash)) location.replace("yap/" + location.hash.slice(1) + ".html");`;
   written.push(write("yap.html", page({ title: "Yapım atölyesi", body, script })));

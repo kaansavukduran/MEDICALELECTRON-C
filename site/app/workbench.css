@@ -86,9 +86,17 @@ p{margin:0 0 10px;color:var(--fg2)}
 .part small{font-size:13px;color:var(--fg2);margin-left:auto;white-space:nowrap}
 .actions{border-top:1px solid var(--line);padding:12px 18px;justify-content:space-between}
 .actions button,#repeat,#card .nav button{border-color:var(--line);padding:6px 13px}
-#next{background:var(--acc);color:var(--color-accent-ink);font-weight:650}
-#next:hover{filter:brightness(1.08)}
+#next,#retry,#resume.primary{background:var(--acc);color:var(--color-accent-ink);font-weight:650}
+#next:hover,#retry:hover,#resume.primary:hover{filter:brightness(1.08)}
 #resume{color:var(--acc);margin-inline:auto}
+#resume.primary{margin-right:0}
+#hint{color:var(--fg2);font-size:14px;margin-right:6px}
+.result{display:flex;align-items:center;gap:8px;color:var(--acc)}
+.result svg{width:22px;height:22px}
+.answer{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:10px}
+.answer span{display:grid;place-items:center;aspect-ratio:1;background:var(--soft);color:var(--acc);font-weight:650;border-radius:50%}
+button:active:not(:disabled),#tabs>a:active{filter:brightness(1.2);box-shadow:inset 0 0 0 2px var(--acc)}
+@media (hover:hover){.part:hover,.answer:hover{border-color:var(--acc)}}
 #info{border-top:1px solid var(--line);margin:12px 0 0;padding-top:10px}
 .caution{color:var(--fg2);font-size:13px;padding-left:10px;border-left:2px solid var(--color-line-strong)}
 
@@ -195,11 +203,45 @@ body.expanded .desk{position:fixed;inset:0;padding:0;z-index:5}
 @media(max-width:860px){
   body:not(.expanded) .win{position:relative}
   body:not(.expanded) .bar{position:absolute;bottom:0;right:0;z-index:1;padding:0;border:0;min-height:44px}
-  body:not(.expanded) :is(.view-options,#zoomOut,#zoomIn){display:none}
-  body:not(.expanded) #bar{padding-right:90px;justify-content:flex-start}
-  body:not(.expanded) #btnExplode{border:0;padding-left:12px}
-  body:not(.expanded) #explode{max-width:none}
+  body:not(.expanded) :is(.view-options,#explode){display:none}
+  body:not(.expanded) #bar{padding:0 90px 0 4px;gap:0}
+  body:not(.expanded) #bar #btnExplode{border-width:0 1px; border-color:var(--line);flex:1;gap:6px;color:var(--acc);min-height:44px;align-self:center;padding:0 4px}
+  #bar button,#btnReset,#full{min-width:44px;min-height:44px}
+  #counter{font-size:13px;font-weight:600;color:var(--fg)}
+  #main{line-height:1.47}
+  .actions button{padding-inline:12px}
+  .actions #next{padding-left:16px}
+  #sheet{font-variant-numeric:tabular-nums}
+  .actions:has(#resume:not([hidden])) button{padding-inline:6px}
   #stage{margin-bottom:44px;overflow:visible}
   #bar{bottom:-44px;background:var(--bg)}
   #labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 }
+@media(max-width:335px),(max-height:530px) and (max-width:640px){
+  #btnExplode svg{display:none}
+  .actions:has(#resume:not([hidden])) button{padding-inline:4px}
+}
+
+/* Dar ekranda soru ve tüm seçenekler tek bakışta okunabilsin. */
+@media(max-width:559px) and (max-height:720px){
+  body[data-quiz] main{grid-template-rows:19dvh minmax(0,1fr)}
+  body[data-quiz] #stage{margin-bottom:0}
+  body[data-quiz] :is(.bar,#bar){display:none}
+  body[data-quiz] .answer{padding:7px 10px;margin-bottom:6px}
+}
+@media(max-width:559px) and (max-height:559px),
+      (min-width:560px) and (max-width:710px) and (max-height:380px),
+      (min-width:560px) and (max-height:350px){
+  body[data-quiz] main{display:flex}
+  body[data-quiz] #learn{flex:1}
+  body[data-quiz] .desk{display:none}
+}
+@media(max-height:380px) and (min-width:560px){
+  body[data-quiz] .p-head{display:flex;gap:10px;align-items:center}
+  body[data-quiz] h1{max-width:45%;font-size:15px}
+  body[data-quiz] .progress-row{flex:1}
+  body[data-quiz] .answer{min-height:44px;padding:5px 10px;margin-bottom:4px}
+  body[data-quiz] h2{font-size:16px;margin-bottom:5px}
+  body[data-quiz] #main{margin-block:6px}
+}
+#bar #btnExplode:disabled{opacity:1;color:var(--fg2)}

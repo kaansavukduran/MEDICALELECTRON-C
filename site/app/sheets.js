@@ -7,7 +7,7 @@ export function sheets(el, onChange) {
 
   function show(n) {
     if (!el.clientWidth) return;
-    stride = el.clientWidth + gap;
+    stride = el.getBoundingClientRect().width + gap;
     count = Math.max(1, Math.round((el.scrollWidth + gap)/stride));
     index = clamp(n);
     el.scrollLeft = index * stride;

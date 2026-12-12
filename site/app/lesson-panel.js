@@ -1,3 +1,4 @@
+import { remember } from "./bookmark.js";
 import { sheets } from "./sheets.js";
 const symbols={
 pulse:'M0 12h6l3-9 5 18 3-9h7',info:'M12 7h.01M12 11v6M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0',sun:'M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 0-10 0 5 5 0 0 0 10 0',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',back:'M20 12H4m7-7-7 7 7 7',right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',cube:'M12 2 2.5 7.2V17L12 22l9.5-5V7.2ZM2.5 7.2 12 12.5l9.5-5.3M12 12.5V22M7.3 4.7l9.5 5',done:'M6 12l4 4 8-9M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0',list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',refresh:'M3 3v6h6M3.5 9a9 9 0 1 1 .5 8',expand:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6',minus:'M5 12h14',plus:'M12 5v14M5 12h14',layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM12 6v4'};
@@ -13,7 +14,7 @@ export function quantity(qty) {
   return /^\d+$/.test(qty || 1) ? (qty || 1)+" adet" : String(qty);
 }
 
-export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc}) {
+export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showSeparation, esc}) {
   const {lesson, kit, id, kitId} = page;
   const {contexts, steps, question, answers, correct, why} = lesson;
   const last = steps.length + 1;
@@ -24,13 +25,39 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
   const hasKit = () => route === "kit" && kitId;
   const next = () => hasKit() ? page.nextKit : page.next;
   const mode = () => hasKit() ? "-kit" : route === "montaj" ? "-montaj" : "";
+  // Katalogdan açılan derste geri oku, filtrelenmiş listeye döndürür.
+  const origin = document.referrer ? new URL(document.referrer) : null;
+  const list = new URL(kit ? "../yap.html" : "../kullanim.html",location.href);
+  const fromList = origin?.origin===list.origin && origin.pathname===list.pathname;
+  if (fromList) {
+    const link = $(".home");
+    link.href = list.href;
+    link.setAttribute("aria-label","Ders listesine dön");
+    $(".home span").textContent = "Dersler";
+    link.onclick = event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && history.length>1) {
+        event.preventDefault();
+        history.back();
+      }
+    };
+  }
+  const nextPath = () => (hasKit() ? "yap/" : "cihaz/")+next().id+".html#"+(hasKit() ? "montaj" : route);
   function save() {
     const suffix = S.tab === "build" ? "/" + (build+1) :
       S.tab === "use" ? mode() + "/" + (use+1) : "";
-    history.replaceState({build, use, answer, resume, route, resumeSheet, source, sheet:book.index, part:S.tab==="card" ? S.sel : null}, "", "#"+panes[S.tab][2]+suffix);
+    const hash = panes[S.tab][2]+suffix;
+    history.replaceState({build, use, answer, resume, route, resumeSheet, source, sheet:book.index, part:S.tab==="card" ? S.sel : null}, "", "#"+hash);
+    if (reading()) return;
+    if (S.tab==="use" && use===last && answer===correct) {
+      remember(next() ? {name:next().ad, path:nextPath()+"/1/0",step:1,count:1,upNext:true} : null);
+      return;
+    }
+    const path = (kit ? "yap/"+kitId : "cihaz/"+id)+".html#"+hash+"/"+book.index;
+    const [step,count] = S.tab==="use" ? [use+1,last+1] : [build+1,ORDER.length];
+    remember({name:page.ad,path,step,count});
   }
   function load() {
-    const [hash, index] = location.hash.slice(1).split("/");
+    const [hash, index, sheet] = location.hash.slice(1).split("/");
     const n = index === "son" ? ORDER.length-1 : Math.max(0, (Number.parseInt(index,10) || 1) - 1);
     const state = history.state || {};
     route = state.route || (hash === "kullanim-kit" && kitId ? "kit" : hash === "kullanim" ? "kullanim" : "montaj");
@@ -43,14 +70,14 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
     open(hash === "montaj" ? "build" : hash.startsWith("kullanim") ? "use" : hash === "malzemeler" ? "bom" : "card", n);
     source = state.source || null;
     if (S.tab==="card" && P.has(state.part)) select(state.part);
-    book.show(state.sheet || 0);
+    book.show(state.sheet ?? (parseInt(sheet,10) || 0));
     save();
   }
   function progress(n, count) {
     $("#progress").max = count;
     $("#progress").value = n+1;
     $("#progress").setAttribute("aria-valuetext", (n+1)+" / "+count);
-    $("#counter").textContent = "Adım "+(n+1)+" / "+count;
+    $("#counter").textContent = (S.tab==="use" && n===last ? "Pratik " : "Adım ")+(n+1)+" / "+count;
   }
   function part(d) {
     const note = S.tab==="build" ? quantity(d.make?.qty) : "İncele";
@@ -70,7 +97,11 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
     const backToList = S.tab==="card" && S.sel && source;
     $("#prev").disabled = n===0 && ((inList && !backToList) || (S.tab==="build" && !step));
     $("#prev").lastChild.textContent = backToList && !n ? "Liste" : n || step || S.tab!=="use" ? "Önceki" : (route==="kullanim" ? "Dersler" : "Montaj");
-    $("#next").hidden = inList && total===1;
+    const needsAnswer = quiz && !more && answer!==correct;
+    $("#hint").hidden = !needsAnswer || answer!==null;
+    $("#retry").hidden = !needsAnswer || answer===null;
+    $("#next").hidden = (inList && !more) || needsAnswer;
+    $("#resume").classList.toggle("primary",inList && !more);
     $("#next").disabled = !more && (inList || (quiz && answer!==correct));
     $("#next span").textContent = inList ? "İleri" : more ? "Devam" :
       S.tab==="build" ? (build===ORDER.length-1 ? "Kullanıma geç" : "Sonraki adım") :
@@ -80,6 +111,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
     $("#title").textContent = page.ad;
     $(".prog").hidden = reading();
     document.body.dataset.view = S.tab;
+    document.body.toggleAttribute("data-quiz", S.tab==="use" && use===last);
     book.show(0);
   }
   function assembly() {
@@ -110,11 +142,11 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
       body = `<h2>${esc(step[1])}</h2><p>${esc(step[2])}</p>${part(P.get(step[0]).def)}`;
     } else {
       body = answer===null ? `<h2>${esc(question)}</h2>
-        ${answers.map((a,i)=>`<button class="answer" data-answer="${i}" aria-pressed="${answer===i}">${esc(a)}</button>`).join("")}
-        ` : `<h2>${answer===correct ? "Doğru!" : "Tekrar dene"}</h2>
+        ${answers.map((a,i)=>`<button class="answer" data-answer="${i}"><span aria-hidden="true">${String.fromCharCode(65+i)}</span>${esc(a)}</button>`).join("")}
+        ` : `<h2 class="result">${icon(answer===correct ? "done" : "info")}${answer===correct ? "Doğru, ders tamamlandı" : "Yanıtını gözden geçir"}</h2>
           <p class="feedback">${esc(why)}</p>
           ${answer===correct ? `<p>${next() ? "Sıradaki ders · "+esc(next().ad) : "Bu dizinin son dersini tamamladın."}</p>
-          <button id="repeat">Dersi tekrarla</button>` : '<button class="answer" id="retry">Soruya dön</button>'}`;
+          <button id="repeat">Dersi tekrarla</button>` : ""}`;
     }
     $("#use").innerHTML = body;
   }
@@ -149,26 +181,32 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
     }
     S.explodeGoal = name === "build" && build && P.get(S.sel).dir.lengthSq() ? .58 : 0;
     slider.value = S.explodeGoal;
-    $("#btnExplode").setAttribute("aria-pressed",S.explodeGoal > .5);
+    showSeparation();
     refresh();
     resetView();
     save();
   }
   for (const [key,[btn]] of Object.entries(panes)) $("#"+btn).onclick = () => {
+    if (reading() && key===resume) {
+      $("#resume").click();
+      return;
+    }
     if (key === "use" && resume !== "use" && S.tab !== "build") route = "kullanim";
     open(key);
   };
+  function respond(value) {
+    answer = value;
+    open("use", last);
+    $("#use h2").tabIndex = -1;
+    $("#use h2").focus({preventScroll:true});
+  }
+  $("#retry").onclick = () => respond(null);
   $("#main").addEventListener("click",e=>{
     const b = e.target.closest("button");
     if (!b) return;
     const data = b.dataset;
     if (data.part) { open("card"); select(data.part); }
-    if (data.answer !== undefined || b.id==="retry") {
-      answer = b.id==="retry" ? null : Number(data.answer);
-      open("use", last);
-      $("#use h2").tabIndex = -1;
-      $("#use h2").focus({preventScroll:true});
-    }
+    if (data.answer !== undefined) respond(Number(data.answer));
     if (b.id==="repeat") { answer=null; open("use",0); }
   });
   function turn(n) {
@@ -191,6 +229,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
     else if (use) open("use",use-1);
     else if (hasKit()) location.href = "../yap/"+kitId+".html#montaj/son";
     else if (route==="montaj") open("build");
+    else if (fromList) $(".home").click();
     else location.href = "../kullanim.html";
     if (book.count>1) turn(book.count-1);
   };
@@ -203,8 +242,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
     else if (use < last) open("use",use+1);
     else if (answer===correct) {
       if (!next()) location.href = "../kullanim.html";
-      else if (hasKit()) location.href = "../yap/"+next().id+".html#montaj";
-      else location.href = next().id+".html#"+route;
+      else location.href = "../"+nextPath();
     }
   };
   return {load,open,refresh,save};

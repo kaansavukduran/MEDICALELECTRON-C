@@ -23,6 +23,13 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 
 Telefonda uzun içerikler ekran boyuna göre sayfalara ayrılır. **Devam** aynı adımın kalanını gösterir. **Sonraki adım** derste ilerletir. Parça kartındaki **Liste** ile geldiğin sayfaya, **Montaja dön** veya **Kullanıma dön** ile kaldığın derse dönersin. Renk ve etiket ayarları 3B modelin tam ekran görünümündedir.
 
+**Dersi bul ve sürdür**
+
+- Kullanım derslerinde cihaz adı veya kullanım alanı ara. Örneğin `yogun bakim` yazınca yoğun bakımda kullanılan cihazları görürsün. Montaj kitlerini de ad veya modül numarasıyla arayabilirsin.
+- Telefon ekranındaki **Parçaları ayır** ile modeli aç. **Birleştir** ile kapat. Sabit parçanın adımında ayırma düğmesi devre dışı kalır.
+- Sol üstteki ok, derse geldiğin cihazı veya arama sonuçlarını açar. Hastane girişindeki **Devam et** son çalıştığın adımı ve bölümü açar.
+- Uygulama tek bir ders konumunu bu tarayıcıda saklar. Konum başka bir cihaza aktarılmaz. Tarayıcının site verilerini temizlersen bu kayıt silinir. Depolama kapalıysa dersler çalışır, girişte devam bağlantısı görünmez.
+
 ## Güvenlik kuralları (değişmez)
 
 1. Vücuda dokunan her devre sadece pil ile çalışır.

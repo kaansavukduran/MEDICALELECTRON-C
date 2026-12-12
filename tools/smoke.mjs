@@ -110,6 +110,17 @@ for (const width of [1280, 390]) {
         return moved && main.scrollLeft===0;
       });
       if (!works) errors.push("Kullanım listesinin sayfaları arasında geçilemiyor");
+      const search = page.locator(".lesson-search input");
+      const matches = page.locator(".cards a:not([hidden])");
+      await search.fill("Yogun bakim");
+      if (await matches.count() < 2) errors.push("Türkçe kullanım alanı bulunamadı");
+      await search.fill("MONITOR");
+      if (await matches.count()!==1 || !(await matches.first().getAttribute("href")).includes("monitor.html"))
+        errors.push("Monitör araması başarısız");
+      await search.fill("xyzxyz");
+      if (!await page.isVisible("#no-match")) errors.push("Boş arama bildirimi yok");
+      await page.locator(".lesson-search button").click();
+      if (await matches.count() !== Object.keys(lessons).length) errors.push("Liste geri gelmedi");
     }
     if (/^(yap|cihaz)\//.test(rel)) {
       const lesson = lessons[rel.split("/")[1].slice(0,-5)];
@@ -136,14 +147,18 @@ for (const width of [1280, 390]) {
         $("#tabBuild").click();
         for (let n=0;n<ORDER.length;n++) {
           api.setStep(n);
+          if ($("#btnExplode").disabled !== !P.get(S.sel).dir.lengthSq()) problems.push("Ayırma denetimi adımla uyumsuz");
           if ($("#main").scrollHeight > $("#main").clientHeight + 1) problems.push("Montaj adımı taşıyor "+(n+1));
         }
         finishPage();
         if (!visible() || next.disabled || !next.textContent.includes("Kullanıma geç")) problems.push("Montajdan çıkılamıyor");
+        const mark = localStorage.getItem("tca-son-ders");
+        if (JSON.parse(mark)?.step!==ORDER.length) problems.push("Montaj adımı kaydedilmedi");
         $("#tabBom").click();
         if ($("#main").scrollHeight > $("#main").clientHeight + 1) problems.push("Malzeme listesi taşıyor");
         $("tr.pick button").click();
         if ($("#resume").hidden || !$("#card h2")) problems.push("Parça bilgisi veya dönüş eksik");
+        if (localStorage.getItem("tca-son-ders")!==mark) problems.push("Kart ders konumunu sildi");
         $("#resume").click();
         finishPage();
         if (S.step !== ORDER.length - 1) problems.push("Parça kartından dönüşte adım kayboldu");
@@ -160,9 +175,10 @@ for (const width of [1280, 390]) {
         }
         next.click();
         if (!$(".answer")) return problems.concat("Pratik sorusu eksik");
+        if (!next.hidden || $("#hint").hidden) problems.push("Yanıt öncesinde geçiş sunuldu");
         $('[data-answer="'+(1-lesson.correct)+'"]').click();
         finishPage();
-        if (!next.disabled || !$(".feedback")) problems.push("Yanlış yanıta geri bildirim yok");
+        if (!next.hidden || $("#retry").hidden || !$(".feedback")) problems.push("Yanlış yanıta geri bildirim yok");
         $("#retry").click();
         $('[data-answer="'+lesson.correct+'"]').click();
         finishPage();

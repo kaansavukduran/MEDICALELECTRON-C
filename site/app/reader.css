@@ -54,3 +54,18 @@ main .settings button{font:inherit;font-size:14px;text-align:left;line-height:1.
 main .settings button[aria-pressed=true]{background:var(--color-accent-soft);border-color:var(--color-accent);color:var(--color-accent)}
 header.top nav a[aria-current=page]{color:var(--color-accent);box-shadow:inset 0 -2px var(--color-accent);border-radius:0}
 .paged main input[type=range]{display:block;min-height:36px;width:100%;accent-color:var(--color-accent)}
+
+/* Arama alanı ve sonuçlar */
+.lesson-search{display:flex;align-items:center;gap:8px;margin:12px 0;max-width:580px;padding-left:12px;color:var(--color-muted);background:var(--color-surface);border:1px solid var(--color-line-strong);border-radius:var(--radius)}
+.lesson-search[hidden],.lesson-search [hidden],main .cards[hidden],main .cards a[hidden]{display:none!important}
+.lesson-search svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+.lesson-search input{flex:1;min-width:0;min-height:44px;font:16px var(--font-sans);border:0;background:none;color:var(--color-text);outline:none}
+.lesson-search input::placeholder{color:var(--color-muted)}
+.lesson-search input::-webkit-search-cancel-button{appearance:none}
+.lesson-search:focus-within{outline:2px solid var(--color-accent)}
+.lesson-search span{color:var(--color-text-2);font-size:13px;white-space:nowrap}
+.lesson-search button{font-size:22px;min-height:44px;min-width:44px;color:var(--color-text);background:none;border:0;cursor:pointer}
+.paged .lesson-search{margin:10px 16px 0;max-width:none;flex:none}
+.paged main:has(#no-match) .intro{font-size:14px;color:var(--color-text-2);line-height:1.4;margin:.5em 0}
+.paged .cards a:active,.paged .reader-controls button:enabled:active{filter:brightness(1.2)}
+.cards a:focus-visible,.reader-controls button:focus-visible,.lesson-search button:focus-visible{outline:2px solid var(--color-accent);outline-offset:-2px}

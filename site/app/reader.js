@@ -55,6 +55,7 @@ for (const table of main.querySelectorAll(".tw table")) {
 }
 const book = sheets(main, (page, count) => {
   if (!screen.matches) return;
+  nav.style.visibility = count===1 ? "hidden" : "";
   prev.disabled = !page;
   next.disabled = page === count-1;
   status.textContent = (page+1)+" / "+count;
@@ -68,13 +69,61 @@ function locate() {
   if (target && main.contains(target)) book.reveal(target);
   else book.show(history.state?.sheet || 0);
 }
+// Başlık ve arama kutusu telefonda sayfaların dışında kalır.
+const search = main.querySelector(".lesson-search");
+const norm = text => text.toLocaleLowerCase("tr").replaceAll("ı","i")
+  .normalize("NFD").replace(/\p{Mark}/gu,"").trim();
+if (search) {
+  const input = search.querySelector("input");
+  const clear = search.querySelector("button");
+  const label = search.querySelector("[role=status]");
+  const groups = [...main.querySelectorAll(".cards")];
+  const cards = groups.flatMap(group=>[...group.querySelectorAll("a")]);
+  const texts = cards.map(card=>norm(card.innerText));
+  search.hidden = false;
+  input.value = history.state?.query || "";
+  function filter(reset) {
+    const query = norm(input.value);
+    const terms = query.split(/\s+/);
+    let found = 0;
+    cards.forEach((card,i) => {
+      card.hidden = !terms.every(term => texts[i].includes(term));
+      if (!card.hidden) found++;
+    });
+    for (const group of groups) {
+      group.hidden = !group.querySelector("a:not([hidden])");
+      group.previousElementSibling.hidden = group.hidden;
+    }
+    main.querySelectorAll(".intro,.other-modules").forEach(el=>el.hidden=!!query);
+    footer.hidden = !!query;
+    label.textContent = query ? found+" sonuç" : "";
+    clear.hidden = !input.value;
+    document.querySelector("#no-match").hidden = found!==0;
+    if (reset) {
+      history.replaceState({...history.state, query:input.value,sheet:0},"");
+      book.show(0);
+    }
+  }
+  filter(false);
+  input.oninput = () => filter(true);
+  clear.onclick = () => { input.value=""; filter(true); input.focus(); };
+  input.onkeydown = e => {
+    if (e.key==="Enter") {
+      e.preventDefault();
+      input.blur();
+      main.querySelector(".cards a:not([hidden])")?.focus({preventScroll:true});
+    }
+  };
+}
 function layout() {
   root.classList.toggle("paged",screen.matches);
   if (screen.matches) {
+    if (search) main.before(search);
     main.append(footer);
     book.show(history.state?.sheet || 0);
     if (location.hash) locate();
   } else {
+    if (search) main.querySelector("h1").after(search);
     main.after(footer);
     main.scrollLeft = 0;
   }

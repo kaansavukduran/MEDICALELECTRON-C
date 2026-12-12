@@ -1,5 +1,12 @@
 # Sürüm geçmişi
 
+## 0.24.0 · Kaldığın yerden devam et
+
+- Hastaneye dönünce son ders ve adım görünür. **Devam et** aynı tarayıcıda kaldığın bölümü açar. Doğru yanıtın ardından sıradaki ders önerilir.
+- Cihazı, kullanım alanını veya kiti Türkçe karakter yazmadan da arayabilirsin. Geri oku geldiğin cihaza veya arama sonuçlarına götürür.
+- Telefonda parçaları tek dokunuşla ayırıp birleştirebilirsin. Ayrıntılı 3B ayarlar tam ekranda kalır.
+- Pratik sorularında yanıtlar daha kolay karşılaştırılır. Yanlış yanıtta **Tekrar dene**, doğru yanıtta **Sıradaki ders** görünür.
+
 ## 0.23.0 · Telefonda adım adım
 
 - Hastanede oda ve cihaz adları doğrudan seçilir. Açılır menüler ve ayrıntı kutuları kaldırıldı.

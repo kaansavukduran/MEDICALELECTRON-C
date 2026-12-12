@@ -107,3 +107,28 @@ html,body{height:100%;margin:0;overflow:hidden}
   .app[data-mode=hastane] #markers a{max-width:30vw;padding-inline:5px;font-size:clamp(10px,3.1vw,13px)}
   .app .choices{font-size:13px;color:var(--muted)}
 }
+
+.continue{display:flex;position:relative;align-items:center;justify-content:space-between;gap:12px;max-width:390px;margin:0 auto 10px;background:var(--surface);border:1px solid var(--line);padding:9px 13px 11px;border-radius:10px;overflow:hidden}
+.continue strong,.continue span{display:block;line-height:1.35}
+.continue strong{font-size:15px;text-wrap:balance}
+.continue span{font-size:13px;color:var(--muted);margin-top:2px}
+.continue b{font-size:14px;white-space:nowrap;color:var(--accent)}
+.continue progress{position:absolute;bottom:0;left:0;width:100%;height:3px;appearance:none;border:0;background:var(--line);color:var(--accent)}
+.continue progress::-webkit-progress-bar{background:var(--line)}
+.continue progress::-webkit-progress-value{background:var(--accent)}
+.continue progress::-moz-progress-bar{background:var(--accent)}
+.continue:hover,.continue:active{border-color:var(--accent);background:var(--color-accent-soft)}
+.app a:active,.app button:active{box-shadow:inset 0 0 0 2px var(--accent)}
+.app .bar .theme-btn,#reset-view,#back,.resources a{min-width:44px;min-height:44px}
+@media(max-height:630px) and (max-width:559px){
+  .app[data-mode=hastane] .context{padding-top:0}
+  .app[data-mode=hastane] #panel{padding-top:0}
+  .continue{padding:6px 10px 8px;margin-bottom:4px}
+  .continue strong{font-size:14px}
+  .app[data-mode=hastane] .resources{margin-top:0}
+}
+@media(max-height:500px) and (min-width:560px){
+  .app[data-mode=hastane] #panel-body{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:14px}
+  .app[data-mode=hastane] .continue{grid-row:1/3;max-width:270px;margin:0;align-self:center}
+  .app[data-mode=hastane] .resources{margin-top:0}
+}
