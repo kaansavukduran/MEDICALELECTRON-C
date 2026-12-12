@@ -33,8 +33,8 @@ function draw({shape,size:[w,h,d],position}) {
       break;
     case "lens": case "cone": case "beam": case "probe":
       drum(shape==="cone"?"rubber":shape==="probe"?"teal":"shell",shape==="cone"?.32:1,shape==="cone"?.32:1,1,0,0,0,"z",shape==="cone"?3.125:1);
-      drum("black",shape==="cone"?.27:.8,shape==="cone"?.27:.8,.06,0,0,.473,"z");
-      if(shape!=="cone") drum(shape==="beam"?"lampLight":"lens",.6,.6,.04,0,0,.489,"z");
+      drum("black",shape==="cone"?.27:.8,shape==="cone"?.27:.8,.06,0,0,.47+.007/d,"z");
+      if(shape!=="cone") drum(shape==="beam"?"lampLight":"lens",.6,.6,.04,0,0,.48+.015/d,"z");
       break;
     case "hammer": case "roller":
       drum(shape==="roller"?"teal":"rubber",1,1,1,0,0,0,"x");
@@ -226,6 +226,34 @@ function draw({shape,size:[w,h,d],position}) {
     case "slab":
       block("steel",1,.54,1,0,-.23);
       for(let i=-1;i<=1;i++)block("dark",.98,.46,.315,0,.27,i*.334,.15);
+      break;
+    case "chair":
+      block("mattress",1,.22,.72,0,-.39,.14,.34);
+      block("mattress",.93,.78,.2,0,.11,-.22,.28);
+      block("white",.41,.9,.18,0,.04,-.41);
+      break;
+    case "chin":
+      block("white",1,.12,1,0,-.44);
+      for(const x of [-.45,.45])drum("steel",.085,.88,.21,x,.06);
+      block("teal",1,.1,.51,0,.45);block("shell",1,.08,.71,0,-.2);
+      break;
+    case "phones":
+      block("teal",.95,.1,.6,0,.45,0,.35);
+      for(const s of [-1,1]){
+        block("dark",.1,.73,.24,s*.425,.06);
+        drum(s<0?"blue":"red",.27,.45,.98,s*.36,-.275,0,"x");
+      }
+      break;
+    case "pedal":
+      drum("dark",.5,1,1,0,0,0,"x");
+      for(const s of [-1,1]){
+        block("grey",.08,.78,.08,s*.29,0,0);
+        block("rubber",.18,.08,.34,s*.41,s*.33,0);
+      }
+      break;
+    case "saddle":
+      block("dark",1,.68,1,0,.16,0,.37);
+      drum("zinc",.29,.32,.24,0,-.34);
       break;
     default: throw Error("Geometri bulunamadı "+shape);
   }

@@ -7,7 +7,7 @@ function family(shapes,family,spec,process,check) {
 family("grip stop keyboard case button arm base","Gövde","Darbeye dayanıklı polimer",
   "Kalıptaki plastik soğurken büzülür. Duvar kalınlığının dengeli olması bağlantı yüzeyinin eğilmesini azaltır.",
   "Köşelerde çatlak veya birleşim çizgisinde açıklık var mı?");
-family("column slab door bath bow blade rod slider cart table","Taşıyıcı","Alüminyum profil veya paslanmaz çelik",
+family("column chin pedal slab door bath bow blade rod slider cart table","Taşıyıcı","Alüminyum profil veya paslanmaz çelik",
   "Profil kesilir, temas yüzeyleri işlenir. Kesit biçimi yük altındaki esnemeyi etkiler.",
   "Yükü taşıyan yüzeylerle bağlantı noktaları aynı hizada mı?");
 family("lens scope canopy eyepiece objectives paddle glass","Optik","Saydam polimer veya optik cam",
@@ -28,7 +28,7 @@ family("console vent fan dial rack pump","İşlev modülü","Metal taşıyıcı 
 family("strip ports lead","Bağlantı","Yalıtkan taşıyıcı ve iletken temas alanı",
   "İletken yollar yalıtkan üzerinde biçimlendirilir. Temas alanı, karşı bağlantıya oturacak yerde açık bırakılır.",
   "Temas yüzeyinin yönü ve yuva düzeni eşleşiyor mu?");
-family("bulb belt cuff cap tread ball hammer roller pad","Esnek yüzey","Elastomer veya kaplı sünger",
+family("bulb chair phones saddle belt cuff cap tread ball hammer roller pad","Esnek yüzey","Elastomer veya kaplı sünger",
   "Esnek katman şekillendirilir. Malzeme sertliği ve kalınlık, bası kalktıktan sonra biçime dönüşü etkiler.",
   "Esnek yüzeyde yırtık veya kalıcı çökme görülüyor mu?");
 export function fabrication(shape) {

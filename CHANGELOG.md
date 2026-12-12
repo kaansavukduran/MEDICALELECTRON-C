@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 1.9.0 · Diş, göz, KBB ve fizik tedavi
+
+- On bir cihazla dört yeni oda açıldı. Diş üniti, biyomikroskop, odyometre, CPM ve diğer modelleri parçalarına ayırarak incele.
+- Üçüncü katta diyaliz ve ameliyathane dahil sekiz oda bulunuyor. TENS içeriği yalnızca sanal model üzerinde işlev ve güvenlik tanıtımı sunar.
+
 ## 1.8.0 · Diyaliz ve cerrahi donanım
 
 - Hemodiyaliz ve otomatik periton diyalizi sistemlerinin çalışma ilkelerini karşılaştır.
