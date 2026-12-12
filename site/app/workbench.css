@@ -161,3 +161,10 @@ body.expanded .desk{position:fixed;inset:0;padding:0;z-index:5}
 .lbl{width:max-content}
 #direction{position:absolute;width:52px;height:24px;stroke:var(--acc);stroke-width:2.5;pointer-events:none;filter:drop-shadow(0 1px 2px #0008)}
 #direction path{transform:translate(26px,12px)}
+/* Geniş bir CSS görünüm alanı bildiren dikey telefonlarda da model üstte kalır. */
+@media(min-width:861px) and (max-aspect-ratio:3/4), (min-width:861px) and (orientation:portrait) and (pointer:coarse){
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:min(46dvh,90vw) minmax(0,1fr)}
+  .desk{grid-row:1;padding:14px}
+  #learn{grid-row:2;border-right:none}
+  #main,.actions,.p-head{padding-inline:max(18px,calc((100vw - 760px)/2))}
+}
