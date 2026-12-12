@@ -9,6 +9,10 @@ const panes = {
   card: ["tabPart","partsCol","parcalar"], bom: ["tabBom","bom","malzemeler"]
 };
 
+export function quantity(qty) {
+  return /^\d+$/.test(qty || 1) ? (qty || 1)+" adet" : String(qty);
+}
+
 export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc}) {
   const {lesson, kit, id, kitId} = page;
   const {contexts, steps, question, answers, correct, why} = lesson;
@@ -48,7 +52,11 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
     $("#progress").setAttribute("aria-valuetext", (n+1)+" / "+count);
     $("#counter").textContent = "Adım "+(n+1)+" / "+count;
   }
-  const part = d => `<button class="part" data-part="${esc(d.id)}">${icon("cube")}${esc(d.name)}<small>${S.tab === "build" ? esc(d.make?.qty || 1)+" adet" : "İncele"}</small></button>`;
+  function part(d) {
+    const note = S.tab==="build" ? quantity(d.make?.qty) : "İncele";
+    return `<button class="part" data-part="${esc(d.id)}">${icon("cube")}${esc(d.name)}
+      <small class="${note.length>10 ? "long" : ""}">${esc(note)}</small></button>`;
+  }
   $("#progress").oninput = e => open(S.tab, Number(e.target.value)-1);
   const reading = () => S.tab==="card" || S.tab==="bom";
   const book = sheets($("#main"), (n,total) => {

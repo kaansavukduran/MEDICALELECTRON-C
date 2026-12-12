@@ -134,10 +134,14 @@ for (const width of [1280, 390]) {
           if ($("#main").scrollHeight > $("#main").clientHeight + 1) problems.push("Ders taşması");
         };
         $("#tabBuild").click();
-        api.setStep(ORDER.length - 1);
+        for (let n=0;n<ORDER.length;n++) {
+          api.setStep(n);
+          if ($("#main").scrollHeight > $("#main").clientHeight + 1) problems.push("Montaj adımı taşıyor "+(n+1));
+        }
         finishPage();
         if (!visible() || next.disabled || !next.textContent.includes("Kullanıma geç")) problems.push("Montajdan çıkılamıyor");
         $("#tabBom").click();
+        if ($("#main").scrollHeight > $("#main").clientHeight + 1) problems.push("Malzeme listesi taşıyor");
         $("tr.pick button").click();
         if ($("#resume").hidden || !$("#card h2")) problems.push("Parça bilgisi veya dönüş eksik");
         $("#resume").click();

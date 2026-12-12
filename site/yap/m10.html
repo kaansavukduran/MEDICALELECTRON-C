@@ -125,7 +125,7 @@ const GROUPS = [...new Set(KIT.parts.map((d) => d.group))];
 const PARTS = [...KIT.parts].sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
 const MOTIONS = [];
 const page = {"id":"defibrilator","kit":true,"ad":"Defibrilatör modeli (yüksek voltaj yok)","lesson":{"contexts":[["Acil müdahale","Eğitimli ekip belirli kalp durması ritimlerinde defibrilasyon için kullanır."],["Ritim izlemi","Monitörlü model EKG gösterir. Uygun modellerde senkronize kardiyoversiyon ayrı bir uzmanlık işlevidir."]],"steps":[["pil","Hazır olma durumunu incele","Eğitim cihazında durum göstergesini, öz test sonucunu, bataryayı ve aksesuarların son kullanma tarihini kontrol et."],["ekran","Modu ayırt et","Eğitim ekranında izleme durumunu ve elektrot bağlantı uyarısını bul. Gerçek cihazda müdahale yalnız yetkili ekip ve resüsitasyon protokolü kapsamındadır."],["govde","Devir kontrolünü yap","Simülasyon sonunda olay kaydının ve malzeme kontrolünün kime bildirileceğini belirle. Arızalı cihazı hazır olarak işaretleme."]],"question":"Öz test uyarısı bulunan cihaz için ne yaparsın?","answers":["Sorumluya bildirir, çalışır yedek sağlanmasını isterim.","Yalnız batarya simgesine bakarak hazır sayarım."],"correct":0,"why":"Öz test, batarya düzeyinin ötesinde işlevleri denetler."},"clinical":true,"kitId":"m10","next":{"id":"ultrason","ad":"Ultrason cihazı"},"nextKit":{"id":"m11","ad":"Ultrason I modeli (havada sonar)"}};
-import { icon, lessonPanel } from "../app/lesson-panel.js";
+import { icon, lessonPanel, quantity } from "../app/lesson-panel.js";
 
 /* =====================================================================
    ENGINE: same for every model.
@@ -335,8 +335,9 @@ function select(id) {
 function bomHTML() {
   const rows = PARTS.map((d) => { const m = d.make || {}, mode = m.mode || "buy";
     const what = mode === "buy" ? (m.source?.names || []).join(" · ") : (m.materials || []).slice(0, 3).join(", ");
+    const qty = quantity(m.qty);
     return `<tr class="pick" data-id="${d.id}"><td><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${d.color};margin-right:6px"></span><button type="button">${esc(d.name)}</button></td>
-      <td class="kod">${esc(d.kod || "")}</td><td><span class="tag ${mode}">${MODES[mode].t}</span></td><td>${esc(m.qty || "1")} adet</td><td>${esc(what)}</td></tr>`; }).join("");
+      <td class="kod">${esc(d.kod || "")}</td><td><span class="tag ${mode}">${MODES[mode].t}</span></td><td class="${qty.length>10 ? "long" : ""}">${esc(qty)}</td><td>${esc(what)}</td></tr>`; }).join("");
   return `<p class="muted">Malzeme listesi</p>
   <table><thead><tr><th>Parça</th><th>Kod</th><th>Yol</th><th>Adet</th><th>Ne gerekir</th></tr></thead><tbody>${rows}</tbody></table>
   ${TOOLS_ALL.length ? `<h3 style="margin:18px 0 6px;font-size:15px">Bütün iş için araçlar</h3><div class="chips">${TOOLS_ALL.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}`;
