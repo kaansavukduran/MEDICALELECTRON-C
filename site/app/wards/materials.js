@@ -10,10 +10,10 @@ family("grip stop keyboard case button arm base","Gövde","Darbeye dayanıklı p
 family("column door bath bow blade rod slider cart table","Taşıyıcı","Alüminyum profil veya paslanmaz çelik",
   "Profil kesilir, temas yüzeyleri işlenir. Kesit biçimi yük altındaki esnemeyi etkiler.",
   "Yükü taşıyan yüzeylerle bağlantı noktaları aynı hizada mı?");
-family("lens eyepiece objectives paddle glass","Optik","Saydam polimer veya optik cam",
+family("lens canopy eyepiece objectives paddle glass","Optik","Saydam polimer veya optik cam",
   "Yüzeyler biçimlendirilip parlatılır. Yüzey eğriliği ve pürüzler ışığın izlediği yolu etkiler.",
   "Saydam yüzeyde görüşü engelleyen çizik ya da bulanıklık var mı?");
-family("beam source detector tubehead probe load lamp","Algılama ve enerji","Yalıtılmış dönüştürücü ve koruyucu kılıf",
+family("beam bluebar heater disk source detector tubehead probe load lamp","Algılama ve enerji","Yalıtılmış dönüştürücü ve koruyucu kılıf",
   "Üretici etkin elemanı taşıyıcıya hizalar. Koruyucu yüzeyin kalınlığı enerji aktarımını etkiler.",
   "Gösterilen etkin yüzeyin önü açık mı, koruyucu bölüm sağlam mı?");
 family("cone valve outlet mask tank bottle","Akış yolu","Kalıplanmış polimer",

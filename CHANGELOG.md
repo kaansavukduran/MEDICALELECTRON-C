@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 1.7.0 · Yenidoğan ve kadın doğum
+
+- Bebek küvözü, fototerapi cihazı, radyant ısıtıcı, NST ve fetal Doppler üçüncü kata eklendi.
+- Isı ve ışık aktarımını, izlem kanallarını ve sinyal kaybını kurgusal örneklerde karşılaştır.
+
 ## 1.6.0 · Laboratuvar ve sterilizasyon
 
 - Işık mikroskobu, hemogram, biyokimya ve kan gazı analizörleri ile iki yıkama sistemi eklendi.

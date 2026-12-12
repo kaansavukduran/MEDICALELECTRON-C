@@ -187,6 +187,25 @@ function draw({shape,size:[w,h,d],position}) {
         block("steel",.05,.88,.88,s*.475,.06);
       }
       break;
+    case "canopy":
+      block("glass",1,.06,1,0,.47);
+      for(const s of [-1,1]){
+        block("glass",.035,.94,1,.4825*s,-.03);
+        block("glass",.93,.94,.03,0,-.03,.485*s);
+        drum("grey",.25,.56,.05,.24*s,0,.478,"z");
+        drum("glass",.21,.46,.05,.24*s,0,.483,"z");
+      }
+      break;
+    case "bluebar": case "heater":
+      block("shell",1,.62,1,0,.19);
+      block("dark",.96,.18,.96,0,-.21);
+      for(let i=0;i<5;i++)block(shape==="heater"?"orange":"ledBlue",.89,.2,.1,0,-.4,i*.17-.34);
+      block(shape==="heater"?"orange":"blue",.72,.2,.04,0,.14,.49);
+      break;
+    case "disk":
+      drum("white");drum("teal",1.01,.22,1.01,0,.24);
+      drum("grey",.57,.14,.57,0,.37);
+      break;
     default: throw Error("Geometri bulunamadı "+shape);
   }
   if(shape==="source") g.rotation.z=Math.PI;
