@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 1.4.0 · Yoğun bakımda gösterge ve uyarılar
+
+- Kapnograf, yüksek akışlı oksijen sistemi, volumetrik infüzyon pompası ve ECMO ikinci kata eklendi.
+- Sanal göstergelerde hedef, ölçüm ve alarmı ayırt et. İleri destek sistemleri kavramsal maketlerle sınırlıdır.
+
 ## 1.3.0 · Kardiyoloji ve nöroloji
 
 - Ritim Holteri, efor testi, ekokardiyografi, ambulatuvar basınç ölçümü, EEG, EMG ve polisomnografi eklendi.
