@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 1.8.0 · Diyaliz ve cerrahi donanım
+
+- Hemodiyaliz ve otomatik periton diyalizi sistemlerinin çalışma ilkelerini karşılaştır.
+- Ameliyat masası, ameliyat lambası, laparoskopi kulesi ve cerrahi aspiratörde güvenlik işaretlerini tanı.
+
 ## 1.7.0 · Yenidoğan ve kadın doğum
 
 - Bebek küvözü, fototerapi cihazı, radyant ısıtıcı, NST ve fetal Doppler üçüncü kata eklendi.

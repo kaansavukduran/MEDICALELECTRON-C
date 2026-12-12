@@ -67,6 +67,7 @@ function draw({shape,size:[w,h,d],position}) {
     case "load": block("steel");break;
     case "case": case "console": case "dial": case "pump": case "rack":
       block("shell",1,1,.94,0,0,-.03);
+      if(shape==="rack")block("grey",.2,.98,.06,.333,0,.47);
       if(shape==="case") {
         block("white",.95,.94,.06,0,0,.47);
         block("teal",1,.1,.939,0,-.32,-.03);
@@ -205,6 +206,26 @@ function draw({shape,size:[w,h,d],position}) {
     case "disk":
       drum("white");drum("teal",1.01,.22,1.01,0,.24);
       drum("grey",.57,.14,.57,0,.37);
+      break;
+    case "lighthead":
+      drum("shell",1,.55,1,0,.225);
+      drum("grey",.95,.18,.95,0,-.14);
+      for(let i=0;i<7;i++)drum("lampLight",.22,.12,.22,.32*Math.cos(i*.898),-.29,.32*Math.sin(i*.898));
+      drum("teal",.11,.31,.11,0,-.345);
+      break;
+    case "filter":
+      drum("clear",.95,1,.95);
+      for(let i=-2;i<=2;i++)drum("white",.15,.89,.15,i*.14,0);
+      for(const s of [-1,1])drum(s<0?"blue":"red",1,.085,1,0,s*.4575);
+      break;
+    case "scope":
+      drum("steel",.34,.34,1,0,0,0,"z");
+      drum("dark",1,1,.23,0,0,-.385,"z");
+      drum("lens",.28,.28,.03,0,0,.486,"z");
+      break;
+    case "slab":
+      block("steel",1,.54,1,0,-.23);
+      for(let i=-1;i<=1;i++)block("dark",.98,.46,.315,0,.27,i*.334,.15);
       break;
     default: throw Error("Geometri bulunamadı "+shape);
   }
