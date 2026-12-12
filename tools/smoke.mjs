@@ -157,6 +157,14 @@ for (const width of [1280, 390]) {
           if ($("#main").scrollHeight > $("#main").clientHeight + 1) problems.push("Ders taşması");
         };
         $("#tabBuild").click();
+        $("#practice").click();
+        const good = [...document.querySelectorAll("[data-piece]")].find(b=>b.dataset.piece===S.sel);
+        if (!good || S.drill!=="pick") return problems.concat("Montaj seçimi yok");
+        good.click();
+        if (S.drill!=="fit") problems.push("Yerleştirme başlamadı");
+        $("#socket").click();
+        if (S.drill!=="done" || S.explodeGoal!==0) problems.push("Parça yerine oturmadı");
+        $("#practice").click();
         for (let n=0;n<ORDER.length;n++) {
           api.setStep(n);
           if ($("#btnExplode").disabled !== !P.get(S.sel).dir.lengthSq()) problems.push("Ayırma denetimi adımla uyumsuz");

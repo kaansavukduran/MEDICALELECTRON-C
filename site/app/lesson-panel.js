@@ -21,6 +21,8 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   let build = 0, use = 0, answer = null, resume = "build";
   let route = "montaj", resumeSheet = 0;
   let source = null;
+  let practice = false;
+  const fitted = new Set();
 
   const hasKit = () => route === "kit" && kitId;
   const next = () => hasKit() ? page.nextKit : page.next;
@@ -46,8 +48,8 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   function save() {
     const suffix = S.tab === "build" ? "/" + (build+1) :
       S.tab === "use" ? mode() + "/" + (use+1) : "";
-    const hash = panes[S.tab][2]+suffix;
-    history.replaceState({fromList, build, use, answer, resume, route, resumeSheet, source, sheet:book.index, part:S.tab==="card" ? S.sel : null}, "", "#"+hash);
+    const hash = (S.tab==="build" && practice ? "kur" : panes[S.tab][2])+suffix;
+    history.replaceState({practice, fitted:[...fitted], fromList, build, use, answer, resume, route, resumeSheet, source, sheet:book.index, part:S.tab==="card" ? S.sel : null}, "", "#"+hash);
     if (reading()) return;
     if (S.tab==="use" && use===last && answer===correct) {
       remember(next() ? {name:next().ad, path:nextPath()+"/1/0",step:1,count:1,upNext:true} : null);
@@ -61,6 +63,9 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     const [hash, index, sheet] = location.hash.slice(1).split("/");
     const n = index === "son" ? ORDER.length-1 : Math.max(0, (Number.parseInt(index,10) || 1) - 1);
     const state = history.state || {};
+    practice = state.practice ?? hash==="kur";
+    fitted.clear();
+    for (const key of state.fitted || []) if (P.has(key)) fitted.add(key);
     route = state.route || (hash === "kullanim-kit" && kitId ? "kit" : hash === "kullanim" ? "kullanim" : "montaj");
     build = state.build ?? (hash === "kullanim-montaj" ? ORDER.length-1 : 0);
     use = state.use ?? 0;
@@ -68,7 +73,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
 
     resume = state.resume || resume;
     resumeSheet = state.resumeSheet || 0;
-    open(hash === "montaj" ? "build" : hash.startsWith("kullanim") ? "use" : hash === "malzemeler" ? "bom" : "card", n);
+    open(hash === "montaj" || hash==="kur" ? "build" : hash.startsWith("kullanim") ? "use" : hash === "malzemeler" ? "bom" : "card", n);
     source = state.source || null;
     if (S.tab==="card" && P.has(state.part)) select(state.part);
     book.show(state.sheet ?? (parseInt(sheet,10) || 0));
@@ -101,12 +106,14 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     $("#toList").hidden = !(S.tab==="card" && S.sel && (!backToList || n>0));
     $("#prev").lastChild.textContent = backToList && !n ? "Liste" : n || step || S.tab!=="use" ? "Önceki" : (route==="kullanim" ? "Dersler" : "Montaj");
     if (S.tab==="build" && !step && !n) $("#prev").lastChild.textContent = fromList ? "Dersler" : kit ? "Kitler" : "Cihaz";
+    const needsPiece = !more && (S.drill==="pick" || S.drill==="fit");
     const needsAnswer = quiz && !more && answer!==correct;
-    $("#hint").hidden = !needsAnswer || answer!==null;
+    $("#hint").hidden = (!needsAnswer || answer!==null) && !needsPiece;
+    $("#hint").textContent = needsPiece ? (S.drill==="pick" ? "Parça seç" : "Hedefe dokun") : "Bir yanıt seç";
     $("#retry").hidden = !needsAnswer || answer===null;
-    $("#next").hidden = (inList && !more) || needsAnswer;
+    $("#next").hidden = (inList && !more) || needsAnswer || needsPiece;
     $("#resume").classList.toggle("primary",inList && !more);
-    $("#next").disabled = !more && (inList || (quiz && answer!==correct));
+    $("#next").disabled = needsPiece || !more && (inList || (quiz && answer!==correct));
     $("#next span").textContent = inList ? "İleri" : more ? "Devam" :
       S.tab==="build" ? (build===ORDER.length-1 ? "Kullanıma geç" : "Sonraki adım") :
       quiz ? (next() ? "Sıradaki ders" : "Derslere dön") : use===last-1 ? "Pratik yap" : "Sonraki adım";
@@ -114,6 +121,10 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   function refresh() {
     $("#title").textContent = page.ad;
     $(".prog").hidden = reading();
+    $("#practice").hidden = S.tab!=="build";
+    $("#practice").textContent = practice ? "Rehbere dön" : "Kendin kur";
+    $("#practice").setAttribute("aria-pressed",practice);
+    $("#progress").hidden = practice && S.tab==="build";
     document.body.dataset.view = S.tab;
     document.body.toggleAttribute("data-quiz", S.tab==="use" && use===last);
     book.show(0);
@@ -123,9 +134,19 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     S.step = build;
     select(d.id);
     progress(build,ORDER.length);
+    if (practice && !fitted.has(d.id)) {
+      S.drill = "pick";
+      const other = ORDER.slice(build+1).concat(ORDER.slice(0,build)).map(k=>P.get(k).def).find(x=>x.name!==d.name);
+      const options = [d,other].filter(Boolean);
+      if (Math.random()<.5) options.reverse();
+      $("#build").innerHTML = `<h2>Hangi parça?</h2><p>${esc(d.plain || d.step || m.joins)}</p>
+        ${options.map((opt,i)=>`<button class="answer" data-piece="${esc(opt.id)}"><span>${i?"B":"A"}</span>${esc(opt.name)}</button>`).join("")}`;
+      return;
+    }
+    if (practice) S.drill="done";
     const warnings = [...new Set([d.warn,m.safety].filter(Boolean))];
     $("#build").innerHTML = `
-      <h2>${esc(d.action || d.name)}</h2>
+      <h2 class="${practice ? "result" : ""}">${practice ? icon("done")+esc(d.name)+" yerinde" : esc(d.action || d.name)}</h2>
       <p>${esc(d.step || m.joins || d.plain)}</p>
       ${part(d)}
       ${d.step && m.joins && d.step !== m.joins ? "<p>"+esc(m.joins)+"</p>" : ""}
@@ -167,6 +188,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     if (name==="card" && reading() && !S.sel) source = {tab:S.tab, sheet:book.index};
     else if (name!=="card" || S.tab!=="card") source = null;
     if (!reading()) resumeSheet = book.index;
+    S.drill = null;
     S.tab = name;
     S.step = null;
     for (const [key,[button,pane]] of Object.entries(panes)) {
@@ -183,7 +205,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     } else {
       select(null);
     }
-    S.explodeGoal = name === "build" && build && P.get(S.sel).dir.lengthSq() ? .58 : 0;
+    S.explodeGoal = name === "build" && S.drill!=="done" && build && P.get(S.sel).dir.lengthSq() ? .58 : 0;
     slider.value = S.explodeGoal;
     showSeparation();
     refresh();
@@ -200,6 +222,40 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     if (key === "use" && resume !== "use" && S.tab !== "build") route = "kullanim";
     open(key);
   };
+  $("#practice").onclick = () => {
+    practice = !practice;
+    if (practice) fitted.clear();
+    open("build");
+  };
+  function hint() {
+    $("#hint").hidden = false;
+    $("#hint").textContent = S.drill==="fit" ? "+ hedefine dokun" : "Önce parçayı seç";
+  }
+  function choose(key,button) {
+    if (S.drill!=="pick") return;
+    if (key!==S.sel) {
+      button.disabled = true;
+      button.classList.add("incorrect");
+      $("#hint").hidden = false;
+      $("#hint").textContent = "Diğer parçayı dene";
+      return;
+    }
+    S.drill="fit";
+    const d = P.get(key).def;
+    $("#build").innerHTML = `<h2>${esc(d.name)}</h2><p>Modeldeki + işaretine dokun veya Yerleştir düğmesini kullan.</p><p>${esc(d.step || d.make?.joins || d.plain)}</p>`;
+    refresh();
+    showSeparation();
+    $("#btnExplode").focus({preventScroll:true});
+  }
+  function place() {
+    if (S.drill!=="fit") return;
+    if (document.body.classList.contains("expanded")) $("#full").click();
+    fitted.add(S.sel);
+    open("build");
+    $("#build h2").tabIndex=-1;
+    $("#build h2").focus({preventScroll:true});
+  }
+  $("#socket").onclick = place;
   function respond(value) {
     answer = value;
     open("use", last);
@@ -211,6 +267,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     const b = e.target.closest("button");
     if (!b) return;
     const data = b.dataset;
+    if (data.piece) choose(data.piece,b);
     if (data.part) { open("card"); select(data.part); }
     if (data.answer !== undefined) respond(Number(data.answer));
     if (b.id==="repeat") { answer=null; open("use",0); }
@@ -255,5 +312,5 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
       else location.href = "../"+nextPath();
     }
   };
-  return {load,open,refresh,save};
+  return {load,open,refresh,save,place,hint};
 }

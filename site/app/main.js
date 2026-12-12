@@ -321,7 +321,7 @@ function shortcuts() {
 }
 function overviewHtml() {
   const mark = lastLesson();
-  const kind = mark?.path.includes("#montaj") ? "Montaj" : "Kullanım";
+  const kind = mark?.path.includes("#kur") ? "Kendin kur" : mark?.path.includes("#montaj") ? "Montaj" : "Kullanım";
   const last = mark ? `<a class="continue" href="${esc(mark.path)}">
     <div><strong>${esc(mark.name)}</strong><span>${mark.upNext ? "Sıradaki ders" : kind+" · Adım "+mark.step+" / "+mark.count}</span></div>
     <b>${mark.upNext ? "Başla" : "Devam et"} →</b>

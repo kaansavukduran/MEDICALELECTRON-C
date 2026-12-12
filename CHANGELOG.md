@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 0.26.0 · Kendin kur
+
+- 26 cihaz ve 14 kitte işlevinden parçayı tanı, ardından model üzerinde işaretli yerine yerleştir.
+- Klavye ile yerleştirme ve rehberli montaja dönüş aynı adımda çalışır.
+
 ## 0.25.0 · Ders içinde yönünü bul
 
 - Uzun parça kartlarından tek dokunuşla geldiğin liste sayfasına dönebilirsin.

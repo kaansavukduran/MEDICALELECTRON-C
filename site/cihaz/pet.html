@@ -56,6 +56,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
       <div class="crumb" data-icon="back"><a href="../index.html#oda-nukleer">Nükleer tıp</a> · Modül 14</div>
       <h1 id="title">PET tarayıcı</h1>
       <div class="progress-row">
+        <button id="practice" hidden aria-pressed="false">Kendin kur</button>
         <div class="prog"><input id="progress" type="range" min="1" step="1" aria-label="Ders adımını seç"><span id="counter" role="status"></span></div>
         <button id="toList" data-icon="list" hidden>Listeye dön</button>
         <span id="sheet" role="status"></span>
@@ -97,6 +98,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
       </div>
       <div id="stage">
         <canvas id="c" aria-label="Sürükleyerek döndür. Parçaları listeden de seçebilirsin."></canvas>
+        <button id="socket" hidden title="Buraya yerleştir" aria-label="İşaretli yere tak">+</button>
         <div id="labels" aria-hidden="true"></div>
         <svg id="direction" aria-hidden="true" hidden><path d="M-22 0H22M14 -7L22 0L14 7"/></svg>
         <span class="help" data-icon="mouse">Sürükleyerek döndür</span>
@@ -383,6 +385,10 @@ let downAt = null;
 canvas.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; camGoal = null; });
 canvas.addEventListener("pointerup", (e) => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
+  if (S.drill==="pick" || S.drill==="fit") {
+    if (document.body.classList.contains("expanded")) $("#full").click();
+    return panel.hint();
+  }
   const id = pick(e);
   if (!id && S.tab !== "card") return;
   if (id && document.body.classList.contains("expanded")) $("#full").click();
@@ -402,14 +408,23 @@ canvas.addEventListener("pointerleave", () => { tip.hidden = true; S.hover = nul
 // Toolbar
 const slider = $("#explode");
 function showSeparation() {
+  const choosing = S.drill==="pick" || S.drill==="fit";
   const fixed = S.step!==null && !P.get(S.sel).dir.lengthSq();
-  slider.disabled = fixed;
+  slider.disabled = fixed || choosing;
+  $("#socket").hidden = S.drill!=="fit";
+  if (choosing) {
+    $("#btnExplode").disabled = S.drill==="pick";
+    $("#btnExplode span").textContent = S.drill==="fit" ? "Yerleştir" : "Parçayı seç";
+    return;
+  }
   $("#btnExplode").disabled = fixed;
   $("#btnExplode span").textContent = fixed ? "Sabit parça" : S.explodeGoal > .5 ? "Birleştir" : "Parçaları ayır";
 }
 const toggle = (btn, key) => { S[key] = !S[key]; btn.setAttribute("aria-pressed", S[key]); };
 slider.addEventListener("input", () => { S.explodeGoal = +slider.value; showSeparation(); });
-$("#btnExplode").addEventListener("click", () => { S.explodeGoal = S.explodeGoal > 0.5 ? 0 : 1; slider.value = S.explodeGoal; showSeparation(); if (!S.sel) overview(S.explodeGoal > 0.5); });
+$("#btnExplode").addEventListener("click", () => {
+  if (S.drill==="fit") return panel.place();
+  S.explodeGoal = S.explodeGoal > 0.5 ? 0 : 1; slider.value = S.explodeGoal; showSeparation(); if (!S.sel) overview(S.explodeGoal > 0.5); });
 slider.addEventListener("change", () => { if (!S.sel) overview(S.explodeGoal > 0.5); });
 $("#btnColor").addEventListener("click", (e) => toggle(e.currentTarget, "color"));
 $("#btnLabels").addEventListener("click", (e) => toggle(e.currentTarget, "labels"));
@@ -484,6 +499,15 @@ function frame(now) {
   if (S.motion && S.playing && !reduced) { S.mt = (S.mt + dt / (S.motion.duration || 4)) % 1; S.motion.apply(S.mt, ctx); }
   applyExplode(S.explode, dt);
   const shown = [];
+  if (S.drill==="fit") {
+    const p = P.get(S.sel);
+    // Hedef, parçanın takılı konumdaki sınır kutusunun merkezini izler.
+    const pos = boundsOf(p.obj).getCenter(tmp).sub(p.obj.position).add(p.home).project(camera);
+    const target = $("#socket"), w = canvas.clientWidth, h = canvas.clientHeight;
+    target.hidden = Math.abs(pos.x)>1 || Math.abs(pos.y)>1 || Math.abs(pos.z)>1;
+    target.style.left = Math.max(23, Math.min(w-23,(pos.x+1)*w/2))+"px";
+    target.style.top = Math.max(23, Math.min(h-23,(1-pos.y)*h/2))+"px";
+  }
   for (const [id, p] of P) {
     // assembly step: parts after the current step are not on the model yet
     const built = S.step === null || stepIndex.get(id) <= S.step;
@@ -501,7 +525,7 @@ function frame(now) {
       HL.set(p.def.color).multiplyScalar(hot ? (S.hover === id ? 0.3 : 0.16) : 0);
       if (mt.emissive) mt.emissive.copy(HL); // proje eki: ekran malzemesi (MeshBasicMaterial) emissive taşımaz
     }
-    const show = S.labels && p.obj.visible && p.fade > 0.5 && ((S.explode > 0.35 && S.step === null) || S.sel === id || S.hover === id);
+    const show = S.drill!=="pick" && S.drill!=="fit" && S.labels && p.obj.visible && p.fade > 0.5 && ((S.explode > 0.35 && S.step === null) || S.sel === id || S.hover === id);
     if (show) {
       p.lbl.classList.toggle("active", S.sel === id);
       const b = boundsOf(p.obj); tmp.set((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2).project(camera);
@@ -516,7 +540,7 @@ function frame(now) {
   // Ok, parçanın mevcut ve takılı konumları arasındaki izdüşümü izler.
   const arrow = $("#direction");
   arrow.setAttribute("hidden","");
-  if (S.step !== null && S.sel && S.labels && S.explode > .1) {
+  if (!S.drill && S.step !== null && S.sel && S.labels && S.explode > .1) {
     const p = P.get(S.sel);
     const a = boundsOf(p.obj).getCenter(new THREE.Vector3());
     const b = a.clone().sub(p.obj.position).add(p.home).project(camera);
