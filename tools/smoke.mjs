@@ -15,29 +15,43 @@ const lessons = {...clinical, ...workshop};
 // bağlantıların hem de 3B modelin aynı cihaz sayfasını açtığını doğrula.
 async function checkHospital(page) {
   const marker = id => page.locator('#markers a[data-id="'+id+'"]');
-  await marker("yogun-bakim").press("Enter");
-  await page.waitForFunction(() => window.__hastane.state.room === "yogun-bakim");
-  await marker("monitor").click();
-  await page.waitForFunction(() => window.__hastane.state.device === "monitor");
+  const settle = async mode => {
+    await page.waitForFunction(expected => window.__hastane?.state.mode === expected && !window.__hastane.moving, mode);
+    // İlk karede ResizeObserver, tek ve çift sütun arasında kamerayı yeniden ayarlayabilir.
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await page.waitForFunction(() => !window.__hastane.moving);
+  };
   const pose = () => page.evaluate(() => {
     const {state,camera} = window.__hastane;
-    return [state.device, state.inspect.group.parent.rotation.y, ...camera.position.toArray()];
+    if (state.device !== "monitor") throw Error("Monitör yerine açılan cihaz: " + state.device);
+    return [state.inspect.group.parent.rotation.y, ...camera.position.toArray(), ...camera.quaternion.toArray()];
   });
+  const samePose = (a,b) => a.every((value,i) => Math.abs(value-b[i]) < 1e-7);
+  await settle("hastane");
+  await marker("yogun-bakim").press("Enter");
+  await settle("oda");
+  await marker("monitor").click();
+  await settle("cihaz");
   const first = await pose();
   await page.waitForTimeout(650);
-  if (JSON.stringify(first) !== JSON.stringify(await pose())) throw Error("İnceleme ekranı kendiliğinden hareket etti");
+  if (!samePose(first,await pose())) throw Error("İnceleme ekranı kendiliğinden hareket etti");
   await page.locator("#back").click();
-  await marker("monitor").waitFor();
-  await page.waitForTimeout(700);
-  // Monitörün üst kenarından aşağıdaki ekran yüzeyine dokun.
+  await settle("oda");
+  // Piksel uzaklığı yerine monitörün ekran merkezini geçerli kameradan izdüşür.
   const point = await page.evaluate(() => {
-    const i = [...document.querySelectorAll("#markers a")].findIndex(a=>a.dataset.id==="monitor");
-    const rect = document.querySelectorAll("#leaders circle")[i].getBoundingClientRect();
-    return [rect.left+rect.width/2, rect.top+rect.height/2+15];
+    const {devices,camera} = window.__hastane;
+    let display;
+    devices.monitor.traverse(mesh => {
+      if (mesh.isMesh && mesh.material.map && mesh.geometry.type === "PlaneGeometry") display = mesh;
+    });
+    if (!display) throw Error("Monitör ekranı bulunamadı");
+    const v = display.getWorldPosition(display.position.clone()).project(camera);
+    const rect = document.querySelector("#scene").getBoundingClientRect();
+    return [rect.left+(1+v.x)*rect.width/2, rect.top+(1-v.y)*rect.height/2];
   });
   await page.mouse.click(...point);
-  await page.waitForFunction(() => window.__hastane.state.device === "monitor");
-  if (JSON.stringify(first) !== JSON.stringify(await pose())) throw Error("Cihaz ve ad bağlantısı farklı");
+  await settle("cihaz");
+  if (!samePose(first,await pose())) throw Error("Cihaz ve ad bağlantısı farklı");
 }
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
@@ -126,6 +140,10 @@ for (const width of [1280, 390]) {
     if (rel === "index.html") {
       try { await checkHospital(page); }
       catch (error) { errors.push("Hastane gezinmesi: " + error.message); }
+    }
+    if (process.env.GITHUB_ACTIONS && errors.length) {
+      const detail = errors.join(" • ").replaceAll("%","%25").replaceAll("\n","%0A").replaceAll("\r","%0D");
+      console.log(`::error file=site/${rel}::${width}px · ${detail}`);
     }
     if (errors.length) { fail++; console.log(`HATA ${width}px ${rel}:\n  ` + errors.join("\n  ")); }
     else console.log(`tamam ${width}px ${rel}`);

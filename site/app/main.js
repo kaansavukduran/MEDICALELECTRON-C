@@ -430,4 +430,8 @@ renderer.setAnimationLoop(() => {
   }
   renderer.render(scene, camera);
 });
-window.__hastane = { state, go, camera, controls, VIEW_LIMIT };
+window.__hastane = {
+  state, go, camera, controls, VIEW_LIMIT,
+  get moving() { return !!fly; },
+  devices
+};
