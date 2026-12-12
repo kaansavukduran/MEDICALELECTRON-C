@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 1.2.0 · Acil servis ve solunum desteği
+
+- Tıbbi aspiratör, laringoskop, manuel resüsitatör, nebulizatör ve oksijen konsantratörü eklendi.
+- Acil ekipman hazırlığı, durum göstergeleri ve arıza bildirimini on kararla çalış.
+
 ## 1.1.0 · Muayene ve temel ölçüm
 
 - Yeni birinci katta otoskop, oftalmoskop, refleks çekici, glukometre ve medikal tartı var.

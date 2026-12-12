@@ -99,6 +99,27 @@ function draw({shape,size:[w,h,d],position}) {
       block("teal",1.006,.075,1.006,0,-.36);
       break;
     case "glass": block("glass");break;
+    case "outlet": case "valve":
+      drum("steel");drum("teal",1.07,.28,1.07,0,.2);
+      drum("dark",.64,.12,.64,0,.45);
+      break;
+    case "vent":
+      block("shell");
+      for(let i=0;i<6;i++)block("dark",.75,.035,.035,0,.061*i-.39,.49);
+      break;
+    case "mask":
+      drum("glass",.54,1,.54,0,0,0,"y",1.85);
+      drum("teal",1,.1,1,0,-.45);
+      break;
+    case "blade":
+      block("steel",.94,.28,1,0,-.36);
+      block("zinc",.12,.75,.95,-.4,.125);
+      block("lampLight",.4,.2,.12,0,-.12,.44);
+      break;
+    case "fan":
+      block("grey");drum("dark",.84,.84,.04,0,0,.49,"z");
+      for(let i=0;i<5;i++)block("zinc",.62,.035,.035,0,i*.12-.24,.5);
+      break;
     default: throw Error("Geometri bulunamadı "+shape);
   }
   g.position.set(...position);

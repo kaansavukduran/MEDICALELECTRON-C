@@ -7,7 +7,7 @@ function family(shapes,family,spec,process,check) {
 family("grip case button arm base","Gövde","Darbeye dayanıklı polimer",
   "Kalıptaki plastik soğurken büzülür. Duvar kalınlığının dengeli olması bağlantı yüzeyinin eğilmesini azaltır.",
   "Köşelerde çatlak veya birleşim çizgisinde açıklık var mı?");
-family("column rod slider cart table","Taşıyıcı","Alüminyum profil veya paslanmaz çelik",
+family("column blade rod slider cart table","Taşıyıcı","Alüminyum profil veya paslanmaz çelik",
   "Profil kesilir, temas yüzeyleri işlenir. Kesit biçimi yük altındaki esnemeyi etkiler.",
   "Yükü taşıyan yüzeylerle bağlantı noktaları aynı hizada mı?");
 family("lens glass","Optik","Saydam polimer veya optik cam",
@@ -16,13 +16,13 @@ family("lens glass","Optik","Saydam polimer veya optik cam",
 family("beam probe load lamp","Algılama ve enerji","Yalıtılmış dönüştürücü ve koruyucu kılıf",
   "Üretici etkin elemanı taşıyıcıya hizalar. Koruyucu yüzeyin kalınlığı enerji aktarımını etkiler.",
   "Gösterilen etkin yüzeyin önü açık mı, koruyucu bölüm sağlam mı?");
-family("cone tank bottle","Akış yolu","Kalıplanmış polimer",
+family("cone valve outlet mask tank bottle","Akış yolu","Kalıplanmış polimer",
   "İç ve dış yüzeyler kalıpla biçimlendirilir. Ağız bölgesindeki ölçü farkı bağlantıda boşluk bırakabilir.",
   "Ağız ve yuva tam örtüşüyor mu, kenarda bozulma var mı?");
 family("screen meter wave scan","Gösterge","Cam panel ve baskı devre",
   "Piksel katmanı sürücü devresine bağlanır. Çerçeve, paneli kenar baskısından korur.",
   "Deneme deseninde kayıp bölge var mı, gösterge okunuyor mu?");
-family("console dial rack pump","İşlev modülü","Metal taşıyıcı ve yalıtılmış gövde",
+family("console vent fan dial rack pump","İşlev modülü","Metal taşıyıcı ve yalıtılmış gövde",
   "Alt birimler referans yüzeylerine göre sabitlenir. Gövdenin açıklıkları gösterge ve denetimlere göre hizalanır.",
   "Kumanda veya erişim yüzeyini örten bir parça var mı?");
 family("strip lead","Bağlantı","Yalıtkan taşıyıcı ve iletken temas alanı",
