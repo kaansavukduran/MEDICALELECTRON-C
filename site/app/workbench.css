@@ -245,3 +245,8 @@ body.expanded .desk{position:fixed;inset:0;padding:0;z-index:5}
   body[data-quiz] #main{margin-block:6px}
 }
 #bar #btnExplode:disabled{opacity:1;color:var(--fg2)}
+
+#toList{font-size:14px;padding:0 5px;color:var(--acc)}
+body[data-view=card] .progress-row{min-height:44px}
+.actions #prev[hidden] ~ #next{margin-left:auto}
+#tabs [aria-pressed=true]{font-weight:650}

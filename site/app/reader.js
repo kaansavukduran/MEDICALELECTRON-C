@@ -10,9 +10,11 @@ const footer = document.querySelector("footer");
 const nav = document.createElement("nav");
 nav.className = "reader-controls";
 nav.setAttribute("aria-label", "Sayfalar");
-nav.innerHTML = '<button>Önceki</button><span role="status"></span><button>Sonraki</button>';
+nav.innerHTML = '<button>Önceki</button><div class="page-pos"><input type="range" min="1" aria-label="Sayfaya git" hidden><span role="status"></span></div><button>Sonraki</button>';
 document.body.append(nav);
-const [prev, status, next] = nav.children;
+const [prev, pos, next] = nav.children;
+const [seek, status] = pos.children;
+seek.oninput = () => book.show(Number(seek.value)-1);
 
 // Simülatörün kendi formu ve hesapları aynı kalır. Her seçenek doğrudan görünür.
 for (const select of main.querySelectorAll("label > select")) {
@@ -56,6 +58,10 @@ for (const table of main.querySelectorAll(".tw table")) {
 const book = sheets(main, (page, count) => {
   if (!screen.matches) return;
   nav.style.visibility = count===1 ? "hidden" : "";
+  seek.hidden = count<5;
+  seek.max = count;
+  seek.value = page+1;
+  seek.setAttribute("aria-valuetext", (page+1)+" / "+count);
   prev.disabled = !page;
   next.disabled = page === count-1;
   status.textContent = (page+1)+" / "+count;

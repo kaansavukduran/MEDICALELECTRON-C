@@ -96,8 +96,11 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     $("#resume").hidden = !inList;
     $("#resume").textContent = resume==="use" ? "Kullanıma dön" : (build ? "Montaja dön" : "Montaja başla");
     const backToList = S.tab==="card" && S.sel && source;
-    $("#prev").disabled = n===0 && ((inList && !backToList) || (S.tab==="build" && !step));
+    $("#prev").disabled = false;
+    $("#prev").hidden = !n && inList && !backToList;
+    $("#toList").hidden = !(S.tab==="card" && S.sel && (!backToList || n>0));
     $("#prev").lastChild.textContent = backToList && !n ? "Liste" : n || step || S.tab!=="use" ? "Önceki" : (route==="kullanim" ? "Dersler" : "Montaj");
+    if (S.tab==="build" && !step && !n) $("#prev").lastChild.textContent = fromList ? "Dersler" : kit ? "Kitler" : "Cihaz";
     const needsAnswer = quiz && !more && answer!==correct;
     $("#hint").hidden = !needsAnswer || answer!==null;
     $("#retry").hidden = !needsAnswer || answer===null;
@@ -188,6 +191,8 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     save();
   }
   for (const [key,[btn]] of Object.entries(panes)) $("#"+btn).onclick = () => {
+    if (key===S.tab && (key!=="card" || !S.sel)) return;
+    if (key==="card" && key===S.tab && S.sel && source?.tab==="card") return $("#toList").click();
     if (reading() && key===resume) {
       $("#resume").click();
       return;
@@ -218,14 +223,18 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     open(resume);
     turn(resumeSheet);
   };
+  $("#toList").onclick = () => {
+    const {tab,sheet} = source || {tab:"card",sheet:0};
+    open(tab);
+    turn(sheet);
+  };
   $("#prev").onclick = () => {
     if (book.index) return turn(book.index-1);
     if (S.tab==="card" && S.sel && source) {
-      const {tab, sheet} = source;
-      open(tab);
-      return turn(sheet);
+      return $("#toList").click();
     }
-    if (S.tab==="build") open("build",Math.max(0,build-1));
+    if (S.tab==="build" && !build) return $(".home").click();
+    if (S.tab==="build") open("build",build-1);
     else if (reading()) return;
     else if (use) open("use",use-1);
     else if (hasKit()) location.href = "../yap/"+kitId+".html#montaj/son";

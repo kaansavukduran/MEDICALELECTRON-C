@@ -57,6 +57,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
       <h1 id="title">Havya istasyonu</h1>
       <div class="progress-row">
         <div class="prog"><input id="progress" type="range" min="1" step="1" aria-label="Ders adımını seç"><span id="counter" role="status"></span></div>
+        <button id="toList" data-icon="list" hidden>Listeye dön</button>
         <span id="sheet" role="status"></span>
       </div>
     </div>
@@ -70,7 +71,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
       <div id="build" aria-live="polite" hidden></div>
       <div id="use" aria-live="polite" hidden></div>
     </div>
-    <div class="actions">
+    <div class="actions" role="group" aria-label="Ders akışı">
       <button id="prev" data-step="prev" data-icon="left">Önceki</button>
       <button id="resume" hidden>Derse dön</button>
       <button id="retry" hidden>Tekrar dene</button>

@@ -1,5 +1,11 @@
 # Sürüm geçmişi
 
+## 0.25.0 · Ders içinde yönünü bul
+
+- Uzun parça kartlarından tek dokunuşla geldiğin liste sayfasına dönebilirsin.
+- İlk montaj adımındaki geri düğmesi cihazı veya ders listesini açar. Etkin sekmeye tekrar dokunmak adımı başa almaz.
+- En az beş sayfalık metinlerde sayfa sürgüsüyle istediğin bölüme atlayabilirsin.
+
 ## 0.24.0 · Kaldığın yerden devam et
 
 - Hastaneye dönünce son ders ve adım görünür. **Devam et** aynı tarayıcıda kaldığın bölümü açar. Doğru yanıtın ardından sıradaki ders önerilir.
