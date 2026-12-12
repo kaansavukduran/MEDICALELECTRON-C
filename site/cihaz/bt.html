@@ -127,7 +127,12 @@ const TITLE = "BT (bilgisayarlı tomografi): gerçek cihazın parçaları";
 const PARTS = devicePartsQ("bt");
 const MOTIONS = [];
 const page = {"id":"bt","kit":false,"ad":"BT (bilgisayarlı tomografi)","lesson":{"contexts":[["Acil görüntüleme","Travmada kesitsel görüntülerle iç yapıların hızlı değerlendirilmesine yardımcı olur."],["Radyoloji","Göğüs veya karın incelemelerinde farklı düzlemlerde anatomik ayrıntı sağlar."]],"steps":[["masa","İstemi eşleştir","Yetkili ekiple kimlik, bölge ve tetkiki doğrula. Gebelik olasılığı ve kontrast güvenliği kontrollerini kurum protokolüne göre tamamla."],["gantri_kapagi","Konumu doğrula","Modelde masa ve halka merkezini bul. Hareketin görüntüyü nasıl etkileyebileceğini ve hasta ile iletişim yöntemini açıkla."],["dedektor_dizisi","Seriyi kontrol et","Simülasyonda kesitlerin doğru bölgeye ait olduğunu doğrula. İyonlaştırıcı ışın kullanıldığı için tekrar kararını yetkili ekibe bırak."]],"question":"İstemle seçili bölge uyuşmuyor. Ne yapılır?","answers":["Çekim öncesi istem netleştirilir.","Çekim sonrası seri adı değiştirilir."],"correct":0,"why":"Doğru inceleme seçimi gereksiz ışınlanmayı önler.","scenario":{"part":"masa","question":"Ön izleme görüntüsünde hedef alan merkezden uzakta. Ne yapılmalı?","answers":["Çekim öncesi konum yetkili ekiple doğrulanmalı","Yalnız ekran yakınlaştırılmalı"],"correct":0,"why":"Ekranı büyütmek fiziksel konumu değiştirmez. Merkezleme görüntü kalitesini ve doz yönetimini etkileyebilir."}},"clinical":true,"kitId":"m12","next":{"id":"mri","ad":"MRI (manyetik rezonans görüntüleme)"},"nextKit":{"id":"m15","ad":"İnkübatör modeli (PID kontrol)"}};
+for (const part of PARTS) {
+  const entry = production(page.kit ? page.kitId : page.id,part.id);
+  if (!entry?.process || !entry?.check) throw Error("Üretim örneği eksik: "+part.id);
+}
 import { icon, lessonPanel, quantity } from "../app/lesson-panel.js";
+import { production } from "../app/production.js";
 
 /* =====================================================================
    ENGINE: same for every model.
@@ -278,11 +283,13 @@ const ul = (a) => a?.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")
 const ol = (a) => a?.length ? `<ol>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : "";
 function cardHTML(d) {
   const m = d.make || {}, mode = m.mode || "buy", i = PARTS.indexOf(d);
+  const example = production(page.kit ? page.kitId : page.id, d.id);
   const neighbours = (m.connects || []).map((id) => P.get(id)?.def).filter(Boolean);
   let h = `<h2><span class="sw" style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${d.color}"></span>${esc(d.name)}<span class="tag ${mode}">${MODES[mode].t}</span></h2>
   <div class="meta">${m.difficulty ? `<span>Zorluk: ${m.difficulty}/5</span>` : ""}${m.time ? `<span>Süre: ${esc(m.time)}</span>` : ""}${m.qty ? `<span>Adet: ${esc(m.qty)}</span>` : ""}${d.kod ? `<span class="kod">Kod: ${esc(d.kod)}</span>` : ""}<span>${PARTS.length} parçanın ${i + 1}.'si</span></div>
   <section><h3>Ne işe yarar</h3><p>${esc(d.plain)}</p>${d.like ? `<p class="like">Benzetme: ${esc(d.like)}</p>` : ""}${d.without ? `<p class="without">Bu parça olmazsa: ${esc(d.without)}</p>` : ""}
     ${d.detail ? `<p>${esc(d.detail)}</p>` : ""}</section>
+  <section><h3>Üretim örneği</h3><p>${esc(example.process)}</p><p><b>Kalite kontrolü</b> · ${esc(example.check)}</p></section>
   <section><h3>Yapılabilir mi?</h3><p><b>${MODES[mode].t}.</b> ${esc(m.why || MODES[mode].long)}</p></section>`;
   if (mode !== "buy" || m.steps?.length) {
     h += `<section><h3>${mode === "mod" ? "Nasıl uyarlanır" : "Nasıl yapılır"}</h3>

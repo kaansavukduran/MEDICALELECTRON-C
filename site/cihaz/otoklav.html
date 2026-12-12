@@ -127,7 +127,12 @@ const TITLE = "Otoklav (buharlı sterilizatör): gerçek cihazın parçaları";
 const PARTS = devicePartsQ("otoklav");
 const MOTIONS = [];
 const page = {"id":"otoklav","kit":false,"ad":"Otoklav (buharlı sterilizatör)","lesson":{"contexts":[["Merkezi sterilizasyon","Uygun, yeniden kullanılabilir tıbbi malzemelerin buharla sterilizasyonunda kullanılır."],["Ameliyathane desteği","Yük kayıtları cerrahi setin hangi çevrimden geçtiğini izlemeye yarar."]],"steps":[["basinc_haznesi","Cihazı tanı","Boş modelde hazneyi bul. Malzeme uyumluluğunu ve kayıt sorumluluğunu sterilizasyon birimi doğrular."],["kapak","Kapak durumunu kontrol et","Basınç ve sıcaklık tehlikesini belirle. Kilide müdahale etme. Kullanım yalnız yetkili birim personeline aittir."],["basinc_gostergesi","Kayıtları karşılaştır","Örnek çevrim raporunda yük kimliğini ve kontrol sonuçlarını ara. Eksik kayıtlı yükü kullanıma verme."]],"question":"Tek bir basınç değeri yükü serbest bırakmak için yeterli mi?","answers":["Evet","Hayır"],"correct":1,"why":"Serbest bırakma için tüm gerekli kontroller ve yetkili onayı gerekir.","scenario":{"part":"kapak","question":"Çevrim raporunda hata var. Kapalı paketlerin durumu nedir?","answers":["Kapalı oldukları için hazır","Yetkili değerlendirmeye kadar beklemede"],"correct":1,"why":"Ambalajın bütünlüğü çevrim başarısını göstermez. Hatalı kaydı sorumlu birime bildir."}},"clinical":true,"nextKit":null};
+for (const part of PARTS) {
+  const entry = production(page.kit ? page.kitId : page.id,part.id);
+  if (!entry?.process || !entry?.check) throw Error("Üretim örneği eksik: "+part.id);
+}
 import { icon, lessonPanel, quantity } from "../app/lesson-panel.js";
+import { production } from "../app/production.js";
 
 /* =====================================================================
    ENGINE: same for every model.
@@ -278,11 +283,13 @@ const ul = (a) => a?.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")
 const ol = (a) => a?.length ? `<ol>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : "";
 function cardHTML(d) {
   const m = d.make || {}, mode = m.mode || "buy", i = PARTS.indexOf(d);
+  const example = production(page.kit ? page.kitId : page.id, d.id);
   const neighbours = (m.connects || []).map((id) => P.get(id)?.def).filter(Boolean);
   let h = `<h2><span class="sw" style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${d.color}"></span>${esc(d.name)}<span class="tag ${mode}">${MODES[mode].t}</span></h2>
   <div class="meta">${m.difficulty ? `<span>Zorluk: ${m.difficulty}/5</span>` : ""}${m.time ? `<span>Süre: ${esc(m.time)}</span>` : ""}${m.qty ? `<span>Adet: ${esc(m.qty)}</span>` : ""}${d.kod ? `<span class="kod">Kod: ${esc(d.kod)}</span>` : ""}<span>${PARTS.length} parçanın ${i + 1}.'si</span></div>
   <section><h3>Ne işe yarar</h3><p>${esc(d.plain)}</p>${d.like ? `<p class="like">Benzetme: ${esc(d.like)}</p>` : ""}${d.without ? `<p class="without">Bu parça olmazsa: ${esc(d.without)}</p>` : ""}
     ${d.detail ? `<p>${esc(d.detail)}</p>` : ""}</section>
+  <section><h3>Üretim örneği</h3><p>${esc(example.process)}</p><p><b>Kalite kontrolü</b> · ${esc(example.check)}</p></section>
   <section><h3>Yapılabilir mi?</h3><p><b>${MODES[mode].t}.</b> ${esc(m.why || MODES[mode].long)}</p></section>`;
   if (mode !== "buy" || m.steps?.length) {
     h += `<section><h3>${mode === "mod" ? "Nasıl uyarlanır" : "Nasıl yapılır"}</h3>

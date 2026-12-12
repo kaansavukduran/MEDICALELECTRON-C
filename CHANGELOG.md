@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 0.28.0 · Parçanın üretimini keşfet
+
+- 383 parça kaydına işleviyle eşleşen üretim ve kalite kontrol örnekleri eklendi.
+- 36 parça grubu için verilen yöntemler öğretici örneklerdir. Gerçek cihaz için üretici şartnamesi gerekir.
+
 ## 0.27.0 · Vaka çöz
 
 - Her kullanım dersine 3B parçayla ilişkili bir karar ekledim. 22 klinik vaka ve 4 atölye durumunda seçiminin gerekçesini görebilirsin.
