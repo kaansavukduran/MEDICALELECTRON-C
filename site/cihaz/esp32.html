@@ -65,11 +65,12 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
       <div id="bom" hidden></div>
       <div id="build" aria-live="polite" hidden></div>
       <div id="use" aria-live="polite" hidden></div>
+      <details class="resources"><summary>Diğer çalışmalar</summary>
       <nav class="more" aria-label="Diğer çalışmalar">
         <a href="../kullanim.html">Kullanım dersleri</a>
         <a href="../sim/sinyal.html">Simülatör</a>
         <a href="../yap.html">Yapım atölyesi</a>
-      </nav>
+      </nav></details>
     </div>
     <div class="actions">
       <button id="prev" data-step="prev" data-icon="left">Önceki</button>
@@ -80,7 +81,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
     <section class="win" aria-label="3B model">
       <div class="bar">
         <span data-icon="cube">3B görünüm</span>
-        <strong>ESP32 DevKit V1 kartı</strong>
+        <span class="spacer"></span>
         <details id="options"><summary aria-label="Görünüm seçenekleri">•••</summary>
           <div class="view-options">
             <button id="btnColor" aria-pressed="false" title="C">Renk kodu</button>

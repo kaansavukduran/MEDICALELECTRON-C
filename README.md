@@ -14,8 +14,8 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 
 ## Nasıl başlanır
 
-1. Siteyi aç: `https://kaansavukduran.github.io/MEDICALELECTRON-C/`. Site 3B sanal hastanedir.
-2. **İlk montaja başla** bağlantısını aç. Boş numune kabını üç adımda tanı.
+1. [Sanal hastanede](https://kaansavukduran.github.io/MEDICALELECTRON-C/) oda adına dokun. Oda yakınlaşınca cihazı veya üstündeki adı seç. Cihazı sürükleyerek döndürebilirsin. Soldaki okla odaya dön.
+2. Sıfırdan ilerlemek için hastane ekranındaki **İlk montaja başla** bağlantısını aç. Boş numune kabını üç adımda tanı.
 3. **Sonraki adım** ile parçaları sırayla ekle. **Malzeme** sekmesinden parça kartına bakıp kaldığın adıma dön.
 4. **Kullanıma geç** ile cihazın hangi ortamda ne işe yaradığını karşılaştır. Adımlarda ilgili parçayı model üzerinde bul.
 5. **Pratik yap** ile soruyu yanıtla. Gerekçeyi incele ve **Sıradaki ders** ile devam et.

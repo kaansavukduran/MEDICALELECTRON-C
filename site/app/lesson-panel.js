@@ -41,9 +41,9 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, esc})
   }
   const part = d => `<button class="part" data-part="${esc(d.id)}">${icon("cube")}${esc(d.name)}<small>${S.tab === "build" ? esc(d.make?.qty || 1)+" adet" : "İncele"}</small></button>`;
   function list(labels, active) {
-    return `<div class="step-list"><div class="label">${S.tab === "build" ? "Montaj sırası" : "Kullanım sırası"}</div>
+    return `<details class="step-list"><summary>${S.tab === "build" ? "Montaj sırası" : "Kullanım sırası"}</summary>
       ${labels.map((name,i)=>`<button class="les" data-index="${i}" aria-current="${i === active ? "step" : "false"}">
-      ${i<active ? icon("done") : '<span class="dot"></span>'}${esc(name)}</button>`).join("")}</div>`;
+      ${i<active ? icon("done") : '<span class="dot"></span>'}${esc(name)}</button>`).join("")}</details>`;
   }
   function assembly() {
     const d = P.get(ORDER[build]).def, m = d.make || {};

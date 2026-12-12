@@ -3,18 +3,19 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { mapMarkers } from "./markers.js";
 import { buildHospital } from "./hospital.js";
-import { DEVICES, makeDevice, tickScreens } from "./devices.js";
+import { DEVICES, tickScreens } from "./devices.js";
 
 const DATA = JSON.parse(document.getElementById("hastane-data").textContent);
-const { ROOMS, MODULES, BICIM } = DATA;
+const { ROOMS, MODULES } = DATA;
 const $ = (s) => document.querySelector(s);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const moduleOf = (no) => MODULES.find((m) => m.no === no);
 
 // ---------- sahne ----------
 const canvas = $("#scene");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -23,7 +24,7 @@ renderer.toneMappingExposure = 0.82;
 const scene = new THREE.Scene();
 // Sahne zemini tema tokenından okunur (tools/tokens.mjs, --scene-bg). Tema düğmesi sayfayı yeniden yükler.
 const SCENE_BG = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--scene-bg").trim() || "#d9dee4");
-scene.background = SCENE_BG;
+
 scene.fog = new THREE.Fog(SCENE_BG, 45, 90);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -44,15 +45,15 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.maxPolarAngle = Math.PI * 0.495;
 
-const { root: hospital, rooms, devices } = buildHospital(ROOMS);
+const { root: hospital, rooms, devices, shell } = buildHospital(ROOMS);
 scene.add(hospital);
 
 // İnceleme sahnesi: cihaz tek başına, döner tabla üstünde.
 const stage = new THREE.Group();
 stage.visible = false;
 const turntable = new THREE.Group();
-const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.05, 0.08, 64), new THREE.MeshStandardMaterial({ color: 0xd5d9de, roughness: 0.6 }));
-pedestal.position.y = -0.04; pedestal.receiveShadow = true;
+const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(.86,.89,.055,64), new THREE.MeshStandardMaterial({ color: 0x486863, roughness: 0.7 }));
+pedestal.position.y = -.0275; pedestal.receiveShadow = true;
 stage.add(pedestal, turntable);
 scene.add(stage);
 
@@ -61,38 +62,65 @@ const limTmp = new THREE.Vector3();
 // ---------- durum ----------
 const labelAnchor = new THREE.Vector3(), labelPoint = new THREE.Vector3();
 const modelLabel = $("#model-label");
-const state = { mode: "hastane", room: null, device: null, inspect: null, explode: 0, explodeGoal: 0, spin: !reduced, hover: null, selPart: null };
+const state = { mode: "hastane", room: null, device: null, inspect: null, explode: 0, explodeGoal: 0, hover: null, selPart: null };
 
 // ---------- kamera uçuşu ----------
 let fly = null;
-function flyTo(pos, target, ms = 900) {
+function flyTo(pos, target, ms = 560) {
   fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos.clone(), t1: target.clone(), start: performance.now(), ms: reduced ? 1 : ms };
 }
+// Aynı kamera açısında hem yatay hem dikey görüş alanına sığdır.
+function pose(target, dir, halfWidth, halfHeight) {
+  const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const distance = Math.max(halfWidth / camera.aspect, halfHeight) / tan;
+  return [target.clone().addScaledVector(dir.normalize(),distance),target];
+}
 function overviewPose() {
-  const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-  // Dikey görünümde 55°, yatayda 40° görüş alanı var. Yan odaların başlıklarına pay bırak.
-  const k = aspect < 1 ? Math.max(1.05, .84 / aspect) : Math.max(1.04, 1.34 / aspect);
-  return [new THREE.Vector3(13 * k, 15 * k, 17 * k), new THREE.Vector3(0, 0, 0.5)];
+  const narrow = camera.aspect < 1.05;
+  return pose(new THREE.Vector3(0,.18,1.22), narrow ? new THREE.Vector3(0,2.6,1) : new THREE.Vector3(.64,1.32,1),
+    narrow ? 11.1 : 13.6, narrow ? 10.9 : 10.65);
 }
 function roomPose(id) {
-  const c = rooms[id].center;
-  const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-  const k = aspect < 1 ? 1.25 : 1;
-  return [c.clone().add(new THREE.Vector3(5.2 * k, 5.6 * k, 6.4 * k)), c.clone().add(new THREE.Vector3(0, 0.6, 0))];
+  const c = rooms[id].center.clone();
+  const focus = {
+    poliklinik: [-1.5,.8,-.8,1.7], atolye: [-1.4,.95,-.2,1.95], solunum: [-1,.75,-.7,1.8],
+    acil: [1.05,.85,-.2,2.6], laboratuvar: [-.85,.94,-.25,3.45]
+  }[id];
+  if (focus) {
+    const [x,y,z,r] = focus;
+    return pose(c.add(new THREE.Vector3(x,y,z)),new THREE.Vector3(.64,1.5,1),r,r*.89);
+  }
+  return pose(c.add(new THREE.Vector3(0,.66,.46)),new THREE.Vector3(.39,1.04,1),4.32,3.72);
+}
+function frameView() {
+  if (state.mode === "cihaz") {
+    // İnceleme doğrudan sabit açıyla açılır.
+    const {size,scale} = state.inspect;
+    const [p,t] = pose(new THREE.Vector3(0,size.y*scale/2,0),new THREE.Vector3(.6,.37,1),1.02,1.02);
+    fly = null;
+    camera.position.copy(p);
+    controls.target.copy(t);
+  } else {
+    flyTo(...(state.mode === "oda" ? roomPose(state.room) : overviewPose()));
+  }
 }
 
 // ---------- vurgu ----------
-const hlCache = new Map();
+let repaint = true;
+const hlCache = new Map(), originals = new WeakMap();
 function hlMat(m) {
   if (!hlCache.has(m)) { const h = m.clone(); h.emissive = new THREE.Color(0x1f9e8f); h.emissiveIntensity = 0.45; hlCache.set(m, h); }
   return hlCache.get(m);
 }
 function highlight(obj, on) {
+  repaint = true;
   if (!obj) return;
   obj.traverse((o) => {
     if (!o.isMesh || !o.material || o.material.isMeshBasicMaterial) return;
-    if (on) { if (!o.userData.base) o.userData.base = o.material; o.material = hlMat(o.userData.base); }
-    else if (o.userData.base) o.material = o.userData.base;
+    if (on) {
+      if (!originals.has(o)) originals.set(o,o.material);
+      o.material = hlMat(originals.get(o));
+    } else if (originals.has(o)) o.material = originals.get(o);
   });
 }
 
@@ -103,15 +131,26 @@ function hitAt(ev) {
   const r = canvas.getBoundingClientRect();
   ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  const target = state.mode === "cihaz" ? turntable : hospital;
+  const target = state.mode === "cihaz" ? turntable : state.mode === "oda" ? rooms[state.room].group : hospital;
   for (const h of ray.intersectObject(target, true)) {
-    if (h.object.isSprite) continue;
+    if (!h.object.visible || !h.object.parent.visible) continue;
     let o = h.object, room = null, device = null, part = null;
     while (o) {
       if (!part && o.userData.part) part = o;
       if (!device && o.userData.device) device = o;
       if (!room && o.userData.room) room = o.userData.room;
       o = o.parent;
+    }
+    if (!device && state.mode === "oda") {
+      // Küçük aletlerin hemen çevresindeki dokunuşları da kabul et.
+      let nearest = ev.pointerType === "touch" ? 22 : 10;
+      for (const {id} of ROOMS.find(r=>r.id===state.room).cihazlar) {
+        if (!id) continue;
+        const point = devicePoints[id].clone().project(camera);
+        if (Math.abs(point.z)>1) continue;
+        const distance = Math.hypot((point.x-ndc.x)*r.width/2,(point.y-ndc.y)*r.height/2);
+        if (distance < nearest) { nearest = distance; device = devices[id]; }
+      }
     }
     return { room, device, part };
   }
@@ -122,7 +161,6 @@ function hoverTarget(h) {
   if (state.mode === "hastane") return h.room ? { kind: "room", id: h.room, obj: rooms[h.room].floor, name: ROOMS.find((r) => r.id === h.room).ad } : null;
   if (state.mode === "oda") {
     if (h.device) { const id = h.device.userData.device; return { kind: "device", id, obj: h.device, name: DEVICES[id].ad }; }
-    if (h.room && h.room !== state.room) return { kind: "room", id: h.room, obj: rooms[h.room].floor, name: ROOMS.find((r) => r.id === h.room).ad };
     return null;
   }
   if (h.part) { const key = h.part.userData.part; const info = DEVICES[state.device].parts[key]; return { kind: "part", id: key, obj: h.part, name: info ? info[0] : key }; }
@@ -140,12 +178,13 @@ canvas.addEventListener("pointermove", (e) => {
     state.hover = t;
   }
   canvas.style.cursor = t ? "pointer" : "grab";
-  if (t) { tip.hidden = false; tip.textContent = t.name; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 12 + "px"; }
+  if (t?.kind === "part") { tip.hidden = false; tip.textContent = t.name; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 12 + "px"; }
   else tip.hidden = true;
 });
 canvas.addEventListener("pointerleave", () => { tip.hidden = true; if (state.hover && state.hover.obj !== state.selPart) highlight(state.hover.obj, false); state.hover = null; });
 canvas.addEventListener("pointerup", (e) => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
+  downAt = null;
   const t = hoverTarget(hitAt(e));
   if (!t) return;
   if (t.kind === "room") go(`#oda-${t.id}`);
@@ -155,23 +194,44 @@ canvas.addEventListener("pointerup", (e) => {
 
 // ---------- görünümler ----------
 function clearHover() { if (state.hover) highlight(state.hover.obj, false); state.hover = null; tip.hidden = true; }
-function showHospital() {
+const markers = mapMarkers($("#markers"), $("#leaders"), highlight);
+const devicePoints = {};
+hospital.updateMatrixWorld(true);
+for (const [id,obj] of Object.entries(devices)) {
+  const bounds = new THREE.Box3().setFromObject(obj);
+  const point = bounds.getCenter(new THREE.Vector3());
+  point.y = bounds.max.y;
+  devicePoints[id] = point;
+}
+function mapMode(selected) {
   clearHover();
   leaveInspect();
-  state.mode = "hastane"; state.room = null;
-  for (const r of Object.values(rooms)) r.tag.visible = true;
-  controls.minDistance = 6; controls.maxDistance = 70;
-  const [p, t] = overviewPose(); flyTo(p, t);
-  panel(overviewHtml());
+  shell.visible = !selected;
+  for (const [id,r] of Object.entries(rooms)) {
+    r.group.visible = !selected || selected === id;
+    r.frame.visible = selected === id;
+  }
+  state.room = selected;
+  state.mode = selected ? "oda" : "hastane";
+  controls.minDistance = selected ? 1.2 : 6;
+  controls.maxDistance = selected ? 40 : 70;
+}
+function showHospital() {
+  mapMode(null);
+  panel("Bir oda seç",overviewHtml());
+  markers.set(ROOMS.map(({id,ad}) => ({
+    id, name: ad.split(" (")[0], point:rooms[id].center.clone().setY(1.05), obj:rooms[id].floor
+  })), false);
+  frameView();
 }
 function showRoom(id) {
-  clearHover();
-  leaveInspect();
-  state.mode = "oda"; state.room = id;
-  for (const [rid, r] of Object.entries(rooms)) r.tag.visible = rid !== id;
-  controls.minDistance = 1.2; controls.maxDistance = 40;
-  const [p, t] = roomPose(id); flyTo(p, t);
-  panel(roomHtml(id));
+  mapMode(id);
+  const room = ROOMS.find(r => r.id === id);
+  panel(room.ad, roomHtml(room), ["#", "Hastane"]);
+  markers.set(room.cihazlar.filter(c => c.id).map(({id,ad}) => ({
+    id, name:ad.split(" (")[0], point:devicePoints[id], obj:devices[id]
+  })), true);
+  frameView();
 }
 function leaveInspect() {
   if (!state.inspect) return;
@@ -183,9 +243,18 @@ function leaveInspect() {
 function showDevice(id) {
   clearHover();
   leaveInspect();
+  markers.set([],false);
   const info = DEVICES[id];
   state.mode = "cihaz"; state.device = id; state.room = ROOMS.find((r) => r.cihazlar.some((c) => c.id === id))?.id || state.room;
-  const g = makeDevice(id);
+  const g = devices[id].clone();
+  g.position.set(0,0,0);
+  g.rotation.set(0,0,0);
+  // Object3D.clone, userData içindeki vektörleri düz nesneye dönüştürür.
+  g.traverse(o=>{
+    if (!o.userData.part) return;
+    o.userData.home = o.position.clone();
+    o.userData.out = new THREE.Vector3().copy(o.userData.out);
+  });
   const bb = new THREE.Box3().setFromObject(g);
   const size = bb.getSize(new THREE.Vector3());
   const max = Math.max(size.x, size.y, size.z);
@@ -200,15 +269,15 @@ function showDevice(id) {
   // Parçalama mesafesini cihaz boyuna göre sınırla: en uzak parça en çok 0,6 × en büyük boyut kayar.
   const maxOut = Math.max(1e-9, ...state.inspect.parts.map((p) => p.userData.out.length()));
   const k = Math.min(1, (0.6 * max) / maxOut);
-  for (const p of state.inspect.parts) { if (!p.userData.out0) p.userData.out0 = p.userData.out.clone(); p.userData.out = p.userData.out0.clone().multiplyScalar(k); }
+  for (const p of state.inspect.parts) p.userData.out.multiplyScalar(k);
   state.explode = 0; state.explodeGoal = 0;
   hospital.visible = false; stage.visible = true;
   scene.fog.near = 20; scene.fog.far = 60;
   controls.minDistance = 0.8; controls.maxDistance = 8;
-  { const a = canvas.clientWidth / Math.max(1, canvas.clientHeight); const k = a < 1 ? 1.1 : 1; flyTo(new THREE.Vector3(1.9 * k, 1.5 * k, 2.4 * k), new THREE.Vector3(0, (size.y * s) / 2, 0)); }
-  panel(deviceHtml(id, size));
+  const room = ROOMS.find(r=>r.id===state.room);
+  panel(info.ad,deviceHtml(id,size),room ? ["#oda-"+room.id,room.ad] : ["#","Hastane"]);
+  frameView();
   $("#explode").addEventListener("input", (e) => { state.explodeGoal = Number(e.target.value) / 100; });
-  $("#spin").addEventListener("change", (e) => { state.spin = e.target.checked; });
   document.querySelectorAll("[data-part]").forEach((b) => {
     b.addEventListener("click", () => selectPart(b.dataset.part));
     b.addEventListener("pointerenter", () => { const p = state.inspect.parts.find((x) => x.userData.part === b.dataset.part); if (p && p !== state.selPart) highlight(p, true); });
@@ -225,6 +294,7 @@ function selectPart(key) {
   new THREE.Box3().setFromObject(p).getCenter(labelAnchor);
   p.worldToLocal(labelAnchor);
   modelLabel.textContent = info[0];
+  $("#part-info").hidden = false;
   $("#part-info").innerHTML = `<b>${info[0]}</b><span>${info[1]}</span>`;
   document.querySelectorAll("[data-part]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.part === key));
   if (state.explodeGoal < 0.5) { state.explodeGoal = 0.7; $("#explode").value = 70; }
@@ -232,74 +302,83 @@ function selectPart(key) {
 
 // ---------- panel ----------
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-function panel(html) { $("#panel-body").innerHTML = html; $("#panel").scrollTop = 0; }
+function panel(title,html,back) {
+  repaint = true;
+  $(".app").dataset.mode = state.mode;
+  $("#place").textContent = title;
+  $("#back").hidden = !back;
+  if (back) {
+    $("#back").href = back[0];
+    $("#back").textContent = back[1];
+    $("#back").setAttribute("aria-label",back[1]+" görünümüne dön");
+  }
+  $("#panel-body").innerHTML = html;
+  $("#panel").scrollTop = 0;
+  $("#place").focus({preventScroll:true});
+}
 function moduleLink(no) {
   const m = moduleOf(no);
-  return m.durum === "hazir" ? `<a href="${m.slug}/index.html">MODÜL ${no} rehberi</a>` : `<span class="tag">MODÜL ${no} · yakında</span>`;
+  return m.durum === "hazir" ? `<a href="${m.slug}/index.html">Modül ${no} rehberi</a>` : "";
 }
 function overviewHtml() {
-  return `<h2>Hastane atölyesi</h2>
-<p>Önce üç parçalı bir kabı kur. Sonra sensörün, ekranın ve alarmın birlikte nasıl çalıştığını incele.</p>
-<p><a class="btn" href="cihaz/numunekabi.html#montaj">İlk montaja başla</a></p>
-<p><a href="kullanim.html">Kullanım derslerinden bir cihaz seç</a></p>
-<h3>Öğrenme sırası</h3>
-<ol class="route-list">
-<li><a href="yap/m00.html#montaj">Devreyi kur</a><small>Deney kartı ve ESP32</small></li>
-<li><a href="yap/m01.html#montaj">Bir sensör ekle</a><small>Dijital ateşölçer</small></li>
-<li><a href="yap/m06.html#montaj">Ölçümleri birleştir</a><small>Hasta başı monitörü</small></li></ol>
-<details><summary>Odaya göre cihaz seç</summary><ul class="list">${ROOMS.map((r) => `<li><a href="#oda-${r.id}">${esc(r.ad)}</a></li>`).join("")}</ul></details><p><a href="harita.html">Kat planı</a> · <a href="sim/index.html">Simülatörler</a></p>`;
+  return `<div class="choices"><details><summary>Odalar</summary>
+    <nav aria-label="Oda listesi">${ROOMS.map(r=>`<a href="#oda-${r.id}">${esc(r.ad)}</a>`).join("")}</nav></details>
+    <a class="action primary" href="cihaz/numunekabi.html#montaj">İlk montaja başla</a></div>`;
 }
-function roomHtml(id) {
-  const r = ROOMS.find((x) => x.id === id);
-  return `<p class="crumb"><a href="#">Hastane</a> / ${esc(r.ad)}</p><h2>${esc(r.ad)}</h2><p>${esc(r.ozet)}</p>
-<h3>Cihazlar</h3><ul class="list">${r.cihazlar.map((c) => `<li><span>${c.id ? `<a href="#cihaz-${c.id}">${esc(c.ad)}</a>` : esc(c.ad)}<br><span class="tag">${esc(BICIM[c.bicim])}</span></span>${moduleLink(c.modul)}</li>`).join("")}</ul>
-<p class="hint">Cihaza 3B sahnede veya listede tıkla. Cihaz tek başına açılır.</p>`;
+function roomHtml(room) {
+  return `<div class="choices"><details><summary>Cihaz listesi</summary>
+    <nav aria-label="Odadaki cihazlar">${room.cihazlar.map(c=>c.id ? `<a href="#cihaz-${c.id}">${esc(c.ad)}</a>` : moduleLink(c.modul)).join("")}</nav></details>
+    <span>Bir cihaz seç</span></div>`;
 }
 // Cihazın tarayıcı simülatörü (site/sim/). Her modül yazılınca buraya eklenir.
 const SIM_OF = { inkubator: "isi.html", gamaKamera: "emisyon.html", pet: "emisyon.html", mri: "mr.html", bt: "optik-bt.html", ultrason: "sonar.html", defibrilator: "ritim.html", ventilator: "ventilator.html", atesolcer: "atesolcer.html", oksimetre: "oksimetre.html", ekg: "ekg.html", monitor: "monitor.html", steteskop: "steteskop.html", tansiyon: "tansiyon.html", spirometre: "spirometre.html", pompa: "pompa.html", esp32: "sinyal.html", multimetre: "sinyal.html" };
 const KIT_OF = { atesolcer: "m01", oksimetre: "m02", ekg: "m03", steteskop: "m04", tansiyon: "m05", spirometre: "m07", pompa: "m08", ventilator: "m09", defibrilator: "m10", ultrason: "m11", bt: "m12", inkubator: "m15", monitor: "m06", esp32: "m00", breadboard: "m00", multimetre: "m00", havya: "m00" };
 function deviceHtml(id, size) {
   const d = DEVICES[id];
-  const room = ROOMS.find((r) => r.cihazlar.some((c) => c.id === id));
-  const dims = [size.x, size.y, size.z].map((v) => (v >= 1 ? `${v.toFixed(1)} m` : `${Math.round(v * 100)} cm`)).join(" × ");
-  return `<p class="crumb"><a href="#">Hastane</a> / ${room ? `<a href="#oda-${room.id}">${esc(room.ad)}</a> / ` : ""}${esc(d.ad)}</p>
-<h2>${esc(d.ad)}</h2><p>${esc(d.klinikte)}</p><p>${moduleLink(d.modul)}</p>
-<p><a class="btn" href="cihaz/${id}.html#kullanim">Kullanımı öğren</a></p>
-<p><a href="cihaz/${id}.html#montaj">Montajı izle</a> · <a href="cihaz/${id}.html">Parçaları incele</a></p>
-${KIT_OF[id] ? `<p><a href="yap/${KIT_OF[id]}.html#montaj">Eğitim modelini parça parça kur (3B)</a></p>` : `<p class="hint">Şematik montajı cihazın parça sayfasında inceleyebilirsin.</p>`}
-${SIM_OF[id] ? `<p><a href="sim/${SIM_OF[id]}">Simülatörü aç</a></p>` : ""}
-<p class="dims">Yaklaşık boyut: ${dims}. Model şematiktir.</p>
-<label class="slider">Parçala <input id="explode" type="range" min="0" max="100" value="0"></label>
-<label class="chk"><input id="spin" type="checkbox" ${state.spin ? "checked" : ""}> Kendiliğinden dön</label>
-<div id="part-info" class="partinfo"><span>Bir parçaya tıkla: adı ve görevi burada görünür.</span></div>
-<h3>Parçalar</h3><div class="parts">${Object.entries(d.parts).map(([k, [ad]]) => `<button data-part="${k}" aria-pressed="false">${esc(ad)}</button>`).join("")}</div>`;
+  const dims = [size.x,size.y,size.z].map(v=>v>=1 ? v.toFixed(1)+" m" : Math.round(v*100)+" cm").join(" × ");
+  return `<p>${esc(d.klinikte)}</p>
+<div class="actions"><a class="action primary" href="cihaz/${id}.html#kullanim">Kullanımı öğren</a>
+<a class="action" href="cihaz/${id}.html#montaj">Montajı yap</a></div>
+<label class="slider">Parçaları ayır <input id="explode" type="range" min="0" max="100" value="0"></label>
+<div id="part-info" aria-live="polite" hidden></div>
+<details class="fold"><summary>Parçalar</summary><div class="parts">${Object.entries(d.parts).map(([k,[ad]])=>`<button data-part="${k}" aria-pressed="false">${esc(ad)}</button>`).join("")}</div></details>
+<details class="fold"><summary>Diğer çalışmalar</summary>
+<div class="resources"><a href="cihaz/${id}.html">Parça kartları</a>
+${KIT_OF[id] ? `<a href="yap/${KIT_OF[id]}.html#montaj">Eğitim kitini kur</a>` : ""}
+${SIM_OF[id] ? `<a href="sim/${SIM_OF[id]}">Simülatörü aç</a>` : ""}
+${moduleLink(d.modul)}</div><p>Yaklaşık ölçüler · ${dims}</p></details>`;
 }
 
 // ---------- adres (hash) yönlendirme ----------
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 function route() {
   const h = location.hash.slice(1);
-  if (h.startsWith("oda-") && rooms[h.slice(4)]) showRoom(h.slice(4));
-  else if (h.startsWith("cihaz-") && DEVICES[h.slice(6)]) showDevice(h.slice(6));
+  if (h.startsWith("oda-") && Object.hasOwn(rooms,h.slice(4))) showRoom(h.slice(4));
+  else if (h.startsWith("cihaz-") && Object.hasOwn(DEVICES,h.slice(6))) showDevice(h.slice(6));
   else showHospital();
 }
 addEventListener("hashchange", route);
-$("#btn-home").addEventListener("click", () => go("#"));
-$("#btn-panel").addEventListener("click", e => {
-  const hidden = document.body.classList.toggle("nopanel");
-  e.currentTarget.textContent = hidden ? "Paneli göster" : "Paneli gizle";
-  e.currentTarget.setAttribute("aria-expanded", String(!hidden));
-  resize();
+$("#reset-view").addEventListener("click",frameView);
+document.addEventListener("click",e=>{
+  for (const menu of document.querySelectorAll(".menu[open],.choices details[open]")) {
+    if (!menu.contains(e.target) || e.target.closest("a")) menu.open = false;
+  }
+});
+document.addEventListener("keydown",e=>{
+  if (e.key !== "Escape") return;
+  const menu = document.querySelector("details[open]");
+  if (menu) { menu.open = false; menu.querySelector("summary").focus(); }
 });
 
 // ---------- boyut ----------
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
+  repaint = true;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.fov = w < h ? 55 : 40;
   camera.updateProjectionMatrix();
-  if (state.mode === "hastane") flyTo(...overviewPose(), 300);
+  frameView();
 }
 new ResizeObserver(resize).observe(canvas);
 resize();
@@ -309,6 +388,8 @@ route();
 // ---------- döngü ----------
 const ease = (x) => 1 - Math.pow(1 - x, 3);
 const clock = new THREE.Clock();
+const lastView = new THREE.Matrix4();
+let lastTick = 0;
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
@@ -318,17 +399,28 @@ renderer.setAnimationLoop(() => {
     controls.target.lerpVectors(fly.t0, fly.t1, ease(k));
     if (k >= 1) fly = null;
   }
-  if (state.inspect) {
+  if (state.inspect && state.explode !== state.explodeGoal) {
+    repaint = true;
     state.explode += (state.explodeGoal - state.explode) * (reduced ? 1 : 1 - Math.exp(-dt / 0.18));
+    if (Math.abs(state.explodeGoal-state.explode)<.0001) state.explode = state.explodeGoal;
     for (const p of state.inspect.parts) p.position.copy(p.userData.home).addScaledVector(p.userData.out, state.explode);
-    if (state.spin && !state.hover && !fly) turntable.rotation.y += dt * 0.25;
   }
-  tickScreens(t);
+  if (state.inspect && !reduced && t-lastTick>.08 && ["monitor","defibrilator","ultrason","ventilator","ekg"].includes(state.device)) {
+    tickScreens(t);
+    lastTick = t;
+    repaint = true;
+  }
   controls.update();
   // Dönme merkezi sahnenin dışına kaymaz: kaydırınca model kaybolmaz.
   const lim = state.mode === "cihaz" ? VIEW_LIMIT.cihaz : VIEW_LIMIT.hastane;
   limTmp.copy(controls.target).clamp(lim.min, lim.max).sub(controls.target);
   if (limTmp.lengthSq() > 0) { controls.target.add(limTmp); camera.position.add(limTmp); }
+  camera.updateMatrixWorld();
+  const moved = !lastView.equals(camera.matrixWorld);
+  markers.update(camera,moved || repaint);
+  if (!moved && !repaint) return;
+  repaint = false;
+  lastView.copy(camera.matrixWorld);
   modelLabel.hidden = !state.selPart;
   if (state.selPart) {
     state.selPart.localToWorld(labelPoint.copy(labelAnchor)).project(camera);

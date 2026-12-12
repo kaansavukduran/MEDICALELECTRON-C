@@ -11,6 +11,35 @@ import { readFileSync } from "node:fs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const lessons = {...clinical, ...workshop};
+// Harita bağlantılarını gerçek kullanıcı gibi etkinleştir. Kamera durunca hem
+// bağlantıların hem de 3B modelin aynı cihaz sayfasını açtığını doğrula.
+async function checkHospital(page) {
+  const marker = id => page.locator('#markers a[data-id="'+id+'"]');
+  await marker("yogun-bakim").press("Enter");
+  await page.waitForFunction(() => window.__hastane.state.room === "yogun-bakim");
+  await marker("monitor").click();
+  await page.waitForFunction(() => window.__hastane.state.device === "monitor");
+  const pose = () => page.evaluate(() => {
+    const {state,camera} = window.__hastane;
+    return [state.device, state.inspect.group.parent.rotation.y, ...camera.position.toArray()];
+  });
+  const first = await pose();
+  await page.waitForTimeout(650);
+  if (JSON.stringify(first) !== JSON.stringify(await pose())) throw Error("İnceleme ekranı kendiliğinden hareket etti");
+  await page.locator("#back").click();
+  await marker("monitor").waitFor();
+  await page.waitForTimeout(700);
+  // Monitörün üst kenarından aşağıdaki ekran yüzeyine dokun.
+  const point = await page.evaluate(() => {
+    const i = [...document.querySelectorAll("#markers a")].findIndex(a=>a.dataset.id==="monitor");
+    const rect = document.querySelectorAll("#leaders circle")[i].getBoundingClientRect();
+    return [rect.left+rect.width/2, rect.top+rect.height/2+15];
+  });
+  await page.mouse.click(...point);
+  await page.waitForFunction(() => window.__hastane.state.device === "monitor");
+  if (JSON.stringify(first) !== JSON.stringify(await pose())) throw Error("Cihaz ve ad bağlantısı farklı");
+}
+
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const shotsAt = process.argv.indexOf("--shots");
 const SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
@@ -93,6 +122,10 @@ for (const width of [1280, 390]) {
         return problems;
       }, lesson);
       errors.push(...failures);
+    }
+    if (rel === "index.html") {
+      try { await checkHospital(page); }
+      catch (error) { errors.push("Hastane gezinmesi: " + error.message); }
     }
     if (errors.length) { fail++; console.log(`HATA ${width}px ${rel}:\n  ` + errors.join("\n  ")); }
     else console.log(`tamam ${width}px ${rel}`);

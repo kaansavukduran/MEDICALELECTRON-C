@@ -9,7 +9,7 @@ import { ISO_CSS } from "../visuals/kit/iso-kit.mjs";
 import { tokensCss, THEME_HEAD, THEME_BODY, THEME_BTN } from "./tokens.mjs";
 import { clinical, workshop } from "./lessons.mjs";
 import { kitScript } from "./inline-kit.mjs";
-import { ROOMS, MODULES, BICIM, moduleOf } from "../visuals/src/hastane.mjs";
+import { ROOMS, MODULES, moduleOf } from "../visuals/src/hastane.mjs";
 import { hastanePlate } from "../visuals/src/build-hastane.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -189,55 +189,6 @@ function moduleHref(no, depth) {
   return m.durum === "hazir" ? `${"../".repeat(depth)}${m.slug}/index.html` : null;
 }
 
-const APP_CSS = `
-html,body{height:100%;overflow:hidden}
-.app{position:fixed;inset:0;display:grid;grid-template-columns:390px minmax(0,1fr);grid-template-rows:auto 1fr}
-.bar{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--anatomy-card);box-shadow:0 1px 0 var(--anatomy-faint);font-size:14px;z-index:2}
-.bar nav{display:flex;gap:6px;flex-wrap:wrap}
-.bar a,.bar button{font:inherit;color:var(--anatomy-strong);background:none;border:1px solid var(--anatomy-faint);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
-.bar strong{white-space:nowrap}
-.bar .brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
-.view{position:relative;min-height:0;min-width:0;overflow:hidden}
-#panel{overflow:auto;background:var(--anatomy-card);box-shadow:-1px 0 0 var(--anatomy-faint);padding:6px 20px 30px}
-body.nopanel .app{grid-template-columns:0 minmax(0,1fr)}
-body.nopanel #panel{display:none}
-#panel h2{margin:.6em 0 .3em;font-size:22px;border:0;padding:0}
-#panel h3{margin:1.4em 0 .4em;font-size:15px}
-#panel p{font-size:14px}
-#panel .dims{font:12px var(--anatomy-mono);color:var(--anatomy-muted)}
-.list{list-style:none;padding:0;margin:0;font-size:14px}
-.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--anatomy-faint)}
-.how{font-size:14px;padding-left:18px}
-.crumb{font-size:12px;color:var(--anatomy-muted)}
-.hint{font-size:13px;color:var(--anatomy-muted)}
-.slider{display:flex;flex-direction:column;font-weight:600;color:var(--anatomy-strong);margin:14px 0 6px;font-size:14px}
-.slider input{width:100%}
-.chk{font-size:14px;display:flex;gap:8px;align-items:center}
-.partinfo{margin:12px 0;padding:12px 14px;border-radius:8px;background:var(--anatomy-page);font-size:14px;min-height:64px}
-.partinfo b{display:block;color:var(--anatomy-strong);margin-bottom:4px}
-.parts{display:flex;flex-wrap:wrap;gap:6px}
-.parts button{font:13px ui-sans-serif,system-ui,sans-serif;border:1px solid var(--anatomy-faint);background:var(--anatomy-card);color:var(--anatomy-strong);border-radius:16px;padding:5px 11px;cursor:pointer}
-.parts button[aria-pressed="true"]{background:#2f6fd6;color:#fff;border-color:#2f6fd6}
-#tip{position:fixed;pointer-events:none;background:rgba(20,24,30,.9);color:#fff;font-size:13px;padding:5px 9px;border-radius:6px;z-index:9}
-.legend{position:absolute;left:12px;bottom:12px;font-size:12px;background:color-mix(in srgb,var(--anatomy-card) 85%,transparent);padding:6px 10px;border-radius:8px;color:var(--anatomy-text)}
-
-#model-label{position:absolute;transform:translate(-50%,-120%);pointer-events:none;background:var(--anatomy-card);color:var(--anatomy-strong);border:1px solid var(--anatomy-faint);border-radius:5px;padding:4px 9px}
-.route-list{padding-left:24px}.route-list li{padding:8px 4px;border-bottom:1px solid var(--anatomy-faint)}.route-list small{display:block;color:var(--anatomy-muted)}
-#panel details{margin:18px 0}summary{cursor:pointer}
-.legend .mob{display:none}
-.app{background:radial-gradient(ellipse at 80% 15%,var(--color-accent-soft),transparent 62%)}
-.view{grid-column:2;grid-row:2;margin:26px;border-radius:12px;box-shadow:0 16px 46px #0003,0 0 0 1px var(--color-line)}
-#panel{grid-column:1;grid-row:2;padding:14px 18px;font:15px/1.5 var(--font-sans);border-right:1px solid var(--color-line)}
-#panel h2{font-size:20px;margin-top:0}#panel p{font-size:15px}
-.bar{padding:7px 14px;min-height:52px}.bar strong{font-size:15px}.bar nav{align-items:center}
-.bar a,.bar button{padding:5px 10px;border-color:transparent}
-.bar a:hover,.bar button:hover,#btn-home{background:var(--color-surface-2)}
-@media(max-width:1150px){.bar .brand{gap:2px;flex-direction:column;align-items:start}}
-@media (max-width:900px),(orientation:portrait) and (pointer:coarse){.view{grid-column:1;grid-row:2;margin:8px}#panel{grid-row:3}body.nopanel .app{grid-template-columns:minmax(0,1fr)}.bar .brand{flex-direction:row;justify-content:space-between}.bar nav{gap:0}}
-@media (max-width:900px),(orientation:portrait) and (pointer:coarse){.legend .dsk{display:none}.legend .mob{display:inline}.bar{flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}.bar strong{font-size:13px}.bar nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bar a,.bar button{white-space:nowrap;padding:5px 9px;font-size:13px}.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 55% minmax(0,1fr)}#panel{box-shadow:0 -1px 0 var(--anatomy-faint)}body.nopanel .app{grid-template-rows:auto 1fr 0}}
-`;
-
 // ---------- exploded-3d-q sayfaları (yapım atölyesi) ----------
 // Şablon: tools/q-template.html (skill: .claude/skills/exploded-3d-q, assets/starter.html).
 const Q_TEMPLATE = readFileSync(join(ROOT, "tools", "q-template.html"), "utf8");
@@ -332,14 +283,41 @@ ${[[0, 2, "Temel devre ve sensörler"], [3, 8, "Sinyal, ölçüm ve kontrol"], [
 }
 
 function indexPage() {
-  const data = JSON.stringify({ ROOMS, MODULES, BICIM }).replace(/</g, "\\u003c");
+  const data = JSON.stringify({ ROOMS, MODULES }).replace(/</g, "\\u003c");
   const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="favicon.ico"><title>Sanal hastane · Tıbbi Cihaz Atölyesi</title>
-${THEME_HEAD}<style>${ISO_CSS}${tokensCss("")}${PAGE_CSS}${APP_CSS}</style>
+${THEME_HEAD}<style>${ISO_CSS}${tokensCss("")}${PAGE_CSS}</style><link rel="stylesheet" href="app/hospital.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script></head>
 <body class="iso" data-theme="dark">${THEME_BODY}
-<div class="app"><div class="bar"><span class="brand"><strong>Tıbbi Cihaz Atölyesi</strong><span class="edu" role="note">${WARN}</span></span><nav><button id="btn-home" type="button">Hastane</button><a href="yap.html">Montaj</a><a href="kullanim.html">Kullanım</a><a href="sim/index.html">Simülatörler</a><a href="rehber.html">Rehber</a><button id="btn-panel" type="button" aria-expanded="true" aria-controls="panel">Paneli gizle</button>${THEME_BTN}</nav></div>
-<div class="view"><canvas id="scene" tabindex="0" aria-label="3B sanal hastane. Sürükleyerek döndür, tekerlekle yakınlaştır, odaya ve cihaza tıkla."></canvas><span id="model-label" hidden></span><div class="legend"><span class="dsk">Sürükle: döndür · Tekerlek: yakınlaştır · Sağ tuş: kaydır · Tıkla: aç</span><span class="mob">Bir parmak: döndür · İki parmak: yakınlaştır · Dokun: aç</span></div></div>
-<aside id="panel"><div id="panel-body"><p>3B sahne yükleniyor…</p><noscript>Bu sayfa JavaScript ve WebGL ister. Rehbere geç: <a href="m00-temel-beceriler/index.html">MODÜL 0</a>.</noscript></div></aside></div>
+<div class="app">
+  <header class="bar">
+    <a href="#" class="brand" id="btn-home"><strong>Tıbbi Cihaz Atölyesi</strong></a>
+    <span class="edu" role="note">${WARN}</span>
+    <details class="menu">
+      <summary>Menü <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></summary>
+      <nav aria-label="Uygulama">
+        <a href="#">Hastane</a><a href="yap.html">Montaj</a><a href="kullanim.html">Kullanım dersleri</a>
+        <a href="sim/index.html">Simülatörler</a><a href="rehber.html">Rehber</a><a href="harita.html">Kat planı</a>
+        ${THEME_BTN}
+      </nav>
+    </details>
+  </header>
+  <div class="context">
+    <a id="back" href="#" hidden></a>
+    <h1 id="place" tabindex="-1">Bir oda seç</h1>
+    <button id="reset-view" type="button" aria-label="Görünümü sıfırla" title="Görünümü sıfırla">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 9a9 9 0 1 1 .5 8"/></svg>
+    </button>
+  </div>
+  <div class="view">
+    <canvas id="scene" aria-label="Sanal hastane. Sürükleyerek döndür veya iki parmakla yakınlaştır."></canvas>
+    <svg id="leaders" aria-hidden="true"></svg>
+    <nav id="markers" aria-label="Odalar"></nav>
+    <span id="model-label" hidden></span>
+  </div>
+  <section id="panel" aria-label="Öğrenme seçenekleri">
+    <div id="panel-body"><p>Hastane hazırlanıyor…</p><noscript><a href="kullanim.html">Kullanım dersleri</a></noscript></div>
+  </section>
+</div>
 <div id="tip" hidden></div>
 <script type="application/json" id="hastane-data">${data}</script>
 <script type="module" src="app/main.js"></script></body></html>`;

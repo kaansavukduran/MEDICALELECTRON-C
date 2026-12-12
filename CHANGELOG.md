@@ -1,5 +1,11 @@
 # Sürüm geçmişi
 
+## 0.22.0 · Odadan cihaza
+
+- Dokuz oda ve 26 cihazın adları haritada tıklanabilir. Seçilen odada yalnız o odanın cihaz etiketleri görünür.
+- Cihaza veya adına dokununca aynı sabit 3B görünüm açılır. Model sürükleyerek döndürülebilir.
+- İkincil araçlar menüye alındı. Ders sırası, parça listesi ve diğer çalışmalar isteğe bağlı açılır.
+
 ## 0.21.0 · Montajdan kullanıma
 
 - 22 hastane cihazı ve 4 atölye aracı için ikişer kullanım alanı, parça odaklı adımlar ve gerekçeli pratik soruları eklendi.

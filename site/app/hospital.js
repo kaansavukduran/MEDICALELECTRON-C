@@ -78,42 +78,27 @@ const FURN = {
   cabinet: () => { const g = new THREE.Group(); g.add(box(1.0, 1.9, 0.5, M.grey, 0, 0.95, 0, 0.02), box(0.004, 1.8, 0.01, M.dark, 0, 0.95, 0.252), box(0.03, 0.15, 0.02, M.dark, 0.06, 1.0, 0.26), box(0.03, 0.15, 0.02, M.dark, -0.06, 1.0, 0.26)); return [g, 4.8, 0.4, 0]; },
 };
 
-// ---------- oda adı etiketi ----------
-function label(text) {
-  const c = document.createElement("canvas");
-  const g = c.getContext("2d");
-  g.font = "600 44px ui-sans-serif, system-ui, sans-serif";
-  const w = Math.ceil(g.measureText(text).width) + 48;
-  c.width = w; c.height = 76;
-  g.font = "600 44px ui-sans-serif, system-ui, sans-serif";
-  g.fillStyle = "rgba(20,24,30,.82)";
-  g.beginPath(); g.roundRect(0, 0, w, 76, 18); g.fill();
-  g.fillStyle = "#fff"; g.textBaseline = "middle"; g.fillText(text, 24, 40);
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true, sizeAttenuation: false }));
-  const h = 0.027;
-  s.scale.set((h * w) / 76, h, 1);
-  s.renderOrder = 10;
-  return s;
-}
-
 export function buildHospital(ROOMS) {
   const root = new THREE.Group();
   const rooms = {};
   const devices = {};
   const W = RW * 3, D = RD * 3;
-  // Zemin plakası (bina tabanı) ve dış zemin.
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(40, 64), std2(0xcfd3d6));
-  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.31; ground.receiveShadow = true;
-  root.add(ground);
-  root.add(box(W + 0.6, 0.3, D + 0.6, M.grey, 0, -0.15, 0, 0.05));
-  // Dış arka duvarlar (pencereli).
-  const wallMat = std2(0xf4f2ee);
-  const wallH = 3.0;
-  root.add(box(W + 0.24, wallH, 0.2, wallMat, 0, wallH / 2, Z0 - 0.1));
-  root.add(box(0.2, wallH, D, wallMat, X0 - 0.1, wallH / 2, 0));
-  for (let c = 0; c < 3; c++) for (const f of [0.3, 0.7]) root.add(box(1.2, 1.2, 0.04, M.glass, X0 + c * RW + f * RW, 1.7, Z0 + 0.01));
-  for (let r = 0; r < 3; r++) for (const f of [0.3, 0.7]) root.add(box(0.04, 1.2, 1.1, M.glass, X0 + 0.01, 1.7, Z0 + r * RD + f * RD));
+  const shell = new THREE.Group();
+  const wallMat = std2(0xe3eeee);
+  // Binanın dışında saydam zemin, içte bölmeler ve taşıyıcı plaka.
+  const base = std2(0x476663);
+  shell.add(box(W+.34,.32,D+.34,base,0,-.16,0,.07));
+  shell.add(box(W+.14,.06,D+.14,M.teal,0,-.31,0,.025));
+  shell.add(box(W+.14,2.55,.12,wallMat,0,1.275,Z0-.06));
+  shell.add(box(.12,2.55,D,wallMat,X0-.06,1.275,0));
+  const windowMat = std2(0x80b2bb);
+  for (let n=0;n<3;n++) {
+    for (const f of [.3,.7]) {
+      shell.add(box(1.6,1.12,.04,windowMat,X0+(n+f)*RW,1.58,Z0+.01));
+      shell.add(box(.04,1.12,1.4,windowMat,X0+.01,1.58,Z0+(n+f)*RD));
+    }
+  }
+  root.add(shell);
   // Odalar.
   for (const room of ROOMS) {
     const lay = LAYOUT[room.id];
@@ -140,14 +125,18 @@ export function buildHospital(ROOMS) {
       g.add(d);
       devices[id] = d;
     }
-    const tag = label(room.ad.split(" (")[0]);
-    tag.position.set(RW / 2, 3.2, RD / 2);
-    tag.userData.label = true;
-    g.add(tag);
+    // Tek oda görünümü de kendi tabanına ve iki arka duvarına sahip.
+    const frame = new THREE.Group();
+    frame.add(box(RW+.08,.22,RD+.08,base,RW/2,-.11,RD/2,.035));
+    frame.add(box(RW+.04,.04,RD+.04,M.teal,RW/2,-.22,RD/2,.015));
+    if (!room.col) frame.add(box(.1,ph,RD,wallMat,0,ph/2,RD/2));
+    if (!room.row) frame.add(box(RW,ph,.1,wallMat,RW/2,ph/2,0));
+    frame.visible = false;
+    g.add(frame);
     root.add(g);
-    rooms[room.id] = { group: g, floor, tag, center: new THREE.Vector3(X0 + room.col * RW + RW / 2, 0, Z0 + room.row * RD + RD / 2) };
+    rooms[room.id] = { group: g, floor, frame, center: new THREE.Vector3(X0 + room.col * RW + RW / 2, 0, Z0 + room.row * RD + RD / 2) };
   }
   root.traverse((o) => { if (o.isMesh) { o.castShadow = o.castShadow ?? true; o.receiveShadow = true; } });
-  return { root, rooms, devices };
+  return { root, rooms, devices, shell };
 }
 function std2(color, roughness = 0.8) { return new THREE.MeshStandardMaterial({ color, roughness }); }
