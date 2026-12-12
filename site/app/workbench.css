@@ -287,3 +287,14 @@ body[data-view=card] .progress-row{min-height:44px}
   .experiment .slide{transition:transform .6s}
   .experiment .lost{transition:opacity .45s}
 }
+
+/* Uygulama animasyonu, montaj denetimleriyle aynı alanı kullanır. */
+body:not([data-application]) :is(#playUsage,#timeline),
+body[data-application] :is(.view-options,#explode,#btnExplode,#socket,#direction,#tip,#labels){display:none}
+#bar #playUsage{min-width:78px;color:var(--acc);font-weight:650}
+#timeline{width:150px;min-width:0;height:36px;accent-color:var(--acc);cursor:pointer}
+#use .placement h2{color:var(--acc)}
+@media(max-width:620px){
+  body[data-application] #timeline{flex:1;max-width:240px;margin-right:10px}
+  body[data-application]:not(.expanded) :is(#zoomIn,#zoomOut){display:none}
+}

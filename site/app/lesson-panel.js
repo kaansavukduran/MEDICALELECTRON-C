@@ -1,3 +1,4 @@
+import { guides } from "./application/guide.js";
 import { demoHTML, tryDemo } from "./try-it.js";
 import { record, progressOf } from "./progress.js";
 import { remember } from "./bookmark.js";
@@ -16,7 +17,7 @@ export function quantity(qty) {
   return /^\d+$/.test(qty || 1) ? (qty || 1)+" adet" : String(qty);
 }
 
-export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showSeparation, esc}) {
+export function lessonPanel({application,page, ORDER, P, S, select, resetView, slider, showSeparation, esc}) {
   const {lesson, kit, id, kitId} = page;
   const {contexts, steps, example, summary} = lesson;
   const caseIndex = steps.length + 1, last = caseIndex + 1;
@@ -150,6 +151,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     }
   });
   function refresh() {
+    application.setActive(S.tab==="use" && use===0);
     document.body.toggleAttribute("data-tour",touring());
     $("#title").textContent = page.ad;
     $(".prog").hidden = reading();
@@ -185,7 +187,9 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     progress(use,last+1);
     let body;
     if (!use) {
-      body = contexts.map(([name,purpose]) =>
+      const [,region,detail] = guides[id];
+      body = `<section class="placement"><h2>${esc(region)} · 3B örnek</h2><p>${esc(detail)}</p></section>` +
+        contexts.map(([name,purpose]) =>
         `<section class="context"><h2>${esc(name)}</h2><p>${esc(purpose)}</p></section>`).join("") +
         `<p class="caution">${page.clinical ? "Klinikte yalnız yetkili personel, üretici kılavuzunu ve kurum protokolünü izler." : "Eğitim devresini hastaya bağlama."}</p>`;
     } else if (step) {

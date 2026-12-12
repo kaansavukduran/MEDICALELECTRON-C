@@ -12,7 +12,13 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 - Tüm kod hazırdır. Sen kod yazmazsın. Sen parçaları alırsın, kurarsın ve kodu yüklersin.
 - Donanım almadan da öğrenebilirsin. Tüm cihazları tarayıcıda inceleyebilirsin. Seçili derslerde ayrıca elektronik kit ve sayısal simülasyon vardır.
 
-## 2.3.0 ile her katta 9 oda, toplam 36 oda
+## 2.4.0 ile 3B kullanım örnekleri
+
+Her cihazın **Kullanım** sekmesi hareketli bir örnekle başlar. [Manşetin üst kolu nasıl sardığını](https://kaansavukduran.github.io/MEDICALELECTRON-C/cihaz/tansiyon.html#kullanim) veya [BT masasının hareketini](https://kaansavukduran.github.io/MEDICALELECTRON-C/cihaz/bt.html#kullanim) incele. Modeli sürükleyerek döndürebilir, animasyonu duraklatabilir, çubukla geri sarabilir ve **Tekrar** ile baştan izleyebilirsin. Hareketi azaltma tercihin açıksa son poz görünür. **Sonraki adım** ile parçaların görevlerine geçersin.
+
+Konumlar ve hareketler şematiktir. Bazı örnekler yalnızca dış arayüzü veya odadaki yerleşimi gösterir. Tezgâh araçları için görevli ile çalışma yüzeyini görürsün. Bu sahneler klinik uygulama eğitiminin yerini tutmaz.
+
+## Her katta 9 oda, toplam 36 oda
 
 [Kat planında](https://kaansavukduran.github.io/MEDICALELECTRON-C/harita.html) odaları bul. [Kullanım derslerinde](https://kaansavukduran.github.io/MEDICALELECTRON-C/kullanim.html) cihaz, bölüm, kat veya kullanım alanı ara. Örneğin `3. kat diyaliz` yaz.
 

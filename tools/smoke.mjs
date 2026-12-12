@@ -106,6 +106,12 @@ async function checkFirstLesson(browser) {
       await tap(id==="kapak" ? "#socket" : "#btnExplode");
       await advance();
     }
+    await page.waitForSelector("body[data-application] #timeline",{timeout:5000});
+    if (await page.inputValue("#timeline")!=="1000") throw Error("Azaltılmış harekette sabit son poz bekleniyor");
+    await tap("#playUsage");
+    await page.waitForFunction(()=>document.querySelector("#timeline").valueAsNumber<1000);
+    await tap("#playUsage");
+    if (await page.textContent("#playUsage")!=="Oynat") throw Error("Animasyon duraklatılamadı");
     for (let i=0; i<=clinical.numunekabi.steps.length; i++) await advance();
     for (const text of [clinical.numunekabi.example.text,clinical.numunekabi.summary]) {
       if (!(await page.locator("#use").textContent()).includes(text)) throw Error("Örnek veya özet görünmüyor");
@@ -258,11 +264,19 @@ for (const width of [1280, 390]) {
         if (!lesson) return problems;
         next.click();
         if (S.tab !== "use") return problems.concat("Kullanım dersi açılmadı");
+        if (!document.body.hasAttribute("data-application") || !$("#use .placement p")?.textContent) problems.push("3B uygulama eksik");
+        const timeline=$("#timeline");
+        for(const value of [0,500,1000]) {
+          timeline.value=value;
+          timeline.dispatchEvent(new Event("input"));
+        }
+        if ($("#playUsage").textContent!=="Tekrar") problems.push("Animasyon başa alınamıyor");
         const contexts = [...document.querySelectorAll(".context p")];
         if (lesson.contexts.some(([,text],i)=>contexts[i]?.textContent!==text)) problems.push("Kullanım amacı doğrudan gösterilmedi");
         finishPage();
         for (const [id] of lesson.steps) {
           next.click();
+          if (document.body.hasAttribute("data-application")) problems.push("Parça görünümü açılmadı");
           if (S.sel !== id || !P.has(id)) problems.push("Ders parçası bulunamadı: " + id);
           finishPage();
         }

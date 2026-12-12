@@ -1,5 +1,11 @@
 # Sürüm geçmişi
 
+## 2.4.0 · 3B insan modeliyle kullanım örnekleri
+
+- 86 cihaz ve dört atölye aracı için Kullanım sekmesinin ilk adımına hareketli bir 3B örnek eklendi. Manşet, parmak sensörü, maske veya probun konumu modelde görülebiliyor.
+- Animasyonu durdur, çubukla geri sar, modeli sürükleyerek döndür veya tam ekranda incele. Hareket azaltma tercihi açıksa örnek son pozda açılır.
+- Tezgâh araçlarında görevli ve cihazın konumu, ileri işlemlerde dış yerleşim gösteriliyor. Şematik sahneler klinik uygulama talimatı içermez.
+
 ## 2.3.0 · Dört eşit kat ve sınamasız dersler
 
 - Her katta dokuz oda var. Efor testi, uyku laboratuvarı, ECMO ve mamografi kendi odalarına taşındı. Zemin renkleri tüm katlarda aynı, acil servis arabası turkuaz.

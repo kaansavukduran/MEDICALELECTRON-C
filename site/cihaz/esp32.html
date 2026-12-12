@@ -104,6 +104,8 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
           <button id="zoomOut" data-icon="minus" aria-label="Uzaklaştır"></button>
           <button id="zoomIn" data-icon="plus" aria-label="Yakınlaştır"></button>
           <button id="btnExplode" data-icon="layers" title="E"><span>Parçaları ayır</span></button>
+          <button id="playUsage">Oynat</button>
+          <input id="timeline" type="range" min="0" max="1000" step="1" value="0" aria-label="Uygulama animasyonu">
           <input id="explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="Parçalara ayırma miktarı">
         </div>
       </div>
@@ -131,6 +133,7 @@ for (const part of PARTS) {
 }
 import { demoHTML } from "../app/try-it.js";
 import { icon, lessonPanel, quantity } from "../app/lesson-panel.js";
+import { applicationView } from "../app/application/view.js";
 import { production } from "../app/production.js";
 
 /* =====================================================================
@@ -390,6 +393,7 @@ function setStep(n) { panel.open(n === null ? "card" : "build", n); }
 function showTab(name) { panel.open(name); }
 
 function resetView() {
+  if (application.active) return;
   const close = page.id === "monitor" && !page.kit && ["build","use"].includes(S.tab)
     && S.sel !== "kol" && S.sel !== "hasta_kablolari";
   grid.position.y = close ? 117 : .01;
@@ -428,8 +432,8 @@ function pick(ev) {
   return null;
 }
 let downAt = null;
-canvas.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; camGoal = null; });
-canvas.addEventListener("pointerup", (e) => {
+canvas.addEventListener("pointerdown", (e) => { if (application.active) return; downAt = [e.clientX, e.clientY]; camGoal = null; });
+canvas.addEventListener("pointerup", (e) => { if (application.active) return;
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
   const id = pick(e);
   if (!id && S.tab !== "card") return;
@@ -438,7 +442,7 @@ canvas.addEventListener("pointerup", (e) => {
   select(id);
 });
 const tip = $("#tip");
-canvas.addEventListener("pointermove", (e) => {
+canvas.addEventListener("pointermove", (e) => { if (application.active) return;
   if (e.buttons) { tip.hidden = true; return; }
   const id = pick(e); S.hover = id;
   canvas.style.cursor = id ? "pointer" : "grab";
@@ -481,6 +485,7 @@ $("#btnIsolate").addEventListener("click", (e) => {
 if (MOTIONS.length) { const b = $("#btnMotion"); b.hidden = false; b.textContent = MOTIONS[0].name || "Hareket";
   b.addEventListener("click", () => { S.playing = !S.playing; b.setAttribute("aria-pressed", S.playing); }); }
 $("#btnReset").addEventListener("click", () => {
+  if (application.active) return application.resize();
   if (S.tab === "card") select(null);
   slider.value = 0; S.explodeGoal = 0;
   showSeparation();
@@ -488,6 +493,7 @@ $("#btnReset").addEventListener("click", () => {
 });
 for (const [id, k] of [["zoomIn",.82],["zoomOut",1/.82]]) {
   $("#"+id).onclick = () => {
+    if (application.active) return application.zoom(k);
     camGoal = null;
     camera.position.sub(controls.target).multiplyScalar(k).add(controls.target);
   };
@@ -510,6 +516,7 @@ addEventListener("keydown", (e) => {
   }
   else if (!document.body.classList.contains("expanded") && ["arrowright","arrowleft"].includes(k)) $(k === "arrowright" ? "#next" : "#prev").click();
   else if (e.target !== canvas) return;
+  else if (application.active && k !== "r") return;
   else if (k === "e") $("#btnExplode").click();
   else if (k === "c") $("#btnColor").click();
   else if (k === "l") $("#btnLabels").click();
@@ -519,7 +526,9 @@ addEventListener("keydown", (e) => {
 
 });
 
+const application = applicationView({id:page.id,renderer,canvas,scene,controls,reduced});
 function resize() {
+  application.resize();
   repaint = true;
   const r = canvas.parentElement.getBoundingClientRect();
   if (!r.width || !r.height) return;
@@ -540,6 +549,7 @@ let lastHover;
 function frame(now) {
   const dt = Math.max(0, Math.min((now - last) / 1000, 0.05)); last = now;
   if (document.hidden || S.audit) { repaint=true; requestAnimationFrame(frame); return; } // the audit owns the pose while it runs
+  if (application.active) { application.frame(dt); requestAnimationFrame(frame); return; }
   const moving = camGoal || S.explode!==S.explodeGoal || (S.motion && S.playing && !reduced);
   const rate = reduced ? 1e3 : 1;
   S.explode = follow(S.explode, S.explodeGoal, 3.2 * rate, dt);
@@ -638,7 +648,7 @@ function frame(now) {
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-const panel = lessonPanel({page, ORDER, P, S, select, resetView, slider, showSeparation, esc});
+const panel = lessonPanel({application,page, ORDER, P, S, select, resetView, slider, showSeparation, esc});
 panel.load();
 addEventListener("hashchange", panel.load);
 requestAnimationFrame(frame);
