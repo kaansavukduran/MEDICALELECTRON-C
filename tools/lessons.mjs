@@ -1,3 +1,4 @@
+import { scenarios } from "./scenarios.mjs";
 // Sıra aynı zamanda ders kataloğu ve “Sıradaki ders” rotasıdır.
 // İki kullanım amacı, modelle eşleşen adımlar ve geri bildirimli bir karar.
 function lesson(contexts, steps, question, answers, correct, why) {
@@ -174,3 +175,12 @@ export const workshop = {
     [["istasyon","Çalışma alanını hazırla","Gözetmenle gözlük, duman emişi ve ısıya dayanıklı yüzeyi kontrol et."],["havya_kalemi","Tutuşu tanı","Soğuk makette yalıtılmış sapı ve sıcak ucu ayırt et."],["stand","Park yerini bul","Kalemi standına bırak. Enerjiyi kes ve soğumadan kaldırma."]],
     "Kalem ara verildiğinde nereye bırakılır?",["Kart üstüne","Isıya dayanıklı standına"],1,"Stand sıcak ucu çalışma yüzeyinden uzak tutar.")
 };
+
+for (const [id, item] of Object.entries({...clinical, ...workshop})) {
+  const scenario = scenarios[id];
+  if (!scenario || !item.steps.some(([key])=>key===scenario.part)) throw Error("Vaka parçası eksik: "+id);
+  for (const q of [item,scenario]) {
+    if (!q.question || !q.why || q.answers.length!==2 || new Set(q.answers).size!==2 || ![0,1].includes(q.correct)) throw Error("Soru hatalı: "+id);
+  }
+  item.scenario = scenario;
+}

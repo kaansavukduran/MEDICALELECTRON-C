@@ -194,6 +194,15 @@ for (const width of [1280, 390]) {
           finishPage();
         }
         next.click();
+        if (S.sel!==lesson.scenario.part || !$(".answer")) return problems.concat("Vaka parçası eksik");
+        $('[data-answer="'+(1-lesson.scenario.correct)+'"]').click();
+        finishPage();
+        if ($("#retry").hidden || !next.disabled) problems.push("Hatalı kararla geçiş");
+        $("#retry").click();
+        $('[data-answer="'+lesson.scenario.correct+'"]').click();
+        finishPage();
+        if (next.disabled || !$(".feedback")) return problems.concat("Vaka sonucu eksik");
+        next.click();
         if (!$(".answer")) return problems.concat("Pratik sorusu eksik");
         if (!next.hidden || $("#hint").hidden) problems.push("Yanıt öncesinde geçiş sunuldu");
         $('[data-answer="'+(1-lesson.correct)+'"]').click();

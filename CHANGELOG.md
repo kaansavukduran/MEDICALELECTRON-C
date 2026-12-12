@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 0.27.0 · Vaka çöz
+
+- Her kullanım dersine 3B parçayla ilişkili bir karar ekledim. 22 klinik vaka ve 4 atölye durumunda seçiminin gerekçesini görebilirsin.
+- Hatalı kararda yeniden dene, doğru kararda son pratik sorusuna geç.
+
 ## 0.26.0 · Kendin kur
 
 - 26 cihaz ve 14 kitte işlevinden parçayı tanı, ardından model üzerinde işaretli yerine yerleştir.

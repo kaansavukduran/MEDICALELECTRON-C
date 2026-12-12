@@ -16,8 +16,10 @@ export function quantity(qty) {
 
 export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showSeparation, esc}) {
   const {lesson, kit, id, kitId} = page;
-  const {contexts, steps, question, answers, correct, why} = lesson;
-  const last = steps.length + 1;
+  const {contexts, steps, scenario, correct} = lesson;
+  const caseIndex = steps.length + 1, last = caseIndex + 1;
+  let caseAnswer = null;
+  const inCase = () => use === caseIndex;
   let build = 0, use = 0, answer = null, resume = "build";
   let route = "montaj", resumeSheet = 0;
   let source = null;
@@ -49,7 +51,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     const suffix = S.tab === "build" ? "/" + (build+1) :
       S.tab === "use" ? mode() + "/" + (use+1) : "";
     const hash = (S.tab==="build" && practice ? "kur" : panes[S.tab][2])+suffix;
-    history.replaceState({practice, fitted:[...fitted], fromList, build, use, answer, resume, route, resumeSheet, source, sheet:book.index, part:S.tab==="card" ? S.sel : null}, "", "#"+hash);
+    history.replaceState({practice, fitted:[...fitted], fromList, build, use, answer, caseAnswer, resume, route, resumeSheet, source, sheet:book.index, part:S.tab==="card" ? S.sel : null}, "", "#"+hash);
     if (reading()) return;
     if (S.tab==="use" && use===last && answer===correct) {
       remember(next() ? {name:next().ad, path:nextPath()+"/1/0",step:1,count:1,upNext:true} : null);
@@ -69,6 +71,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     route = state.route || (hash === "kullanim-kit" && kitId ? "kit" : hash === "kullanim" ? "kullanim" : "montaj");
     build = state.build ?? (hash === "kullanim-montaj" ? ORDER.length-1 : 0);
     use = state.use ?? 0;
+    caseAnswer = state.caseAnswer ?? null;
     answer = state.answer ?? null;
 
     resume = state.resume || resume;
@@ -95,7 +98,8 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   const book = sheets($("#main"), (n,total) => {
     const more = n < total-1;
     const inList = reading();
-    const quiz = S.tab==="use" && use===last;
+    const quiz = S.tab==="use" && use>=caseIndex;
+    const response = inCase() ? caseAnswer : answer;
     const step = S.tab==="build" ? build : use;
     $("#sheet").textContent = total>1 ? (inList ? "Sayfa " : "Bölüm ")+(n+1)+" / "+total : "";
     $("#resume").hidden = !inList;
@@ -107,16 +111,16 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     $("#prev").lastChild.textContent = backToList && !n ? "Liste" : n || step || S.tab!=="use" ? "Önceki" : (route==="kullanim" ? "Dersler" : "Montaj");
     if (S.tab==="build" && !step && !n) $("#prev").lastChild.textContent = fromList ? "Dersler" : kit ? "Kitler" : "Cihaz";
     const needsPiece = !more && (S.drill==="pick" || S.drill==="fit");
-    const needsAnswer = quiz && !more && answer!==correct;
-    $("#hint").hidden = (!needsAnswer || answer!==null) && !needsPiece;
+    const needsAnswer = quiz && !more && response!==(inCase() ? scenario.correct : correct);
+    $("#hint").hidden = (!needsAnswer || response!==null) && !needsPiece;
     $("#hint").textContent = needsPiece ? (S.drill==="pick" ? "Parça seç" : "Hedefe dokun") : "Bir yanıt seç";
-    $("#retry").hidden = !needsAnswer || answer===null;
+    $("#retry").hidden = !needsAnswer || response===null;
     $("#next").hidden = (inList && !more) || needsAnswer || needsPiece;
     $("#resume").classList.toggle("primary",inList && !more);
-    $("#next").disabled = needsPiece || !more && (inList || (quiz && answer!==correct));
+    $("#next").disabled = needsPiece || needsAnswer || (!more && inList);
     $("#next span").textContent = inList ? "İleri" : more ? "Devam" :
       S.tab==="build" ? (build===ORDER.length-1 ? "Kullanıma geç" : "Sonraki adım") :
-      quiz ? (next() ? "Sıradaki ders" : "Derslere dön") : use===last-1 ? "Pratik yap" : "Sonraki adım";
+      use===last ? (next() ? "Sıradaki ders" : "Derslere dön") : use===caseIndex ? "Pratik yap" : use===caseIndex-1 ? "Vaka çöz" : "Sonraki adım";
   });
   function refresh() {
     $("#title").textContent = page.ad;
@@ -126,7 +130,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     $("#practice").setAttribute("aria-pressed",practice);
     $("#progress").hidden = practice && S.tab==="build";
     document.body.dataset.view = S.tab;
-    document.body.toggleAttribute("data-quiz", S.tab==="use" && use===last);
+    document.body.toggleAttribute("data-quiz", S.tab==="use" && use>=caseIndex);
     book.show(0);
   }
   function assembly() {
@@ -156,7 +160,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   }
   function usage() {
     const step = steps[use-1];
-    select(step?.[0] || null);
+    select(inCase() ? scenario.part : step?.[0] || null);
     progress(use,last+1);
     let body;
     if (!use) {
@@ -166,11 +170,14 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     } else if (step) {
       body = `<h2>${esc(step[1])}</h2><p>${esc(step[2])}</p>${part(P.get(step[0]).def)}`;
     } else {
-      body = answer===null ? `<h2>${esc(question)}</h2>
+      const {question,answers,why,correct:expected} = inCase() ? scenario : lesson;
+      const response = inCase() ? caseAnswer : answer;
+      const success = response===expected;
+      body = response===null ? `<h2>${esc(question)}</h2>
         ${answers.map((a,i)=>`<button class="answer" data-answer="${i}"><span aria-hidden="true">${String.fromCharCode(65+i)}</span>${esc(a)}</button>`).join("")}
-        ` : `<h2 class="result">${icon(answer===correct ? "done" : "info")}${answer===correct ? "Doğru, ders tamamlandı" : "Yanıtını gözden geçir"}</h2>
+        ` : `<h2 class="result">${icon(success ? "done" : "info")}${success ? (inCase() ? "Doğru karar" : "Doğru, ders tamamlandı") : "Yanıtını gözden geçir"}</h2>
           <p class="feedback">${esc(why)}</p>
-          ${answer===correct ? `<p>${next() ? "Sıradaki ders · "+esc(next().ad) : "Bu dizinin son dersini tamamladın."}</p>
+          ${success && !inCase() ? `<p>${next() ? "Sıradaki ders · "+esc(next().ad) : "Bu dizinin son dersini tamamladın."}</p>
           <button id="repeat">Dersi tekrarla</button>` : ""}`;
     }
     $("#use").innerHTML = body;
@@ -257,8 +264,9 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   }
   $("#socket").onclick = place;
   function respond(value) {
-    answer = value;
-    open("use", last);
+    if (inCase()) caseAnswer = value;
+    else answer = value;
+    open("use", use);
     $("#use h2").tabIndex = -1;
     $("#use h2").focus({preventScroll:true});
   }
@@ -270,7 +278,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     if (data.piece) choose(data.piece,b);
     if (data.part) { open("card"); select(data.part); }
     if (data.answer !== undefined) respond(Number(data.answer));
-    if (b.id==="repeat") { answer=null; open("use",0); }
+    if (b.id==="repeat") { caseAnswer=answer=null; open("use",0); }
   });
   function turn(n) {
     book.show(n);
