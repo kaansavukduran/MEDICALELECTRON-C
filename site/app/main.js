@@ -102,10 +102,7 @@ function pose(target, dir, halfWidth, halfHeight) {
   return [target.clone().addScaledVector(dir.normalize(),distance),target];
 }
 function overviewPose() {
-  // Tüm katlarda bakış yönü aynı. İki sıralı katlar biraz daha yakına sığar.
-  const compact = floor && activeRooms.length <= 6;
-  return pose(new THREE.Vector3(0,.18,1.22),new THREE.Vector3(.64,1.32,1),
-    compact ? 12.35 : 13.6, compact ? 9 : 10.65);
+  return pose(new THREE.Vector3(0,.18,1.22),new THREE.Vector3(.64,1.32,1),13.6,10.65);
 }
 function roomPose(id) {
   const c = rooms[id].center.clone();
@@ -345,7 +342,7 @@ function shortcuts() {
 }
 function overviewHtml() {
   const mark = lastLesson();
-  const kind = mark?.path.includes("#kur") ? "Kendin kur" : mark?.path.includes("#montaj") ? "Montaj" : "Kullanım";
+  const kind = mark?.path.includes("#kur") ? "Birlikte kur" : mark?.path.includes("#montaj") ? "Montaj" : "Kullanım";
   const last = mark ? `<a class="continue" href="${esc(mark.path)}">
     <div><strong>${esc(mark.name)}</strong><span>${mark.upNext ? "Sıradaki ders" : kind+" · Adım "+mark.step+" / "+mark.count}</span></div>
     <b>${mark.upNext ? "Başla" : "Devam et"} →</b>

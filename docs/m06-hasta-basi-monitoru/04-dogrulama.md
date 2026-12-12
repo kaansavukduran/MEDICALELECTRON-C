@@ -310,17 +310,14 @@ OLMAZSA
 NEDEN
 - Ölçüm kaydı, modeli değiştirince karşılaştırma için gerekir.
 
-## Kendini sına
+## Ders özeti
 
-1. Bu derste YÜKSEK öncelikli alarmı donanımda hangi yolla gördün? Neden bu yolu kullandın?
-2. Onaydan sonra hangi işaret durur, hangileri sürer?
-3. Ses duraklaması 120 s dolmadan neden biter?
-4. 3 saniyelik prob çıkması neden alarm yapmaz?
-5. Kabul ölçütü 2 neden "KISMEN" durumundadır?
+**Öncelik değişikliği** · Yükseltmeyle: ORTA tansiyon alarmını 180 s onaylamadın. Vücutta YÜKSEK alarm üretmek güvenli değildir.
 
-Cevap anahtarı
-1. Yükseltmeyle: ORTA tansiyon alarmını 180 s onaylamadın. Vücutta YÜKSEK alarm üretmek güvenli değildir.
-2. Ses durur. Işık ve ekrandaki alarm yazısı sürer.
-3. Yeni bir alarm başlarsa ses duraklaması biter (ÖNERİ).
-4. Teknik alarmın gecikmesi 5 s'dir. Koşul 5 s'den kısa sürerse alarm başlamaz.
-5. Telefon sayfasındaki eğriler simülatörden gelir ve sentetiktir. Modelin gerçek dalgasını çizen telefon sayfası henüz yoktur.
+**Sesin duraklatılması** · Ses durur. Işık ve ekrandaki alarm yazısı sürer.
+
+**Yeni alarm** · Yeni bir alarm başlarsa ses duraklaması biter (ÖNERİ).
+
+**Teknik alarmın gecikmesi** · Teknik alarmın gecikmesi 5 s'dir. Koşul 5 s'den kısa sürerse alarm başlamaz.
+
+**Telefon ekranındaki eğriler** · Telefon sayfasındaki eğriler simülatörden gelir ve sentetiktir. Modelin gerçek dalgasını çizen telefon sayfası henüz yoktur.

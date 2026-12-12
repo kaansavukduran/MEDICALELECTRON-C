@@ -41,10 +41,10 @@ Her olay için bilinen aktivite dağılımından bir konum çekilir. Rastgele do
 
 Etkinlik ve zamanlama bu derste yazılım parametreleridir. Klinik cihazda performans değerlendirmesi için PET tarafında NEMA NU 2, gama kamerada NEMA NU 1 serileri kullanılır.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. İki foton bir noktayı belirler mi? Zaman uçuşu bilgisi olmadan bir doğru verir.
-2. İki yarı ömür sonra beklenen etkinlik nedir? Başlangıcın dörtte biri.
-3. Pencere neden sonsuz geniş seçilmez? İlişkisiz çiftler artar.
-4. Bir yarı ömür geçince hangi büyüklük yarılanır? Beklenen etkinlik.
-5. Kolimatörün görevi nedir? Gama kameraya gelen doğrultuları sınırlamak.
+PET modelinde iki fotonun birlikte algılanması olası bir doğru tanımlar. Tek bir konum için daha fazla bilgi gerekir.
+
+İki yarı ömür sonunda başlangıç etkinliğinin yaklaşık dörtte biri kalır.
+
+Zaman penceresi tesadüfi eşleşmeleri sınırlar. Gama kameradaki kolimatör, kabul edilen ışın yönlerini sınırlar.

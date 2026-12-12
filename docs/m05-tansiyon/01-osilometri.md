@@ -178,17 +178,14 @@ NEDEN
 - Simülatör, notebook ve firmware aynı hesabı kullanır. Simülatörde gördüğün davranışı donanımda da göreceksin.
 - Normalde yazılım şişirme hedefini 180 mmHg'de keser. Güvenlik testi bu kesmeyi kaldırır. Böylece 200 mmHg bekçisinin çalıştığını görürsün.
 
-## Kendini sına
+## Ders özeti
 
-1. 120/80 mmHg için MAP formülle yaklaşık kaçtır?
-2. Osilometrik yöntemde hangi değer doğrudan bulunur?
-3. Manşon basıncı SYS'den yüksekken atardamarda ne olur?
-4. Boşaltma hızı 4 mmHg/s ve nabız 60 atım/dk ise iki atım arasında basınç kaç mmHg düşer?
-5. Bu modelin SYS ve DIA oranları neden "ÖNERİ" olarak işaretlidir?
+**120/80 mmHg için yaklaşık MAP** · 80 + 40 / 3 ≈ 93 mmHg.
 
-Cevap anahtarı
-1. 80 + 40 / 3 ≈ 93 mmHg.
-2. MAP: zarfın en büyük olduğu manşon basıncı.
-3. Atardamar bütün atım boyunca kapalıdır. Kan geçmez.
-4. 4 mmHg.
-5. Oranlar evrensel değildir. Her üretici kendi oranını klinik çalışmayla belirler. Bu oranlar modelin seçimidir.
+**En büyük salınım** · MAP: zarfın en büyük olduğu manşon basıncı.
+
+**Sistolik basıncın üzerinde** · Atardamar bütün atım boyunca kapalıdır. Kan geçmez.
+
+**4 mmHg/s hızda bir saniyelik düşüş** · 4 mmHg.
+
+**Modele özgü katsayılar** · Oranlar evrensel değildir. Her üretici kendi oranını klinik çalışmayla belirler. Bu oranlar modelin seçimidir.

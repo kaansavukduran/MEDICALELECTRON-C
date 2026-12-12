@@ -281,8 +281,10 @@ TANI İÇİN DEĞİL</code></pre>
 <ol><li>Eğriler akmıyorsa sayfayı yenile.</li><li><code>W,</code> satırı gelmiyorsa <code>config.h</code> içinde <code>SEND_WAVE</code> değerinin <code>1</code> olduğunu denetle.</li></ol>
 <div class="step-label" data-k="why">NEDEN</div>
 <ul><li>Simülatördeki eğriler sentetiktir. Modelin gerçek dalgası şimdilik sadece <code>W</code> satırlarında metin olarak gelir. Bu açık bir sorundur; bölüm &quot;Bluetooth ve telefon: açık sorun&quot; çözüm önerisini anlatır.</li></ul>
-<h2 id="kendini-sina">Kendini sına</h2>
-<ol><li>Alarm motoru saniyede kaç kez çalışır?</li><li>Elektrot çıkınca kalp hızı alarmı neden çalmaz?</li><li><code>V</code> satırında <code>oncelik</code> sütunu 2 ise ne anlarsın?</li><li>Tansiyon değeri modele nasıl girer? Manşon neden bu kutuya bağlanmaz?</li><li>Bir web sayfası bu modelin Bluetooth bağlantısına neden doğrudan bağlanamaz?</li></ol>
-<div class="step-label" data-k="key">Cevap anahtarı</div>
-<ol><li>Bir kez (1 Hz).</li><li>Elektrot çıkınca kalp hızı 0 (değer yok) olur. Değeri olmayan parametre için fizyolojik kural çalışmaz. Sadece &quot;EKG ELEKTRODU ÇIKTI&quot; teknik alarmı çalar.</li><li>En yüksek öncelik ORTA'dır.</li><li><code>NIBP sys dia</code> komutuyla. Manşonun pompası ve valfi ayrı güç ve güvenlik koruması ister (B1 kural 6).</li><li>Model klasik Bluetooth seri bağlantısını (SPP) kullanır. Web Bluetooth sadece BLE cihazlarına bağlanır.</li></ol>
+<h2 id="ders-ozeti">Ders özeti</h2>
+<p><strong>Modelde değerlendirme sıklığı</strong> · Bir kez (1 Hz).</p>
+<p><strong>Elektrot çıktığında</strong> · Elektrot çıkınca kalp hızı 0 (değer yok) olur. Değeri olmayan parametre için fizyolojik kural çalışmaz. Sadece &quot;EKG ELEKTRODU ÇIKTI&quot; teknik alarmı çalar.</p>
+<p><strong>Öncelik alanı 2</strong> · En yüksek öncelik ORTA'dır.</p>
+<p><strong>Basınç verisi</strong> · <code>NIBP sys dia</code> komutuyla. Manşonun pompası ve valfi ayrı güç ve güvenlik koruması ister (B1 kural 6).</p>
+<p><strong>Bağlantı türü</strong> · Model klasik Bluetooth seri bağlantısını (SPP) kullanır. Web Bluetooth sadece BLE cihazlarına bağlanır.</p>
 <p>Sonraki ders: <a href="04-dogrulama.html">6.4 Sına ve doğrula</a>.</p></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>

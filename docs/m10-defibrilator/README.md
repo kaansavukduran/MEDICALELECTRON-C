@@ -47,10 +47,10 @@ Gerçek cihazda hasta empedansı, elektrot teması ve operatör güvenliği öne
 
 PLAN.md defibrilatör sistemleri için IEC 60601-2-4 standardını listeler. Ders klinik cihaz doğrulaması yapmaz.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Dört saniyelik pencere ne içerir? Sınıflandırıcının birlikte incelediği örnekleri.
-2. Yanlış negatif nedir? Referansı pozitif olan pencereye negatif demektir.
-3. Özgüllük hangi pencerelerden hesaplanır? Referansı negatif pencerelerden.
-4. İki fazı grafikte nasıl ayırırsın? Gerilimin işaret değiştirmesiyle.
-5. Bir LED'in yanması neyi doğrular? Yazılımın gösterge durumuna geçtiğini.
+Yazılım, örnek ritim kaydını dört saniyelik pencerelerde inceler. Referansta bulunan bir olayı kaçırması yanlış negatif sonuçtur.
+
+Özgüllük, referansta negatif olan pencerelerin ne kadarının doğru ayırt edildiğini gösterir.
+
+İki faz grafikte ters yönlüdür. LED yalnız yazılım durumunu gösterir. Bu model şok üretmez.

@@ -18,8 +18,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const codes = new Set(ALL_PARTS.map((p) => p.kod));
 const problems = [];
 
-// 2.2 hastane envanteri. Her ders tek odaya ve doğru model parçalarına bağlı olmalı.
+// Hastane envanteri. Her ders tek odaya ve doğru model parçalarına bağlı olmalı.
 const hospital = [...ROOMS,...directory];
+for (const floor of [0, 1, 2, 3]) {
+  const rooms = hospital.filter(r => (r.floor ?? 0) === floor);
+  if (rooms.length !== 9 || rooms.some(r => !r.cihazlar.some(c => c.id)))
+    problems.push(`Kat ${floor} için cihaz içeren dokuz oda gerekiyor`);
+}
 const roomIds = hospital.map(r=>r.id);
 const devices = hospital.flatMap(r=>r.cihazlar.map(c=>c.id).filter(Boolean));
 if (new Set(roomIds).size!==roomIds.length || new Set(devices).size!==devices.length)
@@ -30,14 +35,10 @@ for (const id of Object.keys({...clinical,...workshop})) {
 }
 for (const {id,parts,lesson} of additions) {
   if (clinical[id]!==lesson || lesson.contexts.length<2 || lesson.steps.length!==parts.length ||
-      !parts.some(p=>p.key===lesson.scenario.part)) problems.push(id+" için kullanım adımları eksik");
+      !parts.some(p=>p.key===lesson.example.part)) problems.push(id+" için kullanım adımları eksik");
   for (const [i,p] of parts.entries()) {
     if (!fabrication(p.shape)?.process || lesson.steps[i][0]!==p.key ||
         (i && !parts.slice(0,i).some(parent=>parent.key===p.parent))) problems.push(id+" bağlantı veya üretim bilgisi eksik "+p.name);
-  }
-  for (const question of [lesson.scenario,lesson]) {
-    if (!question.why || !question.question || !question.answers[question.correct] ||
-        new Set(question.answers).size!==2) problems.push(id+" karar sorusu eksik");
   }
 }
 const files = [];
@@ -52,7 +53,7 @@ for (const m of MODULES.filter((x) => x.durum === "hazir")) {
   const readme = join(ROOT, "docs", m.slug, "README.md");
   if (!existsSync(readme)) { problems.push(`MODÜL ${m.no}: ${readme} yok`); continue; }
   const src = readFileSync(readme, "utf8");
-  for (const h of ["a. KLİNİKTE", "b. FİZİK VE FİZYOLOJİ", "c. GERÇEK CİHAZIN ANATOMİSİ", "d. YAP", "e. KOD", "f. GERÇEK CİHAZLA FARK", "g. STANDART VE MEVZUAT", "h. KENDİNİ SINA"])
+  for (const h of ["a. KLİNİKTE", "b. FİZİK VE FİZYOLOJİ", "c. GERÇEK CİHAZIN ANATOMİSİ", "d. YAP", "e. KOD", "f. GERÇEK CİHAZLA FARK", "g. STANDART VE MEVZUAT", "h. DERS ÖZETİ"])
     if (!src.includes("## " + h)) problems.push(`MODÜL ${m.no}: README'de '${h}' bölümü yok`);
   const bom = join(ROOT, "hardware", m.slug, "bom.csv");
   if (existsSync(bom)) {

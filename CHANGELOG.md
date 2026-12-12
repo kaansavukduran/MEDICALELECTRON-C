@@ -1,5 +1,11 @@
 # Sürüm geçmişi
 
+## 2.3.0 · Dört eşit kat ve sınamasız dersler
+
+- Her katta dokuz oda var. Efor testi, uyku laboratuvarı, ECMO ve mamografi kendi odalarına taşındı. Zemin renkleri tüm katlarda aynı, acil servis arabası turkuaz.
+- 90 derste seçim sorularının yerini açıklamalı örnekler ve özetler aldı. Birlikte kur, sıradaki parçayı ve takılacağı yeri gösteriyor. Okunan dersler ve eski kayıtlar korunuyor.
+- 31 rehber sayfasında soru ve cevap anahtarı bölümleri ders notlarına dönüştürüldü.
+
 ## 2.2.0 · Estetik ve plastik cerrahi, mikrocerrahi ve dermatoloji
 
 - Üç oda ve on cihaz eklendi. Hastanede 86 cihaz ve dört elektronik atölye aracı için 90 ders bulunuyor.

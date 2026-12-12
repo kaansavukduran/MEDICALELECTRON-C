@@ -47,12 +47,12 @@ Modelde oksijen karıştırıcı, nemlendirici, yedek gaz kaynağı ve klinik al
 
 PLAN.md, kritik bakım ventilatörleri için ISO 80601-2-12 standardına işaret eder. Bu deney bir uygunluk testi değildir. Sayısal ayarlar modele aittir.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Akışın işareti neyi gösterir? Sensör üzerinden geçiş yönünü.
-2. Balon daha kolay genişlerse kompliyans nasıl değişir? Artar.
-3. Model hangi hacimleri karşılaştırır? Bir çevrimde gelen ve dönen hacimleri.
-4. Basınç modu dolumunda akış neden azalır? Balon ile giriş arasındaki basınç farkı küçülür.
-5. Bu düzenek neye bağlanır? Yalnız test balonuna.
+Akışın işareti geçiş yönünü gösterir. Model bir çevrimde gelen ve dönen hacimleri karşılaştırır.
+
+Daha kolay genişleyen balonun kompliyansı daha yüksektir. Dolumda girişle balon arasındaki basınç farkı azaldıkça akış düşer.
+
+Bu düzenek yalnız test balonuyla kullanılır.
 
 Fiziksel balon kaçağı ve manometre karşılaştırması: OKUYUCU DOĞRULAMASI BEKLİYOR.

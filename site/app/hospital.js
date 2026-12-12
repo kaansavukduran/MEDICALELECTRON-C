@@ -9,15 +9,15 @@ export const X0 = -RW * 1.5, Z0 = -RD * 1.5;
 // Odalar: ad, açıklama ve cihazlar visuals/src/hastane.mjs ile aynıdır (site üreticisi ROOMS verisini sayfaya gömer).
 // place: [cihaz, x, z, dönüş (derece), yükseklik (m)] oda yerel koordinatında (0..RW, 0..RD).
 const LAYOUT = {
-  goruntuleme: { tint: 0xc9dbee, place: [["mri", 1.9, 2.1, 0, 0], ["bt", 4.6, 1.6, 0, 0], ["ultrason", 5.2, 4.2, -30, 0]] },
-  nukleer: { tint: 0xdad0ee, place: [["pet", 2.0, 1.6, 0, 0], ["gamaKamera", 4.6, 2.0, 0, 0]] },
-  ameliyathane: { tint: 0xc4e8dc, place: [["anestezi", 1.0, 1.4, 20, 0], ["elektrokoter", 4.9, 1.3, -20, 0.78], ["endoskop", 5.0, 3.9, -40, 0]], furniture: ["orTable", "surgicalLamp", "trolley"] },
-  laboratuvar: { tint: 0xeee2c4, place: [["numunekabi", 0.55, 3.65, 0, 0.92], ["santrifuj", 0.6, 1.2, 90, 0.92], ["inkubator", 0.6, 2.4, 90, 0.92], ["otoklav", 3.4, 0.6, 0, 0]], furniture: ["labBench"] },
-  "yogun-bakim": { tint: 0xcfe2f3, place: [["monitor", 1.0, 1.4, 0, 0], ["ventilator", 1.0, 3.5, 40, 0], ["pompa", 4.6, 1.2, 0, 1.25]], furniture: ["bedICU", "ivPole"] },
-  acil: { tint: 0xf2d5cf, place: [["ekg", 4.4, 1.3, -10, 0.92], ["defibrilator", 4.4, 3.3, -20, 0.92]], furniture: ["stretcher", "crashCart", "erCart"] },
-  solunum: { tint: 0xcde8ec, place: [["spirometre", 2.0, 1.8, 0, 0.76]], furniture: ["deskSpiro", "chairA", "chairB"] },
-  poliklinik: { tint: 0xdde6d4, place: [["atesolcer", 1.3, 1.1, 30, 0.76], ["oksimetre", 1.7, 1.5, 0, 0.76], ["steteskop", 1.2, 1.9, 0, 0.76], ["tansiyon", 1.8, 2.3, 0, 0.76]], furniture: ["deskPol", "exam", "chairP"] },
-  atolye: { tint: 0xeadcc0, place: [["esp32", 1.65, 1.6, 0, 0.924], ["breadboard", 1.7, 1.95, 90, 0.924], ["multimetre", 1.65, 2.55, 10, 0.924], ["havya", 1.6, 3.2, 90, 0.924]], furniture: ["workbench", "chairW", "cabinet"] },
+  goruntuleme: { place: [["mri", 1.9, 2.1, 0, 0], ["bt", 4.6, 1.6, 0, 0], ["ultrason", 5.2, 4.2, -30, 0]] },
+  nukleer: { place: [["pet", 2.0, 1.6, 0, 0], ["gamaKamera", 4.6, 2.0, 0, 0]] },
+  ameliyathane: { place: [["anestezi", 1.0, 1.4, 20, 0], ["elektrokoter", 4.9, 1.3, -20, 0.78], ["endoskop", 5.0, 3.9, -40, 0]], furniture: ["orTable", "surgicalLamp", "trolley"] },
+  laboratuvar: { place: [["numunekabi", 0.55, 3.65, 0, 0.92], ["santrifuj", 0.6, 1.2, 90, 0.92], ["inkubator", 0.6, 2.4, 90, 0.92], ["otoklav", 3.4, 0.6, 0, 0]], furniture: ["labBench"] },
+  "yogun-bakim": { place: [["monitor", 1.0, 1.4, 0, 0], ["ventilator", 1.0, 3.5, 40, 0], ["pompa", 4.6, 1.2, 0, 1.25]], furniture: ["bedICU", "ivPole"] },
+  acil: { place: [["ekg", 4.4, 1.3, -10, 0.92], ["defibrilator", 4.4, 3.3, -20, 0.92]], furniture: ["stretcher", "crashCart", "erCart"] },
+  solunum: { place: [["spirometre", 2.0, 1.8, 0, 0.76]], furniture: ["deskSpiro", "chairA", "chairB"] },
+  poliklinik: { place: [["atesolcer", 1.3, 1.1, 30, 0.76], ["oksimetre", 1.7, 1.5, 0, 0.76], ["steteskop", 1.2, 1.9, 0, 0.76], ["tansiyon", 1.8, 2.3, 0, 0.76]], furniture: ["deskPol", "exam", "chairP"] },
+  atolye: { place: [["esp32", 1.65, 1.6, 0, 0.924], ["breadboard", 1.7, 1.95, 90, 0.924], ["multimetre", 1.65, 2.55, 10, 0.924], ["havya", 1.6, 3.2, 90, 0.924]], furniture: ["workbench", "chairW", "cabinet"] },
 };
 
 // ---------- mobilya ----------
@@ -69,7 +69,7 @@ const FURN = {
   bedICU: () => [bed(), 2.6, 2.3, 0],
   ivPole: () => { const g = new THREE.Group(); g.add(cyl(0.25, 0.25, 0.03, M.zinc, 0, 0.04, 0, 5), cyl(0.015, 0.015, 1.9, M.steel, 0, 1.0, 0, 10), box(0.3, 0.015, 0.015, M.steel, 0, 1.95, 0), box(0.08, 0.16, 0.04, M.clear, 0.12, 1.8, 0, 0.02)); return [g, 4.6, 1.2, 0]; },
   stretcher: () => [bed(0.75, 2.0), 2.4, 2.5, 0],
-  crashCart: () => [cart(0.7, 0.5, 0.82, M.red, 5), 4.4, 1.3, -10],
+  crashCart: () => [cart(0.7, 0.5, 0.82, M.teal, 5), 4.4, 1.3, -10],
   erCart: () => [cart(0.6, 0.5, 0.82, M.white, 3), 4.4, 3.3, -20],
   deskSpiro: () => [table(1.4, 0.8, 0.76), 2.0, 1.8, 0],
   chairA: () => [chair(), 2.0, 2.8, 180],
@@ -138,6 +138,16 @@ function trim(frame, room, ph, wallMat) {
     }
   }
 }
+// Aynı konumdaki odaların zemini bütün katlarda aynı renkte.
+const floorColors = [0xcae3e8, 0xe4ddcc, 0xc5e2d7, 0xded7e9];
+function roomFloor(row, col, texture, id) {
+  const material = std2(floorColors[(row * 3 + col) % floorColors.length]);
+  material.map = texture;
+  const tile = box(RW - 0.04, 0.02, RD - 0.04, material, RW / 2, 0.01, RD / 2);
+  tile.userData.floor = id;
+  return tile;
+}
+
 export function buildHospital(ROOMS) {
   const root = new THREE.Group();
   const rooms = {};
@@ -168,10 +178,7 @@ export function buildHospital(ROOMS) {
     const g = new THREE.Group();
     g.position.set(X0 + room.col * RW, 0, Z0 + room.row * RD);
     g.userData.room = room.id;
-    const floorMat = std2(lay.tint, 0.85);
-    floorMat.map = floorTexture;
-    const floor = box(RW - 0.04, 0.02, RD - 0.04, floorMat, RW / 2, 0.01, RD / 2);
-    floor.userData.floor = room.id;
+    const floor = roomFloor(room.row, room.col, floorTexture, room.id);
     g.add(floor);
     // Bölme duvarlar: odanın arka kenarlarında, kapı boşluklu, 1,1 m (kesit görünümü).
     const ph = 1.1, door = [0.38, 0.62];
@@ -219,9 +226,7 @@ export function buildWardFloor(list) {
     const x=(index%cols-(count-1)/2)*RW,z=(row-(rows-1)/2)*RD;
     group.position.set(x-RW/2,0,z-RD/2);
     group.userData.room=room.id;
-    const tile=std2([0xcae3e8,0xe4ddcc,0xc5e2d7,0xded7e9][index%4]);
-    tile.map=map;
-    const floor=box(RW-.04,.02,RD-.04,tile,RW/2,.01,RD/2);
+    const floor=roomFloor(row,index%cols,map,room.id);
     group.add(floor,frame,box(RW-.02,.24,RD-.02,edge,RW/2,-.12,RD/2,.045));
     for(const s of [-1,1]) {
       group.add(box(RW*.38,1.1,.1,walls,RW*(.5+s*.31),.55,0),

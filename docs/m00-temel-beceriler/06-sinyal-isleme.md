@@ -69,17 +69,14 @@ OLMAZSA
 NEDEN
 - EKG (MODÜL 3), oksimetre (MODÜL 2), steteskop (MODÜL 4) ve tansiyon (MODÜL 5) bu dört kavramı kullanır.
 
-## Kendini sına
+## Ders özeti
 
-1. Sinyaldeki en yüksek frekans 40 Hz. En düşük fs kaç olmalıdır?
-2. 50 Hz şebeke gürültüsünü silmek için hangi filtre en uygundur?
-3. Taban kaymasını hangi filtre siler?
-4. −20 dB genliğin kaçta kaçıdır?
-5. Spektrumda 50 Hz'de bir tepe görürsen ne düşünürsün?
+**40 Hz sinyalin örneklenmesi** · Örnekleme hızı 80 Hz’in üzerinde seçilir. Ek pay, süzgeç için alan bırakır.
 
-Cevap anahtarı
-1. En az 80 Hz. Gerçek cihazlar güvenlik payı için daha yüksek fs kullanır.
-2. Çentik filtre. Sadece 50 Hz'i siler, asıl sinyale az dokunur.
-3. Yüksek geçiren filtre.
-4. 10'da 1.
-5. Şebeke gürültüsü vardır. Kabloları kısalt, cihazı pille çalıştır, çentik filtre uygula.
+**50 Hz parazitin azaltılması** · Çentik filtre. Sadece 50 Hz'i siler, asıl sinyale az dokunur.
+
+**Taban kayması** · Yüksek geçiren filtre.
+
+**−20 dB genlik oranı** · 10'da 1.
+
+**50 Hz çizgisi** · Şebeke gürültüsü vardır. Kabloları kısalt, cihazı pille çalıştır, çentik filtre uygula.

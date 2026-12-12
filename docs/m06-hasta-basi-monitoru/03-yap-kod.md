@@ -284,19 +284,16 @@ OLMAZSA
 NEDEN
 - Simülatördeki eğriler sentetiktir. Modelin gerçek dalgası şimdilik sadece `W` satırlarında metin olarak gelir. Bu açık bir sorundur; bölüm "Bluetooth ve telefon: açık sorun" çözüm önerisini anlatır.
 
-## Kendini sına
+## Ders özeti
 
-1. Alarm motoru saniyede kaç kez çalışır?
-2. Elektrot çıkınca kalp hızı alarmı neden çalmaz?
-3. `V` satırında `oncelik` sütunu 2 ise ne anlarsın?
-4. Tansiyon değeri modele nasıl girer? Manşon neden bu kutuya bağlanmaz?
-5. Bir web sayfası bu modelin Bluetooth bağlantısına neden doğrudan bağlanamaz?
+**Modelde değerlendirme sıklığı** · Bir kez (1 Hz).
 
-Cevap anahtarı
-1. Bir kez (1 Hz).
-2. Elektrot çıkınca kalp hızı 0 (değer yok) olur. Değeri olmayan parametre için fizyolojik kural çalışmaz. Sadece "EKG ELEKTRODU ÇIKTI" teknik alarmı çalar.
-3. En yüksek öncelik ORTA'dır.
-4. `NIBP sys dia` komutuyla. Manşonun pompası ve valfi ayrı güç ve güvenlik koruması ister (B1 kural 6).
-5. Model klasik Bluetooth seri bağlantısını (SPP) kullanır. Web Bluetooth sadece BLE cihazlarına bağlanır.
+**Elektrot çıktığında** · Elektrot çıkınca kalp hızı 0 (değer yok) olur. Değeri olmayan parametre için fizyolojik kural çalışmaz. Sadece "EKG ELEKTRODU ÇIKTI" teknik alarmı çalar.
+
+**Öncelik alanı 2** · En yüksek öncelik ORTA'dır.
+
+**Basınç verisi** · `NIBP sys dia` komutuyla. Manşonun pompası ve valfi ayrı güç ve güvenlik koruması ister (B1 kural 6).
+
+**Bağlantı türü** · Model klasik Bluetooth seri bağlantısını (SPP) kullanır. Web Bluetooth sadece BLE cihazlarına bağlanır.
 
 Sonraki ders: [6.4 Sına ve doğrula](04-dogrulama.md).

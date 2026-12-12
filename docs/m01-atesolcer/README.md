@@ -105,20 +105,17 @@ Her dersin YAP bölümü ders dosyasındadır. Sıra: 1.1 → 1.4. Modeli parça
 
 Bu model bu standartları karşılamaz. Model tıbbi cihaz değildir. Model ile kendine veya başkasına ateş tanısı koyma.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Alın termometresi neden deri sıcaklığını doğrudan göstermez?
-2. 37 °C'deki bir cismin ışınım tepesi yaklaşık hangi dalga boyundadır? Göz bu ışınımı görür mü?
-3. Programa ε = 1,00 yazdın. Gerçek yüzey ε = 0,98 ve ortam 22 °C. Sonuç gerçek sıcaklıktan büyük mü, küçük mü çıkar?
-4. Görüş alanı 90° olan sensörü 4 cm çaplı hedeften 10 cm uzakta tuttun. Ne olur?
-5. Kalibrasyonda neden su yüzeyi değil, siyah boyalı bir kabın içi ölçülür?
+**Alın sıcaklığı** · Deri, vücudun iç sıcaklığından daha soğuktur. Cihaz bir hesapla iç sıcaklığı tahmin eder (ayarlı mod).
 
-Cevap anahtarı
-1. Deri, vücudun iç sıcaklığından daha soğuktur. Cihaz bir hesapla iç sıcaklığı tahmin eder (ayarlı mod).
-2. Wien yasası: 2898 / 310,15 ≈ 9,3 µm. Göz yaklaşık 0,4–0,7 µm aralığını görür. Bu ışınımı görmez.
-3. Küçük çıkar. Yüzey ışınımın bir kısmını yaymaz, daha soğuk ortamı yansıtır. Notebook hesabı yaklaşık −0,3 °C verir.
-4. Leke çapı yaklaşık 20 cm olur. Hedef lekenin sadece yaklaşık %4'ünü doldurur. Sensör çoğunlukla ortamı görür; sonuç ortam sıcaklığına yaklaşır.
-5. Kabın içi bir boşluk gibi davranır ve ε ≈ 1 olur. Su yüzeyi buharlaşmayla soğur ve yansıma yapar. Bu iki etki hata ekler.
+**37 °C için tepe dalga boyu** · Wien yasası: 2898 / 310,15 ≈ 9,3 µm. Göz yaklaşık 0,4–0,7 µm aralığını görür. Bu ışınımı görmez.
+
+**Yayma katsayısını fazla seçmenin etkisi** · Küçük çıkar. Yüzey ışınımın bir kısmını yaymaz, daha soğuk ortamı yansıtır. Notebook hesabı yaklaşık −0,3 °C verir.
+
+**90° görüş ve 10 cm uzaklık** · Leke çapı yaklaşık 20 cm olur. Hedef lekenin sadece yaklaşık %4'ünü doldurur. Sensör çoğunlukla ortamı görür; sonuç ortam sıcaklığına yaklaşır.
+
+**Referans yüzeyi** · Kabın içi bir boşluk gibi davranır ve ε ≈ 1 olur. Su yüzeyi buharlaşmayla soğur ve yansıma yapar. Bu iki etki hata ekler.
 
 ## Kabul ölçütü durumu
 

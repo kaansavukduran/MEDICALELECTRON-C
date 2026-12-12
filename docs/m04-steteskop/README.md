@@ -113,20 +113,17 @@ Algoritma kısaca:
 
 Bu model bu standartları karşılamaz. Model tıbbi cihaz değildir.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. S1 ve S2 hangi kapakların kapanmasıyla oluşur?
-2. Algoritma S1 ile S2'yi neden aralık süresine bakarak ayırabilir?
-3. Kalp hızı 150 atım/dk olunca ayrım neden zorlaşır?
-4. Süzgeç neden 25 Hz'den başlar ve 150 Hz'de biter?
-5. Sistolik üfürüm spektrogramda nasıl görünür?
+**Kalp kapakları** · S1: mitral ve triküspit kapaklar. S2: aort ve pulmoner kapaklar.
 
-Cevap anahtarı
-1. S1: mitral ve triküspit kapaklar. S2: aort ve pulmoner kapaklar.
-2. Sistol (S1 → S2) diyastolden (S2 → S1) kısadır. Kısa aralıktan önceki ses S1'dir.
-3. Kalp hızlanınca diyastol çok kısalır. Sistol ve diyastol birbirine yaklaşır. Aralık farkı küçülür.
-4. Kalp seslerinin gücü çoğunlukla bu banttadır. 25 Hz altında hareket ve solunum, 150 Hz üstünde konuşma ve ortam gürültüsü vardır.
-5. S1 ile S2 arasındaki çukur dolar. İki leke arasında sürekli bir renk bandı görünür.
+**Seslerin zamanlaması** · Sistol (S1 → S2) diyastolden (S2 → S1) kısadır. Kısa aralıktan önceki ses S1'dir.
+
+**Yüksek kalp hızı** · Kalp hızlanınca diyastol çok kısalır. Sistol ve diyastol birbirine yaklaşır. Aralık farkı küçülür.
+
+**25 Hz alt sınırı** · Kalp seslerinin gücü çoğunlukla bu banttadır. 25 Hz altında hareket ve solunum, 150 Hz üstünde konuşma ve ortam gürültüsü vardır.
+
+**Sistolik üfürüm** · S1 ile S2 arasındaki çukur dolar. İki leke arasında sürekli bir renk bandı görünür.
 
 ## Kabul ölçütü durumu
 

@@ -98,17 +98,14 @@ BAŞARI KONTROLÜ
 NEDEN
 - Breadboard header'ı hizalı tutar. Önce iki uç lehimlenince parça kaymaz.
 
-## Kendini sına
+## Ders özeti
 
-1. Lehim teli neden havyanın ucuna değil, bacağa ve halkaya değdirilir?
-2. Soğuk lehimin görünüşü nasıldır?
-3. Köprü nedir ve nasıl düzeltilir?
-4. Havya ucu neden kalaylanır?
-5. Pile bağlı devreye neden lehim yapılmaz?
+**Isı aktarımı** · Lehim sıcak yüzeye akar. Bacak ve halka ısınırsa lehim onları ıslatır ve sağlam bağlar.
 
-Cevap anahtarı
-1. Lehim sıcak yüzeye akar. Bacak ve halka ısınırsa lehim onları ıslatır ve sağlam bağlar.
-2. Mat, kumlu ve pürüzlüdür.
-3. İki noktanın lehimle istenmeden birleşmesidir. Havyayı aradan çekerek veya lehim pompasıyla düzeltilir.
-4. Kalay ısıyı iletir ve ucu oksitlenmeye karşı korur.
-5. Havya ucu kısa devre yapabilir. Parçalar ve pil zarar görür.
+**Soğuk lehim** · Mat, kumlu ve pürüzlüdür.
+
+**Lehim köprüsü** · İki noktanın lehimle istenmeden birleşmesidir. Havyayı aradan çekerek veya lehim pompasıyla düzeltilir.
+
+**Ucun kalaylanması** · Kalay ısıyı iletir ve ucu oksitlenmeye karşı korur.
+
+**Enerjili kartta lehim riski** · Havya ucu kısa devre yapabilir. Parçalar ve pil zarar görür.

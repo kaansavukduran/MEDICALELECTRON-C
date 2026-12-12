@@ -86,7 +86,7 @@ export function markdown(src, linkMap = (h) => h) {
       out.push(`<${tag}>${items.map((it) => `<li>${inline(it.text, linkMap)}${it.sub.length ? `<ul>${it.sub.map((s) => `<li>${inline(s, linkMap)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</${tag}>`);
       continue;
     }
-    if (/^(GEREKENLER|BAŞARI KONTROLÜ.*|OLMAZSA.*|NEDEN|Cevap anahtarı)$/.test(line.trim())) {
+    if (/^(GEREKENLER|BAŞARI KONTROLÜ.*|OLMAZSA.*|NEDEN)$/.test(line.trim())) {
       flush();
       const t = line.trim();
       const cls = t.startsWith("GEREK") ? "need" : t.startsWith("BAŞARI") ? "ok" : t.startsWith("OLMAZSA") ? "fail" : t.startsWith("NEDEN") ? "why" : "key";
@@ -370,7 +370,7 @@ function docPages(slug) {
       const sims = SIMS.filter((x) => x.modul === no).map((x) => `<a href="../sim/${x.file}"><b>Simülatör</b><span>${esc(x.ad)} (tarayıcıda)</span></a>`);
       const kitCard = KIT_IDS.has(kitId) ? [`<a href="../yap/${kitId}.html"><b>Yapım atölyesi (3B)</b><span>Modeli parça parça kur</span></a>`] : [];
       for (const d of DEVICE_META.filter(d => d.modul === no)) {
-        kitCard.push(`<a href="../cihaz/${d.id}.html#kullanim"><b>${esc(d.ad)}</b><span>Adım adım kullanım ve pratik</span></a>`);
+        kitCard.push(`<a href="../cihaz/${d.id}.html#kullanim"><b>${esc(d.ad)}</b><span>Adım adım kullanım</span></a>`);
       }
       const hardware = join(ROOT, "hardware", slug);
       const resources = [];
@@ -884,21 +884,21 @@ function pompaPage() {
 }
 function measurementPage() {
   const body = `<h1>Ölçümün sınırları</h1>
-<p>Önce sensörün ne algıladığını söyle. Sonra ekrandaki sayının nasıl elde edildiğini ve hangi koşulda yanıltıcı olabileceğini düşün.</p>
+<p>Sensörün algıladığı sinyal ile ekrandaki sayı farklı olabilir. Bu dört örnekte sinyalin nasıl bir ölçüme dönüştüğünü görebilirsin.</p>
 <h2>Parmakta ışık, ekranda doygunluk</h2>
 <p>Oksimetre iki dalga boyunda ışık değişimini ölçer. Atıma bağlı değişimden, atardamar kanındaki hemoglobinin oksijen doygunluğunu tahmin eder. Hareket ve zayıf dolaşım bu değişimi maskeleyebilir.</p>
-<p>Eğitim modelinin eğrisi klinik olarak doğrulanmadı. <a href="m02-nabiz-oksimetre/01-ppg.html">Işıktan nabız sinyaline</a> · <a href="cihaz/oksimetre.html#kullanim">Vakayla çalış</a></p>
+<p>Eğitim modelinin eğrisi klinik olarak doğrulanmadı. <a href="m02-nabiz-oksimetre/01-ppg.html">Işıktan nabız sinyaline</a> · <a href="cihaz/oksimetre.html#kullanim">Kullanımı incele</a></p>
 <h2>Manşette basınç, ekranda iki değer</h2>
 <p>Otomatik tansiyon aleti manşet basıncındaki küçük salınımları izler. Büyük ve küçük tansiyon algoritmayla tahmin edilir. Manşetin boyu, konumu ve hareket sonucu etkiler. Eğitim formülündeki katsayılar her cihazda aynı değildir.</p>
-<p><a href="m05-tansiyon/01-osilometri.html">Salınımların yorumu</a> · <a href="cihaz/tansiyon.html#kullanim">Vakayla çalış</a></p>
+<p><a href="m05-tansiyon/01-osilometri.html">Salınımların yorumu</a> · <a href="cihaz/tansiyon.html#kullanim">Kullanımı incele</a></p>
 <h2>Akıştan hacme</h2>
 <p>Spirometrede akışı zaman boyunca topladığında hacmi bulursun. Örneğin saniyede bir litre sabit akış iki saniyede iki litre eder. Kaçan hava ölçüme girmeyebilir. İlk saniyedeki öksürük özellikle ilk saniye hacmini etkileyebilir.</p>
-<p><a href="m07-spirometre/04-dogrulama.html">Ölçüm kalitesi</a> · <a href="cihaz/spirometre.html#kullanim">Vakayla çalış</a></p>
+<p><a href="m07-spirometre/04-dogrulama.html">Ölçüm kalitesi</a> · <a href="cihaz/spirometre.html#kullanim">Kullanımı incele</a></p>
 <h2>Monitörde zaman ve alarm</h2>
 <p>Manşetle ölçülen son basınç değeri, yeni bir ölçüm yapılana kadar ekranda kalabilir. Zaman damgasını kontrol et. Modeldeki alarm renkleri ve süreleri eğitim amaçlıdır. Gerçek cihazın anlamlarını kendi kılavuzundan doğrula.</p>
-<p><a href="m06-hasta-basi-monitoru/01-alarm-tasarimi.html">Alarm önceliği</a> · <a href="cihaz/monitor.html#kullanim">Vakayla çalış</a></p>
-<h2>Bu alıştırmalar neyi gösterir?</h2>
-<p>İki doğru yanıt, dersin iki kararını tamamladığını gösterir. Klinik yetkinliği ölçmez. 3B parçalar, montaj sırası ve üretim örnekleri kavramsaldır. Gerçek cihazın servis, üretim veya hasta başı uygulama talimatı olarak kullanılamaz.</p>
+<p><a href="m06-hasta-basi-monitoru/01-alarm-tasarimi.html">Alarm önceliği</a> · <a href="cihaz/monitor.html#kullanim">Kullanımı incele</a></p>
+<h2>Eğitim modelinin sınırları</h2>
+<p>Ders kaydı yalnızca kaldığın yeri gösterir. 3B parçalar, montaj sırası ve üretim örnekleri kavramsaldır. Gerçek cihazın servis, üretim veya hasta başı uygulama talimatı olarak kullanılamaz.</p>
 <p>Simülasyon hesabının yazılımla uyuşması, fiziksel cihazın doğruluğunu kanıtlamaz. <a href="m16-kalite-mevzuat/dogrulama.html">Doğrulama ve kanıt kaydı</a></p>
 <h2>İleri okuma önerileri</h2>
 <p>Bu yayınların tam metinleri bu sürümün denetiminde çevrim içi doğrulanamadı. Konuları araştırmak için aşağıdaki yayın adlarını kullanabilirsin.</p>

@@ -245,17 +245,14 @@ NEDEN
 - Şişede bir sayı çıkarsa bu sayı bir kan basıncı değildir. Pompa, valf ve masa titreşimi küçük salınımlar üretebilir. Program bunları atım sanmış olabilir. Bu, gerçek cihazların neden hareket ve gürültü denetimi yaptığını gösterir.
 - Bu sınama, kola geçmeden önce durum makinesinin ve valf denetiminin doğru çalıştığını gösterir.
 
-## Kendini sına
+## Ders özeti
 
-1. Programın altı durumunun adı nedir?
-2. Güvenlik bekçisi hangi iki sınırı denetler?
-3. `TARGET_MMHG` 250 yazılırsa pompa nerede durur?
-4. Basınç hedef doğrunun üstündeyse program ne yapar?
-5. Şişede yapılan ölçüm neden çoğunlukla geçersiz çıkar?
+**Programın durumları** · IDLE, ZERO, INFLATE, DEFLATE, DONE, ABORT.
 
-Cevap anahtarı
-1. IDLE, ZERO, INFLATE, DEFLATE, DONE, ABORT.
-2. 200 mmHg basınç ve 60 s süre.
-3. 180 mmHg'de. Program hedefi 180'de keser. 200 mmHg bekçisi ve 250 mmHg emniyet valfi ayrıca korur.
-4. Valfi bir örnek süresince (25 ms) açar.
-5. Şişenin nabzı yoktur. Program en az 8 atım bulamaz.
+**Modeldeki güvenlik sınırları** · 200 mmHg basınç ve 60 s süre.
+
+**250 mmHg girildiğinde sınır** · 180 mmHg'de. Program hedefi 180'de keser. 200 mmHg bekçisi ve 250 mmHg emniyet valfi ayrıca korur.
+
+**Hedefin üzerindeki basınç** · Valfi bir örnek süresince (25 ms) açar.
+
+**Şişede ölçüm** · Şişenin nabzı yoktur. Program en az 8 atım bulamaz.

@@ -120,20 +120,17 @@ Deri rengi: koyu derili hastalarda oksimetrenin SpO2'yi gerçekten yüksek göst
 
 Bu model bu standartları karşılamaz. Model tıbbi cihaz değildir.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Fotodiyot rengi ayırmaz. Cihaz kırmızı ve IR ışığı nasıl ayrı ölçer?
-2. R oranında AC neden DC'ye bölünür?
-3. Bir hastanın eli soğuk. PI 0,3. Ekranda değer yok. Neden?
-4. Nabız 80, ama ekran 160 gösteriyor. Algoritmanın hangi adımı hata yapmış olabilir?
-5. Karbon monoksit zehirlenmesinde standart oksimetre neden yüksek SpO2 gösterebilir?
+**Işıkların ayrılması** · LED'ler sırayla yanar. Cihaz hangi anda hangi LED'in yandığını bilir. İki LED de sönükken ortam ışığını ölçer ve çıkarır.
 
-Cevap anahtarı
-1. LED'ler sırayla yanar. Cihaz hangi anda hangi LED'in yandığını bilir. İki LED de sönükken ortam ışığını ölçer ve çıkarır.
-2. DC; deri kalınlığına, LED gücüne ve fotodiyot duyarlılığına bağlıdır. AC/DC oranı bu etkileri siler. Geriye sadece atımlı kanın emmesi kalır.
-3. AC çok küçüktür. Gürültü atım tepelerini bozar. Aralıklar düzensiz olur. Düzen kapısı yanlış sayı yerine boş ekranı seçer.
-4. Tepe bulma adımı. İkinci küçük tepe (dikrotik dalga) veya gürültü tepesi atım sayılmış olabilir. Model bunu histerezis ve en kısa aralık kuralıyla önler.
-5. Karboksihemoglobin (COHb) kırmızı ışığı HbO2'ye benzer emer. İki dalga boylu cihaz COHb'yi HbO2 sanar.
+**AC ve DC oranı** · DC; deri kalınlığına, LED gücüne ve fotodiyot duyarlılığına bağlıdır. AC/DC oranı bu etkileri siler. Geriye sadece atımlı kanın emmesi kalır.
+
+**Soğuk elde zayıf sinyal** · AC çok küçüktür. Gürültü atım tepelerini bozar. Aralıklar düzensiz olur. Düzen kapısı yanlış sayı yerine boş ekranı seçer.
+
+**Nabzın iki kat görünmesi** · Tepe bulma adımı. İkinci küçük tepe (dikrotik dalga) veya gürültü tepesi atım sayılmış olabilir. Model bunu histerezis ve en kısa aralık kuralıyla önler.
+
+**Karbonmonoksit etkisi** · Karboksihemoglobin (COHb) kırmızı ışığı HbO2'ye benzer emer. İki dalga boylu cihaz COHb'yi HbO2 sanar.
 
 ## Kabul ölçütü durumu
 

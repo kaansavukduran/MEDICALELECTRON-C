@@ -41,10 +41,10 @@ Klinik enerji, anestezi gazı ve basınçlı buhar yalnız gerçek cihazın par�
 
 Klinik endoskop için IEC 60601-2-18, yüksek frekanslı cerrahi ekipman için IEC 60601-2-2 ve laboratuvar santrifüjleri için IEC 61010-2-020 ilgili standart örnekleridir. Cihazın amaçlanan kullanımı uygulanacak hükümleri belirler.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Kamerada lensi kapatırsan ne olur? Görüş kaybolur.
-2. Rotorun karşısına neden eş yük koyulur? Dengesiz kuvvetleri azaltmak için.
-3. Bir saatlik ortalama 37 °C ise yeterli mi? Her referans ölçümünün kabul aralığında kalması gerekir.
-4. Sensör kopmasına yazılımın tepkisi nedir? Isıtıcı çıkışını kilitler.
-5. Görüntü parlaması nasıl azaltılır? Aydınlatma açısı ve şiddeti ayarlanır.
+Kamera merceği kapanınca görüntü kararır. Aydınlatma açısı ve şiddeti yansımaları etkiler.
+
+Rotorun dengesini kütlelerin dağılımı belirler. Güvenlik değerlendirmesi yetkili personele aittir.
+
+Bir saatlik ortalama sıcaklık kısa sapmaları gizleyebilir. Sensör arızası ayrıca izlenir.

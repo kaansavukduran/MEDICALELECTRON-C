@@ -67,20 +67,17 @@ Her dersin YAP bölümü ders dosyasındadır. Sıra: 0.1 → 0.6.
 
 Bu depodaki modeller bu standartları karşılamaz. Modeller tıbbi cihaz değildir.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Klinik mühendislik birimi hastanede ne yapar?
-2. EKG sinyalinin önemli frekansları yaklaşık hangi aralıktadır? Şebeke gürültüsü bu aralığa göre nerededir?
-3. Neden vücuda dokunan devre sadece pil ile çalışır?
-4. fs = 500 Hz ise iki ölçüm arasında kaç milisaniye vardır?
-5. Gerçek bir cihaz, bu modelden farklı olarak hasta güvenliği için hangi iki önlemi alır?
+**Klinik mühendislik** · Cihazları teslim alır, test eder, bakımını ve onarımını yapar. Elektriksel güvenlik testini yapar.
 
-Cevap anahtarı
-1. Cihazları teslim alır, test eder, bakımını ve onarımını yapar. Elektriksel güvenlik testini yapar.
-2. Yaklaşık 0,5–40 Hz. Şebeke gürültüsü (50 Hz) bu aralığın hemen üstündedir. Çentik filtre bu yüzden kullanılır.
-3. Pil şebekeden ayrıdır. Şebekede bir arıza olursa akım vücuda ulaşamaz.
-4. 1 / 500 s = 2 ms.
-5. İki örnek: izolasyon (transformatör veya optik yalıtım) ve ölçülen, sınırlı kaçak akım.
+**Modelin EKG bandı** · Yaklaşık 0,5–40 Hz. Şebeke gürültüsü (50 Hz) bu aralığın hemen üstündedir. Çentik filtre bu yüzden kullanılır.
+
+**Pil ile çalışma** · Pil şebekeden ayrıdır. Şebekede bir arıza olursa akım vücuda ulaşamaz.
+
+**500 Hz örnekleme aralığı** · 1 / 500 s = 2 ms.
+
+**Klinik cihazda ek koruma** · İki örnek: izolasyon (transformatör veya optik yalıtım) ve ölçülen, sınırlı kaçak akım.
 
 ## Kabul ölçütü durumu
 

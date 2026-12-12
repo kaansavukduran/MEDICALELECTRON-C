@@ -392,19 +392,16 @@ OLMAZSA
 NEDEN
 - Sentetik veri tohumlu bir rastgele sayı üreteciyle üretilir. Tohum, üretecin başlangıç sayısıdır. Bu yüzden notebook her çalıştırmada aynı sayıları verir.
 
-## Kendini sına
+## Ders özeti
 
-1. Pnömotakograf akışı nasıl ölçer?
-2. Hacim akıştan nasıl bulunur? Model iki örnek arasında kaç saniye kullanır?
-3. t0 nasıl bulunur? BEV nedir?
-4. Yavaş başlangıçta FEV1/FVC neden yanlış büyür? Notebook'tan sayı ver.
-5. Doğrusal model neden hızlı itişte hacmi büyük ölçer?
+**Basınç farkı** · Borunun ortasındaki elek havaya direnç verir. Hava akınca eleğin iki yanında basınç farkı oluşur. Sensör bu farkı ölçer. Model elek denklemini çözer ve akışı bulur.
 
-Cevap anahtarı
-1. Borunun ortasındaki elek havaya direnç verir. Hava akınca eleğin iki yanında basınç farkı oluşur. Sensör bu farkı ölçer. Model elek denklemini çözer ve akışı bulur.
-2. Akışın zamanla toplamıyla (integral). Model yamuk kuralını kullanır. İki örnek arasında 0,01 s vardır (100 Hz).
-3. Hacim-zaman eğrisine PEF noktasında teğet çizilir. Teğetin hacim = 0 çizgisini kestiği an t0'dır. BEV, t0 anında zaten verilmiş hacimdir.
-4. t0 geç bulunur. FEV1 penceresi üflemenin daha büyük kısmını kapsar. Yavaş başlangıçta BEV 490 mL'dir (sınır 225 mL). FEV1/FVC 0,996 çıkar.
-5. Gerçek elekte basınç farkı büyük akışta akışın karesiyle de artar. Doğrusal model bu farkı da akış sayar. Kalibrasyondan sonra 0,5 s itişte hata %6,88'dir.
+**Hacim hesabı** · Akışın zamanla toplamıyla (integral). Model yamuk kuralını kullanır. İki örnek arasında 0,01 s vardır (100 Hz).
+
+**Başlangıç zamanı** · Hacim-zaman eğrisine PEF noktasında teğet çizilir. Teğetin hacim = 0 çizgisini kestiği an t0'dır. BEV, t0 anında zaten verilmiş hacimdir.
+
+**Gecikmiş başlangıç** · t0 geç bulunur. FEV1 penceresi üflemenin daha büyük kısmını kapsar. Yavaş başlangıçta BEV 490 mL'dir (sınır 225 mL). FEV1/FVC 0,996 çıkar.
+
+**Yüksek akış** · Gerçek elekte basınç farkı büyük akışta akışın karesiyle de artar. Doğrusal model bu farkı da akış sayar. Kalibrasyondan sonra 0,5 s itişte hata %6,88'dir.
 
 Sonraki ders: [7.2 Devreyi ve akış borusunu kur](02-yap-devre.md).

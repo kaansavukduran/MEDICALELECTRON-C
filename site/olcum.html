@@ -186,21 +186,21 @@ footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-
 addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
 b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
 b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script><header class="top"><div class="brand"><a href="index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span></div><nav><a href="index.html">Hastane</a><a href="yap.html">Montaj</a><a href="kullanim.html">Kullanım</a><a href="rehber.html">Rehber</a><a href="sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav></header><main class="doc"><h1>Ölçümün sınırları</h1>
-<p>Önce sensörün ne algıladığını söyle. Sonra ekrandaki sayının nasıl elde edildiğini ve hangi koşulda yanıltıcı olabileceğini düşün.</p>
+<p>Sensörün algıladığı sinyal ile ekrandaki sayı farklı olabilir. Bu dört örnekte sinyalin nasıl bir ölçüme dönüştüğünü görebilirsin.</p>
 <h2>Parmakta ışık, ekranda doygunluk</h2>
 <p>Oksimetre iki dalga boyunda ışık değişimini ölçer. Atıma bağlı değişimden, atardamar kanındaki hemoglobinin oksijen doygunluğunu tahmin eder. Hareket ve zayıf dolaşım bu değişimi maskeleyebilir.</p>
-<p>Eğitim modelinin eğrisi klinik olarak doğrulanmadı. <a href="m02-nabiz-oksimetre/01-ppg.html">Işıktan nabız sinyaline</a> · <a href="cihaz/oksimetre.html#kullanim">Vakayla çalış</a></p>
+<p>Eğitim modelinin eğrisi klinik olarak doğrulanmadı. <a href="m02-nabiz-oksimetre/01-ppg.html">Işıktan nabız sinyaline</a> · <a href="cihaz/oksimetre.html#kullanim">Kullanımı incele</a></p>
 <h2>Manşette basınç, ekranda iki değer</h2>
 <p>Otomatik tansiyon aleti manşet basıncındaki küçük salınımları izler. Büyük ve küçük tansiyon algoritmayla tahmin edilir. Manşetin boyu, konumu ve hareket sonucu etkiler. Eğitim formülündeki katsayılar her cihazda aynı değildir.</p>
-<p><a href="m05-tansiyon/01-osilometri.html">Salınımların yorumu</a> · <a href="cihaz/tansiyon.html#kullanim">Vakayla çalış</a></p>
+<p><a href="m05-tansiyon/01-osilometri.html">Salınımların yorumu</a> · <a href="cihaz/tansiyon.html#kullanim">Kullanımı incele</a></p>
 <h2>Akıştan hacme</h2>
 <p>Spirometrede akışı zaman boyunca topladığında hacmi bulursun. Örneğin saniyede bir litre sabit akış iki saniyede iki litre eder. Kaçan hava ölçüme girmeyebilir. İlk saniyedeki öksürük özellikle ilk saniye hacmini etkileyebilir.</p>
-<p><a href="m07-spirometre/04-dogrulama.html">Ölçüm kalitesi</a> · <a href="cihaz/spirometre.html#kullanim">Vakayla çalış</a></p>
+<p><a href="m07-spirometre/04-dogrulama.html">Ölçüm kalitesi</a> · <a href="cihaz/spirometre.html#kullanim">Kullanımı incele</a></p>
 <h2>Monitörde zaman ve alarm</h2>
 <p>Manşetle ölçülen son basınç değeri, yeni bir ölçüm yapılana kadar ekranda kalabilir. Zaman damgasını kontrol et. Modeldeki alarm renkleri ve süreleri eğitim amaçlıdır. Gerçek cihazın anlamlarını kendi kılavuzundan doğrula.</p>
-<p><a href="m06-hasta-basi-monitoru/01-alarm-tasarimi.html">Alarm önceliği</a> · <a href="cihaz/monitor.html#kullanim">Vakayla çalış</a></p>
-<h2>Bu alıştırmalar neyi gösterir?</h2>
-<p>İki doğru yanıt, dersin iki kararını tamamladığını gösterir. Klinik yetkinliği ölçmez. 3B parçalar, montaj sırası ve üretim örnekleri kavramsaldır. Gerçek cihazın servis, üretim veya hasta başı uygulama talimatı olarak kullanılamaz.</p>
+<p><a href="m06-hasta-basi-monitoru/01-alarm-tasarimi.html">Alarm önceliği</a> · <a href="cihaz/monitor.html#kullanim">Kullanımı incele</a></p>
+<h2>Eğitim modelinin sınırları</h2>
+<p>Ders kaydı yalnızca kaldığın yeri gösterir. 3B parçalar, montaj sırası ve üretim örnekleri kavramsaldır. Gerçek cihazın servis, üretim veya hasta başı uygulama talimatı olarak kullanılamaz.</p>
 <p>Simülasyon hesabının yazılımla uyuşması, fiziksel cihazın doğruluğunu kanıtlamaz. <a href="m16-kalite-mevzuat/dogrulama.html">Doğrulama ve kanıt kaydı</a></p>
 <h2>İleri okuma önerileri</h2>
 <p>Bu yayınların tam metinleri bu sürümün denetiminde çevrim içi doğrulanamadı. Konuları araştırmak için aşağıdaki yayın adlarını kullanabilirsin.</p>

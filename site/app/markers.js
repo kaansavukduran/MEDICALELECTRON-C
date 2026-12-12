@@ -1,6 +1,6 @@
 // Bağlantılar kamerayla birlikte hareket eder. Düğme boyutlarını yalnız boyut değiştiğinde oku.
 export function mapMarkers(nav, lines, highlight) {
-  const short = {estetik:"Estetik cerrahi",cerrahimikroskop:"Cerrahi mikroskop",poliklinik:"Poliklinik",laboratuvar:"Laboratuvar",atolye:"Atölye",solunum:"Solunum",tansiyon:"Tansiyon aleti",steteskop:"Steteskop",atesolcer:"Ateşölçer",oksimetre:"Oksimetre"};
+  const short = {uyku:"Uyku lab.",estetik:"Estetik cerrahi",cerrahimikroskop:"Cerrahi mikroskop",poliklinik:"Poliklinik",laboratuvar:"Laboratuvar",atolye:"Atölye",solunum:"Solunum",tansiyon:"Tansiyon aleti",steteskop:"Steteskop",atesolcer:"Ateşölçer",oksimetre:"Oksimetre"};
   const ns = "http://www.w3.org/2000/svg";
   let items = [], dirty = true;
   const observer = new ResizeObserver(() => { dirty = true; });

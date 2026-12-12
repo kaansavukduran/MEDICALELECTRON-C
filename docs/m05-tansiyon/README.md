@@ -137,20 +137,17 @@ Neden: kan basıncı tedavi kararlarında kullanılır. Birkaç mmHg'lik sistema
 
 Bu model bu standartları karşılamaz. Model tıbbi cihaz değildir.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Osilometrik yöntemde salınım hangi manşon basıncında en büyüktür?
-2. Bu model SYS ve DIA'yı zarftan nasıl hesaplar?
-3. Valf neden "normalde açık" tiptedir?
-4. B1 kural 6'nın üç koruması nedir ve modelde hangi parça veya dosya her birini sağlar?
-5. Şişede yapılan ölçüm neden çoğunlukla "GEÇERSİZ - TEKRARLA" çıkar?
+**Salınımın tepe noktası** · Ortalama arter basıncında (MAP).
 
-Cevap anahtarı
-1. Ortalama arter basıncında (MAP).
-2. Sabit oran yöntemiyle. SYS: MAP'ten yüksek basınçlarda zarfın en büyük değerin %55'ine indiği basınç. DIA: MAP'ten düşük basınçlarda %85'ine indiği basınç.
-3. Elektrik kesilirse, pil biterse veya program durursa valf açılır. Manşon kendiliğinden boşalır.
-4. Yazılım sınırı 200 mmHg (`bp_math.h`, `P_LIMIT`). Mekanik emniyet valfi 250 mmHg (M05-P04). En uzun süre 60 s (`bp_math.h`, `T_LIMIT`).
-5. Şişenin nabzı yoktur. Salınım oluşmaz. Program en az 8 atım bulamaz.
+**SYS ve DIA hesabı** · Sabit oran yöntemiyle. SYS: MAP'ten yüksek basınçlarda zarfın en büyük değerin %55'ine indiği basınç. DIA: MAP'ten düşük basınçlarda %85'ine indiği basınç.
+
+**Normalde açık valf** · Elektrik kesilirse, pil biterse veya program durursa valf açılır. Manşon kendiliğinden boşalır.
+
+**Üç koruma** · Yazılım sınırı 200 mmHg (`bp_math.h`, `P_LIMIT`). Mekanik emniyet valfi 250 mmHg (M05-P04). En uzun süre 60 s (`bp_math.h`, `T_LIMIT`).
+
+**Şişenin sınırı** · Şişenin nabzı yoktur. Salınım oluşmaz. Program en az 8 atım bulamaz.
 
 ## Kabul ölçütü durumu
 

@@ -271,19 +271,16 @@ OLMAZSA
 NEDEN
 - Sentetik veri tohumlu bir rastgele sayı üreteciyle üretilir. Tohum, üretecin başlangıç sayısıdır. Bu yüzden her çalıştırmada aynı sayılar çıkar.
 
-## Kendini sına
+## Ders özeti
 
-1. Fizyolojik alarm ile teknik alarm arasındaki fark nedir?
-2. Bu modelde YÜKSEK öncelik hangi renk, yanıp sönme ve sesle verilir?
-3. SpO2 DÜŞÜK alarmı SpO2 kaçın altında başlar, kaçın üstünde biter? Bu davranışın adı nedir?
-4. Gecikmenin bedeli nedir? Notebook'tan bir örnek ver.
-5. Onay düğmesi neleri yapar, neyi yapmaz?
+**Alarm türleri** · Fizyolojik alarm hastanın değeri sınır dışına çıkınca çalar. Teknik alarm cihaz doğru ölçemeyince çalar. Örnek: prob çıktı.
 
-Cevap anahtarı
-1. Fizyolojik alarm hastanın değeri sınır dışına çıkınca çalar. Teknik alarm cihaz doğru ölçemeyince çalar. Örnek: prob çıktı.
-2. Kırmızı, 2,0 Hz yanıp sönme, 8 s'de bir 10 darbe. Değerler DOĞRULANMADI.
-3. 90'ın altında başlar, 92'nin üstünde biter. Adı histerezistir.
-4. Gerçek sorun da geç bildirilir. Desaturasyon senaryosunda SpO2 DÜŞÜK alarmı ham kipte 127., akıllı kipte 145. saniyede başlar.
-5. Alarmları onaylar, YÜKSEK alarmın kilidini açar ve sesi 120 s durdurur. Işığı ve ekrandaki yazıyı durdurmaz. Sorunu çözmez.
+**Modelde yüksek öncelik** · Kırmızı, 2,0 Hz yanıp sönme, 8 s'de bir 10 darbe. Değerler DOĞRULANMADI.
+
+**Modelde SpO₂ eşiği** · 90'ın altında başlar, 92'nin üstünde biter. Adı histerezistir.
+
+**Alarm gecikmesi** · Gerçek sorun da geç bildirilir. Desaturasyon senaryosunda SpO2 DÜŞÜK alarmı ham kipte 127., akıllı kipte 145. saniyede başlar.
+
+**Onay düğmesi** · Alarmları onaylar, YÜKSEK alarmın kilidini açar ve sesi 120 s durdurur. Işığı ve ekrandaki yazıyı durdurmaz. Sorunu çözmez.
 
 Sonraki ders: [6.2 Devreyi tek kutuda kur](02-yap-devre.md).

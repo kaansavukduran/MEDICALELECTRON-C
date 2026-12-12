@@ -12,28 +12,28 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 - Tüm kod hazırdır. Sen kod yazmazsın. Sen parçaları alırsın, kurarsın ve kodu yüklersin.
 - Donanım almadan da öğrenebilirsin. Tüm cihazları tarayıcıda inceleyebilirsin. Seçili derslerde ayrıca elektronik kit ve sayısal simülasyon vardır.
 
-## 2.2.0 ile dört katta 32 oda
+## 2.3.0 ile her katta 9 oda, toplam 36 oda
 
 [Kat planında](https://kaansavukduran.github.io/MEDICALELECTRON-C/harita.html) odaları bul. [Kullanım derslerinde](https://kaansavukduran.github.io/MEDICALELECTRON-C/kullanim.html) cihaz, bölüm, kat veya kullanım alanı ara. Örneğin `3. kat diyaliz` yaz.
 
 | Kat | Odalar | Hastane cihazı |
 | --- | --- | ---: |
 | [Giriş](https://kaansavukduran.github.io/MEDICALELECTRON-C/#kat-0) | Elektronik atölyesi dahil ilk dokuz oda | 22 |
-| [1. kat](https://kaansavukduran.github.io/MEDICALELECTRON-C/#kat-1) | Muayene, temel ölçüm, hava yolu, solunum desteği, kardiyoloji, nöroloji, dermatoloji | 20 |
-| [2. kat](https://kaansavukduran.github.io/MEDICALELECTRON-C/#kat-2) | Kritik bakım, röntgen, girişimsel görüntüleme, mikroskopi, klinik analiz, sterilizasyon, mikrocerrahi | 18 |
+| [1. kat](https://kaansavukduran.github.io/MEDICALELECTRON-C/#kat-1) | Muayene, temel ölçüm, hava yolu, solunum desteği, kardiyoloji, efor testi, nöroloji, uyku laboratuvarı, dermatoloji | 20 |
+| [2. kat](https://kaansavukduran.github.io/MEDICALELECTRON-C/#kat-2) | Kritik bakım, ECMO ünitesi, röntgen, mamografi, girişimsel görüntüleme, mikroskopi, klinik analiz, sterilizasyon, mikrocerrahi | 18 |
 | [3. kat](https://kaansavukduran.github.io/MEDICALELECTRON-C/#kat-3) | Yenidoğan, kadın doğum, diyaliz, cerrahi donanım, diş hekimliği, göz, KBB, fizik tedavi, estetik ve plastik cerrahi | 26 |
 
 86 hastane cihazı ve dört atölye aracı için toplam 90 ders var. Üst katlardaki 64 cihazın 264 parçası işlevsel alt sistemleri temsil eder. Küçük araçlar odada görülebilmeleri için büyütülmüştür. Ölçüler, bağlantılar, malzemeler ve ekran izleri şematiktir. Bunlar üretici tarafından doğrulanmış montaj veya klinik kullanım talimatı değildir. Gerçek cihazlarda üreticinin güncel kılavuzu, kurum protokolleri ve yetkili eğitim esas alınır.
 
-[Estetik ve plastik cerrahi odasını aç](https://kaansavukduran.github.io/MEDICALELECTRON-C/#oda-estetik). Cerrahi lup, baş lambası, dijital kumpas ve 3B yüz tarayıcıdan birini seç. **Parçalar** bölümünde bir parça seçince önce görevini öğrenirsin. **İleri** ile tek tek bağlantı, üretim ve kontrol konularını incele. Turun sonunda tarif edilen parçayı modelde bul veya adını seç. Seçili cihazların ilk parçasında **Şemada dene** ile bir koşulu değiştirip etkisini izle.
+[Estetik ve plastik cerrahi odasını aç](https://kaansavukduran.github.io/MEDICALELECTRON-C/#oda-estetik). Cerrahi lup, baş lambası, dijital kumpas ve 3B yüz tarayıcıdan birini seç. **Parçalar** bölümünde bir parça seçince önce görevini öğrenirsin. **İleri** ile tek tek bağlantı, üretim ve kontrol konularını incele. Turun sonunda sıradaki parçaya geç. Seçili cihazların ilk parçasında **Şemada dene** ile bir koşulu değiştirip etkisini izle.
 
 ## Nasıl başlanır
 
 1. [Sanal hastanede](https://kaansavukduran.github.io/MEDICALELECTRON-C/) oda adına dokun. Oda yakınlaşınca cihazı veya üstündeki adı seç. Cihazı sürükleyerek döndürebilirsin. Soldaki okla odaya dön.
 2. Sıfırdan ilerlemek için hastane ekranındaki **İlk montaja başla** bağlantısını aç. Boş numune kabını üç adımda tanı.
-3. **Kendin kur** ile görevine göre parçayı seç. Modeldeki **+** işaretine ya da **Yerleştir** düğmesine dokun. **Sonraki adım** ile parçaları sırayla ekle. **Malzeme** sekmesinden parça kartına bakıp kaldığın adıma dön.
+3. **Birlikte kur** ile sıradaki parçanın yerini gör. Modeldeki **+** işaretine ya da **Yerleştir** düğmesine dokun. **Sonraki adım** ile parçaları sırayla ekle. **Malzeme** sekmesinden parça kartına bakıp kaldığın adıma dön.
 4. **Kullanıma geç** ile cihazın hangi ortamda ne işe yaradığını karşılaştır. Adımlarda ilgili parçayı model üzerinde bul.
-5. **Vaka çöz** ile klinik veya atölye durumunda karar ver. **Pratik yap** ile ikinci soruyu yanıtla. Gerekçeyi incele ve **Sıradaki ders** ile devam et.
+5. **Örneği gör** ile kullanım sırasında karşılaşılabilecek bir durumu ve açıklamasını oku. **Özet** adımından **Sıradaki ders** ile devam et.
 6. Yalnızca kullanım çalışmak için [Kullanım dersleri](https://kaansavukduran.github.io/MEDICALELECTRON-C/kullanim.html) sayfasından başla. Elektronik atölyesi ayrı bir dizidir.
 
 Telefonda uzun içerikler ekran boyuna göre sayfalara ayrılır. **Devam** aynı adımın kalanını gösterir. **Sonraki adım** derste ilerletir. Parça kartındaki **Liste** ile geldiğin sayfaya, **Montaja dön** veya **Kullanıma dön** ile kaldığın derse dönersin. Renk ve etiket ayarları 3B modelin tam ekran görünümündedir.
@@ -43,7 +43,7 @@ Telefonda uzun içerikler ekran boyuna göre sayfalara ayrılır. **Devam** ayn�
 - Kullanım derslerinde cihaz adı veya kullanım alanı ara. Örneğin `yogun bakim` yazınca yoğun bakımda kullanılan cihazları görürsün. Montaj kitlerini de ad veya modül numarasıyla arayabilirsin.
 - Telefon ekranındaki **Parçaları ayır** ile modeli aç. **Birleştir** ile kapat. Sabit parçanın adımında ayırma düğmesi devre dışı kalır.
 - Sol üstteki ok, derse geldiğin cihazı veya arama sonuçlarını açar. Hastane girişindeki **Devam et** son çalıştığın adımı ve bölümü açar.
-- Uygulama son ders konumunu, yerleştirilen parçaları ve iki sorusu da doğru yanıtlanan dersleri bu tarayıcıda saklar. Konum başka bir cihaza aktarılmaz. Tarayıcının site verilerini temizlersen bu kayıt silinir. Depolama kapalıysa dersler çalışır, girişte devam bağlantısı görünmez.
+- Uygulama son ders konumunu, yerleştirilen parçaları ve sonuna kadar okunan dersleri bu tarayıcıda saklar. Konum başka bir cihaza aktarılmaz. Tarayıcının site verilerini temizlersen bu kayıt silinir. Depolama kapalıysa dersler çalışır, girişte devam bağlantısı görünmez.
 
 - **Parçalar** bölümünde bir parça seçince görevi, üretim örneği, kalite kontrolü ve bağlantıları sırayla gösterilir. Model klavye odağındayken E parçaları ayırır, R görünümü sıfırlar.
 - [Ölçümün sınırları](https://kaansavukduran.github.io/MEDICALELECTRON-C/olcum.html) sayfasında sensör verisi ve hesaplanan sonuç arasındaki ilişkiyi dört örnekte incele. Derslerin tamamlanması klinik yetkinlik belgesi sağlamaz.

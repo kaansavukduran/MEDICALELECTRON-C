@@ -113,20 +113,17 @@ Pan-Tompkins kısaca:
 
 Bu model bu standartları karşılamaz. Model tıbbi cihaz değildir.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Cilt üstündeki EKG neden yükseltilmeden ESP32'ye verilemez?
-2. Enstrümantasyon yükselteci 50 Hz gürültüyü nasıl azaltır?
-3. Pan-Tompkins neden 5–15 Hz bandını kullanır?
-4. Ekrandaki süzgeç neden 0,5 Hz'den başlar? 5 Hz'den başlasa ne olur?
-5. Elektrotlar vücuttayken neden USB kablosu bilgisayara takılı olmaz?
+**EKG genliği** · Sinyal yaklaşık 1 mV'tur. ESP32 ADC'sinin bir adımı yaklaşık 0,8 mV'tur (3,3 V / 4096). Sinyal birkaç adımda kaybolur.
 
-Cevap anahtarı
-1. Sinyal yaklaşık 1 mV'tur. ESP32 ADC'sinin bir adımı yaklaşık 0,8 mV'tur (3,3 V / 4096). Sinyal birkaç adımda kaybolur.
-2. 50 Hz gürültü iki elektrotta neredeyse aynıdır (ortak mod). Yükselteç sadece farkı yükseltir. Ortak kısım bastırılır.
-3. QRS enerjisi en çok bu banttadır. P ve T dalgası daha yavaştır (5 Hz altı). Kas gürültüsü ve 50 Hz daha hızlıdır (15 Hz üstü).
-4. 0,5 Hz, taban kaymasını siler ama P ve T dalgasını korur. 5 Hz'den başlasa P ve T dalgası kaybolur ve dalga şekli bozulur.
-5. Dizüstü veya masaüstü bilgisayarın şarj aleti şebekeye bağlıdır. Bir arıza olursa şebeke voltajı kablo üstünden elektrotlara ulaşabilir. Pil bu yolu tamamen keser.
+**Ortak gürültünün bastırılması** · 50 Hz gürültü iki elektrotta neredeyse aynıdır (ortak mod). Yükselteç sadece farkı yükseltir. Ortak kısım bastırılır.
+
+**5–15 Hz bandı** · QRS enerjisi en çok bu banttadır. P ve T dalgası daha yavaştır (5 Hz altı). Kas gürültüsü ve 50 Hz daha hızlıdır (15 Hz üstü).
+
+**Ekran süzgeci** · 0,5 Hz, taban kaymasını siler ama P ve T dalgasını korur. 5 Hz'den başlasa P ve T dalgası kaybolur ve dalga şekli bozulur.
+
+**Elektrot ve USB güvenliği** · Dizüstü veya masaüstü bilgisayarın şarj aleti şebekeye bağlıdır. Bir arıza olursa şebeke voltajı kablo üstünden elektrotlara ulaşabilir. Pil bu yolu tamamen keser.
 
 ## Kabul ölçütü durumu
 

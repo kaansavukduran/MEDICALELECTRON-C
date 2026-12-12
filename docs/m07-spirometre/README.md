@@ -148,20 +148,17 @@ Ayrıntı ders 7.4'tedir. Özet:
 
 Bu model bu standartları karşılamaz. Model tıbbi cihaz değildir.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. FEV1 ve FVC nedir? Birimleri nedir?
-2. Elek denkleminde R2 terimi neden gerekir? Notebook'tan bir sayı ver.
-3. Sensörün sıfırı 1 Pa kayarsa FVC ve test süresi ne olur?
-4. BTPS düzeltmesi neden gerekir? 22 °C, 1013,25 hPa ve %50 nemde çarpan kaçtır?
-5. Kabul ölçütü nedir? Hangi araçla sınanır?
+**FEV1 ve FVC** · FVC, derin nefesten sonra hızlı ve sonuna kadar verilen havanın hacmidir. FEV1, bu üflemenin ilk saniyesinde verilen hacimdir. İkisinin birimi litredir (L).
 
-Cevap anahtarı
-1. FVC, derin nefesten sonra hızlı ve sonuna kadar verilen havanın hacmidir. FEV1, bu üflemenin ilk saniyesinde verilen hacimdir. İkisinin birimi litredir (L).
-2. Eleğin basınç farkı büyük akışta akışın karesiyle de artar. Doğrusal model 10 L/s akışı 12,00 L/s okur. Kalibrasyondan sonra 0,5 s itişte hata %6,88, 6 s itişte %-5,92 olur.
-3. Akış hiç sıfıra inmez. Test düzlük bulamaz ve 15 s sınırında biter. FVC 3,99 L yerine 4,58 L çıkar.
-4. Akciğerdeki hava 37 °C ve su buharına doymuştur. Sensörde soğur ve daha az yer kaplar. Çarpan 1,1055'tir.
-5. Model 3 L şırıngayı ±%5 içinde ölçer. Araç: 3 L kalibrasyon şırıngası (M07-P06).
+**Doğrusal olmayan terim** · Eleğin basınç farkı büyük akışta akışın karesiyle de artar. Doğrusal model 10 L/s akışı 12,00 L/s okur. Kalibrasyondan sonra 0,5 s itişte hata %6,88, 6 s itişte %-5,92 olur.
+
+**Sıfır kayması** · Akış hiç sıfıra inmez. Test düzlük bulamaz ve 15 s sınırında biter. FVC 3,99 L yerine 4,58 L çıkar.
+
+**BTPS düzeltmesi** · Akciğerdeki hava 37 °C ve su buharına doymuştur. Sensörde soğur ve daha az yer kaplar. Çarpan 1,1055'tir.
+
+**Modelin kabul ölçütü** · Model 3 L şırıngayı ±%5 içinde ölçer. Araç: 3 L kalibrasyon şırıngası (M07-P06).
 
 ## Kabul ölçütü durumu
 

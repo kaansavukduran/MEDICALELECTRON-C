@@ -65,17 +65,14 @@ BAŞARI KONTROLÜ
 NEDEN
 - Lehim ve kablo hatalarının çoğu bu testle bulunur. Devreye güç vermeden önce bu testi yap.
 
-## Kendini sına
+## Ders özeti
 
-1. Siyah prob hangi sokete takılır?
-2. Ekranda "−1,52" yazıyor. Bu ne demek?
-3. Direnç ölçerken iki bacağa parmakla dokunursan ne olur?
-4. Süreklilik testinde devreye güç verilir mi?
-5. Akım ölçerken prob hangi sokettedir ve neden bu durum tehlikelidir?
+**Siyah prob** · COM soketi.
 
-Cevap anahtarı
-1. COM soketi.
-2. Voltaj 1,52 V'tur. Problar ters değmiştir.
-3. Vücut direnci ölçüme karışır. Ölçülen değer düşer.
-4. Hayır. Güç kapalı iken yapılır.
-5. A soketinde. Bu soket çok düşük dirençlidir. Voltaj ölçmeye çalışırsan kısa devre olur.
+**Ekranda −1,52 V** · Voltaj 1,52 V'tur. Problar ters değmiştir.
+
+**Direnç uçlarına aynı anda dokunmak** · Vücut direnci ölçüme karışır. Ölçülen değer düşer.
+
+**Süreklilik ölçümü** · Devrenin enerjisi kesilmiş olmalıdır.
+
+**Akım girişi** · A soketinde. Bu soket çok düşük dirençlidir. Voltaj ölçmeye çalışırsan kısa devre olur.

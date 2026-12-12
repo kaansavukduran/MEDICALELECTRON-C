@@ -343,17 +343,14 @@ Neden: hekim, spirometri sonucunu referans değerlerle karşılaştırır. Birka
 
 Bu model bu standartları karşılamaz. Model tıbbi cihaz değildir.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Kabul ölçütü nedir? Neden üç farklı itiş hızında sınarsın?
-2. Kalibrasyonda BTPS çarpanı neden 1'dir?
-3. Sonuç ekranında KALİBRASYON düğmesine yanlışlıkla basarsan ne olur?
-4. Hızlı itiş yavaş itişten daha büyük okuyorsa `TUBE_R2` değerini nasıl değiştirirsin? Sonra ne yaparsın?
-5. Kendi üflemende TEST düğmesine neden ağızlık ağzından uzaktayken basarsın?
+**Doğrulama koşulu** · Model, bilinen hacimli bir şırıngayı ±%5 içinde ölçer. Gerçek üflemede akış geniş bir aralıkta değişir. Doğrusal model tek hızda doğru, hızlı ve yavaş itişte yanlış olabilir (notebook: %6,88 ve %-5,92).
 
-Cevap anahtarı
-1. Model, bilinen hacimli bir şırıngayı ±%5 içinde ölçer. Gerçek üflemede akış geniş bir aralıkta değişir. Doğrusal model tek hızda doğru, hızlı ve yavaş itişte yanlış olabilir (notebook: %6,88 ve %-5,92).
-2. Şırıngadaki hava oda havasıdır. Isısı ve nemi değişmez.
-3. Program yeni kazanç hesaplar ve kalıcı belleğe yazar. YAP 2'nin kazancı değişir. YAP 2'yi yeniden yapmak gerekir.
-4. `TUBE_R2` değerini artırırım. Programı yeniden yüklerim, kalibrasyonu (YAP 2) tekrarlarım ve üç hızı yeniden sınarım.
-5. Model ilk 0,5 s'de sıfırı ölçer. Bu sürede nefes boruya girerse sıfır bozulur ve hacim yanlış çıkar.
+**Şırıngada BTPS** · Şırıngadaki hava oda havasıdır. Isısı ve nemi değişmez.
+
+**Kalibrasyon sonucu** · Program yeni kazanç hesaplar ve kalıcı belleğe yazar. YAP 2'nin kazancı değişir. YAP 2'yi yeniden yapmak gerekir.
+
+**Yüksek akışta sapma** · `TUBE_R2` değerini artırırım. Programı yeniden yüklerim, kalibrasyonu (YAP 2) tekrarlarım ve üç hızı yeniden sınarım.
+
+**Sıfır referansı** · Model ilk 0,5 s'de sıfırı ölçer. Bu sürede nefes boruya girerse sıfır bozulur ve hacim yanlış çıkar.

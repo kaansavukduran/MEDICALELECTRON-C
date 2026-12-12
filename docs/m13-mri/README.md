@@ -41,10 +41,10 @@ Notebook 90° darbe sonrasındaki Bloch serbest evrim çözümünü çizer. Grad
 
 IEC 60601-2-33 klinik MR güvenliğini ve temel performansını kapsar. Zorunlu ders bilgisayarda yapılır. Metal nesne ve implant taraması klinik MR alanına girişin parçasıdır.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Merkez satırlar ne taşır? Geniş ölçekli kontrast.
-2. Çevre satırlar ne katar? İnce ayrıntı.
-3. Uzun TE neden kısa T2 bölgesini koyulaştırır? Enine sinyal okuma anına dek daha çok sönümlenir.
-4. TR nedir? Uyarımlar arası süre.
-5. TE nedir? Uyarım ile eko arasındaki süre.
+Merkez satırlar görüntünün genel kontrastına, çevre satırlar ince ayrıntılarına katkı verir.
+
+TR iki uyarım arasındaki süredir. TE uyarımdan ekonun ölçülmesine kadar geçen süredir.
+
+TE uzadığında kısa T2 değerine sahip bölgelerden gelen sinyal daha çok azalır.

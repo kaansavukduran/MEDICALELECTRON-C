@@ -67,17 +67,14 @@ NEDEN
 - Direnç akımı sınırlar. Direnç olmadan LED çok akım çeker ve bozulur.
 - Bu devre, her modüldeki "güç → direnç → yük → dönüş" yolunun en basit hâlidir.
 
-## Kendini sına
+## Ders özeti
 
-1. 9 V pil ve 1 kΩ direnç ile akım kaç mA olur?
-2. Kısa devre neden tehlikelidir?
-3. Islak derinin direnci kuru deriye göre nasıl değişir?
-4. Vücuda dokunan devrede neden USB kablosu bilgisayara takılı olmaz?
-5. Direnç 2 katına çıkarsa, aynı voltajda akım ne olur?
+**9 V ve 1 kΩ** · 9 / 1000 = 0,009 A = 9 mA.
 
-Cevap anahtarı
-1. 9 / 1000 = 0,009 A = 9 mA.
-2. Akım sınırsız büyür. Kablo ısınır, pil zarar görür ve yangın çıkabilir.
-3. Direnç düşer. Aynı voltajda daha çok akım akar.
-4. Bilgisayar şebekeye bağlıdır. Bir arıza olursa şebeke akımı kablo üstünden vücuda ulaşabilir.
-5. Akım yarıya iner (I = V / R).
+**Kısa devre** · Direnç çok küçük olduğunda akım aşırı artabilir. Kablo ve pil ısınabilir.
+
+**Islak derinin direnci** · Direnç düşer. Aynı voltajda daha çok akım akar.
+
+**USB bağlantısının riski** · Bilgisayar şebekeye bağlıdır. Bir arıza olursa şebeke akımı kablo üstünden vücuda ulaşabilir.
+
+**Sabit gerilimde direnç iki katına çıkınca** · Akım yarıya iner (I = V / R).

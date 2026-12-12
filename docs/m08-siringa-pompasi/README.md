@@ -52,10 +52,10 @@ Simülatörde şırınga çapını değiştirerek hacim hatasını gözleyebilir
 
 Bu ders klinik uygunluk değerlendirmesi içermez. Model hesabının doğrulanması ile fiziksel akışın ölçülmesi ayrı kontrollerdir.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Gövdeyi hangi parça sabitler? Şırınga yatağı.
-2. Motor hareketini doğrusal harekete ne çevirir? Vida ve itici düzeni.
-3. Hacim hesabında hangi çap kullanılır? Şırınganın iç çapı.
-4. Tıkanmada hangi grafiği izlersin? Hat basıncını.
-5. Masa deneyinde hortum nereye gider? Su toplama kabına.
+Şırınga yatağı gövdeyi sabit tutar. Vida ve itici düzeni motorun dönüşünü doğrusal harekete çevirir.
+
+Hacim hesabında şırınganın iç çapı kullanılır. Hat basıncı grafiği tıkanmanın etkisini gösterir.
+
+Bu düzenek yalnızca su ile masa deneyi içindir. Hortumun ucu su toplama kabına gider.

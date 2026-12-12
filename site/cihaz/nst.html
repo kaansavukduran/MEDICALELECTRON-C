@@ -56,7 +56,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
       <div class="crumb" data-icon="back"><a href="../index.html#oda-dogum">Kadın doğum</a></div>
       <h1 id="title">NST cihazı</h1>
       <div class="progress-row">
-        <button id="practice" hidden aria-pressed="false">Kendin kur</button>
+        <button id="practice" hidden aria-pressed="false">Birlikte kur</button>
         <div class="prog"><input id="progress" type="range" min="1" step="1" aria-label="Ders adımını seç"><span id="counter" role="status"></span></div>
         <button id="toList" data-icon="list" hidden>Listeye dön</button>
         <span id="sheet" role="status"></span>
@@ -75,8 +75,6 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
     <div class="actions" role="group" aria-label="Ders akışı">
       <button id="prev" data-step="prev" data-icon="left">Önceki</button>
       <button id="resume" hidden>Derse dön</button>
-      <button id="retry" hidden>Tekrar dene</button>
-      <span id="hint" role="status" hidden>Bir yanıt seç</span>
       <button id="next" data-step="next"><span></span><i data-icon="right"></i></button>
     </div>
   </section>
@@ -126,7 +124,7 @@ import { devicePartsQ } from "../app/device-make.js";
 const TITLE = "NST cihazı: gerçek cihazın parçaları";
 const PARTS = devicePartsQ("nst");
 const MOTIONS = [];
-const page = {"id":"nst","kit":false,"ward":true,"ad":"NST cihazı","lesson":{"contexts":[["Kadın doğum","Fetal kalp hızını zaman içinde kaydeder."],["Gebelik izlem","Hareket işaretleri ve rahim aktivitesiyle ilişkiyi gösterir."]],"steps":[["unit1","Kayıt konsolu","Örnek kaydın kimlik ve saatini kontrol et."],["unit2","Ultrason algılayıcısı","Anne nabzıyla karışma olasılığını ekibe bildir."],["unit3","Toko algılayıcısı","İki kanalı etiketlerine göre ayır."],["unit4","Çift izli gösterge","Sinyal kaybı işaretlerini bul. Klinik yorumu uzman yapar."]],"scenario":{"part":"unit4","question":"İzde boşluk var. Ne söylenebilir?","answers":["Kesin kalp durması","Sinyal kalitesi doğrulanmalı"],"correct":1,"why":"Kayıp sinyal tek başına fizyolojik durumu göstermez. Ekibe hemen bildir."},"question":"Toko kanalı hangisini izler?","answers":["Rahim aktivitesini","Fetal kalp hızını"],"correct":0,"why":"Dış toko algılayıcısı göreli mekanik değişimi kaydeder."},"clinical":true,"next":{"id":"fetaldoppler","ad":"Fetal Doppler"},"nextKit":null};
+const page = {"id":"nst","kit":false,"ward":true,"ad":"NST cihazı","lesson":{"contexts":[["Kadın doğum","Fetal kalp hızını zaman içinde kaydeder."],["Gebelik izlem","Hareket işaretleri ve rahim aktivitesiyle ilişkiyi gösterir."]],"steps":[["unit1","Kayıt konsolu","Örnek kaydın kimlik ve saatini kontrol et."],["unit2","Ultrason algılayıcısı","Anne nabzıyla karışma olasılığını ekibe bildir."],["unit3","Toko algılayıcısı","İki kanalı etiketlerine göre ayır."],["unit4","Çift izli gösterge","Sinyal kaybı işaretlerini bul. Klinik yorumu uzman yapar."]],"example":{"part":"unit4","title":"Kayıtta boşluk","text":"Kayıp sinyal tek başına fizyolojik durumu göstermez. Ekibe hemen bildir."},"summary":"Dış toko algılayıcısı göreli mekanik değişimi kaydeder."},"clinical":true,"next":{"id":"fetaldoppler","ad":"Fetal Doppler"},"nextKit":null};
 for (const part of PARTS) {
   const entry = production(page.kit ? page.kitId : page.id,part.id);
   if (!entry?.process || !entry?.check) throw Error("Üretim örneği eksik: "+part.id);
@@ -325,13 +323,6 @@ function cardHTML(d) {
       ${s.links?.length ? `<p style="margin-top:8px">${s.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(" · ")}</p>` : ""}</section>`;
   }
 
-  const other = PARTS.slice(i+1).concat(PARTS.slice(0,i)).find(o=>o.name!==d.name && o.plain!==d.plain);
-  if (other) {
-    const options = Math.random()<.5 ? [other,d] : [d,other];
-    h += `<section data-challenge><h3>Parçayı bul</h3><p>${esc(d.plain)}</p><p class="muted">Modelde dokun veya adını seç.</p>
-      ${options.map((o,j)=>`<button class="answer" data-guess="${esc(o.id)}"><span>${j?"B":"A"}</span>${esc(o.name)}</button>`).join("")}
-      <p role="status"></p></section>`;
-  }
   return h;
 }
 const card = $("#card");
@@ -364,7 +355,6 @@ card.addEventListener("click", async (e) => {
 
 function select(id) {
   repaint = true;
-  S.finding = false;
   S.sel = id;
   for (const [k, p] of P) p.btn.setAttribute("aria-current", k === id ? "true" : "false");
   const reading = S.tab === "card" && !!id;
@@ -441,12 +431,7 @@ let downAt = null;
 canvas.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; camGoal = null; });
 canvas.addEventListener("pointerup", (e) => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
-  if (S.drill==="pick" || S.drill==="fit") {
-    if (document.body.classList.contains("expanded")) $("#full").click();
-    return panel.hint();
-  }
   const id = pick(e);
-  if (S.finding) { if (id) panel.guess(id); return; }
   if (!id && S.tab !== "card") return;
   if (id && document.body.classList.contains("expanded")) $("#full").click();
   if (id) showTab("card");
@@ -457,7 +442,7 @@ canvas.addEventListener("pointermove", (e) => {
   if (e.buttons) { tip.hidden = true; return; }
   const id = pick(e); S.hover = id;
   canvas.style.cursor = id ? "pointer" : "grab";
-  if (id && !S.finding) { tip.hidden = false; tip.textContent = `${P.get(id).def.name} · ${MODES[P.get(id).def.make?.mode || "buy"].t}`; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 12 + "px"; }
+  if (id) { tip.hidden = false; tip.textContent = `${P.get(id).def.name} · ${MODES[P.get(id).def.make?.mode || "buy"].t}`; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 12 + "px"; }
   else tip.hidden = true;
 });
 canvas.addEventListener("pointerleave", () => { tip.hidden = true; S.hover = null; });
@@ -465,15 +450,15 @@ canvas.addEventListener("pointerleave", () => { tip.hidden = true; S.hover = nul
 // Toolbar
 const slider = $("#explode");
 function showSeparation() {
-  const choosing = S.drill==="pick" || S.drill==="fit";
+  const choosing = S.drill==="fit";
   const fixed = S.step!==null && !P.get(S.sel).dir.lengthSq();
   const connect = card.querySelector("[data-connect]");
   if (connect) connect.textContent = S.explodeGoal > .5 ? "Yerine oturt" : "Parçaları ayır";
   slider.disabled = fixed || choosing;
   $("#socket").hidden = S.drill!=="fit";
   if (choosing) {
-    $("#btnExplode").disabled = S.drill==="pick";
-    $("#btnExplode span").textContent = S.drill==="fit" ? "Yerleştir" : "Parçayı seç";
+    $("#btnExplode").disabled = false;
+    $("#btnExplode span").textContent = "Yerleştir";
     return;
   }
   $("#btnExplode").disabled = fixed;
@@ -591,12 +576,12 @@ function frame(now) {
   for (const [id, p] of P) {
     // assembly step: parts after the current step are not on the model yet
     const built = S.step === null || stepIndex.get(id) <= S.step;
-    const fadeGoal = S.finding ? 1 : (!p.vis && S.tab === "card") || !built ? 0 : S.step !== null || S.tab === "use" ? (S.isolate && S.sel && S.sel !== id ? 0 : 1)
+    const fadeGoal = (!p.vis && S.tab === "card") || !built ? 0 : S.step !== null || S.tab === "use" ? (S.isolate && S.sel && S.sel !== id ? 0 : 1)
       : S.sel && S.sel !== id ? (S.isolate ? 0 : 0.28) : 1;
     p.fade = follow(p.fade, fadeGoal, 8 * rate, dt);
     if (p.fade !== fadeGoal) repaint = true;
     p.obj.visible = built && p.fade > 0.02;
-    const hot = S.hover === id || (!S.finding && S.sel === id);
+    const hot = S.hover === id || S.sel === id;
     for (const m of p.meshes) {
       const mt = S.color ? m.userData.code : m.userData.real;
       if (m.material !== mt) m.material = mt;
@@ -606,7 +591,7 @@ function frame(now) {
       HL.set(p.def.color).multiplyScalar(hot ? (S.hover === id ? 0.3 : 0.16) : 0);
       if (mt.emissive) mt.emissive.copy(HL); // proje eki: ekran malzemesi (MeshBasicMaterial) emissive taşımaz
     }
-    const show = !S.finding && S.drill!=="pick" && S.drill!=="fit" && S.labels && p.obj.visible && p.fade > 0.5 && ((S.explode > 0.35 && S.step === null) || S.sel === id || S.hover === id);
+    const show = S.labels && p.obj.visible && p.fade > 0.5 && ((S.explode > 0.35 && S.step === null) || S.sel === id || S.hover === id);
     if (show) {
       p.lbl.classList.toggle("active", S.sel === id);
       const b = boundsOf(p.obj); tmp.set((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2).project(camera);

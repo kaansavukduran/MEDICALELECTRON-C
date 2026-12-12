@@ -101,17 +101,14 @@ OLMAZSA
 NEDEN
 - Simülatör, model ve notebook aynı hesabı kullanır. Simülatörde gördüğün davranışı donanımda da göreceksin.
 
-## Kendini sına
+## Ders özeti
 
-1. S1 neden S2'den önce gelir?
-2. Kalp hızı 60 atım/dk iken sistol ve diyastol yaklaşık kaç saniyedir?
-3. Örnekleme frekansı 2000 Hz ise ölçülebilen en yüksek frekans kaçtır?
-4. Spektrogramda dikey eksen neyi gösterir?
-5. 20 dB fark güçte kaç kat farktır?
+**Kalp seslerinin sırası** · S1 karıncık kasılmasının başında, S2 sonunda oluşur. Kasılma önce başlar.
 
-Cevap anahtarı
-1. S1 karıncık kasılmasının başında, S2 sonunda oluşur. Kasılma önce başlar.
-2. Sistol yaklaşık 0,3 s, diyastol yaklaşık 0,7 s.
-3. 1000 Hz (Nyquist: örnekleme frekansının yarısı).
-4. Frekansı.
-5. 100 kat.
+**Dakikada 60 atım** · Sistol yaklaşık 0,3 s, diyastol yaklaşık 0,7 s.
+
+**2000 Hz örneklemede üst sınır** · 1000 Hz (Nyquist: örnekleme frekansının yarısı).
+
+**Spektrogramın dikey ekseni** · Frekansı.
+
+**20 dB farkın güç oranı** · 100 kat.

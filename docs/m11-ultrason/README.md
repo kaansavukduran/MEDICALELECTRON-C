@@ -41,12 +41,12 @@ Klinik cihazda dizi prob, elektronik hüzme yönlendirme ve Doppler ölçümü b
 
 PLAN.md IEC 60601-2-37'yi listeler. Buradaki yazılım mesafe geometrisini doğrular. Akustik çıkışın klinik uygunluğu ölçülmez.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Yankı neden iki yolu kapsar? Ses hedefe gidip geri döner.
-2. Sıfır süre kaydı nasıl yorumlanır? Zaman aşımıdır.
-3. Açı neden gereklidir? Mesafenin hangi yönde olduğunu gösterir.
-4. Gölgede kalan yüzey neden görünmez? İlk yansıtıcı önce yankı verir.
-5. Metal veya yumuşak yüzey aynı yankıyı verir mi? Yansıma ve soğurma özellikleri farklıdır.
+Yankı süresi sesin gidiş ve dönüşünü kapsar. Geçerli yankı yoksa mesafe de bilinmez.
+
+Açı ile mesafe birlikte noktanın konumunu belirler. Görüşü kapanan yüzeyler haritada eksik kalabilir.
+
+Yüzeyin malzemesi ve yönü geri dönen sesin gücünü etkiler.
 
 Gerçek masa taraması okuyucu doğrulaması bekliyor.

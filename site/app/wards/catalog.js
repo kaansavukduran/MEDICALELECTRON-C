@@ -3,7 +3,7 @@
 // T üst, F ön, R sağ, L sol, B arka. İlk parça sıfır düzleminde kalır.
 const faces = {D:[1,-1,0,2,"alt"], T:[1,1,0,2,"üst"], F:[2,1,0,1,"ön"], R:[0,1,2,1,"sağ"],
   L:[0,-1,2,1,"sol"], B:[2,-1,0,1,"arka"]};
-export function instrument(id, ad, contexts, components, situation, review) {
+export function instrument(id, ad, contexts, components, situation, summary) {
   const parts = [];
   const extent = Math.max(...components.flatMap(c=>c.slice(2,5)));
   for (const [name,shape,w,h,d,mount,plain,task] of components) {
@@ -26,10 +26,9 @@ export function instrument(id, ad, contexts, components, situation, review) {
       throw Error(id+" parça yerleşimi: "+name);
     parts.push({key,name,shape,size,position,out,parent:parent?.key,face,plain,task});
   }
-  const [index,...first]=situation;
-  const question=([question,a,b,correct,why])=>({question,answers:[a,b],correct,why});
+  const [index,title,text]=situation;
   const steps=parts.map(p=>[p.key,p.name,p.task]);
-  const lesson={contexts,steps,scenario:{part:parts[index-1].key,...question(first)},...question(review)};
+  const lesson={contexts,steps,example:{part:parts[index-1].key,title,text},summary};
   return {id,ad,parts,lesson,klinikte:contexts[0][1]+" "+contexts[1][1]};
 }
 

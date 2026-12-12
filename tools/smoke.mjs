@@ -102,19 +102,19 @@ async function checkFirstLesson(browser) {
     await page.keyboard.press("c");
     if (!await page.evaluate(()=>window.__exploded.S.color)) throw Error("Model kısayolu çalışmıyor");
     for (const id of ["govde","kapak","etiket"]) {
-      await tap('[data-piece="'+id+'"]');
+      await page.waitForFunction(k=>window.__exploded.S.sel===k && window.__exploded.S.drill==="fit",id);
       await tap(id==="kapak" ? "#socket" : "#btnExplode");
       await advance();
     }
     for (let i=0; i<=clinical.numunekabi.steps.length; i++) await advance();
-    for (const exercise of [clinical.numunekabi.scenario,clinical.numunekabi]) {
-      await tap('[data-answer="'+exercise.correct+'"]');
+    for (const text of [clinical.numunekabi.example.text,clinical.numunekabi.summary]) {
+      if (!(await page.locator("#use").textContent()).includes(text)) throw Error("Örnek veya özet görünmüyor");
       await advance();
     }
     await page.waitForURL("**/cihaz/atesolcer.html#montaj/1");
     await page.goto(BASE+"kullanim.html");
     const result = await page.locator("[data-lesson=numunekabi] small").textContent();
-    if (!result.includes("Montaj") || !result.includes("Vaka ve pratik")) throw Error("Ders kaydı listede yok");
+    if (!result.includes("Montaj") || !result.includes("Ders okundu")) throw Error("Ders kaydı listede yok");
   } finally { await ctx.close(); }
 }
 
@@ -131,7 +131,7 @@ await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 const BASE = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
 let fail = 0;
-try { await checkFirstLesson(browser); console.log("320px ilk montaj, vaka, pratik ve sıradaki ders geçti"); }
+try { await checkFirstLesson(browser); console.log("320px ilk montaj, örnek, özet ve sıradaki ders geçti"); }
 catch (error) {
   fail++;
   console.error("::error::İlk ders geçişi başarısız "+error.message.split("\n")[0]);
@@ -158,6 +158,8 @@ for (const width of [1280, 390]) {
       const target = join(dirname(file), h.split("#")[0]);
       if (!existsSync(target)) errors.push("kırık bağlantı: " + h);
     }
+    if (await page.locator("[data-piece],[data-answer],[data-guess],[data-challenge]").count())
+      errors.push("Sınama arayüzü kaldı");
     if (info.fold) errors.push("Açılır ayrıntı bulundu");
     if (info.tall) errors.push("Sayfa telefon ekranından taşıyor");
     if (info.side) errors.push("yatay kaydırma var");
@@ -222,9 +224,8 @@ for (const width of [1280, 390]) {
         };
         $("#tabBuild").click();
         $("#practice").click();
-        const good = [...document.querySelectorAll("[data-piece]")].find(b=>b.dataset.piece===S.sel);
-        if (!good || S.drill!=="pick") return problems.concat("Montaj seçimi yok");
-        good.click();
+        if ($("[data-piece],[data-answer],[data-guess],.answer,[data-challenge]")) problems.push("Ders yanıt istiyor");
+        if (next.hidden || next.disabled) problems.push("Montajda ilerleme engellendi");
         if (S.drill!=="fit") problems.push("Yerleştirme başlamadı");
         $("#socket").click();
         const saved = () => JSON.parse(localStorage.getItem("tca-ders-1:"+location.pathname.split("/").pop().slice(0,-5)));
@@ -266,24 +267,15 @@ for (const width of [1280, 390]) {
           finishPage();
         }
         next.click();
-        if (S.sel!==lesson.scenario.part || !$(".answer")) return problems.concat("Vaka parçası eksik");
-        $('[data-answer="'+(1-lesson.scenario.correct)+'"]').click();
+        if (S.sel!==lesson.example.part || !$("#use").textContent.includes(lesson.example.text))
+          return problems.concat("Açıklamalı örnek eksik");
+        if ($("#progress").max!==String(lesson.steps.length+3)) problems.push("Özet adımına geçilemiyor");
         finishPage();
-        if ($("#retry").hidden || !next.disabled) problems.push("Hatalı kararla geçiş");
-        $("#retry").click();
-        $('[data-answer="'+lesson.scenario.correct+'"]').click();
-        finishPage();
-        if (next.disabled || !$(".feedback")) return problems.concat("Vaka sonucu eksik");
+        if (next.hidden || next.disabled) problems.push("Örnekten özete geçilemiyor");
         next.click();
-        if (!$(".answer")) return problems.concat("Pratik sorusu eksik");
-        if (!next.hidden || $("#hint").hidden) problems.push("Yanıt öncesinde geçiş sunuldu");
-        $('[data-answer="'+(1-lesson.correct)+'"]').click();
+        if (!$("#use").textContent.includes(lesson.summary)) problems.push("Özet eksik");
         finishPage();
-        if (!next.hidden || $("#retry").hidden || !$(".feedback")) problems.push("Yanlış yanıta geri bildirim yok");
-        $("#retry").click();
-        $('[data-answer="'+lesson.correct+'"]').click();
-        finishPage();
-        if (!saved()?.passed) problems.push("İki doğru yanıt kaydedilmedi");
+        if (!saved()?.completed) problems.push("Okunan ders kaydedilmedi");
         if (!visible() || next.disabled) problems.push("Sonraki derse geçilemiyor");
         return problems;
       }, lesson);

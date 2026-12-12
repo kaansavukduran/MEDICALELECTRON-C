@@ -99,17 +99,14 @@ BAŞARI KONTROLÜ
 NEDEN
 - Bu depoda okuyucu kodu değiştirmez. Sadece `config.h` içindeki sayıları değiştirir (PLAN.md E2).
 
-## Kendini sına
+## Ders özeti
 
-1. Firmware nedir?
-2. ESP32'nin ADC'si 3,3 V için hangi sayıyı verir?
-3. Ham değer 2048 ise voltaj yaklaşık kaçtır?
-4. Program yüklenirken neden sensör vücuttan ayrı olmalıdır?
-5. `SAMPLE_HZ = 50` ne demektir?
+**Firmware** · Kartın içinde çalışan programdır.
 
-Cevap anahtarı
-1. Kartın içinde çalışan programdır.
-2. 4095.
-3. 2048 × 3,3 / 4095 ≈ 1,65 V.
-4. USB kablosu bilgisayarı ve dolayısıyla şebekeyi devreye bağlar. Arızada akım vücuda ulaşabilir.
-5. Kart saniyede 50 ölçüm alır.
+**12 bitlik en büyük kod** · 4095.
+
+**2048 kodunun ideal karşılığı** · 2048 × 3,3 / 4095 ≈ 1,65 V.
+
+**Yükleme sırasında vücut bağlantısı** · USB kablosu bilgisayarı ve dolayısıyla şebekeyi devreye bağlar. Arızada akım vücuda ulaşabilir.
+
+**SAMPLE_HZ = 50** · Kart saniyede 50 ölçüm alır.

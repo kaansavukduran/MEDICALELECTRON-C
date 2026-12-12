@@ -42,10 +42,10 @@ Hounsfield ölçeği, X-ışını zayıflamasını su referansına bağlar. Masa
 
 IEC 60601-2-44 klinik BT donanımının güvenliğini ve temel performansını kapsar. Masa deneyinin kabulü, bilinen bir numunedeki eksantrik bölgenin yeniden bulunmasıdır. Fiziksel deney sonucu tezgâhta kaydedilir.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Hangi eksen açıyı gösteriyor? Sinogramın satırları.
-2. Tek bir projeksiyon iç yapıyı belirler mi? Aynı gölgeyi farklı yapılar verebilir.
-3. Karanlık referansı neden gerekli? Elektronik taban düzeyini çıkarmak için.
-4. Filtre neyi iyileştirir? Basit geri izdüşümün bulanıklığını azaltır.
-5. Neden boş referans alınır? Her kanalın açık yol şiddetini ölçmek için.
+Tek projeksiyonda farklı yapılar üst üste düşebilir. Farklı açılardan toplanan veriler kesitin hesaplanmasına yardım eder.
+
+Karanlık referans sensörün arka planını, boş referans ise nesne yokken alınan ışığı gösterir.
+
+Süzgeç, geri izdüşümdeki bulanıklığı azaltmaya yardımcı olur.

@@ -41,10 +41,10 @@ Gerçek bir üretici dosyayı cihaz konfigürasyonu, tedarik kayıtları, imzal�
 
 [Klinik değerlendirme ve mevzuat dersinde](mevzuat.md) ISO 14971 risk dosyasından MDR teknik dokümantasyonuna ve Türkiye ÜTS sürecine giden yolu izle.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Prob ayrılması hangi kayda gider? R11 ve V2.
-2. CE için çalışır bir prototip yeterli mi? İlgili uygunluk değerlendirmesi ve destekleyici kanıt gerekir.
-3. Tasarım değişikliğini kim gözden geçirir? Ürün, klinik, kalite ve mühendislik sorumluları etkisine göre birlikte değerlendirir.
-4. V6 neyi inceler? Kullanıcının kritik görevleri güvenle tamamlamasını.
-5. Riski kapatmak için ne gerekir? Uygulanan kontrolün kanıtı ve artık risk kararı.
+Prob ayrılması R11 risk kaydı ve V2 doğrulamasıyla ilişkilidir. V6, kritik görevlerin güvenle tamamlanmasını inceler.
+
+Tasarım değişikliğinin etkisini ürün, klinik, kalite ve mühendislik sorumluları birlikte değerlendirir.
+
+Riskin kapatılması için kontrolün kanıtı ve artık risk kararı gerekir. CE süreci ilgili uygunluk değerlendirmesini de içerir.

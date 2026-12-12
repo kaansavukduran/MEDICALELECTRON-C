@@ -152,20 +152,17 @@ Neden: monitör, personelin hastayı görmediği anlarda hastayı izler. Alarm d
 
 Bu model bu standartları karşılamaz. Model tıbbi cihaz değildir.
 
-## h. KENDİNİ SINA
+## h. DERS ÖZETİ
 
-1. Bu modelde üç öncelik seviyesi hangi ışık ve sesle verilir?
-2. Gecikme ve histerezis alarm yorgunluğunu nasıl azaltır? Notebook'tan bir sayı ver.
-3. Onay düğmesi neyi durdurur, neyi durdurmaz? Ses kaç saniye durur?
-4. Elektrot çıkınca model hangi alarmı verir? Kalp hızı alarmı neden çalmaz?
-5. Tansiyon manşonu neden bu kutuya bağlanmaz? SYS ve DIA modele nasıl girer?
+**Modeldeki öncelikler** · YÜKSEK: kırmızı, 2,0 Hz, 8 s'de bir 10 darbe. ORTA: sarı, 0,6 Hz, 15 s'de bir 3 darbe. DÜŞÜK: camgöbeği, sürekli, 30 s'de bir 1 darbe. Değerler DOĞRULANMADI.
 
-Cevap anahtarı
-1. YÜKSEK: kırmızı, 2,0 Hz, 8 s'de bir 10 darbe. ORTA: sarı, 0,6 Hz, 15 s'de bir 3 darbe. DÜŞÜK: camgöbeği, sürekli, 30 s'de bir 1 darbe. Değerler DOĞRULANMADI.
-2. Gecikme kısa kıpırdamayı süzer. Histerezis eşik çevresindeki salınımı tek alarm yapar. "sinirda" senaryosunda bir saatte ham kip 37, akıllı kip 0 alarm verir.
-3. Sesi durdurur. Işığı ve ekrandaki alarm yazısını durdurmaz. Ses 120 s durur. Yeni bir alarm başlarsa ses daha erken döner.
-4. "EKG ELEKTRODU ÇIKTI" (DÜŞÜK). Kalp hızı 0 (değer yok) olur. Değeri olmayan parametre için fizyolojik kural çalışmaz.
-5. Manşonun pompası ve valfi ayrı güç ve ayrı güvenlik koruması ister (B1 kural 6). Değer `NIBP sys dia` komutuyla Bluetooth'tan yazılır.
+**Gecikmenin etkisi** · Gecikme kısa kıpırdamayı süzer. Histerezis eşik çevresindeki salınımı tek alarm yapar. "sinirda" senaryosunda bir saatte ham kip 37, akıllı kip 0 alarm verir.
+
+**Ses duraklatma** · Sesi durdurur. Işığı ve ekrandaki alarm yazısını durdurmaz. Ses 120 s durur. Yeni bir alarm başlarsa ses daha erken döner.
+
+**Elektrot kopması** · "EKG ELEKTRODU ÇIKTI" (DÜŞÜK). Kalp hızı 0 (değer yok) olur. Değeri olmayan parametre için fizyolojik kural çalışmaz.
+
+**Manşon ve enerji** · Manşonun pompası ve valfi ayrı güç ve ayrı güvenlik koruması ister (B1 kural 6). Değer `NIBP sys dia` komutuyla Bluetooth'tan yazılır.
 
 ## Kabul ölçütü durumu
 

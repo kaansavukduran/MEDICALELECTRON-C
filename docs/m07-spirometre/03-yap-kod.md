@@ -286,19 +286,16 @@ NEDEN
 - Model sadece artı akışı soluk verme sayar. Ters bağlı hortumlarda üfleme eksi akış olur ve test başlamaz.
 - Uzaktan üfleme vücuda değmez. Bu yüzden bu sınama güvenlidir. Gerçek üfleme ders 7.4, YAP 5'tedir.
 
-## Kendini sına
+## Ders özeti
 
-1. Bir ölçüm hangi dört durumdan geçer? Hangisinde üflememelisin?
-2. Ölçüm sürerken ekran neden yenilenmez?
-3. BTPS çarpanı ne zaman ve hangi değerlerden hesaplanır? Kalibrasyonda kaçtır?
-4. `# SONUC` satırında bitiş nedeni 3 ise ne anlarsın?
-5. Üfleyince `akis_Ls` eksi çıkarsa ne yaparsın? Neden?
+**Ölçüm sırası** · SIFIR, BEKLE, ÜFLE, BİTTİ. SIFIR durumunda (ilk 0,5 s) üflememelisin.
 
-Cevap anahtarı
-1. SIFIR, BEKLE, ÜFLE, BİTTİ. SIFIR durumunda (ilk 0,5 s) üflememelisin.
-2. Ekran ve sensör aynı I2C hattını kullanır. Ekranı çizmek hattı meşgul eder ve örnek kaçabilir.
-3. Açılışta bir kez, `config.h` içindeki oda ısısı, hava basıncı ve bağıl nemden hesaplanır. Kalibrasyonda 1'dir.
-4. TEST düğmesinden sonra 10 s içinde üfleme başlamadı.
-5. Pil anahtarını kapatır ve iki hortumu sensörde yer değiştiririm. Ağız 1 (eleğin önü) sensörün `+` ağzına gitmelidir.
+**Ölçüm boyunca ekran** · Ekran ve sensör aynı I2C hattını kullanır. Ekranı çizmek hattı meşgul eder ve örnek kaçabilir.
+
+**BTPS katsayısı** · Açılışta bir kez, `config.h` içindeki oda ısısı, hava basıncı ve bağıl nemden hesaplanır. Kalibrasyonda 1'dir.
+
+**Zaman aşımı** · TEST düğmesinden sonra 10 s içinde üfleme başlamadı.
+
+**Ters yönlü akış** · Pil anahtarını kapatır ve iki hortumu sensörde yer değiştiririm. Ağız 1 (eleğin önü) sensörün `+` ağzına gitmelidir.
 
 Sonraki ders: [7.4 Şırınga ile doğrula](04-dogrulama.md).

@@ -80,23 +80,20 @@ h1{font-size:20px;margin:5px 0 6px;line-height:1.3}
 h1,h2,h3,h4,.grp{break-after:avoid;text-wrap:balance;line-height:1.3}
 h2,#card h2{font-size:18px;font-weight:650;margin:0 0 8px}
 p{margin:0 0 10px;color:var(--fg2)}
-.part,.answer{border:1px solid var(--line);padding:10px 12px;text-align:left;width:100%;margin:0 0 10px;background:var(--bg);font-size:14px}
+.part{border:1px solid var(--line);padding:10px 12px;text-align:left;width:100%;margin:0 0 10px;background:var(--bg);font-size:14px}
 .part{border-left:3px solid var(--acc);display:grid;grid-template-columns:auto 1fr auto}
 .part svg{color:var(--acc)}
 .part small{font-size:13px;color:var(--fg2);margin-left:auto;white-space:nowrap}
 .actions{border-top:1px solid var(--line);padding:12px 18px;justify-content:space-between}
 .actions button,#repeat,#card .nav button{border-color:var(--line);padding:6px 13px}
-#next,#retry,#resume.primary{background:var(--acc);color:var(--color-accent-ink);font-weight:650}
-#next:hover,#retry:hover,#resume.primary:hover{filter:brightness(1.08)}
+#next,#resume.primary{background:var(--acc);color:var(--color-accent-ink);font-weight:650}
+#next:hover,#resume.primary:hover{filter:brightness(1.08)}
 #resume{color:var(--acc);margin-inline:auto}
 #resume.primary{margin-right:0}
-#hint{color:var(--fg2);font-size:14px;margin-right:6px}
 .result{display:flex;align-items:center;gap:8px;color:var(--acc)}
 .result svg{width:22px;height:22px}
-.answer{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:10px}
-.answer span{display:grid;place-items:center;aspect-ratio:1;background:var(--soft);color:var(--acc);font-weight:650;border-radius:50%}
 button:active:not(:disabled),#tabs>a:active{filter:brightness(1.2);box-shadow:inset 0 0 0 2px var(--acc)}
-@media (hover:hover){.part:hover,.answer:hover{border-color:var(--acc)}}
+@media (hover:hover){.part:hover{border-color:var(--acc)}}
 #info{border-top:1px solid var(--line);margin:12px 0 0;padding-top:10px}
 .caution{color:var(--fg2);font-size:13px;padding-left:10px;border-left:2px solid var(--color-line-strong)}
 
@@ -222,28 +219,6 @@ body.expanded .desk{position:fixed;inset:0;padding:0;z-index:5}
   .actions:has(#resume:not([hidden])) button{padding-inline:4px}
 }
 
-/* Dar ekranda soru ve tüm seçenekler tek bakışta okunabilsin. */
-@media(max-width:559px) and (max-height:720px){
-  body[data-quiz] main{grid-template-rows:19dvh minmax(0,1fr)}
-  body[data-quiz] #stage{margin-bottom:0}
-  body[data-quiz] :is(.bar,#bar){display:none}
-  body[data-quiz] .answer{padding:7px 10px;margin-bottom:6px}
-}
-@media(max-width:559px) and (max-height:559px),
-      (min-width:560px) and (max-width:710px) and (max-height:380px),
-      (min-width:560px) and (max-height:350px){
-  body[data-quiz] main{display:flex}
-  body[data-quiz] #learn{flex:1}
-  body[data-quiz] .desk{display:none}
-}
-@media(max-height:380px) and (min-width:560px){
-  body[data-quiz] .p-head{display:flex;gap:10px;align-items:center}
-  body[data-quiz] h1{max-width:45%;font-size:15px}
-  body[data-quiz] .progress-row{flex:1}
-  body[data-quiz] .answer{min-height:44px;padding:5px 10px;margin-bottom:4px}
-  body[data-quiz] h2{font-size:16px;margin-bottom:5px}
-  body[data-quiz] #main{margin-block:6px}
-}
 #bar #btnExplode:disabled{opacity:1;color:var(--fg2)}
 
 #toList{font-size:14px;padding:0 5px;color:var(--acc)}
@@ -256,7 +231,6 @@ body[data-view=card] .progress-row{min-height:44px}
 #practice:not([hidden]) ~ #sheet:empty{display:none}
 #socket{position:absolute;transform:translate(-50%,-50%);z-index:2;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 2px var(--acc);background:var(--acc);color:var(--color-accent-ink);font:600 27px/1 var(--font-sans);padding:0;touch-action:manipulation}
 #socket:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
-.answer.incorrect{opacity:1;border-color:var(--color-danger);text-decoration:line-through}
 @media(max-width:390px),(max-height:530px){
   .progress-row{gap:6px}
   #practice{padding-inline:2px}
@@ -279,7 +253,6 @@ body[data-view=card] .progress-row{min-height:44px}
 #card .progress-track{display:flex;gap:4px;margin:6px 0 18px}
 .progress-track i{height:4px;background:var(--line);border-radius:2px;flex:1}
 .progress-track i.filled{background:var(--acc)}
-#card .answer.correct{border-color:var(--acc)}
 .experiment{break-inside:avoid;display:grid;justify-items:center;gap:10px;margin:8px 0}
 .experiment svg{display:block;width:min(100%,280px);height:auto;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:var(--bg);border:1px solid var(--line);border-radius:12px}
 .experiment p{font-size:14px;justify-self:start}
@@ -302,15 +275,10 @@ body[data-view=card] .progress-row{min-height:44px}
   body[data-tour] #resume,body[data-tour] #next{font-size:13px}
 }
 @media(max-height:700px){
-  #card:has(section:not([hidden]) .experiment) :is(h2,.progress-track),
-  #card:has([data-challenge]:not([hidden])) .progress-track{display:none}
+  #card:has(section:not([hidden]) .experiment) :is(h2,.progress-track){display:none}
   .experiment{grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
   .experiment button{font-size:13px;padding:5px 8px}
   .experiment p{grid-column:1/-1}
-  #card [data-challenge] .answer{padding:5px 9px;margin-bottom:4px}
-  #card [data-challenge] :is(p,h3){margin-bottom:4px;font-size:14px}
-  #card [data-challenge] .muted{display:none}
-  #card [data-challenge] h3::after{content:" · Dokun veya seç"}
 }
 
 .experiment .rays,.experiment .slide{stroke:var(--acc)}

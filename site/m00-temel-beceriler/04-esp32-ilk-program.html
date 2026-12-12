@@ -224,7 +224,9 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
 <ul><li>LED daha hızlı yanıp söner.</li></ul>
 <div class="step-label" data-k="why">NEDEN</div>
 <ul><li>Bu depoda okuyucu kodu değiştirmez. Sadece <code>config.h</code> içindeki sayıları değiştirir (PLAN.md E2).</li></ul>
-<h2 id="kendini-sina">Kendini sına</h2>
-<ol><li>Firmware nedir?</li><li>ESP32'nin ADC'si 3,3 V için hangi sayıyı verir?</li><li>Ham değer 2048 ise voltaj yaklaşık kaçtır?</li><li>Program yüklenirken neden sensör vücuttan ayrı olmalıdır?</li><li><code>SAMPLE_HZ = 50</code> ne demektir?</li></ol>
-<div class="step-label" data-k="key">Cevap anahtarı</div>
-<ol><li>Kartın içinde çalışan programdır.</li><li>4095.</li><li>2048 × 3,3 / 4095 ≈ 1,65 V.</li><li>USB kablosu bilgisayarı ve dolayısıyla şebekeyi devreye bağlar. Arızada akım vücuda ulaşabilir.</li><li>Kart saniyede 50 ölçüm alır.</li></ol></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>
+<h2 id="ders-ozeti">Ders özeti</h2>
+<p><strong>Firmware</strong> · Kartın içinde çalışan programdır.</p>
+<p><strong>12 bitlik en büyük kod</strong> · 4095.</p>
+<p><strong>2048 kodunun ideal karşılığı</strong> · 2048 × 3,3 / 4095 ≈ 1,65 V.</p>
+<p><strong>Yükleme sırasında vücut bağlantısı</strong> · USB kablosu bilgisayarı ve dolayısıyla şebekeyi devreye bağlar. Arızada akım vücuda ulaşabilir.</p>
+<p><strong>SAMPLE_HZ = 50</strong> · Kart saniyede 50 ölçüm alır.</p></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>
