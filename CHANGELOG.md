@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 0.30.0 · Kaldığın yer ve tamamladığın dersler
+
+- Kullanım listesinde vaka ve pratik sorularının ikisini de doğru yanıtladığın dersleri, montajda yerleştirdiğin parça sayısını görebilirsin.
+- Kitler ayrı izlenir. İlerleme yalnız bu tarayıcıda tutulur. Yerel kayıt kapalıyken de çalışabilirsin.
+
 ## 0.29.0 · Hastane odalarını yakından incele
 
 - Odalar zemin bordürleri, pencere çerçeveleri ve bölme detayları kazandı. Acil servis ve yoğun bakımda yatak korkulukları, çekmeceler ve servis paneli yer alıyor.

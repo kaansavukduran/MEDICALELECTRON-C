@@ -270,9 +270,9 @@ function searchBox(placeholder) {
 function usagePage() {
   const cards = group => Object.entries(group).map(([id, lesson], i) => {
     const d = DEVICE_META.find(d => d.id === id);
-    return `<a href="cihaz/${id}.html#kullanim"><b>${i + 1}. ${esc(d.ad)}</b><span>${lesson.contexts.map(([name]) => esc(name)).join(" · ")}</span></a>`;
+    return `<a data-lesson="${id}" href="cihaz/${id}.html#kullanim"><b>${i + 1}. ${esc(d.ad)}</b><span>${lesson.contexts.map(([name]) => esc(name)).join(" · ")}</span><small hidden></small></a>`;
   }).join("");
-  const body = `<h1>Kullanım dersleri</h1>
+  const body = `<h1>Kullanım dersleri <small data-count="lesson"></small></h1>
 ${searchBox("Cihaz veya kullanım alanı ara")}
 <p class="intro">Klinikte yalnız yetkili personel, üretici kılavuzunu ve kurum protokolünü izler.</p>
 <h2>Hastane</h2><div class="cards">${cards(clinical)}</div>
@@ -280,9 +280,9 @@ ${searchBox("Cihaz veya kullanım alanı ara")}
   written.push(write("kullanim.html", page({ title: "Kullanım dersleri", body })));
 }
 function yapPage() {
-  const kitLink = (k) => `<a href="yap/${k.id}.html#montaj"><b>MODÜL ${k.modul} · ${esc(k.ad)}</b><span>${esc(k.ozet)}${k.durum === "oneri" ? " (parça seçimi ÖNERİ)" : ""}</span></a>`;
+  const kitLink = (k) => `<a data-lesson="${k.id}" href="yap/${k.id}.html#montaj"><b>MODÜL ${k.modul} · ${esc(k.ad)}</b><span>${esc(k.ozet)}${k.durum === "oneri" ? " (parça seçimi ÖNERİ)" : ""}</span><small hidden></small></a>`;
   const sims = SIM_ONLY.map((x) => `<li><b>MODÜL ${x.modul} · ${esc(x.ad)}</b>: ${esc(x.not)}</li>`).join("");
-  const body = `<h1>Yapım atölyesi</h1>
+  const body = `<h1>Yapım atölyesi <small data-count="kit"></small></h1>
 ${searchBox("Kit veya modül ara")}
 ${[[0, 2, "Temel devre ve sensörler"], [3, 8, "Sinyal, ölçüm ve kontrol"], [9, 15, "İleri cihaz modelleri"]].map(([lo, hi, title]) =>
   `<h2>${title}</h2><div class="cards">${KIT_META.filter(k => k.modul >= lo && k.modul <= hi).map(kitLink).join("")}</div>`).join("")}

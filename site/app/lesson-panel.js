@@ -1,3 +1,4 @@
+import { record, progressOf } from "./progress.js";
 import { remember } from "./bookmark.js";
 import { sheets } from "./sheets.js";
 const symbols={
@@ -24,7 +25,9 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   let route = "montaj", resumeSheet = 0;
   let source = null;
   let practice = false;
+  const recordId = kit ? kitId : id;
   const fitted = new Set();
+  let completedBuild = false;
 
   const hasKit = () => route === "kit" && kitId;
   const next = () => hasKit() ? page.nextKit : page.next;
@@ -72,6 +75,8 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     build = state.build ?? (hash === "kullanim-montaj" ? ORDER.length-1 : 0);
     use = state.use ?? 0;
     caseAnswer = state.caseAnswer ?? null;
+    if (hash.startsWith("kullanim") && n>=last && caseAnswer===null && progressOf(id).passed)
+      caseAnswer = scenario.correct;
     answer = state.answer ?? null;
 
     resume = state.resume || resume;
@@ -151,6 +156,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     const warnings = [...new Set([d.warn,m.safety].filter(Boolean))];
     $("#build").innerHTML = `
       <h2 class="${practice ? "result" : ""}">${practice ? icon("done")+esc(d.name)+" yerinde" : esc(d.action || d.name)}</h2>
+      ${practice && completedBuild && build===ORDER.length-1 ? "<p>Montaj tamamlandı. Tüm parçaları yerleştirdin.</p>" : ""}
       <p>${esc(d.step || m.joins || d.plain)}</p>
       ${part(d)}
       ${d.step && m.joins && d.step !== m.joins ? "<p>"+esc(m.joins)+"</p>" : ""}
@@ -175,7 +181,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
       const success = response===expected;
       body = response===null ? `<h2>${esc(question)}</h2>
         ${answers.map((a,i)=>`<button class="answer" data-answer="${i}"><span aria-hidden="true">${String.fromCharCode(65+i)}</span>${esc(a)}</button>`).join("")}
-        ` : `<h2 class="result">${icon(success ? "done" : "info")}${success ? (inCase() ? "Doğru karar" : "Doğru, ders tamamlandı") : "Yanıtını gözden geçir"}</h2>
+        ` : `<h2 class="result">${icon(success ? "done" : "info")}${success ? (inCase() ? "Doğru karar" : "2 / 2 doğru · Ders tamamlandı") : "Yanıtını gözden geçir"}</h2>
           <p class="feedback">${esc(why)}</p>
           ${success && !inCase() ? `<p>${next() ? "Sıradaki ders · "+esc(next().ad) : "Bu dizinin son dersini tamamladın."}</p>
           <button id="repeat">Dersi tekrarla</button>` : ""}`;
@@ -207,7 +213,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
       build = Math.min(ORDER.length-1, n ?? build);
       assembly();
     } else if (name === "use") {
-      use = Math.min(last,n ?? use);
+      use = Math.min(caseAnswer===scenario.correct ? last : caseIndex,n ?? use);
       usage();
     } else {
       select(null);
@@ -231,7 +237,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   };
   $("#practice").onclick = () => {
     practice = !practice;
-    if (practice) fitted.clear();
+    if (practice) { fitted.clear(); completedBuild=false; }
     open("build");
   };
   function hint() {
@@ -258,6 +264,8 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     if (S.drill!=="fit") return;
     if (document.body.classList.contains("expanded")) $("#full").click();
     fitted.add(S.sel);
+    const data = record(recordId,S.sel,ORDER);
+    completedBuild = fitted.size===ORDER.length || data.parts.length===ORDER.length;
     open("build");
     $("#build h2").tabIndex=-1;
     $("#build h2").focus({preventScroll:true});
@@ -265,7 +273,10 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   $("#socket").onclick = place;
   function respond(value) {
     if (inCase()) caseAnswer = value;
-    else answer = value;
+    else {
+      answer = value;
+      if (answer===correct && caseAnswer===scenario.correct) record(id);
+    }
     open("use", use);
     $("#use h2").tabIndex = -1;
     $("#use h2").focus({preventScroll:true});

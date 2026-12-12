@@ -1,3 +1,4 @@
+import { showProgress } from "./progress.js";
 import { sheets } from "./sheets.js";
 
 const screen = matchMedia("(max-width:860px), (max-height:530px) and (pointer:coarse)");
@@ -86,6 +87,13 @@ if (search) {
   const groups = [...main.querySelectorAll(".cards")];
   const cards = groups.flatMap(group=>[...group.querySelectorAll("a")]);
   const texts = cards.map(card=>norm(card.innerText));
+  function updateProgress() {
+    showProgress(cards, main.querySelector("[data-count]"));
+    book.show(book.index);
+  }
+  showProgress(cards, main.querySelector("[data-count]"));
+  addEventListener("pageshow",updateProgress);
+  addEventListener("storage",updateProgress);
   search.hidden = false;
   input.value = history.state?.query || "";
   function filter(reset) {

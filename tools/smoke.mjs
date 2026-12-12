@@ -163,6 +163,8 @@ for (const width of [1280, 390]) {
         good.click();
         if (S.drill!=="fit") problems.push("Yerleştirme başlamadı");
         $("#socket").click();
+        const saved = () => JSON.parse(localStorage.getItem("tca-ders-1:"+location.pathname.split("/").pop().slice(0,-5)));
+        if (!saved()?.parts?.includes(S.sel)) problems.push("Montaj kaydı eksik");
         if (S.drill!=="done" || S.explodeGoal!==0) problems.push("Parça yerine oturmadı");
         $("#practice").click();
         for (let n=0;n<ORDER.length;n++) {
@@ -211,6 +213,7 @@ for (const width of [1280, 390]) {
         $("#retry").click();
         $('[data-answer="'+lesson.correct+'"]').click();
         finishPage();
+        if (!saved()?.passed) problems.push("İki doğru yanıt kaydedilmedi");
         if (!visible() || next.disabled) problems.push("Sonraki derse geçilemiyor");
         return problems;
       }, lesson);
