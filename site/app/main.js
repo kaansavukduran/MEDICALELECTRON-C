@@ -5,7 +5,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { lastLesson } from "./bookmark.js";
 import { mapMarkers } from "./markers.js";
-import { buildHospital } from "./hospital.js";
+import { buildHospital, buildWardFloor } from "./hospital.js";
 import { DEVICES, tickScreens } from "./devices.js";
 
 const DATA = JSON.parse(document.getElementById("hastane-data").textContent);
@@ -46,8 +46,29 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.maxPolarAngle = Math.PI * 0.495;
 
-const { root: hospital, rooms, devices, shell } = buildHospital(ROOMS);
-scene.add(hospital);
+const levels = [...new Set(ROOMS.map(r=>r.floor || 0))];
+const buildings = new Map();
+let hospital, rooms, devices, shell, floor, activeRooms;
+function useFloor(number) {
+  if (floor===number) return;
+  if (hospital) {
+    clearHover();
+    leaveInspect();
+    scene.remove(hospital);
+  }
+  floor=number;
+  activeRooms=ROOMS.filter(r=>(r.floor||0)===floor);
+  if (!buildings.has(floor)) buildings.set(floor, floor ? buildWardFloor(activeRooms) : buildHospital(activeRooms));
+  ({root:hospital, rooms, devices, shell}=buildings.get(floor));
+  scene.add(hospital);
+  hospital.updateMatrixWorld(true);
+  for(const [id,obj] of Object.entries(devices)){
+    const bounds=new THREE.Box3().setFromObject(obj);
+    const point=bounds.getCenter(new THREE.Vector3());
+    point.y=bounds.max.y;
+    devicePoints[id]=point;
+  }
+}
 
 // İnceleme sahnesi: cihaz tek başına, döner tabla üstünde.
 const stage = new THREE.Group();
@@ -81,12 +102,17 @@ function pose(target, dir, halfWidth, halfHeight) {
   return [target.clone().addScaledVector(dir.normalize(),distance),target];
 }
 function overviewPose() {
+  if(floor) {
+    const cols=Math.min(3,activeRooms.length), rows=Math.ceil(activeRooms.length/cols);
+    return pose(new THREE.Vector3(0,.6,.2),new THREE.Vector3(0,2,1),cols*3.6,rows*2.55+1.7);
+  }
   const narrow = camera.aspect < 1.05;
   return pose(new THREE.Vector3(0,.18,1.22), narrow ? new THREE.Vector3(0,2.6,1) : new THREE.Vector3(.64,1.32,1),
     narrow ? 11.1 : 13.6, narrow ? 10.9 : 10.65);
 }
 function roomPose(id) {
   const c = rooms[id].center.clone();
+  if (floor) return pose(c.add(new THREE.Vector3(0,.6,.32)),new THREE.Vector3(.09,1.2,1),3.82,3.48);
   const focus = {
     poliklinik: [-1.5,.8,-.8,1.7], atolye: [-1.4,.95,-.2,1.95], solunum: [-1,.75,-.7,1.8],
     acil: [1.05,.85,-.2,2.6], laboratuvar: [-.85,.94,-.25,3.45]
@@ -201,13 +227,6 @@ canvas.addEventListener("pointerup", (e) => {
 function clearHover() { if (state.hover) highlight(state.hover.obj, false); state.hover = null; tip.hidden = true; }
 const markers = mapMarkers($("#markers"), $("#leaders"), highlight);
 const devicePoints = {};
-hospital.updateMatrixWorld(true);
-for (const [id,obj] of Object.entries(devices)) {
-  const bounds = new THREE.Box3().setFromObject(obj);
-  const point = bounds.getCenter(new THREE.Vector3());
-  point.y = bounds.max.y;
-  devicePoints[id] = point;
-}
 function mapMode(selected) {
   clearHover();
   leaveInspect();
@@ -224,7 +243,7 @@ function mapMode(selected) {
 function showHospital() {
   mapMode(null);
   panel("Bir oda seç",overviewHtml());
-  markers.set(ROOMS.map(({id,ad}) => ({
+  markers.set(activeRooms.map(({id,ad}) => ({
     id, name: ad.split(" (")[0], point:rooms[id].center.clone().setY(1.05), obj:rooms[id].floor
   })), false);
   frameView();
@@ -232,7 +251,7 @@ function showHospital() {
 function showRoom(id) {
   mapMode(id);
   const room = ROOMS.find(r => r.id === id);
-  panel(room.ad, roomHtml(room), ["#", "Hastane"]);
+  panel(room.ad, roomHtml(room), [floor ? "#kat-"+floor : "#", floor ? floor+". kat" : "Hastane"]);
   markers.set(room.cihazlar.filter(c => c.id).map(({id,ad}) => ({
     id, name:ad.split(" (")[0], point:devicePoints[id], obj:devices[id]
   })), true);
@@ -304,6 +323,9 @@ function panel(title,html,back) {
   repaint = true;
   $(".app").dataset.mode = state.mode;
   $("#place").textContent = title;
+  const nav=$("#floors");
+  nav.hidden=state.mode!=="hastane";
+  if (!nav.hidden) nav.innerHTML=levels.map(n=>`<a href="#kat-${n}" ${n===floor?'aria-current="page"':""}>${n?n+". kat":"Giriş"}</a>`).join("");
   $("#back").hidden = !back;
   if (back) {
     $("#back").href = back[0];
@@ -315,6 +337,7 @@ function panel(title,html,back) {
   $("#place").focus({preventScroll:true});
 }
 function moduleLink(no, label = `Modül ${no} rehberi`) {
+  if (no===undefined) return '<a href="rehber.html#ekipman">Rehber</a>';
   const m = moduleOf(no);
   return m.durum === "hazir" ? `<a href="${m.slug}/index.html">${label}</a>` : "";
 }
@@ -363,6 +386,8 @@ ${moduleLink(d.modul,"Rehber")}</nav>`;
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 function route() {
   const h = location.hash.slice(1);
+  const wanted = ROOMS.find(r=>h==="oda-"+r.id || r.cihazlar.some(c=>c.id && h==="cihaz-"+c.id));
+  useFloor(wanted?.floor || levels.find(n=>h==="kat-"+n) || 0);
   if (h.startsWith("oda-") && Object.hasOwn(rooms,h.slice(4))) showRoom(h.slice(4));
   else if (h.startsWith("cihaz-") && Object.hasOwn(DEVICES,h.slice(6))) showDevice(h.slice(6));
   else showHospital();
@@ -443,5 +468,5 @@ renderer.setAnimationLoop(() => {
 window.__hastane = {
   state, go, camera, controls, VIEW_LIMIT,
   get moving() { return !!fly; },
-  devices
+  get devices(){return devices;}
 };

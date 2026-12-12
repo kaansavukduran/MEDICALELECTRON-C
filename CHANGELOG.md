@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 1.1.0 · Muayene ve temel ölçüm
+
+- Yeni birinci katta otoskop, oftalmoskop, refleks çekici, glukometre ve medikal tartı var.
+- Parçaları sanal modelde yerleştir, kullanım amaçlarını karşılaştır ve iki kararı gerekçesiyle incele. Küçük araçlar oda görünümünde büyütülmüştür.
+
 ## 1.0.0 · Tıbbi Cihaz Atölyesi
 
 - 26 cihaz ve araç, 14 kit, 17 modül. Rehberli montaj, Kendin kur, kullanım vakaları ve pratik soruları aynı akışta.

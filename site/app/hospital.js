@@ -205,3 +205,50 @@ export function buildHospital(ROOMS) {
   return { root, rooms, devices, shell };
 }
 function std2(color, roughness = 0.8) { return new THREE.MeshStandardMaterial({ color, roughness }); }
+
+// Kat değiştirilene kadar diğer katların geometrisini oluşturma.
+// Küçük araçlar yalnız oda görünümünde teşhir tablasında büyütülür.
+export function buildWardFloor(list) {
+  const root=new THREE.Group(),shell=new THREE.Group(),rooms={},devices={};
+  root.add(shell);
+  const cols=Math.min(3,list.length),rows=Math.ceil(list.length/cols);
+  const map=flooring(), walls=std2(0xe3eeee), edge=std2(0x476663);
+  list.forEach((room,index)=>{
+    const group=new THREE.Group(), frame=new THREE.Group();
+    const row=Math.floor(index/cols), count=Math.min(cols,list.length-row*cols);
+    const x=(index%cols-(count-1)/2)*RW,z=(row-(rows-1)/2)*RD;
+    group.position.set(x-RW/2,0,z-RD/2);
+    group.userData.room=room.id;
+    const tile=std2([0xcae3e8,0xe4ddcc,0xc5e2d7,0xded7e9][index%4]);
+    tile.map=map;
+    const floor=box(RW-.04,.02,RD-.04,tile,RW/2,.01,RD/2);
+    group.add(floor,frame,box(RW-.02,.24,RD-.02,edge,RW/2,-.12,RD/2,.045));
+    for(const s of [-1,1]) {
+      group.add(box(RW*.38,1.1,.1,walls,RW*(.5+s*.31),.55,0),
+        box(.1,1.1,RD*.38,walls,0,.55,RD*(.5+s*.31)));
+    }
+    trim(frame,{...room,col:1},1.1,walls);
+    room.cihazlar.forEach(({id},i)=>{
+      const obj=makeDevice(id);
+      const bounds=new THREE.Box3().setFromObject(obj),center=bounds.getCenter(new THREE.Vector3());
+      const size=bounds.getSize(new THREE.Vector3()),max=Math.max(size.x,size.y,size.z);
+      const small=max<.67;
+      const scale=small ? .78/max : Math.min(1,1.97/Math.max(size.x,size.z),2.2/size.y);
+      const px=room.cihazlar.length===1 || (room.cihazlar.length===3 && i===2) ? 3 : i%2?4.41:1.59;
+      const pz=room.cihazlar.length<3?2.5:i<2?1.28:3.65;
+      const mount=new THREE.Group();
+      mount.position.set(px,.02,pz);
+      if(small) {
+        mount.add(table(1.5,1.04,.75,M.white),box(1.35,.025,.94,M.teal,0,.7625,0,.009));
+      }
+      const display=new THREE.Group();
+      display.scale.setScalar(scale);
+      display.position.set(-scale*center.x,small?.775:0,-scale*center.z);
+      display.add(obj);mount.add(display);group.add(mount);
+      obj.userData.room=room.id;devices[id]=obj;
+    });
+    root.add(group);
+    rooms[room.id]={group,floor,frame,center:new THREE.Vector3(x,0,z)};
+  });
+  return {root,shell,rooms,devices};
+}

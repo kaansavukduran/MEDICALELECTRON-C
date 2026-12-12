@@ -1,5 +1,8 @@
 // Örnek süreçler. Aynı kimlik farklı işlevler için kullanıldığında cihaz öncelikli.
+import { additions } from "./wards/index.js";
+import { fabrication } from "./wards/materials.js";
 const processes = new Map();
+for(const item of additions) for(const p of item.parts) processes.set(item.id+"."+p.key,fabrication(p.shape));
 function group(keys, process, check) {
   for (const key of keys.split(" ")) {
     if (processes.has(key)) throw Error("Üretim örneği tekrarlı: "+key);

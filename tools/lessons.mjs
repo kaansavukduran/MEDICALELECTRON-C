@@ -1,3 +1,4 @@
+import { additions } from "../site/app/wards/index.js";
 import { scenarios } from "./scenarios.mjs";
 // Sıra aynı zamanda ders kataloğu ve “Sıradaki ders” rotasıdır.
 // İki kullanım amacı, modelle eşleşen adımlar ve iki geri bildirimli karar.
@@ -176,8 +177,12 @@ export const workshop = {
     "Kalem ara verildiğinde nereye bırakılır?",["Kart üstüne","Isıya dayanıklı standına"],1,"Stand sıcak ucu çalışma yüzeyinden uzak tutar.")
 };
 
+for(const item of additions) {
+  if (clinical[item.id] || workshop[item.id]) throw Error("Tekrarlı cihaz "+item.id);
+  clinical[item.id]=item.lesson;
+}
 for (const [id, item] of Object.entries({...clinical, ...workshop})) {
-  const scenario = scenarios[id];
+  const scenario = item.scenario || scenarios[id];
   if (!scenario || !item.steps.some(([key])=>key===scenario.part)) throw Error("Vaka parçası eksik: "+id);
   for (const q of [item,scenario]) {
     if (!q.question || !q.why || q.answers.length!==2 || new Set(q.answers).size!==2 || ![0,1].includes(q.correct)) throw Error("Soru hatalı: "+id);

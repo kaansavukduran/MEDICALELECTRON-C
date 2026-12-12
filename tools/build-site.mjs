@@ -9,9 +9,11 @@ import { ISO_CSS } from "../visuals/kit/iso-kit.mjs";
 import { tokensCss, THEME_HEAD, THEME_BODY, THEME_BTN } from "./tokens.mjs";
 import { clinical, workshop } from "./lessons.mjs";
 import { kitScript } from "./inline-kit.mjs";
-import { ROOMS, MODULES, moduleOf } from "../visuals/src/hastane.mjs";
+import { additions, directory } from "../site/app/wards/index.js";
+import { ROOMS as ground, MODULES, moduleOf } from "../visuals/src/hastane.mjs";
 import { hastanePlate } from "../visuals/src/build-hastane.mjs";
 
+const ROOMS=[...ground,...directory];
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(ROOT, "site");
 const REPO = "https://github.com/kaansavukduran/MEDICALELECTRON-C";
@@ -202,7 +204,7 @@ function qPage({ item, title, info, content }) {
   const room = ROOMS.find(r => r.cihazlar.some(c => c.id === id));
   const sim = SIMS.find(x => x.modul === item.modul);
   const guide = MODULES.find(m => m.no === item.modul)?.slug;
-  const data = { id, kit, ad: item.ad, lesson: clinical[id] || workshop[id], clinical: !!clinical[id],
+  const data = { id, kit, ...(item.parts ? {ward:true} : {}), ad: item.ad, lesson: clinical[id] || workshop[id], clinical: !!clinical[id],
     kitId: KIT_OF_DEV[id], next: next && { id: next.id, ad: next.ad },
     nextKit: nextKit && { id: nextKit.id, ad: nextKit.ad } };
   if (!data.lesson) throw Error("Kullanım dersi eksik: " + item.id);
@@ -213,9 +215,10 @@ function qPage({ item, title, info, content }) {
     .replace("__THEME_BTN__", THEME_BTN).replace("__WARN__", WARN)
     .replace("__RETURN__", kit ? "../yap.html" : "../index.html#cihaz-"+id)
     .replaceAll("__RETURN_LABEL__", kit ? "Kitler" : "Cihaza dön")
-    .replace("__CRUMB__", crumb + " · Modül " + item.modul)
+    .replace("__CRUMB__", item.parts ? crumb : crumb + " · Modül " + item.modul)
+    .replace('href="__SIM__">Simülatör',item.parts ? 'href="../kullanim.html">Dersler' : 'href="__SIM__">Simülatör')
     .replace("__SIM__", sim ? "../sim/" + sim.file : "../sim/index.html")
-    .replace("__GUIDE__", guide ? "../" + guide + "/index.html" : "../rehber.html")
+    .replace("__GUIDE__", item.parts ? "../rehber.html#ekipman" : guide ? "../" + guide + "/index.html" : "../rehber.html")
     .replace("__INFO__", info).replace("__CONTENT__", content)
     .replace("__LESSON__", JSON.stringify(data).replaceAll("<", "\\u003c"));
 }
@@ -246,11 +249,12 @@ export const DEVICE_META = DEV_ORDER.map((id) => {
   const m = readFileSync(join(SITE, "app", "dev", id + ".js"), "utf8").match(/^export const info = \{ ad: "([^"]+)", modul: (\d+), klinikte: "([^"]+)"/m);
   return { id, ad: m[1], modul: +m[2], klinikte: m[3] };
 });
+DEVICE_META.push(...additions);
 const KIT_OF_DEV = { atesolcer: "m01", oksimetre: "m02", ekg: "m03", steteskop: "m04", tansiyon: "m05", spirometre: "m07", pompa: "m08", ventilator: "m09", defibrilator: "m10", ultrason: "m11", bt: "m12", inkubator: "m15", monitor: "m06", esp32: "m00", breadboard: "m00", multimetre: "m00", havya: "m00" };
 function devicePages() {
   for (const d of DEVICE_META) {
     const kit = KIT_OF_DEV[d.id];
-    const info = `<p>${esc(d.klinikte)}</p><p>Bu sayfa hastanedeki gerçek cihazın şematik modelidir. Ölçüler yaklaşıktır. Gerçek cihazın çoğu parçası evde yapılmaz; kart bunun nedenini ve eğitim modelindeki karşılığını söyler.</p>`
+    const info = d.parts ? `<p>${esc(d.klinikte)}</p><p>Bağlantılar, malzemeler ve boyutlar şematiktir. Yalnızca sanal maket üzerinde çalış.</p>` : `<p>${esc(d.klinikte)}</p><p>Bu sayfa hastanedeki gerçek cihazın şematik modelidir. Ölçüler yaklaşıktır. Gerçek cihazın çoğu parçası evde yapılmaz; kart bunun nedenini ve eğitim modelindeki karşılığını söyler.</p>`
       + (kit ? `<p>Kendin yap: <a href="../yap/${kit}.html">eğitim modelini parça parça kur</a>.</p>` : "");
     const content = `import { devicePartsQ } from "../app/device-make.js";
 const TITLE = ${JSON.stringify(`${d.ad}: gerçek cihazın parçaları`)};
@@ -306,6 +310,7 @@ ${THEME_HEAD}<style>${ISO_CSS}${tokensCss("")}${PAGE_CSS}</style><link rel="styl
   </header>
   <div class="context">
     <a id="back" href="#" hidden></a>
+    <nav id="floors" aria-label="Hastane katları" hidden></nav>
     <h1 id="place" tabindex="-1">Bir oda seç</h1>
     <button id="reset-view" type="button" aria-label="Görünümü sıfırla" title="Görünümü sıfırla">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 9a9 9 0 1 1 .5 8"/></svg>
@@ -894,9 +899,14 @@ function measurementPage() {
   written.push(write("olcum.html", page({title:"Ölçümün sınırları",body,wide:false})));
 }
 
+function directoryHtml() {
+  return '<h2 id="ekipman">Katlara göre cihazlar</h2>'+directory.map(room=>
+    `<h3><a href="index.html#oda-${room.id}">${room.floor}. kat · ${esc(room.ad)}</a></h3><div class="cards">${room.cihazlar.map(d=>`<a href="cihaz/${d.id}.html#kullanim"><b>${esc(d.ad)}</b><span>${esc(clinical[d.id].contexts[0][1])}</span></a>`).join("")}</div>`
+  ).join("");
+}
 function rehberPage() {
   const rows = MODULES.map((m) => `<tr><td>${m.no}</td><td>${m.durum === "hazir" ? `<a href="${m.slug}/index.html">${esc(m.ad)}</a>` : esc(m.ad)}</td><td>${m.durum === "hazir" ? "<b>yazıldı</b>" : "yakında"}</td></tr>`).join("");
-  written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><p><a href="olcum.html">Ölçümün sınırları ve okuma kaynakları</a></p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` })));
+  written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><p><a href="olcum.html">Ölçümün sınırları ve okuma kaynakları</a></p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>${directoryHtml()}` })));
 }
 function simIndexPage() {
   const cards = SIMS.map((s) => `<a href="${s.file}"><b>${esc(s.ad)}</b><span>MODÜL ${s.modul} · ${esc(s.ozet)}</span></a>`).join("");

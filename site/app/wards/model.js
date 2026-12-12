@@ -1,0 +1,133 @@
+import * as THREE from "three";
+import { M, box, cyl, part } from "../dev/lib.js";
+import { fabrication } from "./materials.js";
+
+// Her alt sistemin kendi yerel sınırları var. Bağlantı yüzleri düz kalır.
+// Şekil koordinatları cihaz şemasındaki santimetre değerlerine göre ölçeklenir.
+function draw({shape,size:[w,h,d],position}) {
+  const g = new THREE.Group();
+  function block(mat,W=1,H=1,D=1,x=0,y=0,z=0,r=.07) {
+    g.add(box(w*W,h*H,d*D,M[mat],w*x,h*y,d*z,Math.min(w*W,h*H,d*D)*r));
+  }
+  function drum(mat,W=1,H=1,D=1,x=0,y=0,z=0,axis="y",taper=1) {
+    const m=cyl(.5,.5*taper,1,M[mat],0,0,0,32);
+    if (axis==="z") m.geometry.rotateX(Math.PI/2);
+    if (axis==="x") m.geometry.rotateZ(-Math.PI/2);
+    m.scale.set(w*W,h*H,d*D);
+    m.position.set(w*x,h*y,d*z);
+    g.add(m);
+  }
+  const bar=(mat,W,H,x,y)=>block(mat,W,H,.02,x,y,.49);
+  const dial=(mat,W,H,x,y)=>drum(mat,W,H,.06,x,y,.47,"z");
+  const keys=()=>[-.25,0,.25].forEach((x,i)=>dial(i===2?"teal":"grey",.12,.09,x,-.32));
+  switch(shape) {
+    case "grip": case "rod": case "bottle": case "tank":
+      drum(shape==="grip"?"dark":shape==="rod"?"steel":"clear",.97,1,.97);
+      drum("teal",1,.085,1,0,.425);
+      drum("zinc",1,.08,1,0,-.44);
+      if(shape==="grip") for(let i=0;i<8;i++) drum("rubber",1,.02,1.01,0,i*.07-.28);
+      if(shape==="bottle"||shape==="tank") {
+        drum("blue",.92,.35,.92,0,-.29);
+        for(let i=0;i<6;i++) bar("dark",i%2?.12:.22,.014,0,i*.1-.24);
+      }
+      break;
+    case "lens": case "cone": case "beam": case "probe":
+      drum(shape==="cone"?"rubber":shape==="probe"?"teal":"shell",shape==="cone"?.32:1,shape==="cone"?.32:1,1,0,0,0,"z",shape==="cone"?3.125:1);
+      drum("black",shape==="cone"?.27:.8,shape==="cone"?.27:.8,.06,0,0,.473,"z");
+      if(shape!=="cone") drum(shape==="beam"?"lampLight":"lens",.6,.6,.04,0,0,.489,"z");
+      break;
+    case "hammer": case "roller":
+      drum(shape==="roller"?"teal":"rubber",1,1,1,0,0,0,"x");
+      drum("steel",.2,1.015,1.015,0,0,0,"x");
+      break;
+    case "bulb": case "ball":
+      { const m=new THREE.Mesh(new THREE.SphereGeometry(.5,32,20),M[shape==="bulb"?"teal":"rubber"]);
+        m.scale.set(w,h,d);g.add(m); }
+      break;
+    case "screen": case "wave": case "meter": case "scan":
+      block("dark",1,1,.96,0,0,-.02);
+      block("black",.91,.86,.02,0,0,.47);
+      if(shape==="scan") {
+        dial("zinc",.62,.72,0,0);
+        dial("dark",.42,.49,0,0);
+        dial("grey",.2,.26,.05,.04);
+      } else if(shape==="wave") {
+        const trace=[0,0,1,0,0,-1,4,-2,0,0,1,1,0,0,0,1,0,-1,4,-2,0,0,1,0];
+        trace.forEach((v,i)=>bar("ledGreen",.033,.03+.045*Math.abs(v-trace[i-1]||0),i*.032-.37,v*.065));
+        bar("teal",.43,.04,-.13,-.26);
+      } else {
+        for(let i=0;i<3;i++) bar(i===1?"ledGreen":"teal",.65-i*.1,.085,-.06-i*.05,.22-i*.21);
+        bar("orange",.09,.085,.32,-.2);
+      }
+      break;
+    case "lamp":
+      block("dark");block("teal",1.04,.12,.74,0,-.26);
+      for(const sign of [-1,1])drum("zinc",.06,.4,.51,sign*.51,0,0,"x");
+      break;
+    case "load": block("steel");break;
+    case "case": case "console": case "dial": case "pump": case "rack":
+      block("shell",1,1,.94,0,0,-.03);
+      if(shape==="case") {
+        block("white",.95,.94,.06,0,0,.47);
+        block("teal",1.005,.1,.94,0,-.32,-.03);
+        for(let i=0;i<4;i++)block("grey",.05,.21,.02,.14+i*.08,.05,.498);
+      } else if(shape==="console") {
+        block("dark",.86,.49,.035,0,.14,.455);
+        bar("teal",.53,.065,-.06,.22);bar("ledGreen",.38,.055,-.14,.08);
+        keys();
+      } else if(shape==="rack") {
+        for(let i=0;i<3;i++){bar("grey",.88,.025,0,.3*i-.18);bar("teal",.26,.035,0,.3*i-.29);}
+      } else {
+        dial("dark",.74,.76,0,0);dial("teal",.49,.52,0,0);
+        if(shape==="pump") for(let i=-1;i<=1;i++)dial("steel",.13,.13,.21*i,i?-.1:.2);
+        else bar("white",.04,.23,0,.13);
+      }
+      break;
+    case "base": case "cart": case "pad": case "table":
+      block(shape==="pad"?"mattress":"shell",1,shape==="cart"?.54:1,1,0,shape==="cart"?.23:0,0,.12);
+      block("teal",1.006,.08,1.006,0,.17);
+      if (shape==="cart") for(const x of [-.39,.39])for(const z of [-.38,.38])
+        drum("rubber",.09,.52,.13,x,-.24,z,"x");
+      if (shape==="pad"||shape==="table") block("sheet",.85,.06,.2,0,.49,-.34);
+      break;
+    case "strip": case "slider": case "button": case "lead":
+      block(shape==="slider"?"steel":shape==="button"?"teal":"white",1,1,1,0,0,0,.15);
+      if(shape!=="button")for(const x of [-.26,0,.26])bar(shape==="lead"?"gold":"blue",.1,.34,x,0);
+      break;
+    case "column": case "arm":
+      block(shape==="arm"?"white":"grey");
+      block("teal",1.006,.075,1.006,0,-.36);
+      break;
+    case "glass": block("glass");break;
+    default: throw Error("Geometri bulunamadı "+shape);
+  }
+  g.position.set(...position);
+  return g;
+}
+
+const colors=["#529aab","#d88959","#6699db","#46b894","#b97ab8","#c9a445"];
+export function model(item) {
+  const {id,ad,klinikte,parts}=item;
+  const info={ad,klinikte,parts:{}}, q={};
+  for (const [i,p] of parts.entries()) {
+    const parent=parts.find(a=>a.key===p.parent);
+    const material=fabrication(p.shape);
+    info.parts[p.key]=[p.name,p.plain];
+    const joins=parent ? "Modelde “"+parent.name+"” parçasının "+p.face+" yüzündeki bağlantı noktasını bul. “"+p.name+"” parçasını işaretle hizala ve yerine oturt." :
+      "Modeli bu parçadan başlat. Tabanı çalışma düzlemine oturt ve yönünü kontrol et.";
+    q[p.key]={group:material.family,order:i+1,color:colors[i],stage:0,action:p.name,
+      make:{mode:"buy",qty:1,joins,connects:parent?[parent.key]:[],why:material.note,
+        check:material.check,safety:i===0?"Şematik maket. Gerçek cihazı bu adımlarla kurma veya hastaya bağlama.":undefined,
+        source:{names:[ad+" · "+p.name],where:["Üreticinin yetkili teknik servisi"],search:[ad+" "+p.name],spec:material.family+" · "+material.spec}}};
+  }
+  function build(){
+    const root=new THREE.Group();
+    for(const p of parts){
+      const group=draw(p);
+      group.scale.setScalar(.01);group.position.multiplyScalar(.01);
+      part(root,p.key,group,p.out.map(v=>v*.01));
+    }
+    return root;
+  }
+  return {info,q,build};
+}

@@ -126,7 +126,7 @@ import { devicePartsQ } from "../app/device-make.js";
 const TITLE = "Otoklav (buharlı sterilizatör): gerçek cihazın parçaları";
 const PARTS = devicePartsQ("otoklav");
 const MOTIONS = [];
-const page = {"id":"otoklav","kit":false,"ad":"Otoklav (buharlı sterilizatör)","lesson":{"contexts":[["Merkezi sterilizasyon","Uygun, yeniden kullanılabilir tıbbi malzemelerin buharla sterilizasyonunda kullanılır."],["Ameliyathane desteği","Yük kayıtları cerrahi setin hangi çevrimden geçtiğini izlemeye yarar."]],"steps":[["basinc_haznesi","Cihazı tanı","Boş modelde hazneyi bul. Malzeme uyumluluğunu ve kayıt sorumluluğunu sterilizasyon birimi doğrular."],["kapak","Kapak durumunu kontrol et","Basınç ve sıcaklık tehlikesini belirle. Kilide müdahale etme. Kullanım yalnız yetkili birim personeline aittir."],["basinc_gostergesi","Kayıtları karşılaştır","Örnek çevrim raporunda yük kimliğini ve kontrol sonuçlarını ara. Eksik kayıtlı yükü kullanıma verme."]],"question":"Tek bir basınç değeri yükü serbest bırakmak için yeterli mi?","answers":["Evet","Hayır"],"correct":1,"why":"Serbest bırakma için tüm gerekli kontroller ve yetkili onayı gerekir.","scenario":{"part":"kapak","question":"Çevrim raporunda hata var. Kapalı paketlerin durumu nedir?","answers":["Kapalı oldukları için hazır","Yetkili değerlendirmeye kadar beklemede"],"correct":1,"why":"Ambalajın bütünlüğü çevrim başarısını göstermez. Hatalı kaydı sorumlu birime bildir."}},"clinical":true,"nextKit":null};
+const page = {"id":"otoklav","kit":false,"ad":"Otoklav (buharlı sterilizatör)","lesson":{"contexts":[["Merkezi sterilizasyon","Uygun, yeniden kullanılabilir tıbbi malzemelerin buharla sterilizasyonunda kullanılır."],["Ameliyathane desteği","Yük kayıtları cerrahi setin hangi çevrimden geçtiğini izlemeye yarar."]],"steps":[["basinc_haznesi","Cihazı tanı","Boş modelde hazneyi bul. Malzeme uyumluluğunu ve kayıt sorumluluğunu sterilizasyon birimi doğrular."],["kapak","Kapak durumunu kontrol et","Basınç ve sıcaklık tehlikesini belirle. Kilide müdahale etme. Kullanım yalnız yetkili birim personeline aittir."],["basinc_gostergesi","Kayıtları karşılaştır","Örnek çevrim raporunda yük kimliğini ve kontrol sonuçlarını ara. Eksik kayıtlı yükü kullanıma verme."]],"question":"Tek bir basınç değeri yükü serbest bırakmak için yeterli mi?","answers":["Evet","Hayır"],"correct":1,"why":"Serbest bırakma için tüm gerekli kontroller ve yetkili onayı gerekir.","scenario":{"part":"kapak","question":"Çevrim raporunda hata var. Kapalı paketlerin durumu nedir?","answers":["Kapalı oldukları için hazır","Yetkili değerlendirmeye kadar beklemede"],"correct":1,"why":"Ambalajın bütünlüğü çevrim başarısını göstermez. Hatalı kaydı sorumlu birime bildir."}},"clinical":true,"next":{"id":"otoskop","ad":"Otoskop"},"nextKit":null};
 for (const part of PARTS) {
   const entry = production(page.kit ? page.kitId : page.id,part.id);
   if (!entry?.process || !entry?.check) throw Error("Üretim örneği eksik: "+part.id);
@@ -371,7 +371,16 @@ function resetView() {
     && S.sel !== "kol" && S.sel !== "hasta_kablolari";
   grid.position.y = close ? 117 : .01;
   controls.minDistance = fitDist(radius) * (close ? .09 : .45);
-  if (close) {
+  if (page.ward && S.step!==null && S.sel) {
+    const part=P.get(S.sel);
+    const aim=all.clone().union(boundsOf(part.obj).translate(part.dir.clone().multiplyScalar(S.explodeGoal).sub(part.obj.position)));
+    const target=aim.getCenter(new THREE.Vector3());
+    const view=VIEW_DIR.clone();
+    if (part.dir.z<0) view.z*=-1;
+    if (part.dir.x<0) view.x*=-1;
+    const distance=fitDist(aim.getSize(new THREE.Vector3()).length()*.54);
+    camGoal={pos:target.clone().addScaledVector(view,distance),target,t0:performance.now()};
+  } else if (close) {
     const target = new THREE.Vector3(S.sel === "olcum_modulleri" ? 7 : 1,135,0);
     const dir = new THREE.Vector3(.48,.25,1).normalize();
     camGoal = {pos:target.clone().addScaledVector(dir,Math.max(90,122/camera.aspect)),target,t0:performance.now()};

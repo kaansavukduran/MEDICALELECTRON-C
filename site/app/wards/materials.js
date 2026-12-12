@@ -1,0 +1,37 @@
+// Malzemeler örnektir. Kesin seçim cihaz sürümüne ve üreticinin doğrulamasına bağlıdır.
+const families=new Map();
+function family(shapes,family,spec,process,check) {
+  for(const shape of shapes.split(" ")) families.set(shape,{family,spec,process,check,
+    note:spec+". Üretici parçayı cihazın bağlantı ölçülerine ve güvenlik koşullarına göre doğrular."});
+}
+family("grip case button arm base","Gövde","Darbeye dayanıklı polimer",
+  "Kalıptaki plastik soğurken büzülür. Duvar kalınlığının dengeli olması bağlantı yüzeyinin eğilmesini azaltır.",
+  "Köşelerde çatlak veya birleşim çizgisinde açıklık var mı?");
+family("column rod slider cart table","Taşıyıcı","Alüminyum profil veya paslanmaz çelik",
+  "Profil kesilir, temas yüzeyleri işlenir. Kesit biçimi yük altındaki esnemeyi etkiler.",
+  "Yükü taşıyan yüzeylerle bağlantı noktaları aynı hizada mı?");
+family("lens glass","Optik","Saydam polimer veya optik cam",
+  "Yüzeyler biçimlendirilip parlatılır. Yüzey eğriliği ve pürüzler ışığın izlediği yolu etkiler.",
+  "Saydam yüzeyde görüşü engelleyen çizik ya da bulanıklık var mı?");
+family("beam probe load lamp","Algılama ve enerji","Yalıtılmış dönüştürücü ve koruyucu kılıf",
+  "Üretici etkin elemanı taşıyıcıya hizalar. Koruyucu yüzeyin kalınlığı enerji aktarımını etkiler.",
+  "Gösterilen etkin yüzeyin önü açık mı, koruyucu bölüm sağlam mı?");
+family("cone tank bottle","Akış yolu","Kalıplanmış polimer",
+  "İç ve dış yüzeyler kalıpla biçimlendirilir. Ağız bölgesindeki ölçü farkı bağlantıda boşluk bırakabilir.",
+  "Ağız ve yuva tam örtüşüyor mu, kenarda bozulma var mı?");
+family("screen meter wave scan","Gösterge","Cam panel ve baskı devre",
+  "Piksel katmanı sürücü devresine bağlanır. Çerçeve, paneli kenar baskısından korur.",
+  "Deneme deseninde kayıp bölge var mı, gösterge okunuyor mu?");
+family("console dial rack pump","İşlev modülü","Metal taşıyıcı ve yalıtılmış gövde",
+  "Alt birimler referans yüzeylerine göre sabitlenir. Gövdenin açıklıkları gösterge ve denetimlere göre hizalanır.",
+  "Kumanda veya erişim yüzeyini örten bir parça var mı?");
+family("strip lead","Bağlantı","Yalıtkan taşıyıcı ve iletken temas alanı",
+  "İletken yollar yalıtkan üzerinde biçimlendirilir. Temas alanı, karşı bağlantıya oturacak yerde açık bırakılır.",
+  "Temas yüzeyinin yönü ve yuva düzeni eşleşiyor mu?");
+family("bulb ball hammer roller pad","Esnek yüzey","Elastomer veya kaplı sünger",
+  "Esnek katman şekillendirilir. Malzeme sertliği ve kalınlık, bası kalktıktan sonra biçime dönüşü etkiler.",
+  "Esnek yüzeyde yırtık veya kalıcı çökme görülüyor mu?");
+export function fabrication(shape) {
+  if (!families.has(shape)) throw Error("Üretim grubu eksik "+shape);
+  return families.get(shape);
+}

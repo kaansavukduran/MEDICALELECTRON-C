@@ -354,7 +354,16 @@ function resetView() {
     && S.sel !== "kol" && S.sel !== "hasta_kablolari";
   grid.position.y = close ? 117 : .01;
   controls.minDistance = fitDist(radius) * (close ? .09 : .45);
-  if (close) {
+  if (page.ward && S.step!==null && S.sel) {
+    const part=P.get(S.sel);
+    const aim=all.clone().union(boundsOf(part.obj).translate(part.dir.clone().multiplyScalar(S.explodeGoal).sub(part.obj.position)));
+    const target=aim.getCenter(new THREE.Vector3());
+    const view=VIEW_DIR.clone();
+    if (part.dir.z<0) view.z*=-1;
+    if (part.dir.x<0) view.x*=-1;
+    const distance=fitDist(aim.getSize(new THREE.Vector3()).length()*.54);
+    camGoal={pos:target.clone().addScaledVector(view,distance),target,t0:performance.now()};
+  } else if (close) {
     const target = new THREE.Vector3(S.sel === "olcum_modulleri" ? 7 : 1,135,0);
     const dir = new THREE.Vector3(.48,.25,1).normalize();
     camGoal = {pos:target.clone().addScaledVector(dir,Math.max(90,122/camera.aspect)),target,t0:performance.now()};
