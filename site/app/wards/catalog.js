@@ -1,7 +1,7 @@
 // Eğitim modelleri. En, boy ve derinlik cm, fiziksel değerler şematik.
 // Montaj yüzü, 1 tabanlı üst parça numarası ve o yüzdeki iki yerel ofset.
 // T üst, F ön, R sağ, L sol, B arka. İlk parça sıfır düzleminde kalır.
-const faces = {T:[1,1,0,2,"üst"], F:[2,1,0,1,"ön"], R:[0,1,2,1,"sağ"],
+const faces = {D:[1,-1,0,2,"alt"], T:[1,1,0,2,"üst"], F:[2,1,0,1,"ön"], R:[0,1,2,1,"sağ"],
   L:[0,-1,2,1,"sol"], B:[2,-1,0,1,"arka"]};
 export function instrument(id, ad, contexts, components, situation, review) {
   const parts = [];
@@ -18,7 +18,8 @@ export function instrument(id, ad, contexts, components, situation, review) {
       position[axis]=parent.position[axis]+sign*(parent.size[axis]+size[axis])/2;
       position[a]=parent.position[a]+Number(u);
       position[b]=parent.position[b]+Number(v);
-      out[axis] = sign*(extent*.42+size[axis]*.35);
+      if(side==="D") out[2]=extent*.48; // C kol altındaki kızak zemine paralel ayrılır.
+      else out[axis] = sign*(extent*.42+size[axis]*.35);
       for(let i=0;i<3;i++) out[i]+=parent.out[i];
     }
     if (!position.every(Number.isFinite) || position[1]<h/2-.001 || !plain || !task || (!mount && parts.length))

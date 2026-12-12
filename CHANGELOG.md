@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 1.5.0 · Dijital radyoloji ve girişimsel görüntüleme
+
+- Sabit ve mobil röntgen, mamografi, anjiyografi ve mobil floroskopi modelleri eklendi.
+- Kaynak ve alıcı geometrisini, yön işaretlerini ve tek kareyle görüntü dizisi arasındaki farkı sanal ortamda incele.
+
 ## 1.4.0 · Yoğun bakımda gösterge ve uyarılar
 
 - Kapnograf, yüksek akışlı oksijen sistemi, volumetrik infüzyon pompası ve ECMO ikinci kata eklendi.

@@ -85,7 +85,7 @@ function draw({shape,size:[w,h,d],position}) {
       break;
     case "base": case "cart": case "pad": case "table":
       block(shape==="pad"?"mattress":"shell",1,shape==="cart"?.54:1,1,0,shape==="cart"?.23:0,0,.12);
-      block("teal",1.006,.08,1.006,0,.17);
+      block("teal",1+.025/w,.08,1+.025/d,0,.17);
       if (shape==="cart") for(const x of [-.39,.39])for(const z of [-.38,.38])
         drum("rubber",.09,.52,.13,x,-.24,z,"x");
       if (shape==="pad"||shape==="table") block("sheet",.85,.06,.2,0,.49,-.34);
@@ -96,7 +96,7 @@ function draw({shape,size:[w,h,d],position}) {
       break;
     case "column": case "arm":
       block(shape==="arm"?"white":"grey");
-      block("teal",1.006,.075,1.006,0,-.36);
+      block("teal",1+.025/w,.075,1+.025/d,0,-.36);
       break;
     case "glass": block("glass");break;
     case "outlet": case "valve":
@@ -143,8 +143,31 @@ function draw({shape,size:[w,h,d],position}) {
       for(const x of [-.45,.45])block("teal",.083,.2,.98,x,.395);
       break;
     case "stop": block("red",1,1,1,0,0,0,.32);break;
+    case "detector":
+      block("grey"); block("dark",.92,.92,.03,0,0,.49);
+      block("teal",.07,.05,.03,-.37,.38,.51);break;
+    case "source": case "tubehead":
+      block("shell",1,.74,1,0,.13,0,.22);
+      drum("dark",.58,.26,.68,0,-.37);
+      block("teal",.78,.055,.04,0,.07,.49);
+      break;
+    case "bow": {
+      // C kolun iki ucundaki kaynak ve alıcı aynı ekseni paylaşır.
+      const points=[];
+      for(let i=0;i<=36;i++){
+        const t=i*Math.PI/36;
+        points.push(new THREE.Vector3(0,h*.425*Math.cos(t),d*(.17-.59*Math.sin(t))));
+      }
+      const arc=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),36,Math.min(w*.34,d*.08,h*.075),16,false),M.grey);
+      g.add(arc);
+      block("white",1,.26,.11,0,0,-.445);
+      for(const y of [-.43,.43])block("white",1,.14,.32,0,y,.24);
+      break;
+    }
+    case "paddle": block("glass",1,1,1,0,0,0,.15);block("teal",1,1,.08,0,0,-.46);break;
     default: throw Error("Geometri bulunamadı "+shape);
   }
+  if(shape==="source") g.rotation.z=Math.PI;
   g.position.set(...position);
   return g;
 }
