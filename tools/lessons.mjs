@@ -1,6 +1,6 @@
 import { scenarios } from "./scenarios.mjs";
 // Sıra aynı zamanda ders kataloğu ve “Sıradaki ders” rotasıdır.
-// İki kullanım amacı, modelle eşleşen adımlar ve geri bildirimli bir karar.
+// İki kullanım amacı, modelle eşleşen adımlar ve iki geri bildirimli karar.
 function lesson(contexts, steps, question, answers, correct, why) {
   return { contexts, steps, question, answers, correct, why };
 }

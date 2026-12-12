@@ -16,9 +16,9 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 
 1. [Sanal hastanede](https://kaansavukduran.github.io/MEDICALELECTRON-C/) oda adına dokun. Oda yakınlaşınca cihazı veya üstündeki adı seç. Cihazı sürükleyerek döndürebilirsin. Soldaki okla odaya dön.
 2. Sıfırdan ilerlemek için hastane ekranındaki **İlk montaja başla** bağlantısını aç. Boş numune kabını üç adımda tanı.
-3. **Sonraki adım** ile parçaları sırayla ekle. **Malzeme** sekmesinden parça kartına bakıp kaldığın adıma dön.
+3. **Kendin kur** ile görevine göre parçayı seç. Modeldeki **+** işaretine ya da **Yerleştir** düğmesine dokun. **Sonraki adım** ile parçaları sırayla ekle. **Malzeme** sekmesinden parça kartına bakıp kaldığın adıma dön.
 4. **Kullanıma geç** ile cihazın hangi ortamda ne işe yaradığını karşılaştır. Adımlarda ilgili parçayı model üzerinde bul.
-5. **Pratik yap** ile soruyu yanıtla. Gerekçeyi incele ve **Sıradaki ders** ile devam et.
+5. **Vaka çöz** ile klinik veya atölye durumunda karar ver. **Pratik yap** ile ikinci soruyu yanıtla. Gerekçeyi incele ve **Sıradaki ders** ile devam et.
 6. Yalnızca kullanım çalışmak için [Kullanım dersleri](https://kaansavukduran.github.io/MEDICALELECTRON-C/kullanim.html) sayfasından başla. Elektronik atölyesi ayrı bir dizidir.
 
 Telefonda uzun içerikler ekran boyuna göre sayfalara ayrılır. **Devam** aynı adımın kalanını gösterir. **Sonraki adım** derste ilerletir. Parça kartındaki **Liste** ile geldiğin sayfaya, **Montaja dön** veya **Kullanıma dön** ile kaldığın derse dönersin. Renk ve etiket ayarları 3B modelin tam ekran görünümündedir.
@@ -28,7 +28,10 @@ Telefonda uzun içerikler ekran boyuna göre sayfalara ayrılır. **Devam** ayn�
 - Kullanım derslerinde cihaz adı veya kullanım alanı ara. Örneğin `yogun bakim` yazınca yoğun bakımda kullanılan cihazları görürsün. Montaj kitlerini de ad veya modül numarasıyla arayabilirsin.
 - Telefon ekranındaki **Parçaları ayır** ile modeli aç. **Birleştir** ile kapat. Sabit parçanın adımında ayırma düğmesi devre dışı kalır.
 - Sol üstteki ok, derse geldiğin cihazı veya arama sonuçlarını açar. Hastane girişindeki **Devam et** son çalıştığın adımı ve bölümü açar.
-- Uygulama tek bir ders konumunu bu tarayıcıda saklar. Konum başka bir cihaza aktarılmaz. Tarayıcının site verilerini temizlersen bu kayıt silinir. Depolama kapalıysa dersler çalışır, girişte devam bağlantısı görünmez.
+- Uygulama son ders konumunu, yerleştirilen parçaları ve iki sorusu da doğru yanıtlanan dersleri bu tarayıcıda saklar. Konum başka bir cihaza aktarılmaz. Tarayıcının site verilerini temizlersen bu kayıt silinir. Depolama kapalıysa dersler çalışır, girişte devam bağlantısı görünmez.
+
+- **Parçalar** bölümünde bir parça seçince görevi, üretim örneği, kalite kontrolü ve bağlantıları doğrudan açılır. Model klavye odağındayken E parçaları ayırır, R görünümü sıfırlar.
+- [Ölçümün sınırları](https://kaansavukduran.github.io/MEDICALELECTRON-C/olcum.html) sayfasında sensör verisi ve hesaplanan sonuç arasındaki ilişkiyi dört örnekte incele. Derslerin tamamlanması klinik yetkinlik belgesi sağlamaz.
 
 ## Güvenlik kuralları (değişmez)
 

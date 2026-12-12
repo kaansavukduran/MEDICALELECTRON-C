@@ -70,7 +70,12 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     const state = history.state || {};
     practice = state.practice ?? hash==="kur";
     fitted.clear();
+    completedBuild = false;
     for (const key of state.fitted || []) if (P.has(key)) fitted.add(key);
+    if (practice && fitted.size) {
+      const data = progressOf(recordId);
+      completedBuild = fitted.size===ORDER.length || data.parts.length===ORDER.length;
+    }
     route = state.route || (hash === "kullanim-kit" && kitId ? "kit" : hash === "kullanim" ? "kullanim" : "montaj");
     build = state.build ?? (hash === "kullanim-montaj" ? ORDER.length-1 : 0);
     use = state.use ?? 0;
@@ -88,7 +93,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     save();
   }
   function progress(n, count) {
-    $("#progress").max = count;
+    $("#progress").max = S.tab==="use" && caseAnswer!==scenario.correct ? caseIndex+1 : count;
     $("#progress").value = n+1;
     $("#progress").setAttribute("aria-valuetext", (n+1)+" / "+count);
     $("#counter").textContent = (S.tab==="use" && n===last ? "Pratik " : "Adım ")+(n+1)+" / "+count;
@@ -135,7 +140,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     $("#practice").setAttribute("aria-pressed",practice);
     $("#progress").hidden = practice && S.tab==="build";
     document.body.dataset.view = S.tab;
-    document.body.toggleAttribute("data-quiz", S.tab==="use" && use>=caseIndex);
+    document.body.toggleAttribute("data-quiz", S.drill==="pick" || (S.tab==="use" && use>=caseIndex));
     book.show(0);
   }
   function assembly() {

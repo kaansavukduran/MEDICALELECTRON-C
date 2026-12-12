@@ -62,6 +62,41 @@ const pages = [];
 const rel0 = (f) => relative(SITE, f);
 (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html")) pages.push(p); } })(SITE);
 
+// En dar telefonda gerçek dokunuşlarla bütün bir ders, yeni ders ve liste kaydı.
+async function checkFirstLesson(browser) {
+  const ctx = await browser.newContext({viewport:{width:320,height:568},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
+  const page = await ctx.newPage();
+  try {
+    const tap = selector => page.locator(selector).tap();
+    const advance = async () => {
+      const next = page.locator("#next");
+      for (let i=0; i<15 && (await next.textContent()).includes("Devam"); i++) await next.tap();
+      await next.tap();
+    };
+    await page.goto(BASE+"cihaz/numunekabi.html#kur/1");
+    await page.waitForFunction(()=>window.__exploded);
+    await page.keyboard.press("c");
+    if (await page.evaluate(()=>window.__exploded.S.color)) throw Error("Odak dışı harf kısayolu");
+    await page.focus("#c");
+    await page.keyboard.press("c");
+    if (!await page.evaluate(()=>window.__exploded.S.color)) throw Error("Model kısayolu çalışmıyor");
+    for (const id of ["govde","kapak","etiket"]) {
+      await tap('[data-piece="'+id+'"]');
+      await tap(id==="kapak" ? "#socket" : "#btnExplode");
+      await advance();
+    }
+    for (let i=0; i<=clinical.numunekabi.steps.length; i++) await advance();
+    for (const exercise of [clinical.numunekabi.scenario,clinical.numunekabi]) {
+      await tap('[data-answer="'+exercise.correct+'"]');
+      await advance();
+    }
+    await page.waitForURL("**/cihaz/atesolcer.html#montaj/1");
+    await page.goto(BASE+"kullanim.html");
+    const result = await page.locator("[data-lesson=numunekabi] small").textContent();
+    if (!result.includes("Montaj") || !result.includes("Vaka ve pratik")) throw Error("Ders kaydı listede yok");
+  } finally { await ctx.close(); }
+}
+
 // ES modülleri file:// adresinden yüklenmez. Bu yüzden site/ küçük bir yerel sunucuyla açılır.
 const TYPES = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", png: "image/png", svg: "image/svg+xml" };
 const server = createServer((req, res) => {
@@ -75,6 +110,12 @@ await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 const BASE = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
 let fail = 0;
+try { await checkFirstLesson(browser); console.log("320px ilk montaj, vaka, pratik ve sıradaki ders geçti"); }
+catch (error) {
+  fail++;
+  console.error("::error::İlk ders geçişi başarısız "+error.message.split("\n")[0]);
+  console.error(error);
+}
 for (const width of [1280, 390]) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: width === 390 ? "reduce" : "no-preference" });
   for (const file of pages) {

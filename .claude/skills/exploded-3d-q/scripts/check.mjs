@@ -84,6 +84,9 @@ writeFileSync(join(out, "content.json"), JSON.stringify(content, null, 1));
 
 if (!flags.has("--no-shots")) {
   await pg.screenshot({ path: `${out}/1-assembled.png` });
+  // Tek harfli kısayollar yalnız model odaktayken etkin olabilir.
+  const model = await pg.$("canvas[tabindex='0']");
+  if (model) await model.focus();
   await pg.keyboard.press("e"); await pg.waitForTimeout(2500);
   await pg.screenshot({ path: `${out}/2-exploded.png` });
   await pg.keyboard.press("c"); await pg.waitForTimeout(800);

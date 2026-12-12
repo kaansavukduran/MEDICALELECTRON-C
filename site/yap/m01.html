@@ -97,7 +97,7 @@ b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"kar
         <button id="full" data-icon="expand" title="Görünümü büyüt" aria-label="Görünümü büyüt" aria-pressed="false"></button>
       </div>
       <div id="stage">
-        <canvas id="c" aria-label="Sürükleyerek döndür. Parçaları listeden de seçebilirsin."></canvas>
+        <canvas id="c" tabindex="0" aria-label="3B model. Döndürmek için sürükle. Model odaktayken E ile parçaları ayır, R ile görünümü sıfırla. Parçaları listeden de seçebilirsin."></canvas>
         <button id="socket" hidden title="Buraya yerleştir" aria-label="İşaretli yere tak">+</button>
         <div id="labels" aria-hidden="true"></div>
         <svg id="direction" aria-hidden="true" hidden><path d="M-22 0H22M14 -7L22 0L14 7"/></svg>
@@ -235,16 +235,22 @@ function overview(out) {
 
 const S = { explode: 0, explodeGoal: 0, color: false, labels: true, isolate: false, sel: null, hover: null,
   motion: MOTIONS[0] || null, mt: 0, playing: false, audit: false, step: null, tab: "card" };
+// Durağan modelde çizim ve gölge geçişi gerekmez. Denetim doğrudan poz atayabilir.
+let repaint = true;
 function applyExplode(T, dt = 0) {
   const span = maxStage + 1;
   for (const [, p] of P) {
     const local = S.step !== null ? (S.sel === p.def.id ? T : 0) : Math.min(Math.max(T * (span * 0.5 + 0.5) - (p.def.stage || 0) * 0.5, 0), 1);
     // Önceki parça yuvasına kayar. Denetimde ve doğrudan poz atamasında bekleme yok.
     p.t = S.step !== null && dt && !reduced && !S.audit ? follow(p.t, ease(local), 12, dt) : ease(local);
+    if (p.t !== ease(local)) repaint = true;
     p.obj.position.copy(p.home).addScaledVector(p.dir, p.t);
   }
 }
-const follow = (cur, goal, rate, dt) => cur + (goal - cur) * (1 - Math.exp(-rate * dt));
+function follow(cur, goal, rate, dt) {
+  const delta = (cur-goal) * Math.exp(-rate*dt);
+  return Math.abs(delta)<1e-5 ? goal : goal+delta;
+}
 const ease = (t) => t * t * (3 - 2 * t);
 
 // ---------- part list ----------
@@ -327,6 +333,7 @@ card.addEventListener("click", async (e) => {
 });
 
 function select(id) {
+  repaint = true;
   S.sel = id;
   for (const [k, p] of P) p.btn.setAttribute("aria-current", k === id ? "true" : "false");
   const reading = S.tab === "card" && !!id;
@@ -470,6 +477,7 @@ addEventListener("keydown", (e) => {
     else $("#btnReset").click();
   }
   else if (!document.body.classList.contains("expanded") && ["arrowright","arrowleft"].includes(k)) $(k === "arrowright" ? "#next" : "#prev").click();
+  else if (e.target !== canvas) return;
   else if (k === "e") $("#btnExplode").click();
   else if (k === "c") $("#btnColor").click();
   else if (k === "l") $("#btnLabels").click();
@@ -480,6 +488,7 @@ addEventListener("keydown", (e) => {
 });
 
 function resize() {
+  repaint = true;
   const r = canvas.parentElement.getBoundingClientRect();
   if (!r.width || !r.height) return;
   renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
@@ -490,9 +499,16 @@ camera.position.copy(center).addScaledVector(VIEW_DIR, fitDist(radius)); control
 // Frame loop
 const tmp = new THREE.Vector3(), HL = new THREE.Color();
 let last = performance.now();
+const invalidate = () => { repaint = true; };
+controls.addEventListener("change", invalidate);
+for (const event of ["input","click","change","visibilitychange"]) document.addEventListener(event,invalidate,true);
+canvas.addEventListener("pointerleave",invalidate);
+document.fonts.ready.then(invalidate);
+let lastHover;
 function frame(now) {
   const dt = Math.max(0, Math.min((now - last) / 1000, 0.05)); last = now;
-  if (S.audit) { requestAnimationFrame(frame); return; } // the audit owns the pose while it runs
+  if (document.hidden || S.audit) { repaint=true; requestAnimationFrame(frame); return; } // the audit owns the pose while it runs
+  const moving = camGoal || S.explode!==S.explodeGoal || (S.motion && S.playing && !reduced);
   const rate = reduced ? 1e3 : 1;
   S.explode = follow(S.explode, S.explodeGoal, 3.2 * rate, dt);
   if (camGoal) {
@@ -506,9 +522,16 @@ function frame(now) {
   }
   controls.update();
   clampView();
+  if (!repaint && !moving && lastHover===S.hover) {
+    requestAnimationFrame(frame);
+    return;
+  }
+  lastHover = S.hover;
+  repaint = false;
   if (S.motion && S.playing && !reduced) { S.mt = (S.mt + dt / (S.motion.duration || 4)) % 1; S.motion.apply(S.mt, ctx); }
   applyExplode(S.explode, dt);
   const shown = [];
+  const r = canvas.getBoundingClientRect();
   if (S.drill==="fit") {
     const p = P.get(S.sel);
     // Hedef, parçanın takılı konumdaki sınır kutusunun merkezini izler.
@@ -524,6 +547,7 @@ function frame(now) {
     const fadeGoal = (!p.vis && S.tab === "card") || !built ? 0 : S.step !== null || S.tab === "use" ? (S.isolate && S.sel && S.sel !== id ? 0 : 1)
       : S.sel && S.sel !== id ? (S.isolate ? 0 : 0.28) : 1;
     p.fade = follow(p.fade, fadeGoal, 8 * rate, dt);
+    if (p.fade !== fadeGoal) repaint = true;
     p.obj.visible = built && p.fade > 0.02;
     const hot = S.hover === id || S.sel === id;
     for (const m of p.meshes) {
@@ -539,7 +563,6 @@ function frame(now) {
     if (show) {
       p.lbl.classList.toggle("active", S.sel === id);
       const b = boundsOf(p.obj); tmp.set((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2).project(camera);
-      const r = canvas.getBoundingClientRect();
       if (S.sel === id && Math.abs(tmp.y) > 1) b.getCenter(tmp).project(camera);
       const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
 
@@ -566,10 +589,15 @@ function frame(now) {
   }
   shown.sort((a, b) => a.pri - b.pri);
   const placed = [];
+  // Boyutların tümünü oku, sonra konumları yaz.
   for (const L of shown) {
-    const w = L.p.lbl.offsetWidth || 80, hh = L.p.lbl.offsetHeight;
-    L.x = Math.max(w/2+4, Math.min(canvas.clientWidth-w/2-4, L.x));
-    L.y = Math.max(hh+4, Math.min(canvas.clientHeight-56, L.y - (L.pri ? 4 : Math.min(60, canvas.clientHeight*.10))));
+    L.w = L.p.lbl.offsetWidth || 80;
+    L.hh = L.p.lbl.offsetHeight;
+  }
+  for (const L of shown) {
+    const {w,hh} = L;
+    L.x = Math.max(w/2+4, Math.min(r.width-w/2-4, L.x));
+    L.y = Math.max(hh+4, Math.min(r.height-56, L.y - (L.pri ? 4 : Math.min(60, r.height*.10))));
     L.p.lbl.style.left = L.x + "px"; L.p.lbl.style.top = L.y + "px";
     const bx = { x0: L.x - w / 2, x1: L.x + w / 2, y0: L.y - hh, y1: L.y };
     const hit = placed.some((q) => bx.x0 < q.x1 && bx.x1 > q.x0 && bx.y0 < q.y1 && bx.y1 > q.y0);

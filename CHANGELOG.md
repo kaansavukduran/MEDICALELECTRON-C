@@ -1,5 +1,12 @@
 # Sürüm geçmişi
 
+## 1.0.0 · Tıbbi Cihaz Atölyesi
+
+- 26 cihaz ve araç, 14 kit, 17 modül. Rehberli montaj, Kendin kur, kullanım vakaları ve pratik soruları aynı akışta.
+- Dört ölçüm örneğiyle sensör verisini, hesaplanan sonucu ve klinik sınırları karşılaştır. Üretim yöntemleri eğitim örnekleridir. Dış yayınların tam metinleri bu denetimde doğrulanamadı.
+- Durağan model yeniden çizilmiyor. Harf kısayolları yalnızca model odaktayken çalışıyor. Küçük telefon testi ilk montajdan sonraki derse geçişi de denetliyor.
+- Bu sürüm tıbbi cihaz, klinik uygulama kılavuzu veya yeterlilik belgesi değildir.
+
 ## 0.30.0 · Kaldığın yer ve tamamladığın dersler
 
 - Kullanım listesinde vaka ve pratik sorularının ikisini de doğru yanıtladığın dersleri, montajda yerleştirdiğin parça sayısını görebilirsin.

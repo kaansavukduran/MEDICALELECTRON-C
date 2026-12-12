@@ -262,3 +262,8 @@ body[data-view=card] .progress-row{min-height:44px}
   #practice{padding-inline:2px}
   #practice:not([hidden]) ~ .prog{gap:3px}
 }
+
+#c:focus-visible{outline:3px solid var(--acc);outline-offset:-4px}
+@media(pointer:coarse){
+  #zoomIn,#zoomOut,#full,#btnReset,#practice,#toList{min-width:44px}
+}

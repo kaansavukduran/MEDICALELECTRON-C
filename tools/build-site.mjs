@@ -274,7 +274,7 @@ function usagePage() {
   }).join("");
   const body = `<h1>Kullanım dersleri <small data-count="lesson"></small></h1>
 ${searchBox("Cihaz veya kullanım alanı ara")}
-<p class="intro">Klinikte yalnız yetkili personel, üretici kılavuzunu ve kurum protokolünü izler.</p>
+<p class="intro">Klinikte yalnız yetkili personel, üretici kılavuzunu ve kurum protokolünü izler. <a href="olcum.html">Ölçümün sınırları</a></p>
 <h2>Hastane</h2><div class="cards">${cards(clinical)}</div>
 <h2>Elektronik atölyesi</h2><div class="cards">${cards(workshop)}</div>`;
   written.push(write("kullanim.html", page({ title: "Kullanım dersleri", body })));
@@ -866,9 +866,37 @@ function pompaPage() {
 @media (max-width:720px){.plots{grid-template-columns:1fr}.pu canvas{height:210px}}`;
   written.push(write("sim/pompa.html", page({ title: "Şırınga pompası simülatörü", depth: 1, body, script: bundle(["pump.js", "plot.js"], "pump-app.js"), module: true, extraCss: css })));
 }
+function measurementPage() {
+  const body = `<h1>Ölçümün sınırları</h1>
+<p>Önce sensörün ne algıladığını söyle. Sonra ekrandaki sayının nasıl elde edildiğini ve hangi koşulda yanıltıcı olabileceğini düşün.</p>
+<h2>Parmakta ışık, ekranda doygunluk</h2>
+<p>Oksimetre iki dalga boyunda ışık değişimini ölçer. Atıma bağlı değişimden, atardamar kanındaki hemoglobinin oksijen doygunluğunu tahmin eder. Hareket ve zayıf dolaşım bu değişimi maskeleyebilir.</p>
+<p>Eğitim modelinin eğrisi klinik olarak doğrulanmadı. <a href="m02-nabiz-oksimetre/01-ppg.html">Işıktan nabız sinyaline</a> · <a href="cihaz/oksimetre.html#kullanim">Vakayla çalış</a></p>
+<h2>Manşette basınç, ekranda iki değer</h2>
+<p>Otomatik tansiyon aleti manşet basıncındaki küçük salınımları izler. Büyük ve küçük tansiyon algoritmayla tahmin edilir. Manşetin boyu, konumu ve hareket sonucu etkiler. Eğitim formülündeki katsayılar her cihazda aynı değildir.</p>
+<p><a href="m05-tansiyon/01-osilometri.html">Salınımların yorumu</a> · <a href="cihaz/tansiyon.html#kullanim">Vakayla çalış</a></p>
+<h2>Akıştan hacme</h2>
+<p>Spirometrede akışı zaman boyunca topladığında hacmi bulursun. Örneğin saniyede bir litre sabit akış iki saniyede iki litre eder. Kaçan hava ölçüme girmeyebilir. İlk saniyedeki öksürük özellikle ilk saniye hacmini etkileyebilir.</p>
+<p><a href="m07-spirometre/04-dogrulama.html">Ölçüm kalitesi</a> · <a href="cihaz/spirometre.html#kullanim">Vakayla çalış</a></p>
+<h2>Monitörde zaman ve alarm</h2>
+<p>Manşetle ölçülen son basınç değeri, yeni bir ölçüm yapılana kadar ekranda kalabilir. Zaman damgasını kontrol et. Modeldeki alarm renkleri ve süreleri eğitim amaçlıdır. Gerçek cihazın anlamlarını kendi kılavuzundan doğrula.</p>
+<p><a href="m06-hasta-basi-monitoru/01-alarm-tasarimi.html">Alarm önceliği</a> · <a href="cihaz/monitor.html#kullanim">Vakayla çalış</a></p>
+<h2>Bu alıştırmalar neyi gösterir?</h2>
+<p>İki doğru yanıt, dersin iki kararını tamamladığını gösterir. Klinik yetkinliği ölçmez. 3B parçalar, montaj sırası ve üretim örnekleri kavramsaldır. Gerçek cihazın servis, üretim veya hasta başı uygulama talimatı olarak kullanılamaz.</p>
+<p>Simülasyon hesabının yazılımla uyuşması, fiziksel cihazın doğruluğunu kanıtlamaz. <a href="m16-kalite-mevzuat/dogrulama.html">Doğrulama ve kanıt kaydı</a></p>
+<h2>İleri okuma önerileri</h2>
+<p>Bu yayınların tam metinleri bu sürümün denetiminde çevrim içi doğrulanamadı. Konuları araştırmak için aşağıdaki yayın adlarını kullanabilirsin.</p>
+<ul>
+<li>Jubran A. <i>Pulse oximetry.</i> Critical Care, 2015.</li>
+<li>Muntner P ve arkadaşları. <i>Measurement of Blood Pressure in Humans.</i> American Heart Association bilimsel bildirisi, Hypertension, 2019.</li>
+<li>Graham BL ve arkadaşları. <i>Standardization of Spirometry 2019 Update.</i> ATS ve ERS teknik bildirisi, 2019.</li>
+</ul><p><a href="kullanim.html">Kullanım derslerine dön</a></p>`;
+  written.push(write("olcum.html", page({title:"Ölçümün sınırları",body,wide:false})));
+}
+
 function rehberPage() {
   const rows = MODULES.map((m) => `<tr><td>${m.no}</td><td>${m.durum === "hazir" ? `<a href="${m.slug}/index.html">${esc(m.ad)}</a>` : esc(m.ad)}</td><td>${m.durum === "hazir" ? "<b>yazıldı</b>" : "yakında"}</td></tr>`).join("");
-  written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` })));
+  written.push(write("rehber.html", page({ title: "Rehber", body: `<h1>Rehber: bütün modüller</h1><p class="lead">Sırayla ilerle. MODÜL 0 sonraki bütün modüllerin temelidir.</p><p><a href="olcum.html">Ölçümün sınırları ve okuma kaynakları</a></p><div class="tw"><table><thead><tr><th>No</th><th>Modül</th><th>Durum</th></tr></thead><tbody>${rows}</tbody></table></div>` })));
 }
 function simIndexPage() {
   const cards = SIMS.map((s) => `<a href="${s.file}"><b>${esc(s.ad)}</b><span>MODÜL ${s.modul} · ${esc(s.ozet)}</span></a>`).join("");
@@ -938,6 +966,7 @@ written.push(write("sim/isi.html", page({ title: "Isı haznesi laboratuvarı", d
   extraCss: ".lab-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lab-plot{width:100%;height:215px;display:block}.lab-image{width:min(100%,340px);height:auto;image-rendering:pixelated}",
   module: true, script: 'import "./incubator-app.js";' })));
 simIndexPage();
+measurementPage();
 rehberPage();
 writeFileSync(join(SITE, ".nojekyll"), "");
 console.log(`site: ${written.length} sayfa yazıldı`);
