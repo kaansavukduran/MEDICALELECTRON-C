@@ -1,5 +1,11 @@
 # Sürüm geçmişi
 
+## 2.5.0 · Blender mankeni ve hareketli kablo yolları
+
+- Burun kanülü, maske, EKG ve diğer hatlar için bağlantılar ayrıldı. Hareket sırasında hortum ve kabloların serbest kıvrımı, uzunluğu koruyacak şekilde hesaplanıyor.
+- Blender’da modellenen yüz, saç ve önlük tarayıcıda kullanılabiliyor. Üç örneğin Blender animasyonlarını üretme komutları README dosyasında.
+- Yayın denetimine 20 kablolu sahne, 39 hat ve 9 ek ekipman eklendi. Her hareketin 121 konumu inceleniyor.
+
 ## 2.4.0 · 3B insan modeliyle kullanım örnekleri
 
 - 86 cihaz ve dört atölye aracı için Kullanım sekmesinin ilk adımına hareketli bir 3B örnek eklendi. Manşet, parmak sensörü, maske veya probun konumu modelde görülebiliyor.

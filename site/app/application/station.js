@@ -1,3 +1,5 @@
+import { cable } from "./cable.js";
+import { mask } from "./respiratory.js";
 import { box, rod, ball, group, line, teal, steel, navy, white } from "./figure.js";
 const half=Math.PI/2;
 
@@ -150,7 +152,9 @@ export function station({id,mode,root,body,legs,forearms,motions,view,device,sli
       if(id==="tens"){
         for(const x of [-6,6]) {
           box(body,[x,5.3,38],[7,.65,8],white);
-          path(body,[[x,6,38],[x*2,6,44],[x,6,57],[0,9,56]],.24,navy);
+          rod(body,[x*.5,11,53],[x*.5,11,54.5],.56,steel);
+          cable(body,"Ped "+x,.24,navy,()=>[[x,5.63,38],[x,6.1,40],[x*1.7,5.3,46],
+            [x*1.32,6.3,50],[x*.5,11,51],[x*.5,11,53]]);
         }
       }
       if(id==="numunekabi") {
@@ -216,7 +220,7 @@ export function station({id,mode,root,body,legs,forearms,motions,view,device,sli
     case "theatre": {
       const small=["pompa","volumetrik","defibrilator","aspirator","peritondiyaliz","elektrokoter"].includes(id);
       const z=mode==="head"?-106:small?-28:-45;
-      const unit=device(root,[small?61:77,0,z],small?43:113);
+      const unit=device(root,[small?61:77,0,z],small?43:113,id==="ventilator"?["hasta_devresi","test_akcigeri"]:[]);
       const {x,y}=unit.userData.dims;
       unit.position.y=small?y/2: y/2-57;
       if(small) {
@@ -228,15 +232,25 @@ export function station({id,mode,root,body,legs,forearms,motions,view,device,sli
         motions.push(t=>{ for(const p of parts) p.position.x=p.userData.home.x+t*.033 });
       }
       if(id==="volumetrik") {
-        path(root,[[61,71,z],[61,44,z+5],[61,22,z+unit.userData.dims.z*.52],[61,4,z+unit.userData.dims.z*.52],[69,-8,z+29]],.65,teal);
+        rod(root,[61,60.5,z],[61,58,z],.78,white);
+        rod(root,[61,43.6,z],[61,42,z],.84,steel);
+        cable(root,"Torba hattı",.4,teal,()=>[[61,58,z],[63,54,z+1],[62,49,z+1],[61,43.6,z]]);
         rod(root,[61,0,z-17],[61,82,z-17],1,steel);
         rod(root,[61,82,z-17],[61,82,z],1,steel);
         box(root,[61,71,z],[12,21,4],0xa2dfe8,2);
       }
-      if(id==="ventilator") path(root,[[59,27,-49],[30,33,-54],[0,23,-64],[0,13,-64]],1.45,white);
+      if(id==="ventilator") {
+        const seal=group(body,[0,66,11.8]);
+        mask(seal);
+        const port=77-unit.userData.dims.x/2+3.6;
+        rod(root,[port-3,22,z],[port+.65,22,z],2.26,teal);
+        cable(root,"Solunum devresi",1.28,0xa5d8e2,()=>[
+          [0,20.4,-66],[1,25,-66],[8,28,-65],[22,24,-59],[38,19,-50],[port-8,22,z],[port-3,22,z]]);
+      }
       const marker=mark(root,[unit.position.x,unit.position.y+y*.23,z+unit.userData.dims.z*.51],Math.min(13,x*.32));
       slide(marker,[0,-y*.38,0],1);
       for(const s of [-1,1]) rod(root,[0,-25,s*70],[0,-77,s*70],10,steel);
+      if(id==="ventilator") return view([35,14,-56],140,[.23,1,.76]);
       return view([small?29:38,id==="volumetrik"?20:3,z+8],small?139:210,[.4,.8,1]);
     }
     default: throw Error("Uygulama sahnesi eksik: "+id);

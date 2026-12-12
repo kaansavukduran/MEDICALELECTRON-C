@@ -4,7 +4,7 @@
 // Gerekenler: çalışma klasöründe  npm i three three-mesh-bvh playwright-core  (varsayılan /tmp/e3).
 // Chromium yolu: CHROME ortam değişkeni (yoksa /usr/bin/google-chrome).
 // Kullanım: node tools/physics.mjs [yap/m03,cihaz/ekg] [--work /tmp/e3] [--jobs 3] [--json rapor.json] [--fast: görüntü yok; kabul için kullanılmaz]
-import { spawn } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
 import { readdirSync, existsSync, symlinkSync, mkdirSync, writeFileSync, rmSync, cpSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,6 +20,16 @@ const only = args.find((a) => /^(yap|cihaz)\//.test(a))?.split(",");
 
 for (const m of ["three", "three-mesh-bvh", "playwright-core"]) if (!existsSync(join(WORK, "node_modules", m))) {
   console.error(`${WORK}/node_modules/${m} yok. Kur: mkdir -p ${WORK} && cd ${WORK} && npm i three three-mesh-bvh playwright-core`); process.exit(2);
+}
+// The animated demonstration is a separate scene, not an exploded part.
+// Resolve its ES modules against the same isolated Three.js installation.
+if (!only) {
+  const work=join(WORK,"demonstration");
+  mkdirSync(join(work,"tools"),{recursive:true});
+  cpSync(join(SITE,"app"),join(work,"site","app"),{recursive:true});
+  const script=join(work,"tools","check-cables.mjs");
+  cpSync(join(ROOT,"tools","check-cables.mjs"),script);
+  execFileSync(process.execPath,[script],{stdio:"inherit"});
 }
 const pages = [];
 for (const dir of ["yap", "cihaz"]) if (existsSync(join(SITE, dir))) for (const f of readdirSync(join(SITE, dir)).sort()) if (f.endsWith(".html")) pages.push(`${dir}/${f.slice(0, -5)}`);

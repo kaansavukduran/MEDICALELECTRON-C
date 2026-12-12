@@ -1,3 +1,5 @@
+import { respiratory } from "./respiratory.js";
+import { cable } from "./cable.js";
 import * as T from "three";
 import { makeDevice } from "../devices.js";
 import { guides } from "./guide.js";
@@ -12,7 +14,8 @@ export function demonstration(root,id) {
   const standing=["walk","scale","mammogram"].includes(mode);
   const flat=["bed","head","surgery","overhead","theatre","infant","scan","xray","abdomen","sleep","airway","leg"].includes(mode)
     || ["ekg","monitor","ambu"].includes(id);
-  const {body,legs,forearms}=person(root,{flat,standing,infant:mode==="infant",bike:mode==="bike",
+  const belted=mode==="sleep"||id==="nst";
+  const {body,legs,forearms}=person(root,{flat,belted,cuff:mode==="cuff",standing,infant:mode==="infant",bike:mode==="bike",
     desk:["bench","lab","tool","finger","cuff","forearm","skin"].includes(mode),
     staff:["tool","lab","bench","wear"].includes(mode),belly:["nst","fetaldoppler"].includes(id)});
   if(flat) body.rotation.x=-half;
@@ -61,7 +64,7 @@ export function demonstration(root,id) {
     return holder;
   }
   function support() {
-    box(body,[30,4.6,35],[38,1.5,57],0xb3ced2,1.2);
+    box(body,[32,4.6,35],[34,1.5,57],0xb3ced2,1.2);
     rod(body,[31,-51,39],[31,3,39],3,steel);
   }
   function pad(parent,x,y,z) {
@@ -71,9 +74,9 @@ export function demonstration(root,id) {
     return patch;
   }
   if(flat&&!["surgery","infant","scan","leg"].includes(mode)) {
-    box(body,[0,0,-16],[69,196,11],0xbad6de,4);
-    box(body,[0,0,-23],[71,198,4],navy,2);
-    box(body,[0,68,-12],[37,36,4],white,2);
+    box(body,[0,0,-17.2],[belted?80:69,196,11],0xbad6de,4);
+    box(body,[0,0,-23],[belted?82:71,198,4],navy,2);
+    box(body,[0,68,-11.4],[37,36,.66],white,2);
   }
   switch(mode) {
     case "forehead": {
@@ -85,16 +88,28 @@ export function demonstration(root,id) {
     }
     case "cuff": {
       support();
-      const cuff=group(body,[21.8,25,1.7]);
-      cuff.rotation.z=.16;
-      rod(cuff,[0,-7,0],[0,7,0],6.5,navy,6.9);
-      for(const y of [-6.65,6.65]) rod(cuff,[0,y-.32,0],[0,y+.32,0],7,teal);
-      box(cuff,[4,0,5.35],[4.8,11,1],0x39627e).rotation.y=.64;
+      const cuff=group(body,[27.19,23.62,1.86]);
+      cuff.quaternion.setFromUnitVectors(point([0,1,0]),point([-13.2,28,-3]).normalize());
+      const sleeve=new T.MeshStandardMaterial({color:navy,side:T.DoubleSide});
+      add(cuff,new T.Mesh(new T.CylinderGeometry(6.8,6.4,11.75,56,1,true),sleeve),[0,0,0]);
+      for(const y of [-5.88,5.88]) {
+        const trim=add(cuff,new T.Mesh(new T.TorusGeometry(y>0?6.8:6.4,.32,8,56),
+          new T.MeshStandardMaterial({color:teal})),[0,y,0]);
+        trim.rotation.x=half;
+      }
+      box(cuff,[4,0,5.35],[4.8,9,1],0x39627e).rotation.y=.64;
       box(cuff,[4.4,0,5.9],[2.7,4,.35],white).rotation.y=.64;
-      motions.push(t=>cuff.scale.y=.07+.93*smooth(t));
+      motions.push(t=>cuff.scale.x=cuff.scale.z=1+.065*Math.sin(Math.PI*t)**2);
       const meter=device(body,[39,10,34],id==="abpm"?13:17,id==="tansiyon"?["manset","hortum"]:["unit3","unit2"]);
       meter.position.y=5.4+meter.userData.dims.y/2;
-      path(body,[[27,23,6],[35,18,9],[42,7,17],[39,8,29]],.54,navy);
+      const end=34-meter.userData.dims.z/2;
+      rod(body,[39,8,end+.25],[39,8,end-1.2],.93,steel);
+      rod(cuff,[5,-3,3.9],[6,-3,4.7],.88,steel);
+      cable(body,"Manşet hortumu",.54,navy,t=>{
+        const scale=1+.065*Math.sin(Math.PI*t)**2;
+        const socket=point([6*scale,-3,4.7*scale]).applyQuaternion(cuff.quaternion).add(cuff.position);
+        return [socket.toArray(),[35,18,9],[41.5,7,17],[39,8,end-3.4],[39,8,end-1.2]];
+      },motions,{2:[2.8,0,0]});
       mark(cuff,[5,0,6.8],4,[.64,0,.77]);
       return view([17,34,14],95,[1,.52,1]);
     }
@@ -116,42 +131,83 @@ export function demonstration(root,id) {
       return view([23,10,ox?39:45],ox?22:32,[-.85,.88,.55]);
     }
     case "patch":
-    case "forearm":
-    case "chest": {
-      if(mode==="forearm") support();
-      if(mode==="chest") {
-        const steth=id==="steteskop";
-        const head=group(body,[6,33,10.7]);
-        rod(head,[0,0,0],[0,0,1.2],2.7,steel);
-        rod(head,[0,0,1.2],[0,0,3.4],2.5,steth?navy:white,1.2);
-        if(!steth) rod(head,[0,0,3],[0,0,10],1.6,white);
-        path(head,[[0,0,steth?3:10],[2,-7,14],[16,-13,18],[34,-4,16]],.55,steth?navy:white);
-        slide(head,[0,0,13]);
-        mark(body,[6,33,11.6],4.7);
-        if(!steth) {
-          device(body,[55,22,13],88);
-          return view([20,38,8],102,[.5,.47,1]);
-        }
-        return view([5,44,8],83);
-      }
+    case "forearm": {
       const arm=mode==="forearm";
+      if(arm) support();
       if(flat) {
         const unit=device(root,[48,9,-34],26,["kol","hasta_kablolari","elektrot_kablolari"]);
         box(root,[48,8-unit.userData.dims.y/2,-34],[30,2,30],steel);
         rod(root,[48,-64,-34],[48,7-unit.userData.dims.y/2,-34],3,steel);
+      } else if(arm) {
+        device(body,[39,12.15,35],17);
+      } else {
+        device(body,[32,16,16],13);
+        box(body,[34,8.5,16],[11,2,10],steel);
+        rod(body,[34,-50,16],[34,8,16],2,steel);
       }
-      const pads=arm?[[24,14,14],[24,13.6,22]]:[[-9,38,10],[9,38,10],[7,23,9.5]];
+      // Each pad is wired before placement. Preserve lane order through
+      // the bend to keep adjacent leads apart, even when the pads move.
+      const pads=arm?[[24,14.93,14],[24,14.05,22]]:[[-8,37,10.42],[9,37,10.11],[5,22,10.28]];
       pads.forEach(([x,y,z],i)=>{
         const p=pad(body,x,y,z);
-        if(arm) p.rotation.x=-half;
-        slide(p,arm?[0,8,0]:[0,0,9],.32+i*.23,i*.21);
-        const wire=path(body,arm?[[x,y+1,z],[x+5,y+1,z+4],[33,10,29],[39,12,33]]
-          :[[x,y,z+1.35],[x,y-4,z+5],[17,24+i,z+6],flat?[43,32,13]:[30,15,17]],.27,i===1?teal:white);
-        motions.push(t=>wire.visible=t>=.32+i*.23);
+        const lift=t=>6*(1-smooth(t,.36+i*.26,i*.26));
+        const color=[0x22586b,0x00a390,0xf0af42][i];
+        rod(p,[0,0,1.4],[0,0,1.96],.8,color);
+        if(arm) {
+          p.rotation.x=-half;
+          motions.push(t=>p.position.y=y+lift(t));
+          const px=43-i*4.3;
+          rod(body,[px,9.5,30.85],[px,9.5,29],.72,color);
+          cable(body,"Önkol "+i,.225,color,t=>[
+            [x,y+1.96+lift(t),z],[x+1.4,y+3.55+lift(t),z],
+            [30,18+lift(t)*.46,z-.5],[px-2,13,z+.8],[px,9.5,27-i],[px,9.5,29]
+          ],motions,{2:[1,4,-1],3:[1,1,-3]});
+          return;
+        }
+        p.rotation.y=x*.037;
+        const sx=x+Math.sin(p.rotation.y)*1.96;
+        const sz=z+Math.cos(p.rotation.y)*1.96;
+        motions.push(t=>p.position.z=z+lift(t));
+        const port=flat?[33,36-2.2*i,id==="monitor"?10:3.6]:[34.2-2.2*i,24,15.7];
+        const [u,v,w]=port;
+        rod(body,port,flat?[35.15,v,w]:[u,22.34,w],.63,color);
+        const lane=flat?42-i*6:37-i*6;
+        cable(body,"Göğüs "+i,.235,color,t=>[
+          [sx,y,sz+lift(t)],[sx+1.5,y+(i===0?2:0),sz+lift(t)+2.1],
+          [sx+6.2,lane,15.1+lift(t)*.34],[20,lane,14.25],
+          flat?[29,v+1,12.5]:[u-1,v+5-i*1.52,16.1],
+          flat?[31.3,v,w+.45]:[u,v+1.2,15.7],port
+        ],motions,{2:[0,.3,4],3:[0,.35,2]});
       });
-      if(id==="holter") device(body,[30,13,16],13);
-      if(arm) device(body,[39,13,35],17);
-      return arm?view([27,14,20],46,[.6,1,1]):flat?view([13,5,-32],94,[.44,1,.73]):view([5,40,6],86);
+      return arm?view([29,14,21],45,[.65,.95,1]):flat?view([15,4,-32],98,[.26,1,.71]):view([5,38,6],93,[.58,.32,1]);
+    }
+    case "chest": {
+      const steth=id==="steteskop";
+      const head=group(body,[6,33,10.83]);
+      rod(head,[0,0,0],[0,0,1.2],2.7,steel);
+      rod(head,[0,0,1.2],[0,0,3.4],2.5,steth?navy:white,1.2);
+      head.rotation.y=.23;
+      const height=t=>10.83+8*(1-smooth(t));
+      motions.push(t=>head.position.z=height(t));
+      if(steth) {
+        rod(head,[0,0,3],[0,-2,4.8],.68,steel);
+        cable(body,"Dinleme tüpü",.49,navy,t=>[
+          [7.09,31,height(t)+4.67],[8,26,height(t)+7],[16,21,22],[29,23,21],[38,32,18]
+        ],motions,{2:[0,-4,3],3:[0,-2,2]});
+        ball(body,[38,32,18],[1,1,1],steel);
+        for(const s of [-1,1]){
+          cable(body,"Kulaklık "+s,.38,navy,()=>[[38+s*.75,32.72,18],[38+s*5,37,18],[38+s*7,45,18]]);
+          line(body,[[38+s*7,45,18],[38+s*7,52,18],[38+s*4.5,53,18]],.38,steel);
+          ball(body,[38+s*4.5,53,18],[1.35,.73,.73],navy);
+        }
+        return view([13,42,9],91,[.54,.42,1]);
+      }
+      rod(head,[0,0,3.4],[0,0,10],1.6,white);
+      device(body,[55,22,13],88);
+      rod(body,[37,26,16],[40.8,26,16],1.05,steel);
+      cable(body,"Eko probu",.53,white,t=>[[8.28,33,height(t)+9.74],[11,30,height(t)+14],
+        [20,21,25],[31,23,18],[37,26,16]],motions,{2:[0,-4,4]});
+      return view([20,38,8],102,[.5,.47,1]);
     }
     case "ear":
     case "eye":
@@ -171,7 +227,7 @@ export function demonstration(root,id) {
         slide(g,[14,0,0]);
         return view([14,65,1],76,[.15,.43,1]);
       } else if(mode==="breath") {
-        rod(g,[0,0,-4.6],[0,0,3],1.35,white);
+        rod(g,[0,0,-3.72],[0,0,3],1.21,white);
         rod(g,[0,0,2],[0,0,11],2.65,teal);
         rod(g,[0,0,11],[0,0,14],2.4,navy);
         const arrow=rod(g,[0,4,10],[0,4,13],1.1,mint,0);
@@ -205,86 +261,89 @@ export function demonstration(root,id) {
       }
       const gear=group(body,[0,69,0]);
       if(mode==="phones") {
-        line(gear,[[-11,0,0],[-11,11,0],[0,16,0],[11,11,0],[11,0,0]],1.2,navy);
+        line(gear,[[-12.85,0,0],[-11.94,11,0],[0,16.24,0],[11.94,11,0],[12.85,0,0]],.93,navy);
         for(const s of [-1,1]){
-          ball(gear,[s*11,0,0],[2.6,5.4,4.6],navy);
-          ball(gear,[s*13,0,0],[2,4.8,4.2],s===1?0x3896ff:0xe0595a);
+          ball(gear,[s*12.72,0,0],[2.06,5.4,4.6],navy);
+          ball(gear,[s*14.55,0,0],[2,4.8,4.2],s===1?0x3896ff:0xe0595a);
         }
       } else if(mode==="wear") {
         const lamp=id==="baslambasi";
-        device(gear,[0,lamp?4:-1,lamp?0:11]).scale.setScalar(lamp?110:120);
+        if(lamp) device(gear,[0,3.6,0]).scale.set(138,103,135);
+        else {
+          device(gear,[0,-1,13.4],0,["unit4"]).scale.setScalar(121);
+          for(const s of [-1,1]) line(gear,[[s*7,2.6,13.35],[s*10.8,2.7,11.2],
+            [s*10.95,3.2,.13],[s*11.1,1,-2.8]],.33,navy);
+        }
       } else if(id==="trikoskop"){
-        device(gear,[0,22,0],16).rotation.x=half;
+        device(gear,[0,22.96,0],16).rotation.x=half;
         mark(gear,[0,14.7,0],3,[0,1,0]);
       } else {
         for(const s of [-1,1]){
-          const pts=[[s*10,0,3],[s*9,10,4],[s*5,14,0],[s*5,12,-6],[s*9,5,-8]];
-          line(gear,pts,.48,white);
-          for(const p of pts) ball(gear,p,[1.6,1.5,1.55],teal);
+          const pts=[[s*10.21,2.8,4.8],[s*9.67,8.6,4.4],[s*6.7,13.3,2.8],[s*4.3,15.6,-1],
+            [s*5.4,13.91,-5.5],[s*8.48,9,-8.26],[s*10.42,3.5,-6.85]];
+          cable(gear,"Saçlı deri "+s,.32,white,()=>pts);
+          for(const p of pts) ball(gear,p,[.79,.79,.79],teal);
         }
-        if(mode==="sleep") for(const y of [15,32]) box(body,[0,y,0],[35,4,23],teal,2);
+        if(mode==="sleep") for(const y of [15,26]){
+          const belt=add(body,new T.Mesh(new T.TorusGeometry(1,.044,12,64),
+            new T.MeshStandardMaterial({color:teal})),[0,y,0]);
+          belt.rotation.x=half;
+          belt.scale.set(y===15?17.5:18.94,y===15?10.93:12.17,37);
+          box(body,[0,y,y===15?11.5:12.2],[5,3,1.3],white);
+        }
       }
       slide(gear,mode==="wear"&&id==="lup"?[0,0,18]:[0,15,0]);
       return flat?view([0,0,-48],98,[1,1,.55]):view([0,72,0],id==="trikoskop"?55:47,[.85,.52,1]);
     }
     case "mask":
-    case "nose": {
-      const g=group(body,[0,66,10]);
-      if(mode==="mask"){
-        ball(g,[0,0,1],[5,6.3,3.8],teal);
-        ball(g,[0,0,2.4],[4.6,5.7,3.4],0xb6dce7);
-        rod(g,[0,0,4],[0,0,9],1.9,white);
-        if(id==="ambu"){
-          rod(g,[0,0,9],[12,0,10],2.3,navy);
-          ball(g,[19,0,10],[9,5,5],teal);
-        } else {
-          rod(g,[0,0,9],[0,-10,9],2.3,white);
-
-        }
-      } else {
-        rod(g,[-2.2,1,1],[2.2,1,1],.63,teal);
-        for(const s of [-1,1]) path(g,[[s*2,1,1],[s*8,1,-2],[s*10,5,-10],[s*11,-5,-12],[s*6,-19,-1],[0,-23,4]],.33);
-      }
-      slide(g,[0,0,12]);
-      if(!flat) {
-        const unit=device(body,[39,34,15],31);
-        box(body,[39,33-unit.userData.dims.y/2,15],[34,2,35],steel);
-        rod(body,[39,-56,15],[39,32-unit.userData.dims.y/2,15],3,steel);
-        const hose=path(body,mode==="mask"?[[0,56,19],[0,40,19],[18,25,16],[35,35,18]]
-          :[[0,43,14],[4,25,20],[18,21,19],[35,35,18]],.48,teal);
-        motions.push(t=>hose.visible=t>=.72);
-      }
-      return flat?view([7,9,-66],54,[1,1,.7]):view([16,50,9],80,[.4,.25,1]);
-    }
+    case "nose":
+      return respiratory({id,body,device,motions,view});
     case "abdomen": {
-      const depth=id==="ultrason"?10:20;
-      if(id==="nst") {
-        for(const y of [9,19]){
-          const g=group(body,[0,y,depth]);
-          box(g,[0,0,-8],[33,3,17],navy,1.5);
-          rod(g,[0,0,0],[0,0,3],4,white);
-          rod(g,[0,0,3],[0,0,3.6],2,teal);
-          slide(g,[0,0,9],y===9?.5:1,y===9?0:.5);
-          path(g,[[3,0,2],[13,0,6],[27,0,4],[32,15-y,2]],.5,white);
-        }
-      } else {
-        const g=group(body,[0,15,depth]);
-        rod(g,[0,0,0],[0,0,1.8],2.6,teal);
-        rod(g,[0,0,1.8],[0,0,12],2.5,white,1.65);
-        path(g,[[0,0,12],[3,2,20],[20,1,14],[35,0,1]],.5);
-        motions.push(t=>{
-          const x=5*Math.sin(t*Math.PI*2)*smooth(t,.7,.35);
-          g.position.set(x,15,depth+10*(1-smooth(t,.45))-x*x/36);
-          g.rotation.y=x/21;
-        });
-      }
-      const consoleUnit=device(root,[55,7,-21],id==="ultrason"?83:31,["prob","prob_kablosu"]);
-      if(id!=="ultrason"){
+      const us=id==="ultrason";
+      const consoleUnit=device(root,[55,7,-21],us?83:31,["prob","prob_kablosu"]);
+      if(!us){
         const y=6-consoleUnit.userData.dims.y/2;
-        box(root,[55,y,-21],[36,2,35],steel);
+        box(root,[id==="nst"?57:55,y,-21],[id==="nst"?33:36,2,35],steel);
         rod(root,[55,-48,-21],[55,y,-21],3,steel);
       }
-      path(root,[[32,depth+2,-15],[37,9,-15],[44,10,-15],[52,10,-17]],.5,white);
+      if(id==="nst") {
+        for(const y of [9,19]){
+          const g=group(body,[0,y,20.6]);
+          const high=y===19;
+          const lift=t=>7*(1-smooth(t,high?1:.5,high?.5:0));
+          const port=high?24:17;
+          motions.push(t=>g.position.z=20.6+lift(t));
+          // A band runs around the abdominal support, not through the model.
+          const strap=add(body,new T.Mesh(new T.TorusGeometry(1,.021,8,64),
+              new T.MeshStandardMaterial({color:navy})),[0,y,4.13]);
+          strap.rotation.x=half;
+          strap.scale.set(20.7,16.1,69);
+          rod(g,[0,0,0],[0,0,3],4,white);
+          rod(g,[0,0,3],[0,0,3.6],2,teal);
+          rod(body,[37,port,5],[39.6,port,5],.9,steel);
+          cable(body,"Karın bandı "+y,.43,white,t=>[[4,y,22.2+lift(t)],[11,y,21.9+lift(t)],
+            [23,port,17],[32,port,10],[37,port,5]],motions,{2:[0,0,8]});
+        }
+      } else {
+        const g=group(body);
+        rod(g,[0,0,0],[0,0,1.8],2.6,teal);
+        rod(g,[0,0,1.8],[0,0,12],2.5,white,1.65);
+        function pose(t) {
+          const x=5*Math.sin(t*Math.PI*2)*smooth(t,.7,.35);
+          return {x,z:(us?10.46:20.04)+9*(1-smooth(t,.45))-x*x/(us?50:32),angle:x/(us?25:16)};
+        }
+        motions.push(t=>{
+          const {x,z,angle}=pose(t);
+          g.position.set(x,15,z); g.rotation.y=angle;
+        });
+        const outlet=us?[35,18,13]:[40,21,9];
+        rod(body,outlet,[outlet[0]+(us?2.2:3),outlet[1],outlet[2]],1,steel);
+        cable(body,"Prob kablosu",.53,white,t=>{
+          const {x,z,angle}=pose(t);
+          return [[x+12*Math.sin(angle),15,z+12*Math.cos(angle)],[x+4,14,z+17],
+            [19,14,us?26:33],[30,16,21],[outlet[0]-3,outlet[1],outlet[2]+1.4],outlet];
+        },motions,{2:[0,-7,6],3:[0,-4,4]});
+      }
       return view([18,10,-18],110,[.5,1,.9]);
     }
     case "knee": {

@@ -51,10 +51,15 @@ export function applicationView({id,renderer,canvas,scene,controls,reduced}) {
       world=new T.Scene();
       world.background=scene.background;
       world.environment=scene.environment;
-      world.environmentIntensity=.55;
-      const sun=new T.DirectionalLight(0xfff8ef,2.1);
-      sun.position.set(4,8,5);
-      const rim=new T.DirectionalLight(0xacddff,2);
+      world.environmentIntensity=.34;
+      const sun=new T.DirectionalLight(0xfff1db,2.35);
+      sun.position.set(60,100,96);
+      sun.castShadow=true;
+      sun.shadow.mapSize.set(1024,1024);
+      sun.shadow.bias=-.00023;
+      sun.shadow.normalBias=.085;
+      sun.shadow.radius=2;
+      const rim=new T.DirectionalLight(0x96dbff,2.5);
       rim.position.set(-5,4,-3);
       world.add(sun,rim,new T.HemisphereLight(0xfff8ed,0x344657,.8));
       camera=new T.PerspectiveCamera(38,1,.15,5000);
@@ -62,6 +67,15 @@ export function applicationView({id,renderer,canvas,scene,controls,reduced}) {
       orbit.enablePan=false;
       orbit.addEventListener("change",()=>dirty=true);
       demo=demonstration(world,id);
+      const radius=demo.span*.77;
+      sun.target.position.set(...demo.center);
+      sun.position.multiplyScalar(Math.max(1,radius/75)).add(sun.target.position);
+      world.add(sun.target);
+      Object.assign(sun.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,far:radius*4+240});
+      sun.shadow.camera.updateProjectionMatrix();
+      world.traverse(o=>{
+        if(o.isMesh&&!o.material.transparent&&!o.material.isMeshBasicMaterial) o.castShadow=o.receiveShadow=true;
+      });
     }
     orbit.enabled=true;
     resize();

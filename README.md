@@ -12,7 +12,9 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 - Tüm kod hazırdır. Sen kod yazmazsın. Sen parçaları alırsın, kurarsın ve kodu yüklersin.
 - Donanım almadan da öğrenebilirsin. Tüm cihazları tarayıcıda inceleyebilirsin. Seçili derslerde ayrıca elektronik kit ve sayısal simülasyon vardır.
 
-## 2.4.0 ile 3B kullanım örnekleri
+## 2.5.0 ile 3B kullanım örnekleri
+
+[Burun kanülünü](https://kaansavukduran.github.io/MEDICALELECTRON-C/cihaz/konsantrator.html#kullanim) yana çevirip hortumun kulak üzerinden nasıl döndüğünü incele. [EKG örneğinde](https://kaansavukduran.github.io/MEDICALELECTRON-C/cihaz/ekg.html#kullanim) her elektrotun kablosunu ayrı bir sokete kadar takip edebilirsin. Renkler çizgileri ayırt etmek içindir. Bu örnek elektrot yerleşim kılavuzu değildir.
 
 Her cihazın **Kullanım** sekmesi hareketli bir örnekle başlar. [Manşetin üst kolu nasıl sardığını](https://kaansavukduran.github.io/MEDICALELECTRON-C/cihaz/tansiyon.html#kullanim) veya [BT masasının hareketini](https://kaansavukduran.github.io/MEDICALELECTRON-C/cihaz/bt.html#kullanim) incele. Modeli sürükleyerek döndürebilir, animasyonu duraklatabilir, çubukla geri sarabilir ve **Tekrar** ile baştan izleyebilirsin. Hareketi azaltma tercihin açıksa son poz görünür. **Sonraki adım** ile parçaların görevlerine geçersin.
 
@@ -119,6 +121,18 @@ node tools/smoke.mjs                        her sayfayı tarayıcıda açar (Pla
 node tools/physics.mjs                      yapım modellerinin fizik denetimi (Playwright ve three-mesh-bvh gerekir)
 node tools/camera.mjs                       kamera testi: çok yakınlaştırma ve kaydırmadan sonra model görünür kalır
 node tools/check-models.mjs                 hesap denetimi: simülatör, firmware ve notebook aynı sonucu verir
+```
+
+### Manken ve animasyon
+
+Blender 4.3 ile yüz, saç ve giysi yüzeylerini üretmek için `blender -b --factory-startup -P tools/blender/patient.py` çalıştır. Web uygulaması üretilmiş geometriyi kullanır. Esnek hatlarda uçların konumu her karede belirlenir. Serbest kıvrım, hat uzunluğu sabit kalacak biçimde hesaplanır. Bu yöntem malzeme, kuvvet veya akış simülasyonu yapmaz.
+
+Tam `tools/physics.mjs` çalışması montaj denetiminden önce kullanım sahnelerini de tarar. 20 kablolu sahne ve 9 ek yüz ekipmanı için hareket boyunca 121 konum örneklenir. Hat yarıçapı, manken yüzeyleri, kablolar arası uzaklık ve uzunluk değişimi kontrol edilir. Tek bir sahneyi incelemek ve üç kullanım örneğini Blender'a aktarmak için proje kökünde `three` ve `three-mesh-bvh` kurulu olmalıdır.
+
+```sh
+node tools/check-cables.mjs konsantrator
+node tools/blender/bake.mjs /tmp/lesson.json
+blender -b --factory-startup -P tools/blender/lesson.py -- /tmp/lesson.json /tmp/lesson.blend
 ```
 
 ## Lisanslar
