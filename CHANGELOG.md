@@ -1,5 +1,11 @@
 # Sürüm geçmişi
 
+## 0.21.0 · Montajdan kullanıma
+
+- 22 hastane cihazı ve 4 atölye aracı için ikişer kullanım alanı, parça odaklı adımlar ve gerekçeli pratik soruları eklendi.
+- 14 eğitim kitinde montajı bitiren kişi ilgili kullanım dersine, ardından sıradaki kite geçebilir. Cihaz ve kullanım dersleri de kendi sırasını korur.
+- 3B çalışma alanı, sabit ileri ve geri düğmeleri, malzeme listesinden dönüş ve mobil görünüm yenilendi. Monitör ekranına ölçüm etiketleri ve örnek zaman bilgisi eklendi.
+
 ## 0.20.2 · İleri dersler ve tezgâh kaydı
 
 Su tankında A-mod, pusula-bobin ve düşük alan MR incelemeleri isteğe bağlı dersler olarak eklendi. Isı laboratuvarı bağımsız referans termometre CSV kaydını kontrol eder.

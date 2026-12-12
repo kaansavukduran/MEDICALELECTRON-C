@@ -115,6 +115,36 @@ function wave(g, x0, y0, w, h, f, color, t, shape) {
   }
   g.stroke();
 }
+function text(g,str,x,y,size,color,weight=500,align='left'){g.fillStyle=color;g.font=weight+' '+size+'px system-ui';g.textAlign=align;g.fillText(str,x,y)}
+function line(g,x1,y1,x2,y2,c,t=1){g.strokeStyle=c;g.lineWidth=t;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function drawMonitor(g,tt) {
+ g.fillStyle='#071110';g.fillRect(0,0,375,263);
+ g.fillStyle='#152526';g.fillRect(0,0,375,20);
+ text(g,'YB  06',8,14,9,'#e2ebe9',700);text(g,'DEMO',55,14,8,'#8cacaa',600);text(g,'10:24',343,14,9,'#e2ebe9',500);
+ g.strokeStyle='#b1c8c4';g.strokeRect(319,7,13,6);g.fillStyle='#8cd7cb';g.fillRect(320,8,10,4);g.fillRect(333,9,1,2);
+ const colors=['#6ede98','#57d9f5','#f1c86f'];
+ const vals=['72','98','16'];
+ const gauss=(x,center,sigma)=>Math.exp(-(((x-center)/sigma)**2));
+ for(let k=0;k<3;k++){
+   let v=22+k*60;
+   text(g,['EKG   II','SpO₂','SOLUNUM'][k],9,v+10,8,colors[k],600);
+   text(g,vals[k],333,v+44,38,colors[k],600,'right');text(g,['/dk','%','/dk'][k],342,v+41,9,colors[k],600);
+   for(let i=0;i<24;i++)line(g,9+i*10,v+14,9+i*10,v+55,'#11221f',.4);
+   for(let i=0;i<5;i++)line(g,9,v+15+i*10,250,v+15+i*10,'#11221f',.4);
+   g.strokeStyle=colors[k];g.lineWidth=1.45;g.beginPath();
+   for (let x=0;x<=241;x+=.5){
+     let u=(x/48+tt)%1;
+     let value= k===0? (.16*gauss(u,.15,.05)-.12*gauss(u,.28,.025)+gauss(u,.32,.018)-.36*gauss(u,.36,.026)+.3*gauss(u,.60,.083)) :
+       k===1? (.88*gauss(u,.36,.135)+.36*gauss(u,.58,.09)+.2*gauss(u,.69,.16)) : .62*Math.sin(x/14+tt*1.4)+.07*Math.sin(x/7+tt*2.8);
+     g.lineTo(x+9,v+(k===2?34:42)-value*23);
+   }
+   g.stroke();
+ }
+ line(g,8,205,367,205,'#283535',.75);
+ text(g,'KAN BASINCI   10:19',9,220,8,'#e0e8e6',600);text(g,'118/76',9,250,27,'#e7f1ec',600);text(g,'mmHg',115,249,10,'#aabab5');
+ text(g,'SICAKLIK',263,220,8,'#b6d7ee',600);text(g,'36.6',263,250,26,'#b6d7ee',600);text(g,'°C',336,249,11,'#b6d7ee');
+}
+
 function drawScreen(s, t) {
   const { g, c, kind } = s;
   const W = c.width, H = c.height;
@@ -122,12 +152,10 @@ function drawScreen(s, t) {
   g.font = "600 20px ui-monospace, Menlo, monospace";
   const tt = t * 0.25 + s.phase;
   if (kind === "monitor") {
-    wave(g, 10, 20, W - 150, 80, 3, "#3bff7a", tt, "ecg");
-    wave(g, 10, 110, W - 150, 70, 3, "#4cc9ff", tt, "ppg");
-    wave(g, 10, 190, W - 150, 70, 1, "#ffd23b", tt * 0.3, "resp");
-    g.fillStyle = "#3bff7a"; g.font = "700 46px ui-monospace, monospace"; g.fillText("72", W - 120, 75);
-    g.fillStyle = "#4cc9ff"; g.fillText("98", W - 120, 160);
-    g.fillStyle = "#ffd23b"; g.font = "700 30px ui-monospace, monospace"; g.fillText("16", W - 110, 235);
+    g.save();
+    g.scale(W/375,H/263);
+    drawMonitor(g,tt);
+    g.restore();
   } else if (kind === "ecg" || kind === "defib") {
     for (let i = 0; i < W; i += 16) { g.fillStyle = "#0c2230"; g.fillRect(i, 0, 1, H); }
     wave(g, 10, 30, W - 20, 120, 4, kind === "defib" ? "#ffd23b" : "#3bff7a", tt, kind === "defib" ? "vf" : "ecg");
@@ -163,7 +191,7 @@ export function tickScreens(t) {
   for (const s of screens) drawScreen(s, t);
 }
 function screen(w, h, kind, x, y, z, ry = 0) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: screenTexture(kind), toneMapped: false }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: kind === "monitor" ? screenTexture(kind,1125,789) : screenTexture(kind), toneMapped: false }));
   m.position.set(x, y, z); m.rotation.y = ry;
   return m;
 }

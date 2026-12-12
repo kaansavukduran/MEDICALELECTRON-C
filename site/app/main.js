@@ -70,7 +70,8 @@ function flyTo(pos, target, ms = 900) {
 }
 function overviewPose() {
   const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-  const k = aspect < 1 ? 1.05 : 1;
+  // Dikey görünümde 55°, yatayda 40° görüş alanı var. Yan odaların başlıklarına pay bırak.
+  const k = aspect < 1 ? Math.max(1.05, .84 / aspect) : Math.max(1.04, 1.34 / aspect);
   return [new THREE.Vector3(13 * k, 15 * k, 17 * k), new THREE.Vector3(0, 0, 0.5)];
 }
 function roomPose(id) {
@@ -83,7 +84,7 @@ function roomPose(id) {
 // ---------- vurgu ----------
 const hlCache = new Map();
 function hlMat(m) {
-  if (!hlCache.has(m)) { const h = m.clone(); h.emissive = new THREE.Color(0x2f6fd6); h.emissiveIntensity = 0.45; hlCache.set(m, h); }
+  if (!hlCache.has(m)) { const h = m.clone(); h.emissive = new THREE.Color(0x1f9e8f); h.emissiveIntensity = 0.45; hlCache.set(m, h); }
   return hlCache.get(m);
 }
 function highlight(obj, on) {
@@ -240,6 +241,7 @@ function overviewHtml() {
   return `<h2>Hastane atölyesi</h2>
 <p>Önce üç parçalı bir kabı kur. Sonra sensörün, ekranın ve alarmın birlikte nasıl çalıştığını incele.</p>
 <p><a class="btn" href="cihaz/numunekabi.html#montaj">İlk montaja başla</a></p>
+<p><a href="kullanim.html">Kullanım derslerinden bir cihaz seç</a></p>
 <h3>Öğrenme sırası</h3>
 <ol class="route-list">
 <li><a href="yap/m00.html#montaj">Devreyi kur</a><small>Deney kartı ve ESP32</small></li>
@@ -262,7 +264,8 @@ function deviceHtml(id, size) {
   const dims = [size.x, size.y, size.z].map((v) => (v >= 1 ? `${v.toFixed(1)} m` : `${Math.round(v * 100)} cm`)).join(" × ");
   return `<p class="crumb"><a href="#">Hastane</a> / ${room ? `<a href="#oda-${room.id}">${esc(room.ad)}</a> / ` : ""}${esc(d.ad)}</p>
 <h2>${esc(d.ad)}</h2><p>${esc(d.klinikte)}</p><p>${moduleLink(d.modul)}</p>
-<p><a class="btn" href="cihaz/${id}.html">Cihazın parçalarını incele</a></p>
+<p><a class="btn" href="cihaz/${id}.html#kullanim">Kullanımı öğren</a></p>
+<p><a href="cihaz/${id}.html#montaj">Montajı izle</a> · <a href="cihaz/${id}.html">Parçaları incele</a></p>
 ${KIT_OF[id] ? `<p><a href="yap/${KIT_OF[id]}.html#montaj">Eğitim modelini parça parça kur (3B)</a></p>` : `<p class="hint">Şematik montajı cihazın parça sayfasında inceleyebilirsin.</p>`}
 ${SIM_OF[id] ? `<p><a href="sim/${SIM_OF[id]}">Simülatörü aç</a></p>` : ""}
 <p class="dims">Yaklaşık boyut: ${dims}. Model şematiktir.</p>
@@ -296,6 +299,7 @@ function resize() {
   camera.aspect = w / h;
   camera.fov = w < h ? 55 : 40;
   camera.updateProjectionMatrix();
+  if (state.mode === "hastane") flyTo(...overviewPose(), 300);
 }
 new ResizeObserver(resize).observe(canvas);
 resize();

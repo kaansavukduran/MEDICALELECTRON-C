@@ -1,6 +1,6 @@
 // Tasarım tokenları (arayuz-tasarim-sorgu skill'i ile, 2026-12-10).
 // Kararlar: ton "sakin, klinik, öğretici"; varsayılan karanlık tema, açık tema düğmeyle seçilir (2026-12-11);
-// font Atkinson Hyperlegible Next ve Mono (OFL 1.1, site/assets/fonts/); vurgu camgöbeği-yeşil.
+// arayüz sistem yazı tipi, kod Atkinson Hyperlegible Mono (OFL 1.1, site/assets/fonts/); vurgu camgöbeği-yeşil.
 // Kontrast (WCAG AA, en az 4.5:1): en düşük çift açık zeminde vurgu rengi, 5.09:1.
 // Bütün sayfalar (rehber, simülatör, 3B) bu dosyadan beslenir.
 
@@ -10,7 +10,7 @@ const LATIN_EXT = "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U
 const face = (up, fam, file, w) => [["latin", LATIN], ["latin-ext", LATIN_EXT]].map(([s, r]) =>
   `@font-face{font-family:"${fam}";font-style:normal;font-weight:${w};font-display:swap;src:url(${up}assets/fonts/${file}-${s}-${w}-normal.woff2) format("woff2");unicode-range:${r}}`).join("");
 
-export const FONT_SANS = `"Atkinson Hyperlegible Next",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif`;
+export const FONT_SANS = `system-ui,-apple-system,"Segoe UI",Ubuntu,Cantarell,"Noto Sans",sans-serif`;
 export const FONT_MONO = `"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace`;
 
 const LIGHT = `--color-bg:#f5f7f6;--color-surface:#ffffff;--color-surface-2:#eef2f1;--color-text:#1d2b2e;--color-text-2:#4a5a5e;--color-muted:#5b6b6f;
@@ -22,7 +22,7 @@ const DARK = `--color-bg:#0f1514;--color-surface:#162020;--color-surface-2:#1d29
 --color-danger:#ff8f86;--color-danger-soft:#3a1d1b;--color-ok:#6fdc9d;--color-warn-bg:#f6c945;--color-warn-ink:#1d2b2e;
 --scene-bg:#121a19;--scene-grid-1:#34413f;--scene-grid-2:#222c2b;`;
 const SHARED = `--font-sans:${FONT_SANS};--font-mono:${FONT_MONO};
---text-sm:14px;--text-base:18px;--text-lg:20px;--text-h3:22px;--text-h2:28px;--text-h1:35px;--leading:1.6;
+--text-sm:14px;--text-base:15px;--text-lg:17px;--text-h3:18px;--text-h2:20px;--text-h1:26px;--leading:1.5;
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-8:48px;
 --radius-sm:4px;--radius:8px;--radius-lg:12px;--dur:160ms;--ease:cubic-bezier(.2,.7,.2,1);`;
 

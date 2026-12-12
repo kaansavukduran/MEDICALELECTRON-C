@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { DEVICES, DEV_Q, makeDevice } from "./devices.js";
 
 const PALETTE = ["#4895ef", "#e76f51", "#2a9d8f", "#e9c46a", "#9b5de5", "#f4a261", "#90e0ef", "#ef476f", "#52b788", "#ffb703", "#adb5bd", "#c77dff"];
-const PASS = ["group", "color", "stage", "mass", "like", "without", "detail", "make", "order", "allowOverlap", "floating"];
+const PASS = ["group", "color", "stage", "mass", "like", "without", "detail", "make", "order", "action", "step", "allowOverlap", "floating"];
 // Ölçek geometriye gömülür: her mesh'in geometrisi cm biriminde, dönüşümü birim olur.
 // Neden: denetim toleransları (eps 0,05 cm, temas 0,12 cm) geometri birimiyle uygulanır. Ölçek nesnede kalırsa
 // tolerans 100 kat büyür ve iç içe geçmeler görünmez.

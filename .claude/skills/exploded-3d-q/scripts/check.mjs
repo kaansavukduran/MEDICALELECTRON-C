@@ -27,7 +27,7 @@ const html = readFileSync(page, "utf8")
 writeFileSync(join(rootDir, "__check.html"), html);
 copyFileSync(join(dirname(fileURLToPath(import.meta.url)), "audit.js"), join(rootDir, "__audit.js"));
 
-const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png" };
+const types = { ".css": "text/css", ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png" };
 const srv = createServer((q, r) => {
   const f = join(rootDir, decodeURIComponent(q.url.split("?")[0]));
   if (!f.startsWith(rootDir) || !existsSync(f)) { r.writeHead(404); r.end(); return; }

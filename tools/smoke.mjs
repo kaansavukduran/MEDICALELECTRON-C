@@ -3,12 +3,14 @@
 import { readdirSync, statSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { clinical, workshop } from "./lessons.mjs";
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 // Playwright: proje klasöründen veya genel kurulumdan (NODE_PATH) yüklenir.
 const { chromium } = createRequire(import.meta.url)("playwright");
 
+const lessons = {...clinical, ...workshop};
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const shotsAt = process.argv.indexOf("--shots");
 const SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
@@ -31,7 +33,7 @@ const BASE = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
 let fail = 0;
 for (const width of [1280, 390]) {
-  const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: width === 390 ? "reduce" : "no-preference" });
   for (const file of pages) {
     const page = await ctx.newPage();
     const errors = [];
@@ -51,6 +53,47 @@ for (const width of [1280, 390]) {
     }
     if (info.side) errors.push("yatay kaydırma var");
     if (!info.warn) errors.push("'EĞİTİM MODELİ – TANI İÇİN DEĞİL' yazısı yok");
+    if (/^(yap|cihaz)\//.test(rel)) {
+      const lesson = lessons[rel.split("/")[1].slice(0,-5)];
+      if (rel.startsWith("cihaz/") && !lesson) errors.push("Kullanım dersi bulunamadı");
+      const failures = await page.evaluate(lesson => {
+        const api = window.__exploded, problems = [];
+        if (!api) return ["3B motoru yüklenmedi"];
+        const $ = s => document.querySelector(s);
+        const {S, P, ORDER, camera} = api;
+        if (![S.explode,...camera.position.toArray()].every(Number.isFinite) ||
+            ![...P.values()].some(p => p.obj.visible && p.fade > 0)) problems.push("3B sahne boş");
+        const next = $("#next");
+        const visible = () => {
+          const r = next.getBoundingClientRect();
+          return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1;
+        };
+        $("#tabBuild").click();
+        api.setStep(ORDER.length - 1);
+        if (!visible() || next.disabled || !next.textContent.includes("Kullanıma geç")) problems.push("Montajdan çıkılamıyor");
+        $("#tabBom").click();
+        $("tr.pick button").click();
+        next.click();
+        if (S.step !== ORDER.length - 1) problems.push("Parça kartından dönüşte adım kayboldu");
+        if (!lesson) return problems;
+        next.click();
+        if (S.tab !== "use") return problems.concat("Kullanım dersi açılmadı");
+        $('[data-place="1"]').click();
+        if ($(".context").textContent !== lesson.contexts[1][1]) problems.push("Kullanım amacı değişmedi");
+        for (const [id] of lesson.steps) {
+          next.click();
+          if (S.sel !== id || !P.has(id)) problems.push("Ders parçası bulunamadı: " + id);
+        }
+        next.click();
+        if (!$(".answer")) return problems.concat("Pratik sorusu eksik");
+        $('[data-answer="'+(1-lesson.correct)+'"]').click();
+        if (!next.disabled || !$(".feedback")) problems.push("Yanlış yanıta geri bildirim yok");
+        $('[data-answer="'+lesson.correct+'"]').click();
+        if (!visible() || next.disabled) problems.push("Sonraki derse geçilemiyor");
+        return problems;
+      }, lesson);
+      errors.push(...failures);
+    }
     if (errors.length) { fail++; console.log(`HATA ${width}px ${rel}:\n  ` + errors.join("\n  ")); }
     else console.log(`tamam ${width}px ${rel}`);
     if (SHOTS) await page.screenshot({ path: join(SHOTS, `${rel.replace(/[\/]/g, "_")}-${width}.png`), fullPage: false });
