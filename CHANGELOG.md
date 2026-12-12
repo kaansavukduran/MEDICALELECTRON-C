@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 2.1.0 · Parçaları keşfet ve modelde bul
+
+- Parça kartlarını tek konulu adımlara böldük. Parçayı yakından gör, bağlantıyı 3B modelde izle ve öğrendiğin parçayı modelde ya da seçeneklerde bul.
+- Seçili cihazlarda ışık, mercek hizası, akış ve sinyal kaybı için dokunarak değiştirebileceğin örnek şemalar var. Montaj ve kullanım dersine kaldığın yerden dön.
+
 ## 2.0.1 · Kat görünümü ve atölye masası
 
 - Giriş ve üst katlar artık aynı çapraz açıyla açılıyor.

@@ -238,6 +238,12 @@ for (const width of [1280, 390]) {
         if ($("#main").scrollHeight > $("#main").clientHeight + 1) problems.push("Malzeme listesi taşıyor");
         $("tr.pick button").click();
         if ($("#resume").hidden || !$("#card h2")) problems.push("Parça bilgisi veya dönüş eksik");
+        const topics=()=>document.querySelectorAll("#card > section:not([hidden])");
+        if (topics().length!==1 || !topics()[0].querySelector("[data-focus-part]")) problems.push("Parça turu ilk konu hatası");
+        finishPage();
+        if (next.hidden || next.disabled) problems.push("Parça turunda ilerlenemiyor");
+        next.click();
+        if (topics().length!==1 || topics()[0].querySelector("[data-focus-part]")) problems.push("Parça turu konu değişimi hatası");
         if (localStorage.getItem("tca-son-ders")!==mark) problems.push("Kart ders konumunu sildi");
         $("#resume").click();
         finishPage();

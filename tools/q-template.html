@@ -114,6 +114,7 @@ for (const part of PARTS) {
   const entry = production(page.kit ? page.kitId : page.id,part.id);
   if (!entry?.process || !entry?.check) throw Error("Üretim örneği eksik: "+part.id);
 }
+import { demoHTML } from "../app/try-it.js";
 import { icon, lessonPanel, quantity } from "../app/lesson-panel.js";
 import { production } from "../app/production.js";
 
@@ -274,12 +275,22 @@ function cardHTML(d) {
   const m = d.make || {}, mode = m.mode || "buy", i = PARTS.indexOf(d);
   const example = production(page.kit ? page.kitId : page.id, d.id);
   const neighbours = (m.connects || []).map((id) => P.get(id)?.def).filter(Boolean);
-  let h = `<h2><span class="sw" style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${d.color}"></span>${esc(d.name)}<span class="tag ${mode}">${MODES[mode].t}</span></h2>
-  <div class="meta">${m.difficulty ? `<span>Zorluk: ${m.difficulty}/5</span>` : ""}${m.time ? `<span>Süre: ${esc(m.time)}</span>` : ""}${m.qty ? `<span>Adet: ${esc(m.qty)}</span>` : ""}${d.kod ? `<span class="kod">Kod: ${esc(d.kod)}</span>` : ""}<span>${PARTS.length} parçanın ${i + 1}.'si</span></div>
-  <section><h3>Ne işe yarar</h3><p>${esc(d.plain)}</p>${d.like ? `<p class="like">Benzetme: ${esc(d.like)}</p>` : ""}${d.without ? `<p class="without">Bu parça olmazsa: ${esc(d.without)}</p>` : ""}
-    ${d.detail ? `<p>${esc(d.detail)}</p>` : ""}</section>
-  <section><h3>Üretim örneği</h3><p>${esc(example.process)}</p><p><b>Kalite kontrolü</b> · ${esc(example.check)}</p></section>
-  <section><h3>Yapılabilir mi?</h3><p><b>${MODES[mode].t}.</b> ${esc(m.why || MODES[mode].long)}</p></section>`;
+  const demo = !page.kit && i===0 ? demoHTML(page.id) : "";
+  let h = `<h2><span class="sw" style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${d.color}"></span>${esc(d.name)}</h2>
+    <div class="progress-track" aria-hidden="true"></div>
+    <section><h3>Görevi</h3><p>${esc(d.plain)}</p>
+      <button class="tour-action" data-focus-part>Parçayı yakından gör</button></section>`;
+  if (demo) h += `<section><h3>Şemada dene</h3>${demo}</section>`;
+  if (d.like || d.without || d.detail) h += `<section><h3>Nasıl çalışır?</h3>${d.like ? `<p class="like">${esc(d.like)}</p>` : ""}${d.without ? `<p class="without">Bu parça olmazsa: ${esc(d.without)}</p>` : ""}
+    ${d.detail ? `<p>${esc(d.detail)}</p>` : ""}</section>`;
+  if (m.safety) h += `<section class="safety"><h3>Güvenlik</h3><p>${esc(m.safety)}</p></section>`;
+  h += `<section><h3>Bağlantı</h3>${m.joins ? `<p>${esc(m.joins)}</p>` : ""}
+    <button class="tour-action" data-connect>Parçaları ayır</button>
+    ${neighbours.length ? `<div class="chips">${neighbours.map((n) => `<button class="chip" data-go="${n.id}" style="border-color:${n.color}">${esc(n.name)}</button>`).join("")}</div>` : ""}</section>
+    <section><h3>Üretim örneği</h3><p>${esc(example.process)}</p></section>
+    <section><h3>Kalite kontrolü</h3><p>${esc(example.check)}</p></section>
+    <section><h3>${MODES[mode].t}</h3><p>${esc(m.why || MODES[mode].long)}</p>
+    <div class="meta">${m.difficulty ? `<span>Zorluk: ${m.difficulty}/5</span>` : ""}${m.time ? `<span>Süre: ${esc(m.time)}</span>` : ""}${m.qty ? `<span>Adet: ${esc(m.qty)}</span>` : ""}${d.kod ? `<span class="kod">Kod: ${esc(d.kod)}</span>` : ""}</div></section>`;
   if (mode !== "buy" || m.steps?.length) {
     h += `<section><h3>${mode === "mod" ? "Nasıl uyarlanır" : "Nasıl yapılır"}</h3>
       <div class="two"><div><h4>Malzeme</h4>${ul(m.materials)}</div><div><h4>Araç</h4>${ul(m.tools)}</div></div>
@@ -297,23 +308,46 @@ function cardHTML(d) {
       ${s.links?.length ? `<p style="margin-top:8px">${s.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(" · ")}</p>` : ""}</section>`;
   }
 
-  if (m.joins || neighbours.length) h += `<section><h3>Nasıl bağlanır</h3>${m.joins ? `<p>${esc(m.joins)}</p>` : ""}
-      ${neighbours.length ? `<div class="chips">${neighbours.map((n) => `<button class="chip" data-go="${n.id}" style="border-color:${n.color}">${esc(n.name)}</button>`).join("")}</div>` : ""}</section>`;
-  if (m.safety) h += `<section class="safety"><h3>Güvenlik</h3><p>${esc(m.safety)}</p></section>`;
-  h += `<div class="nav"><button data-nav="-1" ${i === 0 ? "disabled" : ""}>Önceki parça</button><button data-nav="1" ${i === PARTS.length - 1 ? "disabled" : ""}>Sonraki parça</button></div>`;
+  const other = PARTS.slice(i+1).concat(PARTS.slice(0,i)).find(o=>o.name!==d.name && o.plain!==d.plain);
+  if (other) {
+    const options = i%2 ? [other,d] : [d,other];
+    h += `<section data-challenge><h3>Parçayı bul</h3><p>${esc(d.plain)}</p><p class="muted">Modelde dokun veya adını seç.</p>
+      ${options.map((o,j)=>`<button class="answer" data-guess="${esc(o.id)}"><span>${j?"B":"A"}</span>${esc(o.name)}</button>`).join("")}
+      <p role="status"></p></section>`;
+  }
   return h;
 }
 const card = $("#card");
 
 card.addEventListener("click", async (e) => {
   const t = e.target.closest("button"); if (!t) return;
-  if (t.dataset.nav) { const i = PARTS.findIndex((d) => d.id === S.sel) + +t.dataset.nav; if (PARTS[i]) select(PARTS[i].id); }
+  if (t.hasAttribute("data-focus-part")) {
+    const part = P.get(S.sel);
+    if (S.isolate) {
+      panel.unfocus();
+      resetView();
+    } else {
+      S.isolate=true;
+      $("#btnIsolate").setAttribute("aria-pressed","true");
+      const bounds=boundsOf(part.obj);
+      const target=bounds.getCenter(new THREE.Vector3());
+      const dist=fitDist(bounds.getSize(new THREE.Vector3()).length()*.68);
+      controls.minDistance=Math.min(controls.minDistance,dist*.8);
+      camGoal={pos:target.clone().addScaledVector(VIEW_DIR,dist),target,t0:performance.now()};
+    }
+    t.textContent=S.isolate ? "Cihazı göster" : "Parçayı yakından gör";
+  }
+  else if (t.hasAttribute("data-connect")) {
+    $("#btnExplode").click();
+    overview(S.explodeGoal>.5);
+  }
   else if (t.dataset.go) select(t.dataset.go);
   else if (t.dataset.copy) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Kopyalandı"; setTimeout(() => (t.textContent = t.dataset.copy), 1200); } catch { /* clipboard blocked: the text is still visible */ } }
 });
 
 function select(id) {
   repaint = true;
+  S.finding = false;
   S.sel = id;
   for (const [k, p] of P) p.btn.setAttribute("aria-current", k === id ? "true" : "false");
   const reading = S.tab === "card" && !!id;
@@ -325,8 +359,7 @@ function select(id) {
   part.btn.closest("li").querySelector("input").checked = true;
   if (reading) {
     card.innerHTML = cardHTML(part.def);
-    panel.refresh();
-    panel.save();
+    panel.topic(0);
   }
 }
 
@@ -396,6 +429,7 @@ canvas.addEventListener("pointerup", (e) => {
     return panel.hint();
   }
   const id = pick(e);
+  if (S.finding) { if (id) panel.guess(id); return; }
   if (!id && S.tab !== "card") return;
   if (id && document.body.classList.contains("expanded")) $("#full").click();
   if (id) showTab("card");
@@ -406,7 +440,7 @@ canvas.addEventListener("pointermove", (e) => {
   if (e.buttons) { tip.hidden = true; return; }
   const id = pick(e); S.hover = id;
   canvas.style.cursor = id ? "pointer" : "grab";
-  if (id) { tip.hidden = false; tip.textContent = `${P.get(id).def.name} · ${MODES[P.get(id).def.make?.mode || "buy"].t}`; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 12 + "px"; }
+  if (id && !S.finding) { tip.hidden = false; tip.textContent = `${P.get(id).def.name} · ${MODES[P.get(id).def.make?.mode || "buy"].t}`; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 12 + "px"; }
   else tip.hidden = true;
 });
 canvas.addEventListener("pointerleave", () => { tip.hidden = true; S.hover = null; });
@@ -416,6 +450,8 @@ const slider = $("#explode");
 function showSeparation() {
   const choosing = S.drill==="pick" || S.drill==="fit";
   const fixed = S.step!==null && !P.get(S.sel).dir.lengthSq();
+  const connect = card.querySelector("[data-connect]");
+  if (connect) connect.textContent = S.explodeGoal > .5 ? "Yerine oturt" : "Parçaları ayır";
   slider.disabled = fixed || choosing;
   $("#socket").hidden = S.drill!=="fit";
   if (choosing) {
@@ -434,7 +470,12 @@ $("#btnExplode").addEventListener("click", () => {
 slider.addEventListener("change", () => { if (!S.sel) overview(S.explodeGoal > 0.5); });
 $("#btnColor").addEventListener("click", (e) => toggle(e.currentTarget, "color"));
 $("#btnLabels").addEventListener("click", (e) => toggle(e.currentTarget, "labels"));
-$("#btnIsolate").addEventListener("click", (e) => toggle(e.currentTarget, "isolate"));
+$("#btnIsolate").addEventListener("click", (e) => {
+  toggle(e.currentTarget, "isolate");
+  const focus=card.querySelector("[data-focus-part]");
+  if (focus) focus.textContent=S.isolate ? "Cihazı göster" : "Parçayı yakından gör";
+  if (!S.isolate) resetView();
+});
 if (MOTIONS.length) { const b = $("#btnMotion"); b.hidden = false; b.textContent = MOTIONS[0].name || "Hareket";
   b.addEventListener("click", () => { S.playing = !S.playing; b.setAttribute("aria-pressed", S.playing); }); }
 $("#btnReset").addEventListener("click", () => {
@@ -533,12 +574,12 @@ function frame(now) {
   for (const [id, p] of P) {
     // assembly step: parts after the current step are not on the model yet
     const built = S.step === null || stepIndex.get(id) <= S.step;
-    const fadeGoal = (!p.vis && S.tab === "card") || !built ? 0 : S.step !== null || S.tab === "use" ? (S.isolate && S.sel && S.sel !== id ? 0 : 1)
+    const fadeGoal = S.finding ? 1 : (!p.vis && S.tab === "card") || !built ? 0 : S.step !== null || S.tab === "use" ? (S.isolate && S.sel && S.sel !== id ? 0 : 1)
       : S.sel && S.sel !== id ? (S.isolate ? 0 : 0.28) : 1;
     p.fade = follow(p.fade, fadeGoal, 8 * rate, dt);
     if (p.fade !== fadeGoal) repaint = true;
     p.obj.visible = built && p.fade > 0.02;
-    const hot = S.hover === id || S.sel === id;
+    const hot = S.hover === id || (!S.finding && S.sel === id);
     for (const m of p.meshes) {
       const mt = S.color ? m.userData.code : m.userData.real;
       if (m.material !== mt) m.material = mt;
@@ -548,7 +589,7 @@ function frame(now) {
       HL.set(p.def.color).multiplyScalar(hot ? (S.hover === id ? 0.3 : 0.16) : 0);
       if (mt.emissive) mt.emissive.copy(HL); // proje eki: ekran malzemesi (MeshBasicMaterial) emissive taşımaz
     }
-    const show = S.drill!=="pick" && S.drill!=="fit" && S.labels && p.obj.visible && p.fade > 0.5 && ((S.explode > 0.35 && S.step === null) || S.sel === id || S.hover === id);
+    const show = !S.finding && S.drill!=="pick" && S.drill!=="fit" && S.labels && p.obj.visible && p.fade > 0.5 && ((S.explode > 0.35 && S.step === null) || S.sel === id || S.hover === id);
     if (show) {
       p.lbl.classList.toggle("active", S.sel === id);
       const b = boundsOf(p.obj); tmp.set((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2).project(camera);

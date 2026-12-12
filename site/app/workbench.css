@@ -267,3 +267,48 @@ body[data-view=card] .progress-row{min-height:44px}
 @media(pointer:coarse){
   #zoomIn,#zoomOut,#full,#btnReset,#practice,#toList{min-width:44px}
 }
+
+/* Parça turu, her ekranda bir konu. */
+#card h2{align-items:center}
+#card section h3{font-size:14px;color:var(--acc)}
+#card .safety{padding:12px;border-radius:10px}
+#card .safety h3{color:var(--color-danger)}
+#card .tour-action,.experiment button{font-weight:600;background:var(--soft);color:var(--acc);padding:8px 14px;min-height:44px}
+#card .tour-action{margin-top:6px}
+#card .tour-action:focus-visible,.experiment button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#card .progress-track{display:flex;gap:4px;margin:6px 0 18px}
+.progress-track i{height:4px;background:var(--line);border-radius:2px;flex:1}
+.progress-track i.filled{background:var(--acc)}
+#card .answer.correct{border-color:var(--acc)}
+.experiment{break-inside:avoid;display:grid;justify-items:center;gap:10px;margin:8px 0}
+.experiment svg{display:block;width:min(100%,280px);height:auto;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.experiment p{font-size:14px;justify-self:start}
+.experiment :is(.signal,.beam,.lost),.experiment.active .plot{opacity:0}
+.experiment.active :is(.signal,.lost),.experiment .plot,.experiment .rays{stroke:var(--acc);stroke-width:3;opacity:1}
+.experiment.active .beam{stroke:none;fill:#ffcb5e;opacity:.52}
+.experiment .align{transform:translateY(-13px)}
+.experiment.active .align{transform:translateY(0)}
+.experiment.active .signal{stroke-dasharray:6 10}
+@media(prefers-reduced-motion:no-preference){
+  .experiment .align,.experiment .beam,.experiment .plot{transition:transform .5s,opacity .3s}
+  .experiment.active .signal{animation:travel 1s linear 3}
+  @keyframes travel{to{stroke-dashoffset:-80}}
+}
+@media(max-width:460px),(max-height:480px){
+  #card .progress-track{margin:3px 0 9px}
+  .experiment{gap:5px;margin:4px 0}
+  .experiment svg{max-height:57px}
+  body[data-tour] #prev{font-size:0;gap:0;min-width:44px}
+  body[data-tour] #resume,body[data-tour] #next{font-size:13px}
+}
+@media(max-height:700px){
+  #card:has(section:not([hidden]) .experiment) :is(h2,.progress-track),
+  #card:has([data-challenge]:not([hidden])) .progress-track{display:none}
+  .experiment{grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+  .experiment button{font-size:13px;padding:5px 8px}
+  .experiment p{grid-column:1/-1}
+  #card [data-challenge] .answer{padding:5px 9px;margin-bottom:4px}
+  #card [data-challenge] :is(p,h3){margin-bottom:4px;font-size:14px}
+  #card [data-challenge] .muted{display:none}
+  #card [data-challenge] h3::after{content:" · Dokun veya seç"}
+}

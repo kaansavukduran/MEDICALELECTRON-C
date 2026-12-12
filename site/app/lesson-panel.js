@@ -1,3 +1,4 @@
+import { demoHTML, tryDemo } from "./try-it.js";
 import { record, progressOf } from "./progress.js";
 import { remember } from "./bookmark.js";
 import { sheets } from "./sheets.js";
@@ -24,6 +25,53 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   let build = 0, use = 0, answer = null, resume = "build";
   let route = "montaj", resumeSheet = 0;
   let source = null;
+  let topicIndex = 0, topicCount = 0;
+  const touring = () => S.tab==="card" && !!S.sel;
+  function unfocus() {
+    S.isolate=false;
+    $("#btnIsolate").setAttribute("aria-pressed","false");
+  }
+  function topic(index) {
+    const sections=[...document.querySelectorAll("#card > section")];
+    topicCount=sections.length;
+    topicIndex=Math.max(0,Math.min(index,topicCount-1));
+    sections.forEach((s,i)=>s.hidden=i!==topicIndex);
+    const active=sections[topicIndex];
+    S.finding=active.hasAttribute("data-challenge");
+    $("#card h2").hidden=S.finding;
+    $("#card .progress-track").innerHTML=sections.map((_,i)=>i<=topicIndex?'<i class="filled"></i>':'<i></i>').join("");
+    $("#card [data-focus-part]").textContent="Parçayı yakından gör";
+    if (S.finding) {
+      active.querySelector("[role=status]").textContent="";
+      active.querySelector("p").hidden=false;
+      for(const b of active.querySelectorAll("button")) {
+        b.disabled=false;
+        b.classList.remove("correct","incorrect");
+      }
+      $("#tip").hidden=true;
+    }
+    unfocus();
+    slider.value=S.explodeGoal=0;
+    showSeparation();
+    resetView();
+    refresh();
+    save();
+  }
+  function guess(id) {
+    if (!S.finding) return;
+    const target=$("#card [data-challenge]");
+    const ok=id===S.sel;
+    for(const b of target.querySelectorAll("button")){
+      b.classList.toggle("incorrect",!ok && b.dataset.guess===id);
+      b.classList.toggle("correct",ok && b.dataset.guess===id);
+      b.disabled=ok;
+    }
+    const note=target.querySelector("[role=status]");
+    note.textContent=ok ? "Buldun! "+P.get(id).def.name : P.get(id).def.name+" başka bir görevde. Tekrar dene.";
+    if(ok) { S.finding=false; target.querySelector("p").hidden=true; }
+    book.show(book.index);
+    book.reveal(note);
+  }
   let practice = false;
   const recordId = kit ? kitId : id;
   const fitted = new Set();
@@ -54,7 +102,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     const suffix = S.tab === "build" ? "/" + (build+1) :
       S.tab === "use" ? mode() + "/" + (use+1) : "";
     const hash = (S.tab==="build" && practice ? "kur" : panes[S.tab][2])+suffix;
-    history.replaceState({practice, fitted:[...fitted], fromList, build, use, answer, caseAnswer, resume, route, resumeSheet, source, sheet:book.index, part:S.tab==="card" ? S.sel : null}, "", "#"+hash);
+    history.replaceState({topicIndex,practice, fitted:[...fitted], fromList, build, use, answer, caseAnswer, resume, route, resumeSheet, source, sheet:book.index, part:S.tab==="card" ? S.sel : null}, "", "#"+hash);
     if (reading()) return;
     if (S.tab==="use" && use===last && answer===correct) {
       remember(next() ? {name:next().ad, path:nextPath()+"/1/0",step:1,count:1,upNext:true} : null);
@@ -88,7 +136,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     resumeSheet = state.resumeSheet || 0;
     open(hash === "montaj" || hash==="kur" ? "build" : hash.startsWith("kullanim") ? "use" : hash === "malzemeler" ? "bom" : "card", n);
     source = state.source || null;
-    if (S.tab==="card" && P.has(state.part)) select(state.part);
+    if (S.tab==="card" && P.has(state.part)) { select(state.part); if(state.topicIndex) topic(state.topicIndex); }
     book.show(state.sheet ?? (parseInt(sheet,10) || 0));
     save();
   }
@@ -114,9 +162,10 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     $("#sheet").textContent = total>1 ? (inList ? "Sayfa " : "Bölüm ")+(n+1)+" / "+total : "";
     $("#resume").hidden = !inList;
     $("#resume").textContent = resume==="use" ? "Kullanıma dön" : (build ? "Montaja dön" : "Montaja başla");
-    const backToList = S.tab==="card" && S.sel && source;
+    const backToList = touring() && !topicIndex && source;
+    if (touring()) $("#sheet").textContent = "Konu "+(topicIndex+1)+" / "+topicCount+(total>1 ? " · "+(n+1)+"/"+total : "");
     $("#prev").disabled = false;
-    $("#prev").hidden = !n && inList && !backToList;
+    $("#prev").hidden = !n && inList && !backToList && !(touring() && topicIndex);
     $("#toList").hidden = !(S.tab==="card" && S.sel && (!backToList || n>0));
     $("#prev").lastChild.textContent = backToList && !n ? "Liste" : n || step || S.tab!=="use" ? "Önceki" : (route==="kullanim" ? "Dersler" : "Montaj");
     if (S.tab==="build" && !step && !n) $("#prev").lastChild.textContent = fromList ? "Dersler" : kit ? "Kitler" : "Cihaz";
@@ -131,8 +180,18 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     $("#next span").textContent = inList ? "İleri" : more ? "Devam" :
       S.tab==="build" ? (build===ORDER.length-1 ? "Kullanıma geç" : "Sonraki adım") :
       use===last ? (next() ? "Sıradaki ders" : "Derslere dön") : use===caseIndex ? "Pratik yap" : use===caseIndex-1 ? "Vaka çöz" : "Sonraki adım";
+    if (touring()) {
+      const end = topicIndex===topicCount-1 && !more;
+      const done = end && ORDER.indexOf(S.sel)===ORDER.length-1;
+      $("#next").hidden=done;
+      $("#next").disabled=end && S.finding;
+      if (end && S.finding) $("#next").hidden=true;
+      $("#resume").classList.toggle("primary",done);
+      $("#next span").textContent = end ? "Sıradaki parça" : more ? "Devam" : "İleri";
+    }
   });
   function refresh() {
+    document.body.toggleAttribute("data-tour",touring());
     $("#title").textContent = page.ad;
     $(".prog").hidden = reading();
     $("#practice").hidden = S.tab!=="build";
@@ -179,7 +238,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
         `<section class="context"><h2>${esc(name)}</h2><p>${esc(purpose)}</p></section>`).join("") +
         `<p class="caution">${page.clinical ? "Klinikte yalnız yetkili personel, üretici kılavuzunu ve kurum protokolünü izler." : "Eğitim devresini hastaya bağlama."}</p>`;
     } else if (step) {
-      body = `<h2>${esc(step[1])}</h2><p>${esc(step[2])}</p>${part(P.get(step[0]).def)}`;
+      body = `<h2>${esc(step[1])}</h2><p>${esc(step[2])}</p>${use===1?demoHTML(id):""}${part(P.get(step[0]).def)}`;
     } else {
       const {question,answers,why,correct:expected} = inCase() ? scenario : lesson;
       const response = inCase() ? caseAnswer : answer;
@@ -194,6 +253,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     $("#use").innerHTML = body;
   }
   function open(name,n) {
+    if (touring()) unfocus();
     if (name === "use" && kit) {
       location.href = "../cihaz/"+id+".html#kullanim-kit";
       return;
@@ -291,6 +351,8 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
     const b = e.target.closest("button");
     if (!b) return;
     const data = b.dataset;
+    if (data.demo) { tryDemo(b); book.show(book.index); }
+    if (data.guess) guess(data.guess);
     if (data.piece) choose(data.piece,b);
     if (data.part) { open("card"); select(data.part); }
     if (data.answer !== undefined) respond(Number(data.answer));
@@ -311,6 +373,7 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   };
   $("#prev").onclick = () => {
     if (book.index) return turn(book.index-1);
+    if (touring() && topicIndex) { topic(topicIndex-1); return turn(book.count-1); }
     if (S.tab==="card" && S.sel && source) {
       return $("#toList").click();
     }
@@ -326,6 +389,12 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
   };
   $("#next").onclick = () => {
     if (book.index+1 < book.count) return turn(book.index+1);
+    if (touring()) {
+      if (topicIndex+1<topicCount) return topic(topicIndex+1);
+      const nextPart=ORDER[ORDER.indexOf(S.sel)+1];
+      if (nextPart && !S.finding) select(nextPart);
+      return;
+    }
     if (S.tab==="build") {
       if (build===ORDER.length-1) open("use",0);
       else open("build",build+1);
@@ -336,5 +405,5 @@ export function lessonPanel({page, ORDER, P, S, select, resetView, slider, showS
       else location.href = "../"+nextPath();
     }
   };
-  return {load,open,refresh,save,place,hint};
+  return {load,open,refresh,save,place,hint,topic,guess,unfocus};
 }
