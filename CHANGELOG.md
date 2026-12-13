@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 2.6.0 · Telefonda sade ders akışı
+
+- Kullanım dersinde ilerleme tek bir adım sayacında görünüyor. Özet ve tekrar düğmesi birlikte kalıyor. Klavye ile adım seçimi korunuyor.
+- Hastaneden doğrudan “Birlikte kur” açılıyor. Üç başlangıç dersi kısaltıldı. Monitörde 320 × 568 boyutunda yedi adım, yedi ileri dokunuşu sürüyor.
+
 ## 2.5.1 · Parmak sensörlerinde temas ve açıklık
 
 - Oksimetrede işaret parmağına yer açıldı. Klips açık yaklaşıp parmak üstünde kapanıyor. Glukometrede üst üste duran ikinci ölçüm şeridi kaldırıldı.

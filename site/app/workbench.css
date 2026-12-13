@@ -298,3 +298,35 @@ body[data-application] :is(.view-options,#explode,#btnExplode,#socket,#direction
   body[data-application] #timeline{flex:1;max-width:240px;margin-right:10px}
   body[data-application]:not(.expanded) :is(#zoomIn,#zoomOut){display:none}
 }
+
+/* One lesson position, separate from playback. Keep the step slider on keyboard focus. */
+body[data-view=use] .progress-row{gap:8px;min-height:0}
+body[data-view=use] .prog{flex:none}
+body[data-view=use] #progress:not(:focus-visible){
+  position:absolute;inline-size:1px;block-size:1px;min-height:1px;clip-path:inset(50%);overflow:hidden
+}
+body[data-view=use] .p-head:has(#progress:focus-visible) .progress-row{width:100%}
+body[data-view=use] .prog:has(:focus-visible){flex:1}
+body[data-view=use] .p-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+body[data-view=use] .crumb{width:100%}
+body[data-view=use] #counter{color:var(--acc);font-weight:650}
+#use .context{margin-bottom:8px}
+#use .context :is(h2,p){display:inline;font-size:inherit}
+#use .context h2{margin-right:.38em}
+#use .context p{margin:0}
+#use .finish{break-inside:avoid}
+@media(max-width:860px){
+  body[data-view=use] .p-head{padding:10px 15px}
+  #use .part{margin-bottom:0;min-height:44px}
+}
+@media(max-width:559px) and (max-height:700px){
+  body[data-view=use] .p-head{padding:6px 12px}
+  body[data-view=use] h1{font-size:15px}
+  body[data-view=use] #main{font-size:14px;line-height:1.35;margin:8px 12px}
+  #use :is(p,h2,.context){margin-bottom:5px}
+  #use h2{font-size:16px}
+  #use .caution{font-size:13px}
+  #use .experiment{gap:3px;margin:2px 0 4px}
+  #use .experiment svg{max-height:44px}
+  #use .part{padding:5px 8px}
+}

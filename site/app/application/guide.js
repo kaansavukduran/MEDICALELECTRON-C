@@ -1,13 +1,13 @@
 // Görünüm, gösterilen bölge ve uygulama açıklaması. Şematik konumlar klinik ölçü değildir.
 export const guides = {
   atesolcer:["forehead","Alın","Temassız ölçerde algılayıcı açık ve kuru alna dönüktür. Cilt ile uç arasında boşluk kalır. Mesafe modele bağlıdır."],
-  oksimetre:["finger","Parmak ucu","Parmak iki optik yüzeyin arasında, el destekli ve hareketsiz durur. Işık parmaktan geçerek karşıdaki alıcıya ulaşır."],
+  oksimetre:["finger","Parmak ucu","Destekli el sabit durur. Işık parmaktan geçip karşıdaki alıcıya ulaşır."],
   steteskop:["chest","Göğüs duvarı","Diyaframın düz yüzü dinleme bölgesine paralel durur. Modelde bölge giysi üzerinde işaretlidir. Gerçek dinlemede araya kumaş girmemelidir."],
-  tansiyon:["cuff","Üst kol","Sırt destekli, ayaklar yerde, önkol masa üzerinde durur. Uygun boydaki manşet çıplak üst kolu kalp hizasında sarar."],
+  tansiyon:["cuff","Üst kol","Sırt destekli, ayaklar yerde, kol masada. Manşet çıplak üst kolda, kalp hizasında."],
   abpm:["cuff","Üst kol ve kayıtçı","Manşet üst kolu sarar. Günlük yaşamda taşınan kayıtçı gün içindeki ölçümleri saklar. Ölçüm sırasında kol gevşek ve sakin tutulur."],
   holter:["patch","Göğüs ve kayıtçı","Göğüsteki elektrotlar sinyali taşınabilir kayıtçıya iletir. Noktalar temsili olup düzen cihaza göre değişir."],
   ekg:["patch","Göğüs elektrotları","Kişi rahat ve hareketsiz yatar. Göğüs ve uzuv elektrotları kalbin elektriksel etkinliğini kaydeder. Burada göğüs bağlantısı örnekleniyor."],
-  monitor:["patch","Hasta başı izlem","Göğüsteki algılayıcılardan gelen sinyal hasta başı ekranına ulaşır. Ekrandaki her çizginin ayrı bir kaynağı vardır."],
+  monitor:["patch","Hasta başı izlem","Her çizgi bir kaynaktan gelir. Göğüsteki elektrotlar kalbin elektrik sinyalini taşır."],
   spirometre:["breath","Ağızlık","Kişi dik oturur. Dudaklar kişiye ayrılan ağızlığı çevreler. Ok hava akışını temsil eder. Solunum manevrasını sağlık ekibi yönetir."],
   otoskop:["ear","Dış kulak","Baş yana dönükken aydınlatmalı uç dış kulağa yönelir. Gösterim dışarıdan bakışla sınırlıdır."],
   oftalmoskop:["eye","Göz","Optik açıklık göz bebeğine doğru yönelir. Muayene eden kişi aynı optik hattan bakar."],

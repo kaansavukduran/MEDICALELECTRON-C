@@ -188,18 +188,18 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
     let body;
     if (!use) {
       const [,region,detail] = guides[id];
-      body = `<section class="placement"><h2>${esc(region)} · 3B örnek</h2><p>${esc(detail)}</p></section>` +
+      body = `<section class="placement"><h2>${esc(region)}</h2><p>${esc(detail)}</p></section>` +
         contexts.map(([name,purpose]) =>
         `<section class="context"><h2>${esc(name)}</h2><p>${esc(purpose)}</p></section>`).join("") +
-        `<p class="caution">${page.clinical ? "Klinikte yalnız yetkili personel, üretici kılavuzunu ve kurum protokolünü izler." : "Eğitim devresini hastaya bağlama."}</p>`;
+        `<p class="caution">${page.clinical ? "Klinikte yetkili ekip kurum ve üretici talimatlarını izler." : "Eğitim devresini hastaya bağlama."}</p>`;
     } else if (step) {
       body = `<h2>${esc(step[1])}</h2><p>${esc(step[2])}</p>${demoHTML(id,use)}${part(P.get(step[0]).def)}`;
     } else if (use===caseIndex) {
       body = `<h2>${esc(example.title)}</h2><p>${esc(example.text)}</p>${part(P.get(example.part).def)}`;
     } else {
       body = `<h2>Özet</h2><p>${esc(summary)}</p>
-        <p class="muted">${next() ? "Sıradaki ders · "+esc(next().ad) : "Bu dizinin son dersini tamamladın."}</p>
-        <button id="repeat">Dersi tekrarla</button>`;
+        <div class="finish"><p class="muted">${next() ? "Sıradaki ders · "+esc(next().ad) : "Bu dizinin son dersini tamamladın."}</p>
+        <button id="repeat">Dersi tekrarla</button></div>`;
     }
     $("#use").innerHTML = body;
   }

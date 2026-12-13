@@ -349,8 +349,8 @@ function overviewHtml() {
     ${mark.upNext ? "" : `<progress aria-label="Ders adımı" max="${mark.count}" value="${mark.step}"></progress>`}
   </a>` : "";
   return `${last}<div class="choices">
-    <a class="action" href="kullanim.html">Kullanım dersleri</a>
-    <a class="action${mark ? "" : " primary"}" href="cihaz/numunekabi.html#montaj">İlk montaja başla</a></div>${shortcuts()}`;
+    <a class="action${mark ? "" : " primary"}" href="kullanim.html">Kullanımı öğren</a>
+    <a class="action" href="cihaz/numunekabi.html#kur">Birlikte kur</a></div>${shortcuts()}`;
 }
 // Geri önbelleğinden dönerken tarayıcı hastane sayfasını yeniden çalıştırmaz.
 addEventListener("pageshow", event => {
@@ -369,7 +369,7 @@ function deviceHtml(id, size) {
 <div class="dimensions">${floor ? "Şematik model" : "Yaklaşık ölçüler"} · ${dims}</div>
 <div id="part-info" aria-live="polite">${esc(d.klinikte)}</div>
 <div class="actions"><a class="action primary" href="cihaz/${id}.html#kullanim">Kullanımı öğren</a>
-<a class="action" href="cihaz/${id}.html#montaj">Montajı yap</a></div>
+<a class="action" href="cihaz/${id}.html#kur">Birlikte kur</a></div>
 <nav class="resources" aria-label="Cihaz kaynakları"><a href="cihaz/${id}.html">Parçalar</a>
 ${KIT_OF[id] ? `<a href="yap/${KIT_OF[id]}.html#montaj">Kit</a>` : ""}
 ${SIM_OF[id] ? `<a href="sim/${SIM_OF[id]}">Simülatör</a>` : ""}
