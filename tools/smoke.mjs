@@ -276,8 +276,10 @@ for (const width of [1280, 390]) {
         finishPage();
         for (const [id] of lesson.steps) {
           next.click();
-          const multi=["oksimetre","tansiyon","monitor"].some(k=>location.pathname.endsWith("/"+k+".html"));
-          if (document.body.hasAttribute("data-application")!==multi) problems.push("Adım sahnesi yanlış");
+          if (!document.body.hasAttribute("data-application") || !$("#use .mini")) problems.push("Adım sahnesi eksik");
+          timeline.value=550;
+          timeline.dispatchEvent(new Event("input"));
+          if ($("#playUsage").textContent!=="Oynat") problems.push("Adım animasyonu durmadı");
           if (S.sel !== id || !P.has(id)) problems.push("Ders parçası bulunamadı: " + id);
           finishPage();
         }

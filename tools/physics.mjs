@@ -30,6 +30,8 @@ if (!only) {
   const script=join(work,"tools","check-cables.mjs");
   cpSync(join(ROOT,"tools","check-cables.mjs"),script);
   execFileSync(process.execPath,[script],{stdio:"inherit"});
+  for(const file of ["check-sequences","lessons","scenarios"]) cpSync(join(ROOT,"tools",file+".mjs"),join(work,"tools",file+".mjs"));
+  execFileSync(process.execPath,[join(work,"tools","check-sequences.mjs")],{stdio:"inherit"});
 }
 const pages = [];
 for (const dir of ["yap", "cihaz"]) if (existsSync(join(SITE, dir))) for (const f of readdirSync(join(SITE, dir)).sort()) if (f.endsWith(".html")) pages.push(`${dir}/${f.slice(0, -5)}`);

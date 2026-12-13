@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 2.10.0 · 90 derste kesintisiz uygulama sahnesi
+
+- Kullanım boyunca insan veya çalışma tezgâhı sahnede kalıyor. Konuya göre yaklaşan kamera ve parça önizlemeleri, gösterilen bölgeyi atölyedeki parçayla eşleştiriyor.
+- 90 dersin 613 adımında ileri ve geri zaman konumlarını ve kamera verilerini denetleyen kontrol yayın akışına eklendi.
+
 ## 2.9.0 · Dokunarak montaj ve üretim örnekleri
 
 - “Birlikte kur” adımında ilgili parçaya, + işaretine veya Yerleştir düğmesine dokunulabiliyor. Önceden takılan bağlantılı parçalar vurgulanıyor.

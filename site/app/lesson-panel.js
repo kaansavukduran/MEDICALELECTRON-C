@@ -1,5 +1,4 @@
 import { production } from "./production.js";
-import { hasSequence } from "./application/sequence.js";
 import { guides } from "./application/guide.js";
 import { demoHTML, tryDemo } from "./try-it.js";
 import { record, progressOf } from "./progress.js";
@@ -118,7 +117,7 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
   }
   function part(d) {
     const note = S.tab==="build" ? quantity(d.make?.qty) : "İncele";
-    return `<button class="part" data-part="${esc(d.id)}">${icon("cube")}${esc(d.name)}
+    return `<button class="part" data-part="${esc(d.id)}">${S.tab==="use" ? '<canvas class="mini" aria-hidden="true" width="112" height="80"></canvas>' : icon("cube")}${esc(d.name)}
       <small class="${note.length>10 ? "long" : ""}">${esc(note)}</small></button>`;
   }
   $("#progress").oninput = e => open(S.tab, Number(e.target.value)-1);
@@ -153,7 +152,7 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
     }
   });
   function refresh() {
-    application.setActive(S.tab==="use" && (!use || hasSequence(id)),use);
+    application.setActive(S.tab==="use",use,P.get(S.sel));
     document.body.toggleAttribute("data-tour",touring());
     $("#title").textContent = page.ad;
     $(".prog").hidden = reading();

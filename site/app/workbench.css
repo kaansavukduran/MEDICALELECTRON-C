@@ -123,7 +123,7 @@ td button{color:var(--acc);font-weight:600;padding:0;text-align:left}
 .bar button:hover,#bar button:hover{background:var(--bg)}
 .view-options{gap:2px}
 #stage{position:relative;flex:1;overflow:hidden;background:var(--scene-bg)}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .lbl{top:0;left:0;max-width:86%;text-align:center;white-space:normal;opacity:0}
 .lbl small{display:none}
 .lbl.active{color:var(--acc);background:var(--soft);border-color:var(--acc);padding:5px 9px;font-size:14px;font-weight:600}
@@ -336,3 +336,5 @@ body[data-view=use] #counter{color:var(--acc);font-weight:650}
   #socket:not([hidden]){animation:seat 1.4s ease-out 2}
   @keyframes seat{from{box-shadow:0 0 0 2px var(--acc)}to{box-shadow:0 0 0 13px transparent}}
 }
+#use .part:has(.mini){padding:4px 10px 4px 5px}
+#use .mini{display:block;width:49px;height:35px;border-radius:4px;pointer-events:none}

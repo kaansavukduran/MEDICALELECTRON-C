@@ -1,5 +1,6 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { preview } from "./preview.js";
 import { sequence } from "./sequence.js";
 import { guides } from "./guide.js";
 import { demonstration } from "./scene.js";
@@ -8,7 +9,7 @@ import { demonstration } from "./scene.js";
 export function applicationView({id,renderer,canvas,scene,controls,reduced}) {
   const play=document.querySelector("#playUsage"), timeline=document.querySelector("#timeline");
   const label=canvas.getAttribute("aria-label");
-  let makeStep,stepIndex=-1,demo,orbit,camera,world,active=false,dirty=false,playing=false,time=0;
+  let pendingPart,makeStep,stepIndex=-1,demo,orbit,camera,world,active=false,dirty=false,playing=false,time=0;
   function seek(t) {
     time=t;
     timeline.value=Math.round(t*1000);
@@ -37,7 +38,8 @@ export function applicationView({id,renderer,canvas,scene,controls,reduced}) {
     orbit.update();
     dirty=true;
   }
-  function setActive(on,index=0) {
+  function setActive(on,index=0,part) {
+    pendingPart=on?part:null;
     if(on===active && (!on||stepIndex===index)) return;
     stepIndex=index;
     active=on;
@@ -80,7 +82,7 @@ export function applicationView({id,renderer,canvas,scene,controls,reduced}) {
         if(o.isMesh&&!o.material.transparent&&!o.material.isMeshBasicMaterial) o.castShadow=o.receiveShadow=true;
       });
     }
-    demo=makeStep(index);
+    demo=makeStep(index,part?.def.id);
     orbit.enabled=true;
     resize();
     seek(reduced?1:0);
@@ -97,7 +99,13 @@ export function applicationView({id,renderer,canvas,scene,controls,reduced}) {
         seek(Math.min(1,time+dt/5));
         if(time===1) run(false);
       }
+      if(pendingPart) {
+        preview(renderer,pendingPart);
+        pendingPart=null;
+        dirty=true;
+      }
       if(!dirty) return;
+      demo.orient(camera);
       renderer.render(world,camera);
       dirty=false;
     }
