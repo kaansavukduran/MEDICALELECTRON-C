@@ -419,6 +419,7 @@ canvas.addEventListener("pointerdown", (e) => { if (application.active) return; 
 canvas.addEventListener("pointerup", (e) => { if (application.active) return;
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
   const id = pick(e);
+  if (S.drill==="fit" && id===S.sel) return panel.place();
   if (!id && S.tab !== "card") return;
   if (id && document.body.classList.contains("expanded")) $("#full").click();
   if (id) showTab("card");
@@ -574,6 +575,7 @@ function frame(now) {
     p.fade = follow(p.fade, fadeGoal, 8 * rate, dt);
     if (p.fade !== fadeGoal) repaint = true;
     p.obj.visible = built && p.fade > 0.02;
+    const connected = S.drill && P.get(S.sel)?.def.make?.connects?.includes(id);
     const hot = S.hover === id || S.sel === id;
     for (const m of p.meshes) {
       const mt = S.color ? m.userData.code : m.userData.real;
@@ -582,6 +584,7 @@ function frame(now) {
       const tr = p.fade < 0.99 || bo < 1; if (mt.transparent !== tr) { mt.transparent = tr; mt.needsUpdate = true; } // three.js recompiles only on needsUpdate
       mt.opacity = p.fade * bo; mt.depthWrite = p.fade > 0.6 && bo >= 1;
       HL.set(p.def.color).multiplyScalar(hot ? (S.hover === id ? 0.3 : 0.16) : 0);
+      if (connected && !hot) HL.set(0x22daba).multiplyScalar(.24);
       if (mt.emissive) mt.emissive.copy(HL); // proje eki: ekran malzemesi (MeshBasicMaterial) emissive taşımaz
     }
     const show = S.labels && p.obj.visible && p.fade > 0.5 && ((S.explode > 0.35 && S.step === null) || S.sel === id || S.hover === id);

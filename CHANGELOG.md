@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 2.9.0 · Dokunarak montaj ve üretim örnekleri
+
+- “Birlikte kur” adımında ilgili parçaya, + işaretine veya Yerleştir düğmesine dokunulabiliyor. Önceden takılan bağlantılı parçalar vurgulanıyor.
+- Yerleştirmeden sonra görev ve üretim örneği geliyor. Bu moddan kullanım dersine geçince sıradaki cihaz da etkileşimli montajla açılıyor.
+
 ## 2.8.0 · Blender el modeli ve oturuş desteği
 
 - Avuç içi ve parmaklar Blender’da yeniden modellendi. İşaret parmağı klips yaklaşmadan önce açılıyor. Hareketli parmağın üçgenleri her konumda yeniden denetleniyor.

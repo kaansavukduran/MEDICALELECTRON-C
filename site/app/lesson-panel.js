@@ -1,3 +1,4 @@
+import { production } from "./production.js";
 import { hasSequence } from "./application/sequence.js";
 import { guides } from "./application/guide.js";
 import { demoHTML, tryDemo } from "./try-it.js";
@@ -52,7 +53,7 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
 
   const hasKit = () => route === "kit" && kitId;
   const next = () => hasKit() ? page.nextKit : page.next;
-  const mode = () => hasKit() ? "-kit" : route === "montaj" ? "-montaj" : "";
+  const mode = () => hasKit() ? "-kit" : route === "montaj" ? (practice ? "-kur" : "-montaj") : "";
   // Katalogdan açılan derste geri oku, filtrelenmiş listeye döndürür.
   const origin = document.referrer ? new URL(document.referrer) : null;
   const list = new URL(kit ? "../yap.html" : "../kullanim.html",location.href);
@@ -70,7 +71,7 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
       }
     };
   }
-  const nextPath = () => (hasKit() ? "yap/" : "cihaz/")+next().id+".html#"+(hasKit() ? "montaj" : route);
+  const nextPath = () => (hasKit() ? "yap/" : "cihaz/")+next().id+".html#"+(hasKit() ? "montaj" : route==="montaj" && practice ? "kur" : route);
   function save() {
     const suffix = S.tab === "build" ? "/" + (build+1) :
       S.tab === "use" ? mode() + "/" + (use+1) : "";
@@ -90,7 +91,7 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
     const [hash, index, sheet] = location.hash.slice(1).split("/");
     const n = index === "son" ? ORDER.length-1 : Math.max(0, (Number.parseInt(index,10) || 1) - 1);
     const state = history.state || {};
-    practice = state.practice ?? hash==="kur";
+    practice = state.practice ?? (hash==="kur" || hash==="kullanim-kur");
     fitted.clear();
     completedBuild = false;
     for (const key of state.fitted || []) if (P.has(key)) fitted.add(key);
@@ -99,7 +100,7 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
       completedBuild = fitted.size===ORDER.length || data.parts.length===ORDER.length;
     }
     route = state.route || (hash === "kullanim-kit" && kitId ? "kit" : hash === "kullanim" ? "kullanim" : "montaj");
-    build = state.build ?? (hash === "kullanim-montaj" ? ORDER.length-1 : 0);
+    build = state.build ?? (["kullanim-montaj","kullanim-kur"].includes(hash) ? ORDER.length-1 : 0);
     use = state.use ?? 0;
     resume = state.resume || resume;
     resumeSheet = state.resumeSheet || 0;
@@ -171,10 +172,24 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
     if (practice) S.drill = fitted.has(d.id) ? "done" : "fit";
     const placed = S.drill==="done";
     const warnings = [...new Set([d.warn,m.safety].filter(Boolean))];
+    const related=(m.connects||[]).filter(key=>ORDER.indexOf(key)>=0 && ORDER.indexOf(key)<build);
+    const example=production(recordId,d.id);
+    if(practice){
+      const names=related.map(key=>P.get(key).def.name).join(", ");
+      const action=m.joins || d.step || d.plain;
+      $("#build").innerHTML=`
+        <h2 class="${placed?"result":""}">${placed?icon("done"):""}${esc(d.name)}${placed?" yerinde":""}</h2>
+        ${placed ? (completedBuild && build===ORDER.length-1 ? "<p>Montaj tamamlandı.</p>" : "") :
+          "<p>Parçaya veya + işaretine dokun.</p>"}
+        ${names ? '<p class="connection">Bağlantı · '+esc(names)+'</p>' : ""}
+        <p>${esc(placed ? d.plain || action : action)}</p>
+        ${placed && example ? "<h3>Üretim örneği</h3><p>"+esc(example.process)+"</p>" : ""}
+        ${part(d)}
+        ${warnings.map(t=>'<p class="caution">'+esc(t)+'</p>').join("")}`;
+      return;
+    }
     $("#build").innerHTML = `
-      <h2 class="${placed ? "result" : ""}">${placed ? icon("done")+esc(d.name)+" yerinde" : esc(practice ? d.name : d.action || d.name)}</h2>
-      ${S.drill==="fit" ? "<p>Parçayı takmak için + işaretine veya <b>Yerleştir</b> düğmesine dokun.</p>" : ""}
-      ${practice && completedBuild && build===ORDER.length-1 ? "<p>Montaj tamamlandı. Tüm parçaları yerleştirdin.</p>" : ""}
+      <h2>${esc(d.action || d.name)}</h2>
       <p>${esc(d.step || m.joins || d.plain)}</p>
       ${part(d)}
       ${d.step && m.joins && d.step !== m.joins ? "<p>"+esc(m.joins)+"</p>" : ""}

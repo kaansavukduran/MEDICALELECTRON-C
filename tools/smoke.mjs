@@ -117,7 +117,7 @@ async function checkFirstLesson(browser) {
       if (!(await page.locator("#use").textContent()).includes(text)) throw Error("Örnek veya özet görünmüyor");
       await advance();
     }
-    await page.waitForURL("**/cihaz/atesolcer.html#montaj/1");
+    await page.waitForURL("**/cihaz/atesolcer.html#kur/1");
     await page.goto(BASE+"kullanim.html");
     const result = await page.locator("[data-lesson=numunekabi] small").textContent();
     if (!result.includes("Montaj") || !result.includes("Ders okundu")) throw Error("Ders kaydı listede yok");

@@ -330,3 +330,9 @@ body[data-view=use] #counter{color:var(--acc);font-weight:650}
   #use .experiment svg{max-height:44px}
   #use .part{padding:5px 8px}
 }
+#build .connection{color:var(--acc);font-size:14px}
+#build h3{font-size:15px;margin:8px 0 4px}
+@media(prefers-reduced-motion:no-preference){
+  #socket:not([hidden]){animation:seat 1.4s ease-out 2}
+  @keyframes seat{from{box-shadow:0 0 0 2px var(--acc)}to{box-shadow:0 0 0 13px transparent}}
+}
