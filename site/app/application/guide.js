@@ -1,14 +1,14 @@
 // Görünüm, gösterilen bölge ve uygulama açıklaması. Şematik konumlar klinik ölçü değildir.
 export const guides = {
   atesolcer:["forehead","Alın","Temassız ölçerde algılayıcı açık ve kuru alna dönüktür. Cilt ile uç arasında boşluk kalır. Mesafe modele bağlıdır."],
-  oksimetre:["finger","Parmak ucu","Destekli el sabit durur. Işık parmaktan geçip karşıdaki alıcıya ulaşır."],
+  oksimetre:["finger","Parmak ucu","Kırmızı nokta ışığın yolunu gösterir. Eli destekle ve sabit sinyali bekle."],
   steteskop:["chest","Göğüs duvarı","Diyaframın düz yüzü dinleme bölgesine paralel durur. Modelde bölge giysi üzerinde işaretlidir. Gerçek dinlemede araya kumaş girmemelidir."],
   tansiyon:["cuff","Üst kol","Sırt destekli, ayaklar yerde, kol masada. Manşet çıplak üst kolda, kalp hizasında."],
   abpm:["cuff","Üst kol ve kayıtçı","Manşet üst kolu sarar. Günlük yaşamda taşınan kayıtçı gün içindeki ölçümleri saklar. Ölçüm sırasında kol gevşek ve sakin tutulur."],
   holter:["patch","Göğüs ve kayıtçı","Göğüsteki elektrotlar sinyali taşınabilir kayıtçıya iletir. Noktalar temsili olup düzen cihaza göre değişir."],
   ekg:["patch","Göğüs elektrotları","Kişi rahat ve hareketsiz yatar. Göğüs ve uzuv elektrotları kalbin elektriksel etkinliğini kaydeder. Burada göğüs bağlantısı örnekleniyor."],
   monitor:["patch","Hasta başı izlem","Her çizgi bir kaynaktan gelir. Göğüsteki elektrotlar kalbin elektrik sinyalini taşır."],
-  spirometre:["breath","Ağızlık","Kişi dik oturur. Dudaklar kişiye ayrılan ağızlığı çevreler. Ok hava akışını temsil eder. Solunum manevrasını sağlık ekibi yönetir."],
+  spirometre:["breath","Ağızlık","Kişi dik oturur. Dudaklar ağızlığı sarar. Sağlık ekibi manevrayı yönetir."],
   otoskop:["ear","Dış kulak","Baş yana dönükken aydınlatmalı uç dış kulağa yönelir. Gösterim dışarıdan bakışla sınırlıdır."],
   oftalmoskop:["eye","Göz","Optik açıklık göz bebeğine doğru yönelir. Muayene eden kişi aynı optik hattan bakar."],
   reflekscekici:["knee","Diz altı","Bacak gevşek ve serbest sarkar. İşaret diz kapağının hemen altındaki tendon bölgesini gösterir."],

@@ -1,5 +1,12 @@
 # Sürüm geçmişi
 
+## 3.0.0 · Sanal hastanede kesintisiz öğrenme
+
+- Hastanede her cihazın kullanım dersi ile etkileşimli montajı ayrı yerlerden sürdürülebiliyor. Katalogdaki bağlantılar da kaldığın adımı gösteriyor. Kayıtlar bu tarayıcıda kalıyor.
+- Oksimetre, tansiyon cihazı, hasta başı monitörü ve spirometrenin toplam 25 adımı 320 × 568 ekranda adım başına tek sayfaya sığıyor. Uzun dersler ekran yüksekliğine göre sayfalanıyor.
+- Blender aktarımına üç sahne ve dört gösterge görseli eklendi. Altı örnekte de hareketi kare kare incelemek mümkün.
+- 36 oda ve 90 derste model, parça ve uygulama aynı eğitim akışında. Sahneler şematiktir. Klinik uzman incelemesi bekleniyor.
+
 ## 2.11.0 · Ölçüm örnekleri ve ders dayanakları
 
 - Oksimetrede sinyal genliği, tansiyon manşetinde küçük basınç değişimleri ve spirometrede kaçak için üç etkileşimli şema eklendi.

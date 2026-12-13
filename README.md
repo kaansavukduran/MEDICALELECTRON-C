@@ -12,7 +12,9 @@ Bu depodaki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya iz
 - Tüm kod hazırdır. Sen kod yazmazsın. Sen parçaları alırsın, kurarsın ve kodu yüklersin.
 - Donanım almadan da öğrenebilirsin. Tüm cihazları tarayıcıda inceleyebilirsin. Seçili derslerde ayrıca elektronik kit ve sayısal simülasyon vardır.
 
-## 2.5.0 ile 3B kullanım örnekleri
+## 3.0.0 ile sanal hastanede öğrenme
+
+90 kullanım ve atölye dersindeki 613 adım boyunca model görünür kalır. [Oksimetrede](https://kaansavukduran.github.io/MEDICALELECTRON-C/cihaz/oksimetre.html#kullanim) parmağın konumunu incele, sinyali zayıflat ve dalgayı karşılaştır. Manşet ve spirometre derslerinde de ölçümü etkileyen durumları etkileşimli şemayla görebilirsin. [İçerik incelemesi](docs/klinik-inceleme.md) hangi örneklerin uzman değerlendirmesi beklediğini açıklar.
 
 [Burun kanülünü](https://kaansavukduran.github.io/MEDICALELECTRON-C/cihaz/konsantrator.html#kullanim) yana çevirip hortumun kulak üzerinden nasıl döndüğünü incele. [EKG örneğinde](https://kaansavukduran.github.io/MEDICALELECTRON-C/cihaz/ekg.html#kullanim) her elektrotun kablosunu ayrı bir sokete kadar takip edebilirsin. Renkler çizgileri ayırt etmek içindir. Bu örnek elektrot yerleşim kılavuzu değildir.
 
@@ -38,8 +40,8 @@ Konumlar ve hareketler şematiktir. Bazı örnekler yalnızca dış arayüzü ve
 ## Nasıl başlanır
 
 1. [Sanal hastanede](https://kaansavukduran.github.io/MEDICALELECTRON-C/) oda adına dokun. Oda yakınlaşınca cihazı veya üstündeki adı seç. Cihazı sürükleyerek döndürebilirsin. Soldaki okla odaya dön.
-2. Sıfırdan ilerlemek için hastane ekranındaki **İlk montaja başla** bağlantısını aç. Boş numune kabını üç adımda tanı.
-3. **Birlikte kur** ile sıradaki parçanın yerini gör. Modeldeki **+** işaretine ya da **Yerleştir** düğmesine dokun. **Sonraki adım** ile parçaları sırayla ekle. **Malzeme** sekmesinden parça kartına bakıp kaldığın adıma dön.
+2. Sıfırdan ilerlemek için hastane ekranındaki **Birlikte kur** bağlantısını aç. Boş numune kabını üç adımda tanı.
+3. **Birlikte kur** ile sıradaki parçanın yerini gör. Modelde parçaya veya **+** işaretine dokun. Yerleşen parçanın bağlantısını ve üretim örneğini incele. **Sonraki adım** ile parçaları sırayla ekle. **Malzeme** sekmesinden parça kartına bakıp kaldığın adıma dön.
 4. **Kullanıma geç** ile cihazın hangi ortamda ne işe yaradığını karşılaştır. Adımlarda ilgili parçayı model üzerinde bul.
 5. **Örneği gör** ile kullanım sırasında karşılaşılabilecek bir durumu ve açıklamasını oku. **Özet** adımından **Sıradaki ders** ile devam et.
 6. Yalnızca kullanım çalışmak için [Kullanım dersleri](https://kaansavukduran.github.io/MEDICALELECTRON-C/kullanim.html) sayfasından başla. Elektronik atölyesi ayrı bir dizidir.
@@ -51,7 +53,7 @@ Telefonda uzun içerikler ekran boyuna göre sayfalara ayrılır. **Devam** ayn�
 - Kullanım derslerinde cihaz adı veya kullanım alanı ara. Örneğin `yogun bakim` yazınca yoğun bakımda kullanılan cihazları görürsün. Montaj kitlerini de ad veya modül numarasıyla arayabilirsin.
 - Telefon ekranındaki **Parçaları ayır** ile modeli aç. **Birleştir** ile kapat. Sabit parçanın adımında ayırma düğmesi devre dışı kalır.
 - Sol üstteki ok, derse geldiğin cihazı veya arama sonuçlarını açar. Hastane girişindeki **Devam et** son çalıştığın adımı ve bölümü açar.
-- Uygulama son ders konumunu, yerleştirilen parçaları ve sonuna kadar okunan dersleri bu tarayıcıda saklar. Konum başka bir cihaza aktarılmaz. Tarayıcının site verilerini temizlersen bu kayıt silinir. Depolama kapalıysa dersler çalışır, girişte devam bağlantısı görünmez.
+- Uygulama her cihazın kullanım ve montaj adımını ayrı ayrı, yerleştirilen parçaları ve sonuna kadar okunan dersleri bu tarayıcıda saklar. Konum başka bir cihaza aktarılmaz. Tarayıcının site verilerini temizlersen bu kayıt silinir. Depolama kapalıysa dersler çalışır, girişte devam bağlantısı görünmez.
 
 - **Parçalar** bölümünde bir parça seçince görevi, üretim örneği, kalite kontrolü ve bağlantıları sırayla gösterilir. Model klavye odağındayken E parçaları ayırır, R görünümü sıfırlar.
 - [Ölçümün sınırları](https://kaansavukduran.github.io/MEDICALELECTRON-C/olcum.html) sayfasında sensör verisi ve hesaplanan sonuç arasındaki ilişkiyi dört örnekte incele. Derslerin tamamlanması klinik yetkinlik belgesi sağlamaz.
@@ -127,13 +129,16 @@ node tools/check-models.mjs                 hesap denetimi: simülatör, firmwar
 
 Blender 4.3 ile yüz, saç ve giysi yüzeylerini üretmek için `blender -b --factory-startup -P tools/blender/patient.py` çalıştır. Web uygulaması üretilmiş geometriyi kullanır. Esnek hatlarda uçların konumu her karede belirlenir. Serbest kıvrım, hat uzunluğu sabit kalacak biçimde hesaplanır. Bu yöntem malzeme, kuvvet veya akış simülasyonu yapmaz.
 
-Tam `tools/physics.mjs` çalışması montaj denetiminden önce kullanım sahnelerini de tarar. 20 kablolu sahne ve 9 ek yüz ekipmanı için hareket boyunca 121 konum örneklenir. Hat yarıçapı, manken yüzeyleri, kablolar arası uzaklık ve uzunluk değişimi kontrol edilir. Tek bir sahneyi incelemek ve üç kullanım örneğini Blender'a aktarmak için proje kökünde `three` ve `three-mesh-bvh` kurulu olmalıdır.
+Tam `tools/physics.mjs` çalışması montaj denetiminden önce kullanım sahnelerini de tarar. 20 kablolu sahne ve 11 ek temas sahnesi için hareket boyunca 121 konum örneklenir. Hat yarıçapı, manken yüzeyleri, kablolar arası uzaklık ve uzunluk değişimi kontrol edilir. Tek bir sahneyi incelemek ve altı kullanım örneğini Blender'a aktarmak için proje kökünde `three` ve `three-mesh-bvh` kurulu olmalıdır.
 
 ```sh
+node tools/check-sequences.mjs
 node tools/check-cables.mjs konsantrator
 node tools/blender/bake.mjs /tmp/lesson.json
 blender -b --factory-startup -P tools/blender/lesson.py -- /tmp/lesson.json /tmp/lesson.blend
 ```
+
+Blender dosyası dört gösterge görselini kendi içinde saklar. Görselleri yenilemek için Playwright ve Chromium kurulu olmalı. `site/` dizinini yerelde sunarken `node tools/blender/screens.mjs http://127.0.0.1:8000/` komutuna o sunucunun adresini ver ve aktarımı tekrarla.
 
 ## Lisanslar
 

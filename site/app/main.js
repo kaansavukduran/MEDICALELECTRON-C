@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { lastLesson } from "./bookmark.js";
+import { lastLesson, resumeAt } from "./bookmark.js";
 import { mapMarkers } from "./markers.js";
 import { buildHospital, buildWardFloor } from "./hospital.js";
 import { DEVICES, tickScreens } from "./devices.js";
@@ -364,12 +364,17 @@ const SIM_OF = { inkubator: "isi.html", gamaKamera: "emisyon.html", pet: "emisyo
 const KIT_OF = { atesolcer: "m01", oksimetre: "m02", ekg: "m03", steteskop: "m04", tansiyon: "m05", spirometre: "m07", pompa: "m08", ventilator: "m09", defibrilator: "m10", ultrason: "m11", bt: "m12", inkubator: "m15", monitor: "m06", esp32: "m00", breadboard: "m00", multimetre: "m00", havya: "m00" };
 function deviceHtml(id, size) {
   const d = DEVICES[id];
+  const activity=(mode,label,primary=false)=>{
+    const path="cihaz/"+id+".html#"+mode;
+    const mark=resumeAt(path);
+    const caption=mark && mark.step>1 ? (primary?"Kullanım":"Montaj")+" · "+mark.step+"/"+mark.count : label;
+    return `<a class="action${primary?" primary":""}" href="${esc(mark?.path||path)}">${caption}</a>`;
+  };
   const dims = [size.x,size.y,size.z].map(v=>v>=1 ? v.toFixed(1)+" m" : Math.round(v*100)+" cm").join(" × ");
   return `<label class="slider">Parçaları ayır <input id="explode" type="range" min="0" max="100" value="0"></label>
 <div class="dimensions">${floor ? "Şematik model" : "Yaklaşık ölçüler"} · ${dims}</div>
 <div id="part-info" aria-live="polite">${esc(d.klinikte)}</div>
-<div class="actions"><a class="action primary" href="cihaz/${id}.html#kullanim">Kullanımı öğren</a>
-<a class="action" href="cihaz/${id}.html#kur">Birlikte kur</a></div>
+<div class="actions">${activity("kullanim","Kullanımı öğren",true)}${activity("kur","Birlikte kur")}</div>
 <nav class="resources" aria-label="Cihaz kaynakları"><a href="cihaz/${id}.html">Parçalar</a>
 ${KIT_OF[id] ? `<a href="yap/${KIT_OF[id]}.html#montaj">Kit</a>` : ""}
 ${SIM_OF[id] ? `<a href="sim/${SIM_OF[id]}">Simülatör</a>` : ""}

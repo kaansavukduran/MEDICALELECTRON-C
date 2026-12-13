@@ -24,7 +24,7 @@ export const clinical = {
     ["Acil servis","SpO₂ tahmini ve nabız izlenir."],
     ["Derlenme","Satürasyon izlenir. Solunum ayrıca değerlendirilir."]],
     [["alt_yastik","Uygun sensörü seç","Parmağa uygun boyda, temiz bir sensör seç. Soğuk el, oje ve hareket sinyali bozabilir."],
-     ["led","Parmağı hizala","Kırmızı nokta ışığın yolunu gösterir. Parmak, ışık kaynağıyla alıcı arasındadır. Eli destekle ve sabit sinyali bekle."],
+     ["led","Parmağı hizala","Destekli parmak ışık kaynağıyla alıcı arasındadır."],
      ["ekran","Sinyali sayıdan önce kontrol et","SpO₂ yüzdesini nabız hızından ayır. Cilt pigmentasyonu ve zayıf dolaşım ölçümü etkileyebilir. Bulgularla uyuşmazsa ekibe bildir."]],
     "Hareket optik sinyali bozar. Hastayı değerlendir ve sensör temasını kontrol et."),
   ekg: lesson([
@@ -57,10 +57,10 @@ export const clinical = {
      ["alarm_isigi","Alarmı değerlendir","Sesli ve görsel uyarıların etkinliğini ve kişiye özel sınırları ekip planıyla doğrula. Alarmda önce hastayı değerlendir, gerektiğinde yardım çağır. Ardından sinyali kontrol et."]],
     "Aralıklı ölçüm iki çevrim arasında güncellenmez. Devirde değerle birlikte ölçüm saatini de aktar."),
   spirometre: lesson([
-    ["Solunum laboratuvarı","Zorlu soluk verme sırasında hacim ve akım kaydedilir."],
-    ["Göğüs hastalıkları","Kalitesi doğrulanmış önceki ve güncel kayıtlar solunum işlevindeki değişimi gösterir."]],
+    ["Solunum laboratuvarı","Soluk verirken akım ve hacim kaydedilir."],
+    ["Göğüs hastalıkları","Geçerli kayıtlar zamanla karşılaştırılır."]],
     [["agizlik_filtresi","Hazırlığı doğrula","Eğitimli uygulayıcı test uygunluğunu ve cihazın kalite kontrolünü doğrular. Kişiye özel ağızlık ve uygun filtre kullanılır."],
-     ["akis_borusu","Akımı izle","Modelde hava yolunun açık olduğunu kontrol et. Gözetimli manevrada ağızlık çevresinden kaçak ve öksürük kaydı bozabilir. Rahatsızlıkta testi durdur."],
+     ["akis_borusu","Akımı izle","Kaçak ve öksürük kaydı bozar. Rahatsızlıkta testi durdur."],
      ["ekran","Eğri kalitesini incele","Akım-hacim eğrisini, kabul koşullarını ve tekrarların tutarlılığını kontrol et. Kalite sorununu rapora ekle."]],
     "İlk saniyedeki öksürük özellikle ilk saniye hacmini etkileyebilir."),
   pompa: lesson([

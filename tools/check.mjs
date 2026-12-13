@@ -14,6 +14,7 @@ import { fabrication } from "../site/app/wards/materials.js";
 import { theoryLink } from "../site/app/application/theory.js";
 import { guides } from "../site/app/application/guide.js";
 import { clinical, workshop } from "./lessons.mjs";
+import "./check-bookmarks.mjs";
 import * as d from "../site/sim/dsp.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");

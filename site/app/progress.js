@@ -1,4 +1,5 @@
 // Sadece okunan dersler ve yerleştirilen parçalar saklanır. Eski ders kayıtlarını da oku.
+import { resumeAt } from "./bookmark.js";
 const prefix = "tca-ders-1:";
 export function progressOf(id) {
   try {
@@ -27,6 +28,10 @@ export function showProgress(cards, summary) {
     const built = total>0 && total===parts.length;
     if (summary.dataset.count==="kit" ? built : completed) done++;
     const notes = [];
+    const start=link.dataset.start ||= link.getAttribute("href");
+    const mark=resumeAt(start);
+    link.setAttribute("href",mark?.path||start);
+    if(mark && mark.step>1) notes.push("Adım "+mark.step+"/"+mark.count);
     if (completed) notes.push("Ders okundu");
     if (built) notes.push("Montaj tamamlandı");
     else if (parts.length) notes.push("Montaj "+parts.length+"/"+total);

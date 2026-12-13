@@ -349,3 +349,9 @@ body[data-view=use] #counter{color:var(--acc);font-weight:650}
   #use .experiment p{font-size:13px;margin:0}
   #use .experiment{margin-block:0 3px}
 }
+@media(max-width:360px) and (max-height:700px){
+  body[data-view=use] .p-head{gap:2px 5px}
+  body[data-view=use] #title{font-size:14px;line-height:1.25}
+  body[data-view=use] #counter{font-size:12px}
+  body[data-view=use] .progress-row{gap:5px}
+}

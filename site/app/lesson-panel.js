@@ -80,7 +80,7 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
     if (reading()) return;
     if (S.tab==="use" && use===last && book.index+1===book.count) {
       record(id);
-      remember(next() ? {name:next().ad, path:nextPath()+"/1/0",step:1,count:1,upNext:true} : null);
+      remember(next() ? {name:next().ad, path:nextPath()+"/1/0",step:1,count:1,upNext:true} : null,"cihaz/"+id+".html#kullanim");
       return;
     }
     const path = (kit ? "yap/"+kitId : "cihaz/"+id)+".html#"+hash+"/"+book.index;
@@ -94,7 +94,8 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
     practice = state.practice ?? (hash==="kur" || hash==="kullanim-kur");
     fitted.clear();
     completedBuild = false;
-    for (const key of state.fitted || []) if (P.has(key)) fitted.add(key);
+    const prior=practice && sheet!==undefined ? progressOf(recordId).parts : [];
+    for (const key of state.fitted ?? prior) if (P.has(key)) fitted.add(key);
     if (practice && fitted.size) {
       const data = progressOf(recordId);
       completedBuild = fitted.size===ORDER.length || data.parts.length===ORDER.length;

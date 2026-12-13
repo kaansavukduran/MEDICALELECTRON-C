@@ -12,7 +12,9 @@ function bake(id){
   const output=meshes.map(o=>{
     const {position}=o.geometry.attributes;
     const {color,metalness,roughness,opacity}=o.material;
+    const screen=o.material.map?.name;
     return {
+      screen,uv:screen?Array.from(o.geometry.attributes.uv.array):undefined,
       name:o.name||(o.userData.patient?"Manken":"Cihaz"),
       triangles:o.geometry.index?Array.from(o.geometry.index.array):Array.from({length:position.count},(_,i)=>i),
       vertices:Array.from(position.array),
@@ -37,5 +39,5 @@ function bake(id){
   }
   return {id,meshes:output};
 }
-writeFileSync(process.argv[2],JSON.stringify(["konsantrator","nebulizator","ekg"].map(bake),
+writeFileSync(process.argv[2],JSON.stringify(["konsantrator","nebulizator","ekg","oksimetre","tansiyon","monitor"].map(bake),
     (_,x)=>typeof x==="number"?Number(x.toFixed(6)):x));

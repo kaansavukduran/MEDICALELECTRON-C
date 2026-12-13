@@ -95,6 +95,7 @@ export function screenTexture(kind, w = 512, h = 320) {
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
   const tex = new THREE.CanvasTexture(c);
+  tex.name = kind;
   tex.colorSpace = THREE.SRGBColorSpace;
   const s = { c, g: c.getContext("2d"), tex, kind, phase: Math.random() * 10 };
   drawScreen(s, 0);
