@@ -276,7 +276,8 @@ for (const width of [1280, 390]) {
         finishPage();
         for (const [id] of lesson.steps) {
           next.click();
-          if (document.body.hasAttribute("data-application")) problems.push("Parça görünümü açılmadı");
+          const multi=["oksimetre","tansiyon","monitor"].some(k=>location.pathname.endsWith("/"+k+".html"));
+          if (document.body.hasAttribute("data-application")!==multi) problems.push("Adım sahnesi yanlış");
           if (S.sel !== id || !P.has(id)) problems.push("Ders parçası bulunamadı: " + id);
           finishPage();
         }

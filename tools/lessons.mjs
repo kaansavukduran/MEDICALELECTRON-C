@@ -21,10 +21,10 @@ export const clinical = {
      ["ekran","Sonucu doğrula","Birim, ölçüm bölgesi ve saati kaydet. Beklenmedik sonuçta koşulları kontrol edip kurumun doğrulama yöntemini kullan."]],
     "Nesne modu yüzey sıcaklığını gösterir. Vücut modu farklı bir hesap kullanır."),
   oksimetre: lesson([
-    ["Acil servis","Sensör SpO₂ tahminini ve nabzı gösterir."],
+    ["Acil servis","SpO₂ tahmini ve nabız izlenir."],
     ["Derlenme","Satürasyon izlenir. Solunum ayrıca değerlendirilir."]],
     [["alt_yastik","Uygun sensörü seç","Parmağa uygun boyda, temiz bir sensör seç. Soğuk el, oje ve hareket sinyali bozabilir."],
-     ["led","Parmağı hizala","Parmak ışık kaynağıyla algılayıcı arasına yerleşir. Eli destekle ve sabit bir nabız sinyali bekle."],
+     ["led","Parmağı hizala","Kırmızı nokta ışığın yolunu gösterir. Parmak, ışık kaynağıyla alıcı arasındadır. Eli destekle ve sabit sinyali bekle."],
      ["ekran","Sinyali sayıdan önce kontrol et","SpO₂ yüzdesini nabız hızından ayır. Cilt pigmentasyonu ve zayıf dolaşım ölçümü etkileyebilir. Bulgularla uyuşmazsa ekibe bildir."]],
     "Hareket optik sinyali bozar. Hastayı değerlendir ve sensör temasını kontrol et."),
   ekg: lesson([
@@ -52,7 +52,7 @@ export const clinical = {
     ["Yoğun bakım","Ritim, nabız ve oksijen satürasyonu birlikte izlenir."],
     ["Derlenme","Anestezi sonrası solunum, oksijenlenme ve tansiyon izlenir."]],
     [["olcum_modulleri","İzlemi hazırla","Hasta kimliğini ve profili doğrula. Plandaki modül ve sensörleri kontrol et."],
-     ["hasta_kablolari","Sensörleri eşleştir","Eğitim mankeninde EKG kablosunu, SpO₂ probunu ve manşet hortumunu etiketli girişleriyle eşleştir. Yalnız renge güvenme."],
+     ["hasta_kablolari","Sensörleri eşleştir","Sarı noktayı göğüsten monitöre kadar izle. EKG, SpO₂ ve manşet bağlantılarını giriş etiketlerinden ayırt et."],
      ["ekran","Dalgaları sayılarla karşılaştır","EKG kalbin elektriksel etkinliğini, SpO₂ dalgası çevresel nabız sinyalini gösterir. Manşet basıncının son ölçüm saatine bak."],
      ["alarm_isigi","Alarmı değerlendir","Sesli ve görsel uyarıların etkinliğini ve kişiye özel sınırları ekip planıyla doğrula. Alarmda önce hastayı değerlendir, gerektiğinde yardım çağır. Ardından sinyali kontrol et."]],
     "Aralıklı ölçüm iki çevrim arasında güncellenmez. Devirde değerle birlikte ölçüm saatini de aktar."),

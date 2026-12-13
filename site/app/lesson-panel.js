@@ -1,3 +1,4 @@
+import { hasSequence } from "./application/sequence.js";
 import { guides } from "./application/guide.js";
 import { demoHTML, tryDemo } from "./try-it.js";
 import { record, progressOf } from "./progress.js";
@@ -151,7 +152,7 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
     }
   });
   function refresh() {
-    application.setActive(S.tab==="use" && use===0);
+    application.setActive(S.tab==="use" && (!use || hasSequence(id)),use);
     document.body.toggleAttribute("data-tour",touring());
     $("#title").textContent = page.ad;
     $(".prog").hidden = reading();

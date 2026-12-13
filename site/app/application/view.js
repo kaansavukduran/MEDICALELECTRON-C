@@ -1,5 +1,6 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { sequence } from "./sequence.js";
 import { guides } from "./guide.js";
 import { demonstration } from "./scene.js";
 
@@ -7,12 +8,12 @@ import { demonstration } from "./scene.js";
 export function applicationView({id,renderer,canvas,scene,controls,reduced}) {
   const play=document.querySelector("#playUsage"), timeline=document.querySelector("#timeline");
   const label=canvas.getAttribute("aria-label");
-  let demo,orbit,camera,world,active=false,dirty=false,playing=false,time=0;
+  let makeStep,stepIndex=-1,demo,orbit,camera,world,active=false,dirty=false,playing=false,time=0;
   function seek(t) {
     time=t;
     timeline.value=Math.round(t*1000);
     timeline.setAttribute("aria-valuetext","%"+Math.round(100*t));
-    demo.update(t);
+    demo.update(t,camera);
     dirty=true;
   }
   function run(on) {
@@ -36,8 +37,9 @@ export function applicationView({id,renderer,canvas,scene,controls,reduced}) {
     orbit.update();
     dirty=true;
   }
-  function setActive(on) {
-    if(on===active) return;
+  function setActive(on,index=0) {
+    if(on===active && (!on||stepIndex===index)) return;
+    stepIndex=index;
     active=on;
     controls.enabled=!on;
     document.body.toggleAttribute("data-application",on);
@@ -47,7 +49,7 @@ export function applicationView({id,renderer,canvas,scene,controls,reduced}) {
       run(false);
       return;
     }
-    if(!demo) {
+    if(!makeStep) {
       world=new T.Scene();
       world.background=scene.background;
       world.environment=scene.environment;
@@ -66,9 +68,10 @@ export function applicationView({id,renderer,canvas,scene,controls,reduced}) {
       orbit=new OrbitControls(camera,canvas);
       orbit.enablePan=false;
       orbit.addEventListener("change",()=>dirty=true);
-      demo=demonstration(world,id);
-      const radius=demo.span*.77;
-      sun.target.position.set(...demo.center);
+      const overview=demonstration(world,id);
+      makeStep=sequence(world,id,overview);
+      const radius=overview.span*.77;
+      sun.target.position.set(...overview.center);
       sun.position.multiplyScalar(Math.max(1,radius/75)).add(sun.target.position);
       world.add(sun.target);
       Object.assign(sun.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,far:radius*4+240});
@@ -77,6 +80,7 @@ export function applicationView({id,renderer,canvas,scene,controls,reduced}) {
         if(o.isMesh&&!o.material.transparent&&!o.material.isMeshBasicMaterial) o.castShadow=o.receiveShadow=true;
       });
     }
+    demo=makeStep(index);
     orbit.enabled=true;
     resize();
     seek(reduced?1:0);

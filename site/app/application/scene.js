@@ -32,6 +32,7 @@ export function demonstration(root,id) {
   function mark(parent,xyz,r,normal=[0,0,1]) {
     const ring=add(parent,new T.Mesh(new T.TorusGeometry(r,.045*r,8,64),
       new T.MeshBasicMaterial({color:mint,transparent:true})),xyz);
+    ring.userData.cue=true;
     ring.quaternion.setFromUnitVectors(point([0,0,1]),point(normal).normalize());
     motions.push(t=>{
       const pulse=Math.sin(Math.PI*t*3)**2;
@@ -120,6 +121,10 @@ export function demonstration(root,id) {
       if (ox) {
         const clip=device(g,[0,-2.85,0]);
         clip.rotation.y=half;
+        // Telescoping guide at the back of the clip, beyond the fingertip.
+        box(g,[0,-.75,3.35],[.55,2.25,.43],steel,.13);
+        const stem=box(g,[0,1.05,3.35],[.42,2.1,.35],navy,.1);
+        motions.push(t=>stem.position.y=.49+1.2*(1-smooth(t,1,.73)));
         const top=clip.children[0].children.filter(o=>["ust_kapak","ust_yastik","led","kart","ekran"].includes(o.userData.part));
         motions.push(t=>{for(const part of top) part.position.y=part.userData.home.y+.0176+.012*(1-smooth(t,1,.73))});
       } else {
@@ -127,7 +132,7 @@ export function demonstration(root,id) {
         // The existing unit2 strip ends at the fingertip. Keep its housing clear.
       }
       slide(g,[0,0,9]);
-      mark(g,ox?[0,3.1,0]:[0,.2,-2],ox?2.35:1.8,[0,1,0]);
+      mark(g,ox?[0,3.25,0]:[0,.2,-2],ox?2.35:1.8,[0,1,0]);
       return view([21,10,ox?40:46],ox?15:22,[-.85,.88,.55]);
     }
     case "patch":

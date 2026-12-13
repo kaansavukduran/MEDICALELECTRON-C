@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 2.7.0 · Sensörden ekrana üç uygulama dersi
+
+- Oksimetre, tansiyon aleti ve hasta başı monitöründe tanıtımdan özete kadar 19 sahne konumu var. Sinyali taşıyan hatlar, manşet hareketi ve optik yol adımla birlikte gösteriliyor.
+- Kişi ve ekipman aynı sahnede kalıyor. Her adımın kendi tekrar ve geri sarma denetimi var.
+
 ## 2.6.0 · Telefonda sade ders akışı
 
 - Kullanım dersinde ilerleme tek bir adım sayacında görünüyor. Özet ve tekrar düğmesi birlikte kalıyor. Klavye ile adım seçimi korunuyor.
