@@ -15,7 +15,7 @@ export function demonstration(root,id) {
   const flat=["bed","head","surgery","overhead","theatre","infant","scan","xray","abdomen","sleep","airway","leg"].includes(mode)
     || ["ekg","monitor","ambu"].includes(id);
   const belted=mode==="sleep"||id==="nst";
-  const {body,legs,forearms}=person(root,{flat,belted,finger:mode==="finger",cuff:mode==="cuff",standing,infant:mode==="infant",bike:mode==="bike",
+  const {body,legs,forearms,digits}=person(root,{flat,belted,finger:mode==="finger",cuff:mode==="cuff",standing,infant:mode==="infant",bike:mode==="bike",
     desk:["bench","lab","tool","finger","cuff","forearm","skin"].includes(mode),
     staff:["tool","lab","bench","wear"].includes(mode),belly:["nst","fetaldoppler"].includes(id)});
   if(flat) body.rotation.x=-half;
@@ -66,7 +66,13 @@ export function demonstration(root,id) {
   }
   function support() {
     box(body,[32,4.6,35],[34,1.5,57],0xb3ced2,1.2);
-    rod(body,[31,-51,39],[31,3,39],3,steel);
+    rod(body,[31,-56,39],[31,4,39],3,steel);
+    if(mode==="cuff"||mode==="finger"){
+      const pad=box(body,[mode==="cuff"?28:24,mode==="cuff"?6.23:5.94,18.5],[10,mode==="cuff"?1.76:1.18,23],0x498b93,.84);
+      if(mode==="cuff")pad.rotation.y=-.31;
+      box(body,[24,6.24,33.1],[11,1.78,7.6],0x498b93,1);
+      rod(body,[0,-57,16],[0,-56.05,16],68,0x29454b);
+    }
   }
   function pad(parent,x,y,z) {
     const patch=group(parent,[x,y,z]);
@@ -117,6 +123,8 @@ export function demonstration(root,id) {
     case "finger": {
       support();
       const ox=id==="oksimetre";
+      // Joint motion ends before the approaching device reaches the fingertip.
+      motions.push(t=>digits[0].rotation.y=.079*(1-smooth(t,.21)));
       const g=group(body,[20.35,9.65,ox?41.4:46.05]);
       if (ox) {
         const clip=device(g,[0,-2.85,0]);

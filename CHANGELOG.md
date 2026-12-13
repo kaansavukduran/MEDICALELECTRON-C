@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 2.8.0 · Blender el modeli ve oturuş desteği
+
+- Avuç içi ve parmaklar Blender’da yeniden modellendi. İşaret parmağı klips yaklaşmadan önce açılıyor. Hareketli parmağın üçgenleri her konumda yeniden denetleniyor.
+- Tansiyon ve parmak örneklerinde masa desteği, tabure ve zemin hizalandı. 31 sahnede fizik denetimi geçti.
+
 ## 2.7.0 · Sensörden ekrana üç uygulama dersi
 
 - Oksimetre, tansiyon aleti ve hasta başı monitöründe tanıtımdan özete kadar 19 sahne konumu var. Sinyali taşıyan hatlar, manşet hareketi ve optik yol adımla birlikte gösteriliyor.

@@ -49,7 +49,7 @@ export function person(parent,{belted=false,finger=false,cuff=false,desk=false,s
   const face=group(body,[0,69,0]);
   if (infant) face.scale.setScalar(1.55);
   portrait(face,{mesh,ball,line,skin,cap:staff||infant ? teal:hair,infant});
-  const legs=[],forearms=[];
+  const legs=[],forearms=[],digits=[];
   const drop=desk?7:0;
   if(desk) rod(body,[0,-9,0],[0,-2,0],16,shirt).scale.z=.62;
   for(const s of [-1,1]) {
@@ -73,17 +73,29 @@ export function person(parent,{belted=false,finger=false,cuff=false,desk=false,s
     rod(arm,[0,0,0],end,4.6,skin,2.8);
     const palm=group(arm,end);
     if (flat||standing) palm.rotation.x=Math.PI/2;
-    ball(palm,[0,0,4],[4.1,2.35,6],hand);
+    const base=mesh(palm,surface("palm"),hand,[0,0,0]);
+    base.rotation.x=Math.PI/2;
+    base.scale.x=s;
     for(let i=0;i<4;i++) {
-      // Spread the index away from the middle finger before seating the clip.
       const measuring=finger && s===1;
-      const x=measuring ? [-3.65,-.44,1.55,3.54][i] : s*(i-1.5)*1.94;
-      const len=[15,16,15,13][i];
-      rod(palm,[x,0,6],[x,-.35,len],1.02,hand,.83);
-      ball(palm,[x,-.35,len],[.83,.83,.83],hand);
+      const x=measuring ? [-3.65,-.44,1.55,3.54][i] : s*(i-1.5)*1.98;
+      const length=[8.82,9.81,8.86,6.98][i];
+      const joint=group(palm,[x,0,7]);
+      const digit=mesh(joint,surface("digit"),hand,[0,0,0]);
+      digit.rotation.x=Math.PI/2;
+      digit.scale.set(i===3?.89:1,length,i===3?.9:1);
+      if(!staff) ball(joint,[0,.414,length*.87],[.51,.09,length*.085],0xe5b89f);
+      if(measuring && !i) {
+        joint.traverse(o=>{if(o.isMesh)o.userData.articulated=true;});
+        digits.push(joint);
+      }
     }
-    rod(palm,[-s*2,0,2],[-s*6,0,8],1.5,hand,1.17);
-    ball(palm,[-s*6,0,8],[1.17,1.17,1.17],hand);
+    const thumb=group(palm,[-s*2.27,0,2]);
+    thumb.rotation.y=-s*.56;
+    const tip=mesh(thumb,surface("digit"),hand,[0,0,0]);
+    tip.rotation.x=Math.PI/2;
+    tip.scale.set(1.31,7.55,1.22);
+    if(!staff) ball(thumb,[0,.53,6.51],[.68,.105,.68],0xe5b89f);
     const thigh=group(body,[s*9,-1-drop,0]);
     const down=flat||standing||bike;
     const knee=group(thigh,down?[0,-41,0]:[0,0,41]);
@@ -99,13 +111,13 @@ export function person(parent,{belted=false,finger=false,cuff=false,desk=false,s
   if (!flat&&!standing&&!bike) {
     box(body,[0,-12-drop,12],[44,6,43],navy,2);
     box(body,[0,14,-14],[42,55,6],navy,3);
-    rod(body,[0,-50,9],[0,-14-drop,9],4,steel);
-    rod(body,[0,-51,9],[0,-49,9],22,steel);
+    rod(body,[0,-47-drop,9],[0,-14-drop,9],4,steel);
+    rod(body,[0,-49-drop,9],[0,-47-drop,9],22,steel);
   }
   if(infant) {
     ball(body,[0,-12,0],[29,76,22],0xe3edf3);
     line(body,[[-26,14,11],[0,6,22],[25,3,10]],2,teal);
   }
   body.traverse(obj=>{ if(obj.isMesh) obj.userData.patient=true; });
-  return {body,legs,forearms};
+  return {body,legs,forearms,digits};
 }

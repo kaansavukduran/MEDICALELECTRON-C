@@ -36,9 +36,10 @@ for(const id of cases.length?cases:[...ids,...fittings]) {
   demo.update(0);
   scene.updateMatrixWorld();
   // A single BVH over the actual patient triangles, including clothing.
-  const vertices=[];
+  const vertices=[],jointRanges=[];
   for(const o of patient) {
     const g=o.geometry,index=g.index;
+    if(o.userData.articulated) jointRanges.push({o,start:vertices.length/3,previous:o.matrixWorld.clone()});
     for(let i=0;i<(index||g.attributes.position).count;i++){
       v.fromBufferAttribute(g.attributes.position,index?index.getX(i):i).applyMatrix4(o.matrixWorld);
       vertices.push(v.x,v.y,v.z);
@@ -52,6 +53,21 @@ for(const id of cases.length?cases:[...ids,...fittings]) {
     const t=frame/frames;
     demo.update(t);
     scene.updateMatrixWorld();
+    // Refit only the moving fingers. Static fittings must also be retested
+    // while the patient's hand moves relative to them.
+    let moved=false;
+    for(const range of jointRanges) {
+      const {o,start,previous}=range;
+      if(previous.equals(o.matrixWorld)) continue;
+      moved=true;
+      previous.copy(o.matrixWorld);
+      const {index,attributes:{position}}=o.geometry;
+      for(let i=0;i<(index||position).count;i++){
+        v.fromBufferAttribute(position,index?index.getX(i):i).applyMatrix4(o.matrixWorld);
+        geometry.attributes.position.setXYZ(start+i,v.x,v.y,v.z);
+      }
+    }
+    if(moved){bvh.refit();previous.clear();}
     for(const o of attachments) {
       if(previous.get(o)?.equals(o.matrixWorld)) continue;
       previous.set(o,o.matrixWorld.clone());

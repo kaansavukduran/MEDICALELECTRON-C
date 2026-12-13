@@ -104,5 +104,26 @@ def torso(row,a):
 surface('scrubs', [(-6,16,10,.3),(-4,17,11,.65),(0,17.5,11,.7),(8,16.8,10,.9),
     (17,16.5,10,.5),(26,17.6,10.8,.35),(35,19.1,11.3,.25),(41,20,10.8,.2),
     (45,19.5,9.8,.15),(47,15,8.9,.1),(49.5,8.1,8.5,0),(50,6.35,7.9,0)],36,torso)
+# Wrist to knuckles. The long axis is rotated onto the hand in figure.js.
+# Model the thenar pad and the flatter back of the hand separately.
+def palm(row,a):
+    y,w,d,offset=row
+    c=cos(a)
+    x=w*sin(a)
+    relief=.47*gauss(x+1.8,1.54)*gauss(y-3.9,2.05)*max(c,0)
+    return x+offset,y,d*c+relief
+surface('palm', [(-1.1,2.27,1.92,0),(0,2.7,2.1,0),(1.7,3.41,2.14,-.25),
+    (3.5,4.08,2.04,-.34),(5.9,4.59,1.71,-.21),(7.68,4.46,1.34,.04),
+    (8.32,4.03,1.12,.1),(8.52,3.62,.72,.05)],24,palm)
+
+def digit(row,a):
+    y,w,d,dy=row
+    # Soft volar pad at the tip, a slight flexion at each joint.
+    return sin(a)*w,y,d*cos(a)+dy
+surface('digit', [(0,.82,.86,0),(.12,.98,1.02,0),(.32,.875,.92,.06),
+    (.41,.928,.981,.11),(.48,.849,.867,.15),(.66,.775,.825,.26),
+    (.72,.795,.849,.28),(.8,.74,.785,.32),(.91,.73,.805,.36),
+    (.968,.625,.67,.35),(.99,.46,.48,.34),(1,.13,.13,.34)],16,digit)
+
 out.write_text('// Generated with tools/blender/patient.py. Coordinates in units of 0.02 mm.\n'+
                ''.join(f'export const {key}="{data}";\n' for key,data in assets.items()))
