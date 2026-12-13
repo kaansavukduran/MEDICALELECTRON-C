@@ -15,7 +15,7 @@ export function demonstration(root,id) {
   const flat=["bed","head","surgery","overhead","theatre","infant","scan","xray","abdomen","sleep","airway","leg"].includes(mode)
     || ["ekg","monitor","ambu"].includes(id);
   const belted=mode==="sleep"||id==="nst";
-  const {body,legs,forearms}=person(root,{flat,belted,cuff:mode==="cuff",standing,infant:mode==="infant",bike:mode==="bike",
+  const {body,legs,forearms}=person(root,{flat,belted,finger:mode==="finger",cuff:mode==="cuff",standing,infant:mode==="infant",bike:mode==="bike",
     desk:["bench","lab","tool","finger","cuff","forearm","skin"].includes(mode),
     staff:["tool","lab","bench","wear"].includes(mode),belly:["nst","fetaldoppler"].includes(id)});
   if(flat) body.rotation.x=-half;
@@ -116,19 +116,19 @@ export function demonstration(root,id) {
     case "finger": {
       support();
       const ox=id==="oksimetre";
-      const g=group(body,[21.1,9.7,ox?41:46]);
+      const g=group(body,[20.35,9.65,ox?41.4:46.05]);
       if (ox) {
-        const clip=device(g,[0,-1.8,0]);
+        const clip=device(g,[0,-2.85,0]);
         clip.rotation.y=half;
         const top=clip.children[0].children.filter(o=>["ust_kapak","ust_yastik","led","kart","ekran"].includes(o.userData.part));
-        motions.push(t=>{for(const part of top) part.position.y=part.userData.home.y+.014+.012*(1-smooth(t,1,.68))});
+        motions.push(t=>{for(const part of top) part.position.y=part.userData.home.y+.0176+.012*(1-smooth(t,1,.73))});
       } else {
-        device(g,[0,0,7],14).rotation.x=-half;
-        box(g,[0,0,-1.3],[1,.17,3.3],white);
+        device(g,[0,0,4.86],14).rotation.x=-half;
+        // The existing unit2 strip ends at the fingertip. Keep its housing clear.
       }
       slide(g,[0,0,9]);
-      mark(g,ox?[0,3.9,0]:[0,.2,-2],ox?2.35:1.8,[0,1,0]);
-      return view([23,10,ox?39:45],ox?22:32,[-.85,.88,.55]);
+      mark(g,ox?[0,3.1,0]:[0,.2,-2],ox?2.35:1.8,[0,1,0]);
+      return view([21,10,ox?40:46],ox?15:22,[-.85,.88,.55]);
     }
     case "patch":
     case "forearm": {

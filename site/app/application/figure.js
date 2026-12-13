@@ -38,7 +38,7 @@ export function line(parent,path,r,color) {
   return mesh(parent,new T.TubeGeometry(curve,32,r,8),color,[0,0,0]);
 }
 
-export function person(parent,{belted=false,cuff=false,desk=false,standing=false,flat=false,staff=false,infant=false,bike=false,belly=false}={}) {
+export function person(parent,{belted=false,finger=false,cuff=false,desk=false,standing=false,flat=false,staff=false,infant=false,bike=false,belly=false}={}) {
   const body=group(parent), skin=0xd09474, hair=0x332734, shirt=staff?0x14757d:0x5599b0;
   const hand=staff?0x93dbeb:skin;
   mesh(body,surface("scrubs"),shirt,[0,0,0]);
@@ -75,7 +75,10 @@ export function person(parent,{belted=false,cuff=false,desk=false,standing=false
     if (flat||standing) palm.rotation.x=Math.PI/2;
     ball(palm,[0,0,4],[4.1,2.35,6],hand);
     for(let i=0;i<4;i++) {
-      const x=s*(i-1.5)*1.94, len=[15,16,15,13][i];
+      // Spread the index away from the middle finger before seating the clip.
+      const measuring=finger && s===1;
+      const x=measuring ? [-3.65,-.44,1.55,3.54][i] : s*(i-1.5)*1.94;
+      const len=[15,16,15,13][i];
       rod(palm,[x,0,6],[x,-.35,len],1.02,hand,.83);
       ball(palm,[x,-.35,len],[.83,.83,.83],hand);
     }

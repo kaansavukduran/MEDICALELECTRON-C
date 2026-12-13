@@ -8,7 +8,7 @@ import { demonstration } from "../site/app/application/scene.js";
 globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>{}})})};
 const ids=["konsantrator","kapnograf","yuksekakis","nebulizator","tansiyon","abpm","ekg","monitor","holter",
   "emg","steteskop","eko","ultrason","fetaldoppler","nst","eeg","uykutesti","tens","volumetrik","ventilator"];
-const fittings=["ambu","lup","baslambasi","spirometre","odyometre","trikoskop","atesolcer","otoskop","timpanometre"];
+const fittings=["oksimetre","glukometre","ambu","lup","baslambasi","spirometre","odyometre","trikoskop","atesolcer","otoskop","timpanometre"];
 const cases=process.argv.slice(2);
 const line=new T.Line3(),box=new T.Box3(),tri=new ExtendedTriangle(),hit=new T.Vector3();
 const v=new T.Vector3();

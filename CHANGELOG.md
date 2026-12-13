@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 2.5.1 · Parmak sensörlerinde temas ve açıklık
+
+- Oksimetrede işaret parmağına yer açıldı. Klips açık yaklaşıp parmak üstünde kapanıyor. Glukometrede üst üste duran ikinci ölçüm şeridi kaldırıldı.
+- İki modelin insan yüzeyleriyle kesişmesi 121 konumda denetleniyor.
+
 ## 2.5.0 · Blender mankeni ve hareketli kablo yolları
 
 - Burun kanülü, maske, EKG ve diğer hatlar için bağlantılar ayrıldı. Hareket sırasında hortum ve kabloların serbest kıvrımı, uzunluğu koruyacak şekilde hesaplanıyor.
