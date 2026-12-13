@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 2.11.0 · Ölçüm örnekleri ve ders dayanakları
+
+- Oksimetrede sinyal genliği, tansiyon manşetinde küçük basınç değişimleri ve spirometrede kaçak için üç etkileşimli şema eklendi.
+- Sekiz özetten ilgili mühendislik dersine doğrudan gidilebiliyor. İç denetimin kapsamı ve bekleyen klinik incelemeler docs/klinik-inceleme.md içinde.
+
 ## 2.10.0 · 90 derste kesintisiz uygulama sahnesi
 
 - Kullanım boyunca insan veya çalışma tezgâhı sahnede kalıyor. Konuya göre yaklaşan kamera ve parça önizlemeleri, gösterilen bölgeyi atölyedeki parçayla eşleştiriyor.

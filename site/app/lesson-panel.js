@@ -1,3 +1,4 @@
+import { theoryLink } from "./application/theory.js";
 import { production } from "./production.js";
 import { guides } from "./application/guide.js";
 import { demoHTML, tryDemo } from "./try-it.js";
@@ -214,7 +215,7 @@ export function lessonPanel({application,page, ORDER, P, S, select, resetView, s
     } else {
       body = `<h2>Özet</h2><p>${esc(summary)}</p>
         <div class="finish"><p class="muted">${next() ? "Sıradaki ders · "+esc(next().ad) : "Bu dizinin son dersini tamamladın."}</p>
-        <button id="repeat">Dersi tekrarla</button></div>`;
+        <div class="recap"><button id="repeat">Dersi tekrarla</button>${theoryLink(id)}</div></div>`;
     }
     $("#use").innerHTML = body;
   }

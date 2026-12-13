@@ -11,6 +11,7 @@ import { COMMON, ALL_PARTS } from "../visuals/src/parts.mjs";
 import { MODULES, ROOMS } from "../visuals/src/hastane.mjs";
 import { directory, additions } from "../site/app/wards/index.js";
 import { fabrication } from "../site/app/wards/materials.js";
+import { theoryLink } from "../site/app/application/theory.js";
 import { guides } from "../site/app/application/guide.js";
 import { clinical, workshop } from "./lessons.mjs";
 import * as d from "../site/sim/dsp.js";
@@ -32,6 +33,8 @@ if (new Set(roomIds).size!==roomIds.length || new Set(devices).size!==devices.le
   problems.push("Yinelenen oda veya cihaz adresi");
 if (additions.length<64 || Object.keys(clinical).length<86) problems.push("2.2 cihaz envanteri eksik");
 for (const id of Object.keys({...clinical,...workshop})) {
+  const path=theoryLink(id).match(/href="(.+?)"/)?.[1];
+  if(path && !existsSync(join(ROOT,"site","cihaz",path))) problems.push(id+" ders notu eksik");
   if (!guides[id] || guides[id].length!==3 || guides[id].some(x=>!x.trim())) problems.push(id+" için uygulama sahnesi eksik");
   if (!devices.includes(id)) problems.push(id+" için hastanede oda yok");
 }

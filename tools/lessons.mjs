@@ -7,8 +7,8 @@ function lesson(contexts, steps, summary) {
 }
 export const clinical = {
   numunekabi: lesson([
-    ["Poliklinik", "Kapalı örnek tüpleri uygun taşıma sistemiyle laboratuvara gider. Bu model taşıma kutusunu gösterir."],
-    ["Laboratuvar kabulü", "Kutunun kodu ile sevk kaydı karşılaştırılır. Tüplerin kimlik ve istem kontrolü ayrıca yapılır."]],
+    ["Poliklinik", "Kapalı tüpler taşıma kutusuyla laboratuvara gider."],
+    ["Laboratuvar kabulü", "Kutu kodu, sevk kaydı ve tüp kimliği kontrol edilir."]],
     [["govde","Kabı seç","Boş eğitim kutusunu incele. Gövdede çatlak ve deformasyon ara. Gerçek taşıma için kurumun onaylı sistemini kullan."],
      ["kapak","Kapağı kontrol et","Boş modelde kapağın eğri durmadığını ve tam kapandığını doğrula. Hasarlı kabı ayır."],
      ["etiket","Kimliği eşleştir","Kurgusal taşıma kodunu sevk kaydıyla karşılaştır. Etiket gövdede okunaklı kalmalı."]],
@@ -45,7 +45,7 @@ export const clinical = {
     ["Poliklinik","Dinlenme sonrası üst koldan kan basıncı ölçülür."],
     ["Servis","Aynı kol ve koşullarda değişim izlenir."]],
     [["manset","Manşeti seç","Kol çevresini manşetin aralığıyla eşleştir. Uygun çıplak kolu kalp hizasında destekle. Otururken ayaklar yerde, sırt destekli olsun."],
-     ["dugme","Ölçümü başlat","Dinlenme sonrası manşeti üzerindeki işaretlere göre yerleştir. Hortumun kıvrılmadığını kontrol et ve ölçüm boyunca konuşmamayı iste."],
+     ["dugme","Ölçümü başlat","İşaretlere göre tak. Hortum açık kalsın. Ölçümde konuşulmaz."],
      ["ekran","Sonucu kaydet","Büyük ve küçük tansiyonu mmHg cinsinden kaydet. Nabzı ayrı yaz. Kol, duruş, saat ve hata uyarılarını belirt."]],
     "Küçük manşet ölçümü olduğundan yüksek gösterebilir."),
   monitor: lesson([

@@ -338,3 +338,14 @@ body[data-view=use] #counter{color:var(--acc);font-weight:650}
 }
 #use .part:has(.mini){padding:4px 10px 4px 5px}
 #use .mini{display:block;width:49px;height:35px;border-radius:4px;pointer-events:none}
+.experiment .ppg{transform-origin:0 62px}
+.experiment.active .ppg{transform:scaleY(.23)}
+@media(prefers-reduced-motion:no-preference){
+  .experiment .ppg{transition:transform .4s}
+}
+#use .theory{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+#use .recap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+@media(max-width:559px) and (max-height:700px){
+  #use .experiment p{font-size:13px;margin:0}
+  #use .experiment{margin-block:0 3px}
+}

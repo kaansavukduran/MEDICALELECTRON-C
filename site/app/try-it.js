@@ -26,6 +26,31 @@ const trace = {
     <path class="plot" d="M48 46h11l8-6 8 6h8l4 11 6-37 7 43 6-17h12q8-14 16 0h20l8-6 8 6h8l4 11 6-37 7 43 6-17h9q8-14 16 0h5"/>
     <path class="lost" d="M130 33l18 18m0-18l-18 18"/>`
 };
+// Synthetic shapes illustrate relative changes. No diagnostic values.
+const ppg={
+  start:"Sinyali zayıflat",stop:"Geri getir",
+  off:"Atımlar eşit aralıklarla geliyor.",on:"Aynı ritim, daha küçük genlik.",
+  drawing:`<path d="M8 62H268" opacity=".35"/>
+    <path class="ppg rays" d="M8 62${" c8 0 9-47 19-47 s10 29 17 25 q5-5 10 7 t18 15".repeat(4)}"/>`
+};
+function pressurePath(amplitude) {
+  return Array.from({length:251},(_,i)=>{
+    const x=i/250;
+    const pulse=Math.sin(x*20*Math.PI)*Math.exp(-((x-.5)**2)/.057);
+    return (i?"L":"M")+(13+i)+" "+(18+48*x+amplitude*pulse).toFixed(1);
+  }).join("");
+}
+const pressure={
+  start:"Salınımı büyüt",stop:"Geri getir",
+  off:"Manşetteki basınç azalıyor.",on:"Sensör atım salınımını da algılar.",
+  drawing:`<path class="plot" d="${pressurePath(3)}"/><path class="lost" d="${pressurePath(21)}"/>`
+};
+const respiration={
+  start:"Kaçak göster",stop:"Kaçağı kapat",
+  off:"Örnek akış algılayıcıdan geçiyor.",on:"Havanın bir kısmı ölçüm yolunu atlıyor.",
+  drawing:`<path d="M10 23H81M97 23H263M10 66H263M204 23V66"/>
+    <path class="rays" d="M16 43H243l-9-7m9 7-9 7"/><path class="lost" d="M38 43Q89 39 89 7l-8 8m8-8 8 8"/>`
+};
 const measure = {
   start:"Çeneyi aç", stop:"Sıfıra dön",
   off:"Çeneler bitişik. Başlangıç değeri 0 mm.", on:"Açıklık 18 mm. Santimetreye çevirmek için 10’a böl.",
@@ -43,6 +68,7 @@ const stereo = {
 };
 const demos = new Map();
 for (const [demo,ids] of [
+  [ppg,"oksimetre"], [pressure,"tansiyon"], [respiration,"spirometre"],
   [measure,"kumpas"], [stereo,"yuztarayici"],
   [light,"laringoskop otoskop oftalmoskop ameliyatlambasi baslambasi dermatoskop"],
   [lens,"mikroskop biyomikroskop lup trikoskop cerrahimikroskop"],
@@ -51,7 +77,7 @@ for (const [demo,ids] of [
 ]) for (const key of ids.split(" ")) demos.set(key,demo);
 
 // Kullanım adımlarında şemayı ilgili bileşenle birlikte göster.
-const demoStep={kumpas:3,yuztarayici:5,lup:2,baslambasi:3,cerrahimikroskop:5,trikoskop:2};
+const demoStep={oksimetre:2,tansiyon:2,spirometre:2,kumpas:3,yuztarayici:5,lup:2,baslambasi:3,cerrahimikroskop:5,trikoskop:2};
 export function demoHTML(id,step) {
   if (step!==undefined && step!==(demoStep[id] || 1)) return "";
   const demo=demos.get(id);
