@@ -569,8 +569,8 @@ kit({ id: "m10", modul: 10, ad: "Defibrilatör modeli (yüksek voltaj yok)", oda
         without: "Şarj aşaması görünmez.", detail: "Gerçek cihaz kondansatörü yüksek voltajla doldurur. Bu model sadece LED yakar (B1 kural 3).",
         step: "Beş LED'i ve dirençlerini breadboard'un sağ yarısına sırayla bas.",
         build: () => group(...[0, 1, 2, 3, 4].map((i) => group(cyl(0.25, 0.6, mat(0xff3b30, 0.3, 0, { emissive: 0xff2010, emissiveIntensity: i < 3 ? 0.9 : 0.1 }), 2.2 + i * 1.0, 1.45, 4.3), cyl(0.25, 0.25, mat(0xff3b30, 0.3), 2.2 + i * 1.0, 1.85, 4.3)))) },
-      { id: "buttons", name: "ŞARJ ve ŞOK düğmeleri", group: "Ekran", color: "#e0aaff", mass: 0.005, allowOverlap: { lid: "düğme kapaktaki deliğe takılır" }, explode: [0, 2, 12], stage: 0, order: 9,
-        plain: "Kullanıcı adımlarını taklit eder. ŞOK düğmesi sadece ekranda bir olay yazar.", like: "Oyun kumandası düğmesi.",
+      { id: "buttons", name: "ŞARJ ve OLAY düğmeleri", group: "Ekran", color: "#e0aaff", mass: 0.005, allowOverlap: { lid: "düğme kapaktaki deliğe takılır" }, explode: [0, 2, 12], stage: 0, order: 9,
+        plain: "Kullanıcı adımlarını taklit eder. OLAY düğmesi sadece ekrana ve seri ekrana bir eğitim olayı yazar.", like: "Oyun kumandası düğmesi.",
         without: "Kullanım sırası öğrenilmez.", step: "İki düğmeyi kapağın ön deliklerine tak. Kablolarını breadboard'a bağla.",
         build: () => group(cyl(0.6, 0.6, mat(0xf4d35e, 0.5), -2, 3.5, 6.2), cyl(0.6, 0.6, mat(0xd62828, 0.5), 1, 3.5, 6.2)) },
     ] }) });

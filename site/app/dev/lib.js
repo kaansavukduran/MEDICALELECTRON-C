@@ -161,11 +161,11 @@ function drawScreen(s, t) {
     for (let i = 0; i < W; i += 16) { g.fillStyle = "#0c2230"; g.fillRect(i, 0, 1, H); }
     wave(g, 10, 30, W - 20, 120, 4, kind === "defib" ? "#ffd23b" : "#3bff7a", tt, kind === "defib" ? "vf" : "ecg");
     wave(g, 10, 150, W - 20, 100, 4, "#3bff7a", tt + 0.1, "ecg");
-    if (kind === "defib") { g.fillStyle = "#ffd23b"; g.font = "700 30px ui-monospace, monospace"; g.fillText("150 J", 20, 290); }
+    if (kind === "defib") { g.fillStyle = "#ffd23b"; g.font = "700 30px ui-monospace, monospace"; g.fillText("SİMÜLASYON", 20, 290); }
   } else if (kind === "vent") {
     wave(g, 10, 20, W - 20, 110, 1.5, "#ffd23b", tt * 0.5, "resp");
     wave(g, 10, 140, W - 20, 110, 1.5, "#4cc9ff", tt * 0.5 + 0.25, "resp");
-    g.fillStyle = "#e6e6e6"; g.fillText("PEEP 5  VT 450 mL", 20, 285);
+    g.fillStyle = "#e6e6e6"; g.fillText("TEST BALONU · SİMÜLASYON", 20, 285);
   } else if (kind === "us") {
     g.save(); g.beginPath(); g.moveTo(W / 2, 20); g.arc(W / 2, 20, H - 50, Math.PI * 0.28, Math.PI * 0.72); g.closePath(); g.clip();
     for (let i = 0; i < 2200; i++) { const a = Math.random(); g.fillStyle = `rgba(220,220,220,${a * 0.35})`; g.fillRect(Math.random() * W, Math.random() * H, 2, 2); }
@@ -182,7 +182,8 @@ function drawScreen(s, t) {
   } else {
     g.fillStyle = "#4cc9ff"; g.font = "700 60px ui-monospace, monospace"; g.fillText(kind === "pump" ? "10.0 mL/h" : kind === "spiro" ? "FEV1 3.2 L" : kind === "lab" ? "37.0 °C" : "HAZIR", 30, 170);
   }
-  if (kind !== "dmm") { g.fillStyle = "rgba(255,255,255,.75)"; g.font = "600 15px ui-sans-serif, sans-serif"; g.fillText("EĞİTİM MODELİ – TANI İÇİN DEĞİL", 10, H - 8); }
+  // Uyarı yazısı her ekranda görünür (CLAUDE.md 3.7). Açık zeminli multimetre ekranında yazı koyu olur.
+  g.fillStyle = kind === "dmm" ? "rgba(27,35,16,.85)" : "rgba(255,255,255,.75)"; g.font = "600 15px ui-sans-serif, sans-serif"; g.fillText("EĞİTİM MODELİ – TANI İÇİN DEĞİL", 10, H - 8);
   s.tex.needsUpdate = true;
 }
 let lastScreen = 0;

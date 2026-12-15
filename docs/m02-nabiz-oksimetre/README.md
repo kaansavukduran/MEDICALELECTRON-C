@@ -112,7 +112,7 @@ Deri rengi: koyu derili hastalarda oksimetrenin SpO2'yi gerçekten yüksek göst
 
 ## g. STANDART VE MEVZUAT
 
-- **ISO 80601-2-61**: nabız oksimetre donanımının temel güvenlik ve temel performansı. Güncel sürüm: ISO 80601-2-61:2026 (3. baskı, Nisan 2026; ISO kataloğu, erişim 2026-12-10). Önceki sürüm ISO 80601-2-61:2017 geri çekildi. Standart, SpO2 doğruluğunun kan gazı ile nasıl sınanacağını tanımlar. Sayısal sınırlar: DOĞRULANMADI (standart metni satın alınarak okunur).
+- **ISO 80601-2-61**: nabız oksimetre donanımının temel güvenlik ve temel performansı. Güncel sürüm: ISO 80601-2-61:2026 (3. baskı, Nisan 2026): DOĞRULANMADI. ISO 80601-2-61:2017 sürümünün geri çekildiği bilgisi: DOĞRULANMADI. Sürümü ISO kataloğunda kontrol et. Standart, SpO2 doğruluğunun kan gazı ile nasıl sınanacağını tanımlar. Sayısal sınırlar: DOĞRULANMADI (standart metni satın alınarak okunur).
 - **IEC 60601-1**: tıbbi elektrikli cihazların genel güvenlik standardı (MODÜL 0).
 - **IEC 60601-1-8**: alarm sistemleri. Bu modelde alarm yoktur.
 - **FDA taslak kılavuzu (2025)**: oksimetrelerin farklı deri renklerinde sınanması. Durum: taslak; son hâli DOĞRULANMADI.

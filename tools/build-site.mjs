@@ -355,6 +355,9 @@ function docPages(slug) {
   const files = readdirSync(dir).filter((f) => f.endsWith(".md"));
   const link = (href) => {
     if (/^https?:/.test(href)) return href;
+    // MODÜL 16 tasarım dosyası dhf/ klasöründedir. Sitede m16-kalite-mevzuat/ altına yazılır (README → tasarim).
+    const dhf = href.match(/^\.\.\/\.\.\/dhf\/(.+)\.md$/);
+    if (dhf) return (dhf[1] === "README" ? "tasarim" : dhf[1]) + ".html";
     if (href.endsWith(".md")) return href.replace(/\.md$/, ".html").replace(/^README\.html$/, "index.html");
     return `${REPO}/blob/main/docs/${slug}/${href}`;
   };

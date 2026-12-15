@@ -1,4 +1,4 @@
-// EĞİTİM MODELİ – TANI İÇİN DEĞİL. Empty tabletop chamber, independent thermal cutoff.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL. Masa üstünde boş hazne, bağımsız termostat ve sigorta ile ısı kesme.
 #include <Arduino.h>
 #include <Wire.h>
 #include "config.h"
@@ -17,6 +17,7 @@ void setup() {
   pinMode(HEATER_PIN,OUTPUT); digitalWrite(HEATER_PIN,LOW);
   Serial.begin(115200); Wire.begin(SDA_PIN,SCL_PIN); Wire.setTimeOut(40);
   delay(1000);
+  Serial.println("# EĞİTİM MODELİ – TANI İÇİN DEĞİL");
   Serial.println("second,temperature_c,duty,status");
 }
 void loop() {
@@ -27,7 +28,7 @@ void loop() {
     const float error=targetC-temperature;
     const float slope=isnan(previous) ? 0 : temperature-previous;
     const float raw=.22f*error+integral-.4f*slope;
-    // Conditional integration keeps the integral bounded while the heater saturates.
+    // Koşullu toplama: ısıtıcı tam güçteyken integral terimi sınır içinde kalır.
     if((raw<1 || error<0) && (raw>0 || error>0))
       integral=constrain(integral+.0008f*error,0.f,1.f);
     duty=constrain(.22f*error+integral-.4f*slope,0.f,1.f);

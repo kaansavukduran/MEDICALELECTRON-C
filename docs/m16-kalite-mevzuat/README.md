@@ -18,9 +18,9 @@ Sensör, işlemci, ekran ve besleme için birer tasarım girdisi seç. Risk kont
 
 **GEREKENLER** MODÜL 2 rehberi, OX-E01 dosyası ve doğrulama planı.
 
-1. [Örnek tasarım dosyasını](tasarim.md) aç ve U2 ihtiyacını seç.
-2. [Risk tablosunda](riskler.md) prob ayrıldığında oluşan tehlikeli durumu bul.
-3. [Doğrulama planında](dogrulama.md) ilgili testi ve bekleyen kanıtı bul.
+1. [Örnek tasarım dosyasını](../../dhf/README.md) aç ve U2 ihtiyacını seç.
+2. [Risk tablosunda](../../dhf/riskler.md) prob ayrıldığında oluşan tehlikeli durumu bul.
+3. [Doğrulama planında](../../dhf/dogrulama.md) ilgili testi ve bekleyen kanıtı bul.
 4. Sensör değişikliği öner. Hangi giriş kontrolünün ve hangi testin tekrarlanacağını yaz.
 
 **BAŞARI KONTROLÜ** Bir ihtiyacı ilgili tasarım girdisine, kontrole ve teste bağla.
@@ -39,7 +39,7 @@ Gerçek bir üretici dosyayı cihaz konfigürasyonu, tedarik kayıtları, imzal�
 
 ## g. STANDART VE MEVZUAT
 
-[Klinik değerlendirme ve mevzuat dersinde](mevzuat.md) ISO 14971 risk dosyasından MDR teknik dokümantasyonuna ve Türkiye ÜTS sürecine giden yolu izle.
+[Klinik değerlendirme ve mevzuat dersinde](../../dhf/mevzuat.md) ISO 14971 risk dosyasından MDR teknik dokümantasyonuna ve Türkiye ÜTS sürecine giden yolu izle.
 
 ## h. DERS ÖZETİ
 

@@ -17,7 +17,7 @@ device("detartraj","Ultrasonik diş taşı temizleyici",[["Periodontoloji","Titr
  ["Kontrol ünitesi","dial",22,11,18,null,"Dönüştürücüye elektriksel sinyal sağlar.","Sanal cihaz ve el parçası uyumluluğunu kontrol et."],
  ["El parçası","grip",3,13,3,"T 1 7","Dönüştürücü titreşimini uca aktarır.","Eğitim modelinde gövde ve çalışma ucunu ayırt et."],
  ["Titreşim ucu","rod",.7,4,.7,"T 2","Mekanik titreşimin iletildiği uçtur.","Aşınma işareti ve yeniden işleme kaydını incele."],
- ["Sıvı haznesi","bottle",8,16,8,"T 1 -5","Bu modelin sıvı beslemesini taşır.","Sanal akış uyarısını ilgili ekibe bildir."]],[3,"Hasarlı uç","Hasarlı uçta hareket ve bütünlük güvenilir değildir."],
+ ["Sıvı haznesi","bottle",8,16,8,"T 1 -5","Bu modelin sıvı beslemesini taşır.","Sanal akış uyarısını bul. Klinikte uyarıyı ilgili ekip değerlendirir."]],[3,"Hasarlı uç","Hasarlı uçta hareket ve bütünlük güvenilir değildir."],
  "Dönüştürücü uçta mekanik hareket sağlar.")),
 ward(3,"goz","Göz",
 device("tonometre","Temassız tonometre",[["Göz polikliniği","Göz içi basıncını dolaylı yoldan tahmin eder."],["Glokom takibi","Seri ölçümlerin değerlendirilmesine yardım eder."]],[

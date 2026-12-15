@@ -256,7 +256,7 @@ export const MAKE = {
 
   // ---------- MODÜL 10 (ÖNERİ) ----------
   "m10.buttons": buy("Düğmenin yaylı kontağı fabrikada üretilir.",
-    { names: ["Panel tipi basma düğme (12 mm)", "Momentary push button"], spec: "Bastıkça kapanan (anlık) tip olsun. Biri kırmızı (ŞOK), biri sarı (ŞARJ).", search: ["12 mm panel buton anlık"], where: [ELEK] },
+    { names: ["Panel tipi basma düğme (12 mm)", "Momentary push button"], spec: "Bastıkça kapanan (anlık) tip olsun. Biri kırmızı (OLAY), biri sarı (ŞARJ).", search: ["12 mm panel buton anlık"], where: [ELEK] },
     { connects: ["lid", "esp32"] }),
 
   // ---------- MODÜL 11 (ÖNERİ) ----------

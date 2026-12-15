@@ -19,7 +19,7 @@ export function thermalRun(ambient=22, door=false) {
 
 // The file covers the post-warm-up observation period, in whole seconds.
 export function assessReferenceLog(text) {
-  const [header,...lines]=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);
+  const [header="",...lines]=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/).filter(line=>!line.trimStart().startsWith("#"));
   if (header.trim()!=="second,reference_c") throw Error("Başlık second,reference_c olmalı.");
   let first, previous, count=0, min=Infinity, max=-Infinity;
   for (const line of lines) {

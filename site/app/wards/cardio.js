@@ -22,10 +22,10 @@ device("abpm","Ambulatuvar tansiyon cihazı",[["Hipertansiyon","Gündüz ve gece
  "Ritim Holteri kalbin elektriksel etkinliğini kaydeder. Tansiyon takip cihazı ise manşetle kan basıncını ölçer.")),
 ward(1,"efor-testi","Efor testi",
 device("efor","Efor testi sistemi",[["Kardiyoloji","Egzersiz sırasında EKG ve belirtileri izlemeyi destekler."],["Rehabilitasyon","Uzman gözetiminde efor yanıtı değerlendirilir."]],[
- ["Yürüyüş bandı","tread",76,17,165,null,"Kontrollü hareketli yüzey sağlar.","Eğitim odasında güvenli çevreyi ve görevli ekibi belirle."],
+ ["Yürüyüş bandı","tread",76,17,165,null,"Kontrollü hareketli yüzey sağlar.","Modelde bandın çevresindeki güvenli alanı bul. Klinikte testi görevli ekip yönetir."],
  ["Destek direği","column",14,94,12,"T 1 0 -65","Kumandaları kişinin erişiminde tutar.","Ekranla durdurma kumandasının konumunu karşılaştır."],
  ["Kontrol paneli","console",55,27,15,"T 2","Test evresini ve bant durumunu bildirir.","Örnek raporda belirtilerin hangi evrede başladığını işaretle."],
- ["Acil durdurma","stop",9,7,4,"F 3 0 -5","Bandı durdurma komutunu iletir.","Uyarı durumunda testi yöneten ekibe hemen haber ver."]],[3,"Egzersiz sırasında yeni yakınma","Yeni göğüs ağrısında efor testi durdurulur. Sağlık ekibi kişiyi hemen değerlendirir."],
+ ["Acil durdurma","stop",9,7,4,"F 3 0 -5","Bandı durdurma komutunu iletir.","Modelde acil durdurma düğmesini bul. Klinikte uyarıda testi yöneten ekip bandı durdurur."]],[3,"Egzersiz sırasında yeni yakınma","Yeni göğüs ağrısında efor testi durdurulur. Sağlık ekibi kişiyi hemen değerlendirir."],
  "Kas etkinliği ve elektrot hareketi dalga biçimini değiştirebilir.")),
 ward(1,"noroloji","Nöroloji",
 device("eeg","Elektroensefalografi (EEG)",[["Nöroloji","Saçlı derideki elektriksel potansiyel farklarını kaydeder."],["Uyku laboratuvarı","Uyku evrelerinin değerlendirilmesine yardım eder."]],[

@@ -34,6 +34,6 @@ device("ultrasonikyikama","Ultrasonik yıkama cihazı",[["Merkezi sterilizasyon"
 device("yikayicidezenfektor","Yıkayıcı dezenfektör",[["Sterilizasyon birimi","Uygun ekipmanda kontrollü yıkama ve dezenfeksiyon sağlar."],["Kalite yönetimi","Çevrim kayıtlarının izlenmesini destekler."]],[
  ["İşlem kabini","case",75,134,72,null,"Kapalı işlem alanını taşır.","Örnek ekipman kaydıyla cihaz kimliğini karşılaştır."],
  ["Kapı","door",68,92,7,"F 1 0 -13","Kabini çevreden ayırır.","Sanal ekranda kapı uyarısıyla tamamlanma işaretini ayırt et."],
- ["Kayıt paneli","console",46,22,7,"F 1 0 49","Program durumu ve izlenebilirlik bilgisini gösterir.","Örnek raporda eksik kayıt varsa sorumlu birime bildir."]],[3,"Yük ile kayıt uyuşmazlığı","İzlenebilirlik için işlem kaydının ilgili yükle eşleşmesi gerekir."],
+ ["Kayıt paneli","console",46,22,7,"F 1 0 49","Program durumu ve izlenebilirlik bilgisini gösterir.","Örnek raporda eksik kaydı bul. Klinikte eksik kaydı sorumlu birim inceler."]],[3,"Yük ile kayıt uyuşmazlığı","İzlenebilirlik için işlem kaydının ilgili yükle eşleşmesi gerekir."],
  "Her aşama kendi doğrulama kaydını gerektirir."))
 ];

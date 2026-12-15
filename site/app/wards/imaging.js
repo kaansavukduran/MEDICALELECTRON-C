@@ -5,7 +5,7 @@ device("rontgen","Dijital röntgen",[["Radyoloji","X ışınlarının dokulardak
  ["Sabit kaide","base",110,14,140,null,"Taşıyıcı ve alıcı yüzeyi dengeler.","Sanal odada ekipman çevresindeki boşluğu incele."],
  ["Dikey taşıyıcı","column",24,192,24,"T 1 -39 -38","Kaynak grubunun konumunu taşır.","Taşıyıcıyla görüntü alanı arasındaki ilişkiyi bul."],
  ["Askı kolu","arm",76,18,22,"R 2 0 77","Kaynak başlığını alıcı üzerinde tutar.","Eğitim çiziminde kaynağın ve alıcının eksenlerini karşılaştır."],
- ["Tüp başlığı","tubehead",35,36,35,"F 3 3 0","X ışını kaynağını koruyucu gövdede taşır.","Hasta kimliği, istem, anatomik bölge ve taraf doğrulamasını değerlendir. Gerçek ışınlama yapılmaz."],
+ ["Tüp başlığı","tubehead",35,36,35,"F 3 3 0","X ışını kaynağını koruyucu gövdede taşır.","Klinikte ekip hasta kimliğini, istemi, anatomik bölgeyi ve tarafı doğrular. Modelde gerçek ışınlama yapılmaz."],
  ["Dijital alıcı","detector",45,4,50,"T 1 14 -9.5","Gelen ışını elektrik sinyaline dönüştürür.","Örnek görüntünün yön işaretini ve alan kapsamını kontrol et."]],[5,"Taraf işareti istemle uyuşmadığında","Taraf uyuşmazlığını ekip çözmelidir. Görüntü düzenlemek kimliği doğrulamaz."],
  "Alıcıdan gelen sinyal görüntü işlemeye gider."),
 device("mobilrontgen","Mobil röntgen",[["Yoğun bakım","Nakli zor hastalarda yatak başı görüntüleme sağlar."],["Acil servis","Taşınabilir kaynakla gerekli bölgelerin değerlendirilmesini destekler."]],[

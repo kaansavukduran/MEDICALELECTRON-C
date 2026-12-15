@@ -11,7 +11,7 @@ device("hemodiyaliz","Hemodiyaliz cihazı",[["Nefroloji","Yarı geçirgen zar ü
 device("peritondiyaliz","Otomatik periton diyalizi cihazı",[["Nefroloji","Programlı sıvı değişimlerinin takibini destekler."],["Evde bakım","Eğitimli kullanıcılar için oturum kayıtları oluşturur."]],[
  ["Çevrim ünitesi","case",48,23,36,null,"Program sırasını ve hacim bilgilerini işler.","Örnek oturumun tarihini ve doğru kayıt profilini bul."],
  ["Kaset yuvası","door",26,16,5,"F 1 -8","Uyumlu tek kullanımlık setle mekanik arayüz sağlar.","Ekrandaki uyumsuzluk uyarısını tanı. Model gerçek bağlantı göstermez."],
- ["Kayıt paneli","meter",17,13,3,"F 1 14","Planlanan ve tamamlanan çevrimleri ayırır.","Eksik çevrimi not et ve ilgili ekibe ilet."],
+ ["Kayıt paneli","meter",17,13,3,"F 1 14","Planlanan ve tamamlanan çevrimleri ayırır.","Örnek kayıtta eksik çevrimi not et. Klinikte eksik çevrimi ilgili ekip değerlendirir."],
  ["Üst tepsi","base",46,3,34,"T 1","Üst destek yüzeyini oluşturur.","Şemada dış gövdeyle tedavinin gerçekleştiği zarın farkını açıkla."]],[3,"Plan ve gerçekleşen hacim","Plan ve gerçekleşen kayıt ayrı bilgilerdir."],
  "Madde geçişinde kişinin periton zarı görev alır.")),
 ward(3,"cerrahi","Cerrahi donanım",

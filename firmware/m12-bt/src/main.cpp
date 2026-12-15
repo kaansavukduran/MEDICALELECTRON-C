@@ -1,4 +1,4 @@
-// EĞİTİM MODELİ – TANI İÇİN DEĞİL. Visible light on a stationary bench.
+// EĞİTİM MODELİ – TANI İÇİN DEĞİL. Sabit tezgâhta yalnız görünür ışık kullanılır.
 #include <Arduino.h>
 #include "config.h"
 int dark[8], blank[8], position = 0;
@@ -22,7 +22,8 @@ void setup() {
   Serial.begin(115200);
   for(int pin:motorPins) pinMode(pin,OUTPUT);
   for(int pin:selectPins) pinMode(pin,OUTPUT);
-  Serial.println("EĞİTİM MODELİ: D=karanlık B=boş S=tara");
+  Serial.println("# EĞİTİM MODELİ – TANI İÇİN DEĞİL");
+  Serial.println("# Komutlar: D=karanlık B=boş S=tara");
 }
 void loop() {
   if(!Serial.available()) return;
