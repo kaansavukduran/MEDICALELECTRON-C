@@ -67,7 +67,7 @@ Kurallar:
    e. KOD: test programı ve sinyal işleme (ESP32 + Python).
    f. GERÇEK CİHAZLA FARK: model nerede yetersiz, gerçek cihaz bunu nasıl çözer.
    g. STANDART VE MEVZUAT: ilgili standart, ne ister, neden ister.
-   h. KENDİNİ SINA: 5 soru ve cevap anahtarı.
+   h. DERS ÖZETİ: dersin ana fikirleri ve okuyucu doğrulaması bekleyen ölçütler (soru yok; F9, 2026-12-15).
 4. Güvenlik uyarısını ilgili adımın başına koy.
 5. Fiyat, link, standart sürümü ve stok bilgisi uydurma. Emin değilsen "DOĞRULANMADI" yaz.
 6. Donanım kodu: PlatformIO + Arduino framework, ESP32. Analiz ve simülasyon: Python (numpy, scipy, matplotlib), Jupyter notebook.
@@ -299,7 +299,7 @@ Okuyucu sitede bir "sanal hastane" açar. Hastane 3B (üç boyutlu) bir modeldir
 1. 3B cihaz modeli: gerçek cihazın içi, parça parça. exploded-3d-q ile (`site/cihaz/<id>.html`): Parça, Malzeme listesi ve Montaj sırası sekmeleri; kabul: 3B standardı ölçütleri.
 2. Canlı simülatör: cihazın çalışma ilkesi tarayıcıda çalışır. Örnek: EKG eğrisi, filtre kaydırıcısı, R dalgası işaretleri.
 3. Eğitim modelinin 3B yapım sayfası: exploded-3d-q ile (`site/yap/m<NN>.html`); montaj sırası rehberin YAP adımlarıyla aynıdır; kabul: 3B standardı ölçütleri.
-4. Rehber: A3'teki a–h bölümleri (KLİNİKTE … KENDİNİ SINA). Sınav soruları tıklayınca cevabı açar.
+4. Rehber: A3'teki a–h bölümleri (KLİNİKTE … DERS ÖZETİ).
 
 Her ekranda "EĞİTİM MODELİ – TANI İÇİN DEĞİL" bandı durur (B1 kural 7).
 
@@ -423,6 +423,7 @@ Bu notlar B1 ve B2'yi değiştirmez. Sadece uygulamayı netleştirir.
 | 2026-12-11 | Arayüz (arayuz-tasarim-sorgu skill'i): ton sakin, klinik, öğretici; font Atkinson Hyperlegible Next ve Mono (OFL 1.1, sitede barınır); tek vurgu rengi camgöbeği-yeşil; tokenlar `tools/tokens.mjs`. Varlık lisansları `CREDITS.md` | kullanıcı kararı; kontrast en az 4.5:1 ölçüldü |
 | 2026-12-11 | Varsayılan tema karanlık. Açık tema üst menüdeki düğmeyle seçilir; seçim tarayıcıda saklanır | kullanıcı kararı |
 | 2026-12-11 | Sarı uyarı şeridi kaldırıldı. "EĞİTİM MODELİ – TANI İÇİN DEĞİL" yazısı her ekranın üst menüsünde etiket olarak kalır (B1 kural 7 değişmedi) | kullanıcı isteği; B1 kural 7 korunur |
+| 2026-12-15 | A3 h bölümü "KENDİNİ SINA (5 soru + cevap)" yerine "DERS ÖZETİ" olur. 2.3.0 sürümündeki sınamasız ders kararı kalıcıdır | kullanıcı kararı: özet kalsın, soru olmasın |
 
 ## 0.11.0 · Hastane atölyesinde öğrenme yolu
 

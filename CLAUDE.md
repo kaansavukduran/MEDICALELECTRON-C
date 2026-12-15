@@ -33,7 +33,7 @@ Bölüm B kararlarını ve B1 güvenlik kurallarını değiştirme. Değiştirme
    - Deyim, mecaz, şaka ve emoji kullanma.
    - Aynı şey için her yerde aynı terimi kullan.
 2. Her teknik terimi ve kısaltmayı ilk kullanımda tanımla.
-3. Her modül şu bölümlerden oluşur: a. KLİNİKTE, b. FİZİK VE FİZYOLOJİ, c. GERÇEK CİHAZIN ANATOMİSİ, d. YAP, e. KOD, f. GERÇEK CİHAZLA FARK, g. STANDART VE MEVZUAT, h. KENDİNİ SINA (5 soru + cevap).
+3. Her modül şu bölümlerden oluşur: a. KLİNİKTE, b. FİZİK VE FİZYOLOJİ, c. GERÇEK CİHAZIN ANATOMİSİ, d. YAP, e. KOD, f. GERÇEK CİHAZLA FARK, g. STANDART VE MEVZUAT, h. DERS ÖZETİ (soru yok; PLAN.md F9, 2026-12-15).
 4. YAP bölümündeki her adım: `GEREKENLER` > numaralı adımlar > `BAŞARI KONTROLÜ` > `OLMAZSA` > `NEDEN`.
 5. Güvenlik uyarısını ilgili adımın başına koy.
 6. Fiyat, link, standart sürümü ve stok bilgisi uydurma. Emin değilsen `DOĞRULANMADI` yaz. Kendi önerini `ÖNERİ` ile işaretle.
