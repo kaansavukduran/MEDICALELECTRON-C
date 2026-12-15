@@ -1,5 +1,7 @@
 # İleri ders 13.3 · Düşük alan MR sistemini oku
 
+EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
 **GEREKENLER** MR notebook'u, bir sistem blok şeması ve örnek açık kaynak kontrol yazılımının belgeleri. Bu inceleme bilgisayarda tamamlanır.
 
 1. Sabit alanı B₀, konuma göre değişen alanı gradyan olarak işaretle. B₀ uyarımın merkez frekansını belirler.

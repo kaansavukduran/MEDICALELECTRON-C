@@ -1,5 +1,7 @@
 # İleri ders 11.2 · Su tankında tek elemanlı prob
 
+EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
 **GEREKENLER** Notebook'taki sentetik yankı kaydı veya bir öğretim laboratuvarının kaydettiği zaman ve sinyal dizisi. Fiziksel karşılaştırma için kapalı eğitim sistemi, üreticinin suya uygun probu, düz hedef ve cetvel gerekir.
 
 > UYARI Bu fiziksel deney yalnız su tankı içindir. Kapalı ticari veya kurumca doğrulanmış eğitim sistemini kullanım kılavuzuna göre çalıştır. Yüksek gerilimli sürücü kapalı muhafazada kalır. Suda yalnız suya uygun prob yüzü bulunur.

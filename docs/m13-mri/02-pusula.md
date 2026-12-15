@@ -1,5 +1,7 @@
 # İleri ders 13.2 · Pusula, bobin ve alan yönü
 
+EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
 **GEREKENLER** Küçük pusula ve üreticisinin beslemesiyle kullanılan düşük alanlı, anahtarlı bir sınıf bobini. Masa üzerinde insan, implant veya biyolojik örnekle çalışma yapılmaz.
 
 1. Bobin kapalıyken pusulanın yönünü kâğıda çiz.
