@@ -62,7 +62,7 @@ Ayrıntı ders 5.1'dedir. Özet:
 
 ## c. GERÇEK CİHAZIN ANATOMİSİ
 
-Gerçek otomatik tansiyon aletinin 3B modeli sanal hastanede, poliklinik odasındadır (`site/cihaz/tansiyon.html`). Modeli döndür ve "Parçala" kaydırıcısını kullan. Her parçaya tıkla: adı, görevi ve eğitim modelindeki karşılığı görünür.
+Gerçek otomatik tansiyon aletinin 3B modeli sanal hastanede, poliklinik odasındadır (`site/cihaz/tansiyon.html`). Modeli döndür ve "Parçalara ayır" kaydırıcısını kullan. Her parçaya tıkla: adı, görevi ve eğitim modelindeki karşılığı görünür.
 
 | Parça | Görev | Bu modeldeki karşılığı |
 |---|---|---|

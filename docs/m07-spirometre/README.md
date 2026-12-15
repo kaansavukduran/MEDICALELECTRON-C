@@ -72,7 +72,7 @@ Ayrıntı ders 7.1'dedir. Özet:
 
 ## c. GERÇEK CİHAZIN ANATOMİSİ
 
-Gerçek el tipi spirometrenin 3B modeli sanal hastanede, solunum laboratuvarındadır (`site/cihaz/spirometre.html`). Modeli döndür ve "Parçala" kaydırıcısını kullan. Her parçaya tıkla: adı, görevi ve yapım bilgisi görünür.
+Gerçek el tipi spirometrenin 3B modeli sanal hastanede, solunum laboratuvarındadır (`site/cihaz/spirometre.html`). Modeli döndür ve "Parçalara ayır" kaydırıcısını kullan. Her parçaya tıkla: adı, görevi ve yapım bilgisi görünür.
 
 | Parça | Görev | Bu modeldeki karşılığı |
 |---|---|---|

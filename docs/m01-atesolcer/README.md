@@ -51,7 +51,7 @@ Ayrıntı ders 1.1'dedir. Özet:
 
 ## c. GERÇEK CİHAZIN ANATOMİSİ
 
-Gerçek alın termometresinin 3B modeli sanal hastanede, poliklinik odasındadır. Modeli döndür ve "Parçala" kaydırıcısını kullan. Her parçaya tıkla: adı ve görevi görünür.
+Gerçek alın termometresinin 3B modeli sanal hastanede, poliklinik odasındadır. Modeli döndür ve "Parçalara ayır" kaydırıcısını kullan. Her parçaya tıkla: adı ve görevi görünür.
 
 | Parça | Görev |
 |---|---|

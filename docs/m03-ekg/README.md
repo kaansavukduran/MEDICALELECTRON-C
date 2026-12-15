@@ -56,7 +56,7 @@ Ayrıntı ders 3.1'dedir. Özet:
 
 ## c. GERÇEK CİHAZIN ANATOMİSİ
 
-Gerçek taşınabilir EKG cihazının 3B modeli sanal hastanede, acil odasındadır. Modeli döndür ve "Parçala" kaydırıcısını kullan. Her parçaya tıkla: adı ve görevi görünür.
+Gerçek taşınabilir EKG cihazının 3B modeli sanal hastanede, acil odasındadır. Modeli döndür ve "Parçalara ayır" kaydırıcısını kullan. Her parçaya tıkla: adı ve görevi görünür.
 
 | Parça | Görev |
 |---|---|

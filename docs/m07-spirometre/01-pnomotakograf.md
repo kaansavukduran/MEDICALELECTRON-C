@@ -303,7 +303,7 @@ Notebook bölüm 4'teki üç sentetik kişi:
 
 ## c. GERÇEK CİHAZIN ANATOMİSİ
 
-Gerçek el tipi spirometrenin 3B modeli sanal hastanede, solunum laboratuvarındadır (`site/cihaz/spirometre.html`). Modeli döndür ve "Parçala" kaydırıcısını kullan.
+Gerçek el tipi spirometrenin 3B modeli sanal hastanede, solunum laboratuvarındadır (`site/cihaz/spirometre.html`). Modeli döndür ve "Parçalara ayır" kaydırıcısını kullan.
 
 | Parça | Görev | Bu modeldeki karşılığı |
 |---|---|---|

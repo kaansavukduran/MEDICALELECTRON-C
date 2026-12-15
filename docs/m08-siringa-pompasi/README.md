@@ -66,7 +66,7 @@ Ayrıntı ders 8.1'dedir. Özet:
 
 ## c. GERÇEK CİHAZIN ANATOMİSİ
 
-Gerçek şırınga pompasının 3B modeli sanal hastanede, yoğun bakım odasındadır (`site/cihaz/pompa.html`). Modeli döndür ve "Parçaları ayır" kaydırıcısını kullan. Her parçaya tıkla: adı ve görevi görünür.
+Gerçek şırınga pompasının 3B modeli sanal hastanede, yoğun bakım odasındadır (`site/cihaz/pompa.html`). Modeli döndür ve "Parçalara ayır" kaydırıcısını kullan. Her parçaya tıkla: adı ve görevi görünür.
 
 | Parça | Görev | Bu modeldeki karşılığı |
 |---|---|---|

@@ -69,7 +69,7 @@ Bütün eşikler bu modelin eğitim seçimidir (ÖNERİ). Gerçek monitörde hek
 
 ## c. GERÇEK CİHAZIN ANATOMİSİ
 
-Gerçek hasta başı monitörünün 3B modeli sanal hastanede, yoğun bakım odasındadır (`site/cihaz/monitor.html`). Modeli döndür ve "Parçala" kaydırıcısını kullan. Her parçaya tıkla: adı, görevi ve eğitim modelindeki karşılığı görünür.
+Gerçek hasta başı monitörünün 3B modeli sanal hastanede, yoğun bakım odasındadır (`site/cihaz/monitor.html`). Modeli döndür ve "Parçalara ayır" kaydırıcısını kullan. Her parçaya tıkla: adı, görevi ve eğitim modelindeki karşılığı görünür.
 
 | Parça | Görev | Bu modeldeki karşılığı |
 |---|---|---|

@@ -265,7 +265,7 @@ Notebook bölüm 7: şırıngada 2 mL su, 10 mL/sa. Uyarı sınırı 0,83 mL'dir
 
 ## c. GERÇEK CİHAZIN ANATOMİSİ
 
-Gerçek şırınga pompasının 3B modeli sanal hastanede, yoğun bakım odasındadır (`site/cihaz/pompa.html`). Modeli döndür ve "Parçaları ayır" kaydırıcısını kullan. Her parçaya tıkla: adı ve görevi görünür.
+Gerçek şırınga pompasının 3B modeli sanal hastanede, yoğun bakım odasındadır (`site/cihaz/pompa.html`). Modeli döndür ve "Parçalara ayır" kaydırıcısını kullan. Her parçaya tıkla: adı ve görevi görünür.
 
 | Parça | Görev | Bu modeldeki karşılığı |
 |---|---|---|
