@@ -27,7 +27,7 @@
 #define TICK_HZ 20000       // adım zamanlayıcısının kesme frekansı (Hz). Değiştirme.
 
 // ---------- Şırınga ----------
-// İç çapı kumpasla ölç veya terazi testinden hesapla (notebook bölüm 4). Çaptaki %1 hata, hacimde %2 hata yapar.
+// İç çapı kumpasla ölç veya terazi testinden hesapla (notebook bölüm 3, ders 8.4 YAP 4). Çaptaki %1 hata, hacimde %2 hata yapar.
 #define SYRINGE_ML 20       // şırınganın adı (mL); ekranda görünür
 #define SYRINGE_ID_MM 19.1  // şırınganın iç çapı (mm). 20 mL için yaygın değer (markaya göre değişir; DOĞRULANMADI)
 // ARKA anahtardan, piston dibe değdiği (şırınga boş) konuma kadar itici yolu (mm). Bir kez ölç (ders 8.3).

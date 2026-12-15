@@ -10,7 +10,7 @@ EĞİTİM MODELİ – TANI İÇİN DEĞİL
 
 > UYARI: Motor sürücüsü çalışırken motor kablosunu çıkarma veya takma. Sürücü bozulabilir (DOĞRULANMADI, çoğu sürücü kartının belgesinde yazar).
 
-Bu tablo `firmware/m08-siringa-pompasi/include/config.h` dosyasından yazıldı. Parça kodları `visuals/src/parts.mjs` dosyasındadır. Malzeme listesi: `bom.csv`. Bağlama sırası: ders 8.2, YAP 3–7 ve YAP 10–14. Motor, yük hücresi ve sınır anahtarları kutunun dışındadır; kutudan arka duvardaki delikten çıkan etiketli uzatma kablolarıyla bağlanır (ders 8.2, YAP 7).
+Bu tablo `firmware/m08-siringa-pompasi/include/config.h` dosyasından yazıldı. Parça kodları `visuals/src/parts.mjs` dosyasındadır. Malzeme listesi: `bom.csv`. Bağlama sırası: ders 8.2, YAP 3–7 ve YAP 10–14. Motor, yük hücresi ve sınır anahtarları kutunun dışındadır; kutudan arka duvardaki delikten çıkan 11 etiketli uzatma kablosuyla bağlanır (ders 8.2, YAP 7–8).
 
 ## Seçilen parçalar ve nedenleri
 

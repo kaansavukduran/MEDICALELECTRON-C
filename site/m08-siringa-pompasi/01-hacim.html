@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="../favicon.ico"><title>8.1 · Motor adımından hacme · Tıbbi Cihaz Atölyesi</title><script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="../favicon.ico"><title>8.1 · Dozaj ve hareket: mL/sa, adım hızı, tıkanma · Tıbbi Cihaz Atölyesi</title><script>(function(){var t;try{t=localStorage.getItem("tca-tema")}catch(e){}document.documentElement.dataset.theme=t==="acik"?"light":"dark"})()</script><style>
 .iso{
   --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
   --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
@@ -185,12 +185,141 @@ footer{width:min(1000px,100% - 32px);margin:0 auto 40px;padding-top:var(--space-
 </style><link rel="stylesheet" href="../app/reader.css"><script type="module" src="../app/reader.js"></script></head><body class="iso" data-theme="dark"><script>(function(){var l=document.documentElement.dataset.theme==="light";document.body.dataset.theme=l?"light":"dark";
 addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-tema-btn]").forEach(function(b){b.textContent=l?"Karanlık tema":"Açık tema";
 b.setAttribute("aria-label","Tema: "+(l?"açık":"karanlık")+". Değiştirmek için bas.");
-b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script><header class="top"><div class="brand"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span></div><nav><a href="../index.html">Hastane</a><a href="../yap.html">Montaj</a><a href="../kullanim.html">Kullanım</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav></header><main class="doc"><p><a href="index.html">MODÜL 8 ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-yogun-bakim">Hastanedeki odası (3B)</a> · <a href="../yap/m08.html">Modeli parça parça kur (3B)</a></p><h1 id="8-1-motor-adimindan-hacme">8.1 · Motor adımından hacme</h1>
-<p>Bir şırınganın iç kesit alanını bulmak için iç çapı kendisiyle çarp. Sonucu π/4 ile çarp. Çapı milimetre cinsinden girersen alanı milimetrekare cinsinden bulursun.</p>
-<p>Piston bu alanda 1 mm ilerlediğinde yer değiştiren su hacmi, alanın sayısal değeri kadar milimetreküptür. 1.000 milimetreküp 1 mL eder.</p>
-<h2 id="gerekenler">GEREKENLER</h2>
-<p>Şırınga pompası simülatörü ve kâğıt.</p>
-<ol><li>Hedef hızı 10 mL/saat seç.</li><li>Yarım saatte beklediğin hacmi yaz.</li><li>Çap farkını değiştir. Çıkış ve ekran hacmini karşılaştır.</li></ol>
-<div class="step-label" data-k="ok">BAŞARI KONTROLÜ · Hedef 5 mL'dir. Çap hatası kesit alanını değiştirir. Ekranda hesaplanan hacim ile dışarı çıkan su farklı olabilir.</div>
-<div class="step-label" data-k="fail">OLMAZSA · Yeni şırınga düğmesiyle koşulu sıfırla. İki denemede yalnız çap ayarını değiştir.</div>
-<p>NEDEN · Aynı ilerleme mesafesinde daha geniş bir piston daha fazla hacim süpürür.</p></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>
+b.addEventListener("click",function(){try{localStorage.setItem("tca-tema",l?"karanlik":"acik")}catch(e){}location.reload()})})})})()</script><header class="top"><div class="brand"><a href="../index.html"><strong>Tıbbi Cihaz Atölyesi</strong></a><span class="edu" role="note">EĞİTİM MODELİ – TANI İÇİN DEĞİL</span></div><nav><a href="../index.html">Hastane</a><a href="../yap.html">Montaj</a><a href="../kullanim.html">Kullanım</a><a href="../rehber.html">Rehber</a><a href="../sim/index.html">Simülatörler</a><a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">GitHub</a><button class="theme-btn" type="button" data-tema-btn>Açık tema</button></nav></header><main class="doc"><p><a href="index.html">MODÜL 8 ana sayfası</a> · <a href="../rehber.html">Bütün modüller</a> · <a href="../index.html#oda-yogun-bakim">Hastanedeki odası (3B)</a> · <a href="../yap/m08.html">Modeli parça parça kur (3B)</a></p><h1 id="8-1-dozaj-ve-hareket-ml-sa-adim-hizi-tikanma">8.1 · Dozaj ve hareket: mL/sa, adım hızı, tıkanma</h1>
+<p>EĞİTİM MODELİ – TANI İÇİN DEĞİL</p>
+<p>Bu derste şırınga pompasının çalışma ilkesini öğrenirsin. Akış hızının (mL/sa) motorun adım hızına nasıl çevrildiğini görürsün. Tıkanma alarmının neden düşük hızda geç geldiğini hesaplarsın. Bu derste donanım gerekmez.</p>
+<div class="warn">UYARI: Bu dersteki sayılar benzetimdir. Benzetim, bilgisayarın bir formülle ürettiği veridir. Kimsenin ilaç tedavisi değildir.</div>
+<div class="warn">UYARI: Model sadece su ile çalışır. Hortum hiçbir zaman bir insana bağlanmaz (B1 kural 5). Bu dersteki doz hesabı sadece bir matematik örneğidir. Bir ilaç dozu seçmek için kullanma.</div>
+<h2 id="a-klinikte">a. KLİNİKTE</h2>
+<p>Şırınga pompası, bir şırıngadaki sıvıyı küçük ve sabit bir hızla iten cihazdır. İnfüzyon pompası, sıvıyı damar yoluna ayarlanan hızla veren cihazların genel adıdır. Şırınga pompası bunların bir türüdür. Öbür tür hacimsel (volumetrik) pompadır. Hacimsel pompa sıvıyı bir torbadan, hortumu sıkıştırarak iter.</p>
+<p>Nerede kullanılır:</p>
+<ul><li>Yoğun bakım. Örnek: kan basıncını yükselten ilaçlar, uyutma (sedasyon) ilaçları, insülin.</li><li>Ameliyathane ve anestezi.</li><li>Yenidoğan yoğun bakımı. Burada hız saatte 1 mL'nin altına inebilir.</li><li>Ağrı tedavisi ve onkoloji.</li></ul>
+<p>Kim kullanır: hemşire şırıngayı hazırlar, pompaya takar ve hızı girer. Hekim ilacı, dozu ve derişimi yazar. Derişim, 1 mL sıvıdaki ilaç miktarıdır (örnek: µg/mL).</p>
+<p>Neden pompa gerekir: bazı ilaçlar vücutta çok kısa sürede etkisini yitirir. Bu ilaçlar sürekli ve düzgün bir akışla verilir. Birkaç dakikalık kesinti veya fazla akış kan basıncını değiştirebilir. Elle itilen şırınga bu düzgünlüğü veremez.</p>
+<h3 id="akis-hizi-ve-doz">Akış hızı ve doz</h3>
+<p>Akış hızının birimi mL/sa'dir (saatte mililitre). Hekim dozu çoğu zaman başka bir birimle yazar. Örnek: µg/kg/dk (her kilogram vücut ağırlığı için dakikada mikrogram). Hemşire veya pompa dozu mL/sa'e çevirir:</p>
+<p><code>hız (mL/sa) = doz (µg/kg/dk) · kilo (kg) · 60 / derişim (µg/mL)</code></p>
+<p>Matematik örneği (gerçek bir ilaç dozu değildir): doz 2 µg/kg/dk, kilo 50 kg, derişim 200 µg/mL. Hız = 2 · 50 · 60 / 200 = 30 mL/sa.</p>
+<p>Bu hesaptaki bir birim hatası 10 veya 1000 kat yanlış doz verir. Bu yüzden gerçek pompalarda ilaç kütüphanesi ve doz sınırları vardır (bölüm c).</p>
+<h3 id="pompanin-durumlari">Pompanın durumları</h3>
+<p>Bu modelin ve çoğu pompanın temel durumları şunlardır:</p>
+<div class="tw"><table><thead><tr><th>Durum</th><th>Ne olur</th></tr></thead><tbody><tr><td>HAZIR</td><td>motor durur; hız ayarlanır</td></tr><tr><td>YAKLAŞ</td><td>itici pistona yavaşça yaklaşır; temas aranır</td></tr><tr><td>ÇALIŞIYOR</td><td>itici pistonu ayarlanan hızla iter</td></tr><tr><td>ALARM</td><td>motor durur; ses çalar; ekranda nedeni yazar</td></tr><tr><td>GERİ ÇEKME</td><td>tıkanmadan sonra itici biraz geri gelir; hattaki basınç azalır</td></tr><tr><td>BOŞ</td><td>piston şırınganın dibine geldi; motor durdu</td></tr></tbody></table></div>
+<p>İtici: motorun ilerlettiği ve pistonu iten parça. Piston: şırınganın içinde kayan, ucunda lastik olan çubuk.</p>
+<h2 id="b-fizik-ve-fizyoloji">b. FİZİK VE FİZYOLOJİ</h2>
+<h3 id="siringa-bir-silindirdir">Şırınga bir silindirdir</h3>
+<p>Piston x mm ilerleyince şırıngadan çıkan hacim <code>V = A · x</code> olur. A, şırınganın iç kesit alanıdır:</p>
+<p><code>A = π · D² / 4</code></p>
+<p>D, şırınganın iç çapıdır. Bu modelde 20 mL şırınganın iç çapı 19,1 mm kabul edilir. Alan 286,5 mm² olur. Şırınga iç çapları markaya göre değişir (DOĞRULANMADI). Kendi şırınganı kumpasla ölç (ders 8.3) veya terazi ile düzelt (ders 8.4).</p>
+<p>1 mm³ = 1 µL (mikrolitre). 1000 µL = 1 mL.</p>
+<h3 id="step-motor-ve-vidali-mil">Step motor ve vidalı mil</h3>
+<p>Step motor, her elektrik darbesinde eşit ve küçük bir açı dönen motordur. Bu modelin motoru NEMA 17 boyutundadır. Bir turu 200 tam adımdır. Bir tam adım 1,8 derecedir.</p>
+<p>Vidalı mil, dönmeyi düz harekete çevirir. Mil bir tur dönünce üstündeki somun bir &quot;mil adımı&quot; kadar ilerler. Bu modelde M6 dişli çubuk kullanılır. Mil adımı 1,0 mm'dir.</p>
+<h3 id="mikro-adim">Mikro adım</h3>
+<p>Mikro adım, sürücünün bir tam adımı eşit küçük adımlara bölmesidir. Sürücü iki sargının akımını kademeli değiştirir. Böylece motor iki tam adım arasında ara konumlarda durur. Bu modelin sürücüsü (TMC2209) 1/16 mikro adım kullanır. Bir tam adım 16 mikro adıma bölünür.</p>
+<div class="tw"><table><thead><tr><th>Büyüklük</th><th>Hesap</th><th>Değer</th></tr></thead><tbody><tr><td>bir turdaki mikro adım</td><td>200 · 16</td><td>3200</td></tr><tr><td>bir mikro adımın açısı</td><td>1,8° / 16</td><td>0,1125°</td></tr><tr><td>bir mikro adımdaki ilerleme</td><td>1,0 mm / 3200</td><td>0,3125 µm</td></tr><tr><td>bir mikro adımın hacmi (20 mL)</td><td>286,5 mm² · 0,3125 µm</td><td>89,5 nL</td></tr></tbody></table></div>
+<p>nL (nanolitre): mikrolitrenin binde biri.</p>
+<p>Mikro adım daha küçük hacim adımı ve daha sessiz, daha düzgün hareket verir. Ama ara konumların açısı tam olarak eşit değildir. Motorun yükü de konumu biraz kaydırır. Bu yüzden mikro adım konum çözünürlüğünü artırır, doğruluğu aynı oranda artırmaz.</p>
+<h3 id="ml-sa-den-adim-hizina">mL/sa'den adım hızına</h3>
+<p>Adım hızı, saniyede atılan mikro adım sayısıdır (adım/s):</p>
+<p><code>adım hızı = hız (mL/sa) · 1000 / 3600 / V_adım (µL)</code></p>
+<p>Örnek: 20 mL şırınga, 10 mL/sa.</p>
+<ol><li>10 mL/sa = 10 000 µL / 3600 s = 2,778 µL/s.</li><li>V_adım = 0,0895 µL.</li><li>Adım hızı = 2,778 / 0,0895 = 31,02 adım/s.</li></ol>
+<p>İtici saatte 34,9 mm ilerler. Bu, saniyede 9,69 µm'dir. Bu yol bir saç telinin kalınlığından küçüktür (DOĞRULANMADI).</p>
+<p>Notebook bölüm 1'in tablosu (adım/s):</p>
+<div class="tw"><table><thead><tr><th>Şırınga</th><th>İç çap</th><th>nL/adım</th><th>0,1 mL/sa</th><th>1 mL/sa</th><th>10 mL/sa</th><th>100 mL/sa</th></tr></thead><tbody><tr><td>5 mL</td><td>12,0 mm</td><td>35,3</td><td>0,79</td><td>7,86</td><td>78,60</td><td>785,95</td></tr><tr><td>10 mL</td><td>14,5 mm</td><td>51,6</td><td>0,54</td><td>5,38</td><td>53,83</td><td>538,30</td></tr><tr><td>20 mL</td><td>19,1 mm</td><td>89,5</td><td>0,31</td><td>3,10</td><td>31,02</td><td>310,24</td></tr><tr><td>50 mL</td><td>26,7 mm</td><td>175,0</td><td>0,16</td><td>1,59</td><td>15,88</td><td>158,76</td></tr></tbody></table></div>
+<p>Aynı hızda büyük şırınga daha az adım ister. Büyük şırınganın bir adımı daha çok hacim verir. Bu yüzden düşük hızda küçük şırınga daha düzgün akış verir.</p>
+<h3 id="cap-hatasi-hacimde-iki-kat-buyur">Çap hatası hacimde iki kat büyür</h3>
+<p>Alan çapın karesiyle değişir. Çaptaki küçük bir hata hacimde yaklaşık iki kat hata yapar. Notebook bölüm 3: çap %1,5 büyükse çıkan su %3,01 fazladır. Çap %1,5 küçükse su %3,01 azdır. Ekrandaki hacim iki durumda da aynıdır (4,998 mL). Ekran sadece adımları sayar.</p>
+<p>Kumpasla ±0,1 mm ölçüm, 19,1 mm çapta yaklaşık ±%0,5 çap hatasıdır. Bu, ±%1 hacim hatası yapar. En büyük hata kaynağı iç çaptır.</p>
+<h3 id="sabit-adim-hizi-zamanlayici-kesmesi-ve-dda">Sabit adım hızı: zamanlayıcı kesmesi ve DDA</h3>
+<p>Adımlar eşit aralıkla atılmalıdır. Programın ana döngüsü ekranı çizer ve Bluetooth satırı gönderir. Bu işler birkaç milisaniye sürer. Adımlar ana döngüde atılırsa bu sürede gecikir.</p>
+<p>Bu yüzden model bir donanım zamanlayıcısı kullanır. Zamanlayıcı, işlemcinin içinde saat darbelerini sayan bir devredir. Saniyede 20 000 kez kesme (interrupt) üretir. Kesme, işlemcinin o anki işini bırakıp kısa bir görevi hemen yapmasıdır.</p>
+<p>Her kesmede DDA çalışır. DDA (digital differential analyzer, sayısal diferansiyel çözücü) şöyle çalışır:</p>
+<ol><li>32 bitlik bir toplayıcı vardır. Toplayıcı, sürekli toplanan bir sayıdır. 32 bitlik sayı en çok 2³² − 1 olur.</li><li>Her kesmede toplayıcıya bir artım eklenir: <code>artım = yuvarla(adım hızı · 2³² / 20 000)</code>.</li><li>Toplam 2³²'yi geçince toplayıcı taşar ve baştan sayar. Her taşmada bir adım atılır.</li></ol>
+<p>20 mL şırınga ve 10 mL/sa için artım 6 662 247'dir. 30 dakikada 55 842 adım atılır. Beklenen 55 842,3'tür. Hacim 4,99997 mL çıkar (notebook bölüm 2).</p>
+<p>Ortalama hız hatası 2³²'de birden küçüktür. Bedeli şudur: bir adım en çok bir kesme aralığı (50 µs) kayabilir. Bu titreme hacimde önemsizdir.</p>
+<p>Basit yöntem adım aralığını mikrosaniyeye yuvarlar. Hızlı adımda bu yuvarlama hatası büyür. Notebook bölüm 2'nin grafiği iki yöntemi karşılaştırır.</p>
+<h3 id="baslangic-boslugu-ve-yaklas">Başlangıç boşluğu ve YAKLAŞ</h3>
+<p>Başlangıçta itici ile piston arasında küçük bir boşluk vardır. Somunun boşluğu ve lastiğin ilk sıkışması da buna eklenir. Benzetimde bu boşluk 0,15 mm'dir. Motor bu yolu giderken su çıkmaz.</p>
+<p>YAKLAŞ kipi bu boşluğu alır. İtici 0,2 mm/s ile ilerler. Kuvvet sensörü temas kuvvetini (0,5 N) görünce akış başlar. Verilen hacim bu andan sayılır.</p>
+<p>Notebook bölüm 3, 10 mL/sa ve 30 dakika:</p>
+<div class="tw"><table><thead><tr><th>Durum</th><th>Teraziye göre hacim</th><th>Hata</th></tr></thead><tbody><tr><td>YAKLAŞ açık</td><td>5,000 mL</td><td>+0,00 %</td></tr><tr><td>YAKLAŞ kapalı</td><td>4,960 mL</td><td>−0,80 %</td></tr><tr><td>çap +%1,5</td><td>5,150 mL</td><td>+3,01 %</td></tr><tr><td>çap −%1,5</td><td>4,850 mL</td><td>−3,01 %</td></tr></tbody></table></div>
+<p>Dört durumda da hata %5'ten küçüktür. Kabul ölçütü budur (ders 8.4).</p>
+<h3 id="baslangic-egrisi-ve-trompet-egrisi">Başlangıç eğrisi ve trompet eğrisi</h3>
+<p>Başlangıç eğrisi, teraziden her 30 saniyede hesaplanan akıştır. Boşluk ve esneklik ilk dakikalarda akışı düşürür. Düşük hızda bu gecikme uzar.</p>
+<p>Trompet eğrisi, kısa sürelerdeki akış hatasını gösterir. Hesap şöyledir:</p>
+<ol><li>Pompa 70 dakika çalışır. Terazi her 30 saniyede okunur.</li><li>Analiz 10. dakikada başlar ve 60 dakika sürer.</li><li>P dakikalık bir pencere seçilir (2, 5, 11 veya 30 dk). Pencere 30 s adımla kaydırılır.</li><li>Her pencerede hacim hatası hesaplanır.</li><li>Her P için en büyük ve en küçük hata çizilir.</li></ol>
+<p>Kısa pencerede hata geniştir. Uzun pencerede dalgalanmalar ortalanır ve eğri daralır. Eğri bir trompete benzer. Yöntem IEC 60601-2-24'e benzetildi. Standardın pencere, süre ve terazi koşulları DOĞRULANMADI.</p>
+<p>Notebook bölüm 4 (en küçük … en büyük hata):</p>
+<div class="tw"><table><thead><tr><th>Hız</th><th>2 dk</th><th>5 dk</th><th>11 dk</th><th>30 dk</th><th>toplam</th></tr></thead><tbody><tr><td>10 mL/sa</td><td>−0,8 … +2,2 %</td><td>−0,2 … +1,0 %</td><td>−0,5 … +0,6 %</td><td>−0,2 … +0,2 %</td><td>+0,00 %</td></tr><tr><td>1 mL/sa</td><td>−9,8 … +20,2 %</td><td>−15,8 … +8,2 %</td><td>−7,1 … +3,8 %</td><td>−1,8 … +2,2 %</td><td>+0,20 %</td></tr></tbody></table></div>
+<p>1 mL/sa'de 2 dakikada sadece 33 mg su çıkar. Terazinin 0,01 g adımı tek başına yaklaşık ±%30 hata yapar. Mil her turda biraz yalpalar. Yalpalama, milin tam düz dönmemesidir. Bu da akışı her turda az dalgalandırır.</p>
+<p>Neden önemli: kısa etkili bir ilaçta birkaç dakikalık dalgalanma etkiyi değiştirir. Toplam hacmin doğru olması yetmez.</p>
+<h3 id="tikanma-basinc-nasil-yukselir">Tıkanma: basınç nasıl yükselir</h3>
+<p>Tıkanma (oklüzyon), sıvı yolunun kapanmasıdır. Örnek: hortum kıvrılır, klemp kapalı kalır veya damar yolu kapanır. Klemp, hortumu sıkıp kapatan küçük mandaldır.</p>
+<p>Hat kapanınca su çıkamaz. Piston itmeye devam eder. Şırınganın lastiği sıkışır, hortum biraz genişler. Bu esnekliğe kompliyans (C) denir. Birimi µL/mmHg'dir: basınç 1 mmHg artınca hatta sığan ek hacimdir. mmHg (milimetre cıva) basınç birimidir. 1 mmHg = 133,3 Pa.</p>
+<p>Kapalı hatta basınç doğrusal yükselir:</p>
+<p><code>dP/dt = Q / C</code></p>
+<p>Alarm eşiğine kadar geçen süre:</p>
+<p><code>t = C · P_alarm / Q</code></p>
+<p>Bu modelde 20 mL şırınga ve hortum için C = 1,70 µL/mmHg kabul edilir (hortum 0,3, şırınga lastiği 1,4; ÖNERİ). Alarm eşiği P_alarm = 300 mmHg'dir.</p>
+<p>Örnek, 10 mL/sa: Q = 2,778 µL/s. t = 1,70 · 300 / 2,778 = 184 s. Bu, 3,1 dakikadır.</p>
+<p>Notebook bölüm 5 (tahmin ve benzetim):</p>
+<div class="tw"><table><thead><tr><th>Hız (mL/sa)</th><th>Tahmin</th><th>Benzetim</th><th>Bolus</th></tr></thead><tbody><tr><td>100</td><td>0,3 dk</td><td>0,3 dk</td><td>553 µL</td></tr><tr><td>10</td><td>3,1 dk</td><td>3,1 dk</td><td>513 µL</td></tr><tr><td>1</td><td>30,6 dk</td><td>30,3 dk</td><td>503 µL</td></tr><tr><td>0,5</td><td>61,2 dk</td><td>60,7 dk</td><td>503 µL</td></tr></tbody></table></div>
+<h3 id="dusuk-hizda-alarm-neden-gec-gelir">Düşük hızda alarm neden geç gelir</h3>
+<p>Alarm süresi hızla ters orantılıdır. Hız 10 kat azalırsa süre 10 kat uzar. 0,5 mL/sa'de tıkanma alarmı yaklaşık bir saat sürer. Bu sürede hasta ilacı almaz.</p>
+<p>Bu, şırınga pompasının en önemli güvenlik dersidir. Düşük hızlar yenidoğanda ve güçlü ilaçlarda kullanılır. Bu yüzden düşük hızda hemşire hattı daha sık denetler. Gerçek pompalarda alarm eşiği seçilebilir (DOĞRULANMADI).</p>
+<p>Küçük eşik alarmı erken verir. Ama normal akışta da basınç dalgalanır. Çok küçük eşik yanlış alarm yapar. Simülatörde 100 mmHg eşiğini dene.</p>
+<h3 id="bolus">Bolus</h3>
+<p>Bolus, kısa sürede verilen fazla hacimdir. Tıkanma sürerken hatta <code>C · P</code> kadar su sıkışır. Klemp açılınca bu su bir anda çıkar.</p>
+<p>20 mL şırınga ve 300 mmHg için bolus yaklaşık 1,70 · 300 = 510 µL, yani yaklaşık 0,5 mL'dir. Bolus hızdan neredeyse bağımsızdır. Ama 1 mL/sa'de 0,5 mL, yarım saatlik ilaçtır.</p>
+<p>Geri çekme bolusu küçültür. Alarmdan sonra itici 0,1 mm/s ile geri gelir. Kuvvet temas eşiğine inince veya 1 mm yol bitince durur. Notebook bölüm 5:</p>
+<div class="tw"><table><thead><tr><th>Geri çekme</th><th>Alarm</th><th>Klemp açılırken basınç</th><th>Bolus</th></tr></thead><tbody><tr><td>kapalı</td><td>184,0 s, 301 mmHg</td><td>301 mmHg</td><td>512 µL</td></tr><tr><td>açık</td><td>184,0 s, 301 mmHg</td><td>133 mmHg</td><td>226 µL</td></tr></tbody></table></div>
+<p>Sürtünme yüzünden basınç tam sıfıra inmez. Gerçek pompalar da alarmdan sonra pistonu geri çekebilir (DOĞRULANMADI).</p>
+<h3 id="tikanma-nasil-algilanir-kuvvet-sensoru">Tıkanma nasıl algılanır: kuvvet sensörü</h3>
+<p>Kuvvet sensörü itici ile piston arasındadır. Ölçtüğü kuvvet:</p>
+<p><code>F = P · A + sürtünme</code></p>
+<p>Sürtünme, lastiğin şırınga duvarında kayarken verdiği dirençtir. Her şırıngada farklıdır. Bu yüzden program mutlak kuvvete bakmaz. Tabandan artışa bakar:</p>
+<ol><li>Program son 5 örneğin ortalamasını alır (0,5 s). Sensör saniyede 10 örnek verir.</li><li>Temastan sonra 5 s bekler.</li><li>Sonraki 5 s'nin ortalaması taban olur.</li><li>Kuvvet tabandan <code>ΔF = P_alarm · A</code> kadar artarsa ve bu 3 örnek üst üste sürerse: TIKANMA.</li><li>Kuvvet her zaman 35 N'u geçerse: KUVVET SINIRI. Bu sınır taban yanlış olsa bile motoru durdurur.</li></ol>
+<p>20 mL şırınga ve 300 mmHg için ΔF = 11,5 N'dur.</p>
+<h3 id="neden-motorun-takilmasini-beklemiyoruz">Neden motorun takılmasını beklemiyoruz</h3>
+<p>Bazı sürücüler motorun takılmasını (stall) algılar. Takılma, motorun yük altında dönememesidir. Ama vidalı mil büyük bir kuvvet çarpanıdır:</p>
+<p><code>F = 2π · T · η / mil adımı</code></p>
+<p>T motor torkudur (N·m). η vida verimidir. Notebook bölüm 6 örneği: T = 0,2 N·m (DOĞRULANMADI), η = 0,3 (ÖNERİ), mil adımı 1 mm. Motor yaklaşık 377 N itebilir.</p>
+<div class="tw"><table><thead><tr><th>Şırınga</th><th>Alarm kuvveti (300 mmHg)</th><th>Motorun basıncı</th></tr></thead><tbody><tr><td>5 mL</td><td>4,5 N</td><td>25 002 mmHg</td></tr><tr><td>20 mL</td><td>11,5 N</td><td>9 869 mmHg</td></tr><tr><td>50 mL</td><td>22,4 N</td><td>5 050 mmHg</td></tr></tbody></table></div>
+<p>Takılma algılama, alarm eşiğinin en az 15 katı basınçta tepki verir. Hortum veya bağlantı ondan önce ayrılır. Bu yüzden model kuvveti bir yük hücresiyle doğrudan ölçer (ÖNERİ). Yük hücresi, kuvvetle çok az bükülen ve bu bükülmeyi elektrik sinyaline çeviren metal çubuktur.</p>
+<h3 id="siringa-bitiyor-ve-siringa-bos">Şırınga bitiyor ve şırınga boş</h3>
+<p>Program, arka sınır anahtarından sayılan adımlarla iticinin konumunu bilir. Sınır anahtarı, bir parça değince kontağı kapanan küçük düğmedir. Boş konum <code>EMPTY_MM</code> ile verilir (ders 8.3).</p>
+<ul><li>Kalan hacim ≤ en büyük(0,5 mL, hız · 5 dk) olunca: ŞIRINGA BİTİYOR uyarısı. Pompa çalışmaya devam eder.</li><li>Ön sınır anahtarı basılınca motor aynı kesmede durur: ŞIRINGA BOŞ alarmı.</li></ul>
+<p>Notebook bölüm 7: şırıngada 2 mL su, 10 mL/sa. Uyarı sınırı 0,83 mL'dir. Uyarı 7,0 dakikada, boş alarmı 12,0 dakikada gelir.</p>
+<h2 id="c-gercek-cihazin-anatomisi">c. GERÇEK CİHAZIN ANATOMİSİ</h2>
+<p>Gerçek şırınga pompasının 3B modeli sanal hastanede, yoğun bakım odasındadır (<code>site/cihaz/pompa.html</code>). Modeli döndür ve &quot;Parçaları ayır&quot; kaydırıcısını kullan. Her parçaya tıkla: adı ve görevi görünür.</p>
+<div class="tw"><table><thead><tr><th>Parça</th><th>Görev</th><th>Bu modeldeki karşılığı</th></tr></thead><tbody><tr><td>Gövde</td><td>motoru, kartı ve pili taşır</td><td>M08-P01 pompa gövdesi ve kutu</td></tr><tr><td>Üst kapak</td><td>şırınganın yattığı yüzey; itici kol yarıktan geçer</td><td>M08-P01'in şırınga yatağı</td></tr><tr><td>Ekran</td><td>hızı, verilen hacmi ve alarmı gösterir</td><td>C-P14 OLED ekran</td></tr><tr><td>Şırınga ve piston</td><td>ilacı taşır</td><td>M08-P05 20 mL şırınga (sadece su)</td></tr><tr><td>Kelepçe</td><td>şırıngayı yerinde tutar</td><td>şırınga yatağı (ayrı kelepçe yok)</td></tr><tr><td>İtici blok</td><td>pistonu iter</td><td>M08-P04 itici blok</td></tr><tr><td>Vidalı mil</td><td>dönmeyi düz itmeye çevirir</td><td>M08-P03 M6 mil, kaplin, kılavuz çubuklar</td></tr><tr><td>Step motor</td><td>küçük ve sayılabilir adımlarla döner</td><td>M08-P02 NEMA 17 ve M08-P06 TMC2209 sürücü</td></tr><tr><td>Kuvvet sensörü</td><td>itme kuvveti artınca tıkanma alarmı verir</td><td>M08-P07 yük hücresi ve M08-P08 HX711</td></tr></tbody></table></div>
+<p>Gerçek pompada bu modelde olmayan başka parçalar ve yazılımlar da vardır:</p>
+<div class="tw"><table><thead><tr><th>Özellik</th><th>Ne yapar</th><th>Bu modelde</th></tr></thead><tbody><tr><td>İlaç kütüphanesi ve DERS</td><td>DERS (dose error reduction software, doz hatası azaltma yazılımı): hastanenin onayladığı ilaç listesi. Her ilacın derişimi ve doz sınırları vardır. Yumuşak sınır aşılınca pompa onay ister. Sert sınır aşılınca pompa başlamaz.</td><td>yok; hız 0,1–100 mL/sa arasında serbesttir</td></tr><tr><td>Şırınga boyu ve markası algılama</td><td>kelepçedeki bir sensör şırınganın dış çapını ölçer. Hemşire ekranda markayı onaylar. Pompa iç çapı bu seçimden alır (DOĞRULANMADI).</td><td>yok; iç çap <code>config.h</code> içine elle yazılır</td></tr><tr><td>Serbest akış önleme (anti-siphon)</td><td>şırınga hastadan yüksekte durursa sıvı kendi ağırlığıyla akabilir. Buna sifon etkisi denir. Pompa pistonun tablasını kıskaçla tutar. Piston kendi kendine ilerlemez (DOĞRULANMADI).</td><td>yok; piston sadece yük hücresine dayanır</td></tr><tr><td>Piston ayrılma algılama</td><td>piston tablası iticiden ayrılırsa alarm verir (DOĞRULANMADI)</td><td>yok; YAKLAŞ kipi sadece başlangıçta temas arar</td></tr><tr><td>Hava algılama</td><td>hortumdaki hava kabarcığını ultrason sensörüyle bulur. Hacimsel pompalarda yaygındır. Şırınga pompalarında her modelde bulunmayabilir (DOĞRULANMADI).</td><td>yok</td></tr><tr><td>KVO hızı</td><td>KVO (keep vein open, damar yolunu açık tut): şırınga bitince pompa çok küçük bir hızla devam eder (DOĞRULANMADI)</td><td>yok; pompa durur</td></tr><tr><td>Basınç düzeyi seçimi</td><td>hemşire tıkanma eşiğini seçer (DOĞRULANMADI)</td><td><code>P_ALARM_MMHG</code> (300 mmHg)</td></tr><tr><td>Çift kontrol</td><td>iki sağlık çalışanı ilacı, hızı ve hastayı ayrı ayrı denetler</td><td>yok</td></tr><tr><td>Pil ve şebeke</td><td>şebekeden çalışır; kesintide pile geçer ve uyarır</td><td>sadece pil; pil uyarısı yok</td></tr></tbody></table></div>
+<h2 id="yap-simulatorle-yedi-deney">YAP: simülatörle yedi deney</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>tarayıcı (telefon veya bilgisayar)</li><li>sitedeki &quot;Şırınga pompası simülatörü&quot; sayfası (<code>site/sim/pompa.html</code>)</li><li>süre: 40 dakika</li></ul>
+<ol><li>Simülatör sayfasını aç.</li><li>Şırınga olarak 20 mL, hız olarak 10 mL/sa seç.</li><li>Hız çarpanını 60 kat yap.</li><li>&quot;Başlat&quot; düğmesine bas.</li><li>30. dakikada &quot;Hacim hatası (gerçek / hedef)&quot; satırını oku.</li><li>&quot;Yeni şırınga (sıfırla)&quot; düğmesine bas.</li><li>&quot;YAKLAŞ&quot; kutusunun işaretini kaldır. Hızı 1 mL/sa yap.</li><li>&quot;Başlat&quot; düğmesine bas. Başlangıç eğrisine bak.</li><li>&quot;YAKLAŞ&quot; kutusunu yeniden işaretle. Hızı 10 mL/sa yap.</li><li>Sıfırla. &quot;Gerçek iç çapın ayardan farkı&quot; kaydırıcısını +1,5 % yap.</li><li>Pompayı başlat. 30. dakikada ekrandaki hacmi ve çıkan suyu karşılaştır.</li><li>Kaydırıcıyı 0 yap. Sıfırla.</li><li>Pompayı başlat. 2 dakika sonra &quot;Hattı tıka (klemp)&quot; düğmesine bas.</li><li>Alarm gelince &quot;Alarmı onayla (sesi kes)&quot; düğmesine bas.</li><li>&quot;Klempi aç&quot; düğmesine bas. &quot;Klemp açılınca 20 s'de çıkan&quot; satırını oku.</li><li>&quot;Alarmdan sonra geri çek&quot; kutusunun işaretini kaldır. Adım 12–15'i tekrarla.</li><li>&quot;Tıkanmadan alarma süre&quot; tablosunu oku.</li><li>Tıkanma eşiğini 100 mmHg yap. Tabloya yeniden bak.</li><li>Sıfırla. Şırıngadaki suyu 2 mL yap.</li><li>Pompayı başlat. Uyarıları izle.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Adım 5: hata %5'ten çok küçüktür.</li><li>Adım 8: su birkaç dakika geç çıkmaya başlar. Başlangıç eğrisi ilk dakikalarda ayarlanan hızın altındadır.</li><li>Adım 11: çıkan su ekrandaki hacimden yaklaşık %3 fazladır.</li><li>Adım 14: alarm yaklaşık 3 dakikada gelir. Ekranda <code>!! TIKANMA</code> yazar.</li><li>Adım 16: geri çekme açıkken bolus, kapalıyken çıkan hacmin yaklaşık yarısıdır.</li><li>Adım 17: 1 mL/sa'de alarm yaklaşık 30 dakikadır.</li><li>Adım 18: 100 mmHg'de süreler üçte bire iner.</li><li>Adım 20: önce <code>ŞIRINGA BİTİYOR</code> uyarısı gelir. Yaklaşık 12. dakikada <code>ŞIRINGA BOŞ</code> alarmı gelir.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li>Eğriler boşsa sayfayı yenile.</li><li>Sayılar bu dersteki tablodan biraz farklıysa bu normaldir. Simülatör gürültüyü her çalışmada yeniden üretir.</li><li>Bir deney çok uzun sürerse hız çarpanını 300 kat yap.</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Simülatör, notebook ve firmware aynı hesabı kullanır. Simülatörde gördüğün davranışı donanımda da görürsün.</li><li>Adım 11 çap hatasının hacimde iki kat büyüdüğünü gösterir. Ekran sadece adımları sayar; gerçek çapı bilmez.</li><li>Adım 18 eşiğin bir denge olduğunu gösterir: erken alarm ve yanlış alarm.</li></ul>
+<h2 id="yap-notebook-u-calistir">YAP: notebook'u çalıştır</h2>
+<div class="step-label" data-k="need">GEREKENLER</div>
+<ul><li>MODÜL 0 ders 0.5'te kurduğun Python ve Jupyter</li><li><code>notebooks/m08-siringa-pompasi.ipynb</code></li><li>süre: 15 dakika</li></ul>
+<ol><li>Notebook'u aç.</li><li>&quot;Run &gt; Run All Cells&quot; seç.</li><li>Bölüm 1'in tablosunu bu dersteki tabloyla karşılaştır.</li><li>Bölüm 3'ün dört satırını oku.</li><li>Bölüm 5'in alarm tablosunu oku.</li><li>Bölüm 6'nın kuvvet tablosunu oku.</li></ol>
+<div class="step-label" data-k="ok">BAŞARI KONTROLÜ</div>
+<ul><li>Bölüm 1 şunu yazar: <code>20 mL şırınga, 10 mL/sa: itici saatte 34.9 mm ilerler. Bu, saniyede 9.69 µm'dir.</code></li><li>Bölüm 2 şunu yazar: <code>10 mL/sa, 20 mL: 31.0235 adım/s, artım 6662247. 30 dakikada 55842 adım (beklenen 55842.3).</code></li><li>Bölüm 3 şunu yazar: <code>Yazılım bölümü GEÇTİ: 30 dk hacim hatası YAKLAŞ açık +0.00 %, kapalı -0.80 % (sınır ±5 %).</code></li><li>Bölüm 5 şunu yazar: <code>geri çekme açık    alarm 184.0 s sonra, P 301 mmHg. Açılışta P 133 mmHg, bolus 226 µL</code>.</li><li>Bölüm 9 şunu yazar: <code>Python hesabı referans tablosuyla aynı: 20 geometri, 5 çalışma, 4 tıkanma durumu</code>.</li></ul>
+<div class="step-label" data-k="fail">OLMAZSA</div>
+<ol><li><code>ModuleNotFoundError</code> hatası çıkarsa Jupyter'i depo klasöründen veya <code>notebooks</code> klasöründen başlat.</li><li>Grafik çıkmazsa matplotlib kurulumunu denetle (MODÜL 0 ders 0.5).</li></ol>
+<div class="step-label" data-k="why">NEDEN</div>
+<ul><li>Benzetim tohumlu bir rastgele sayı üreteciyle çalışır. Tohum, üretecin başlangıç sayısıdır. Bu yüzden notebook her çalıştırmada aynı sayıları verir.</li></ul>
+<h2 id="ders-ozeti">Ders özeti</h2>
+<p><strong>Mikro adımın hacmi</strong> · 20 mL şırıngada alan 286,5 mm², bir mikro adım 0,3125 µm'dir. Bir mikro adımın hacmi 89,5 nL'dir. 10 mL/sa için adım hızı 2,778 µL/s / 0,0895 µL = 31,02 adım/s'dir.</p>
+<p><strong>DDA</strong> · Zamanlayıcı saniyede 20 000 kesme üretir. Her kesmede 32 bitlik toplayıcıya bir artım eklenir. Toplayıcı taşınca bir adım atılır. Ana döngü ekran ve Bluetooth işleriyle meşgul olsa da adım hızı sabit kalır.</p>
+<p><strong>Çap hatası</strong> · İç çap %1,5 yanlış yazılırsa ekrandaki hacim değişmez. Çıkan su %3,01 farklıdır. Alan çapın karesiyle değişir.</p>
+<p><strong>Düşük hızda tıkanma</strong> · Süre <code>t = C · P_alarm / Q</code> ile hesaplanır. Kompliyans ve eşik aynı kalır. Akış 10 kat küçülürse süre 3,1 dakikadan 30,3 dakikaya çıkar.</p>
+<p><strong>Bolus</strong> · Klemp açılınca hatta sıkışan su bir anda çıkar. Bu hacim yaklaşık C · P = 0,5 mL'dir. Geri çekme bolusu 512 µL'den 226 µL'ye indirir.</p>
+<p>Sonraki ders: <a href="02-yap-devre.html">8.2 Pompayı ve devreyi kur</a>.</p></main><footer>Bu sitedeki hiçbir model tıbbi cihaz değildir. Modeller tanı, tedavi veya izleme için kullanılmaz. Kaynak ve lisans: <a href="https://github.com/kaansavukduran/MEDICALELECTRON-C">github.com/kaansavukduran/MEDICALELECTRON-C</a>.</footer></body></html>

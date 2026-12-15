@@ -1,23 +1,23 @@
 kod,parca,adet,ders,alternatif,not
-C-P01,ESP32 DevKit V1 (38 pin),1 set,8.2,,"Her modelin beyni: ölçer, hesaplar, Wi-Fi ve Bluetooth ile gönderir."
-C-P02,USB veri kablosu,1 set,8.2,,Program yükleme. Vücuda bağlıyken takılı olmaz (B1 kural 2).
-C-P03,18650 Li-ion hücre ve 2'li yuva,1 set,8.2,,Vücuda dokunan modellerin tek güç kaynağı (B1 kural 1).
-C-P04,Pil koruma kartı (BMS),1 set,8.2,,"Lityum hücreyi aşırı şarj, aşırı deşarj ve kısa devreden korur."
-C-P05,Breadboard 830 delik,1 set,8.2,,Lehimsiz deneme devresi kurma tahtası.
-C-P06,Jumper kablo seti,1 set,8.2,,Breadboard üstünde bağlantı.
-C-P08,Dijital multimetre,1 set,8.2,,"Voltaj, direnç ve süreklilik ölçer."
-C-P14,"1,3"" OLED ekran (I2C)",1 set,8.2,,Ölçüm sonucunu ve 'EĞİTİM MODELİ – TANI İÇİN DEĞİL' yazısını gösterir.
-C-P15,Buck dönüştürücü (voltaj düşürücü),1 set,8.2,,Pil voltajını kartın istediği voltaja indirir.
-C-P17,Koruyucu gözlük,1 set,8.2,,Lehim ve kesim sırasında gözü korur.
-M08-P01,"Pompa gövdesi, 3B baskı (motor yatağı, mil yatağı, şırınga yatağı)",1 set,8.2,,Şırınga ve mil yatakları aynı eksende olmalı.
-M08-P02,"NEMA 17 step motor (1,8°, turda 200 adım)",1 set,8.2,,Sürücü kartının akım aralığıyla eşleştir.
-M08-P03,"M6 vidalı mil (1,0 mm adım), M6 somun, esnek kaplin, 2 kılavuz çubuk",1 set,8.2,,Mil adımını yazılımdaki LEAD_MM ile karşılaştır.
-M08-P04,"İtici blok, 3B baskı",1 set,8.2,,Blok kılavuzlarda sıkışmadan kaymalı.
-M08-P05,20 mL iğnesiz Luer kilitli şırınga ve uzatma hortumu (sadece su),1 set,8.2,,Hortum bağlantısına ve iç çapa bak. İğne kullanma.
-M08-P06,TMC2209 step motor sürücü kartı ve 100 µF kondansatör,1 set,8.2,,STEP ve DIR girişlerinin kart üzerindeki yerini doğrula.
-M08-P07,"Çubuk tipi yük hücresi, 5 kg",1 set,8.2,,Yük yönünü ve iki bağlantı yüzünü kontrol et.
-M08-P08,HX711 yük hücresi yükselteç kartı,1 set,8.2,,"Kart çıkışının 3,3 V girişlerle uyumunu denetle."
-M08-P09,Kollu mikro anahtar (2 adet),2,8.2,,İki uç için birer anahtar.
-M08-P10,"Basmalı düğme (3 adet: BAŞLAT/DUR, HIZ +, HIZ −)",3,8.2,,Düğmelerin çapraz kontaklarını multimetreyle bul.
-M08-P11,Pasif piezo buzzer ve 100 Ω direnç,1 set,8.2,,Direnç seri bağlanır.
-M08-P12,"Hassas terazi (0,01 g okumalı) ve su bardağı",1 set,8.4,,Su ve elektronik kutu için ayrı yer ayır.
+M08-P01,"Pompa gövdesi, 3B baskı (motor yatağı, mil yatağı, şırınga yatağı)",1,8.2,ahşap veya alüminyum profil gövde (motor ve mil aynı eksende kalmalı),depoda hazır baskı dosyası yok (ÖNERİ: kendi çizimin); PETG veya PLA yaklaşık 120 g; M3 vidalar; isteğe bağlı 2 adet 608 rulman; şırınga yatağını kendi şırınganın dış çapına göre çiz
+M08-P02,"NEMA 17 step motor (1,8°, turda 200 adım, 4 kablolu)",1,8.2,,mil çapı 5 mm; faz akımı sürücünün verebileceği akımı aşmasın; tork değeri üreticinin belgesindedir (DOĞRULANMADI)
+M08-P03,"M6 vidalı mil (diş adımı 1,0 mm), M6 somun, 5 mm – 6 mm esnek kaplin, 2 düz kılavuz çubuk",1 set,8.2,T8 trapez vidalı mil ve pirinç somun (daha az boşluk; ÖNERİ),mil düz olsun; masada yuvarlayınca sallanmasın; başka mil kullanırsan adımını config.h içinde LEAD_MM değerine yaz
+M08-P04,"İtici blok, 3B baskı (M6 somun yuvalı, iki çubuk delikli)",1,8.2,,PLA yaklaşık 20 g; blok dönmeden kaymalı
+M08-P05,"20 mL iğnesiz Luer kilitli şırınga ve Luer kilitli uzatma hortumu (yaklaşık 150 cm)",en az 2 şırınga ve 1 hortum,8.2,,sadece su; hortum insana bağlanmaz ve ucuna iğne takılmaz (B1 kural 5); iç çapı markaya göre değişir (DOĞRULANMADI); ölçüm için aynı markadan bir boş şırınga daha al
+M08-P06,TMC2209 step motor sürücü kartı (STEP/DIR girişli) ve 100 µF elektrolitik kondansatör (en az 16 V),1 set,8.2,A4988 veya DRV8825 (yaklaşık 8 V altında güvenilir değil; DOĞRULANMADI),besleme aralığı yaklaşık 4.75–29 V (DOĞRULANMADI); MS1 = MS2 = HIGH: 1/16 mikro adım (DOĞRULANMADI); Vref formülü kartın belgesindedir; motor kablosunu sürücü çalışırken takıp çıkarma
+M08-P07,"Çubuk tipi yük hücresi, 5 kg, 4 kablolu",1,8.2,,genelde HX711 kartıyla birlikte satılır; ok işareti kuvvet yönünü gösterir; kablo renkleri üreticiye göre değişir (DOĞRULANMADI); kapasitesinin üstünde yükleme
+M08-P08,HX711 yük hücresi yükselteç kartı,1,8.2,,3.3 V ile çalışmalı (DOĞRULANMADI); RATE ucu 10 örnek/s ayarında olmalı (DOĞRULANMADI); model 10 örnek/s için yazıldı
+M08-P09,Kollu mikro anahtar (ARKA ve ÖN),2,8.2,3B yazıcı sınır anahtarı kartı (kablo uçlarını wiring.md'ye göre bağla),COM ve NO uçları kullanılır; ÖN anahtarın yeri ders 8.3 YAP 6'da ayarlanır
+M08-P10,"Basmalı düğme (BAŞLAT/DUR, HIZ +, HIZ −; tact switch 6x6 mm)",3,8.2,M07-P04 ile aynı tip düğme,üç farklı renk başlık seç (ÖNERİ); D13 / D14 / D27 ile GND arasına çapraz bacaklardan bağlanır
+M08-P11,Pasif piezo buzzer ve 100 Ω direnç,1 set,8.2,,pasif tip al; ESP32 2000 Hz ses üretir; direnç D23 ile buzzer (+) arasına gelir
+M08-P12,Hassas terazi (0.01 g okumalı) ve su bardağı,1 set,8.4,ödünç terazi (okul veya üniversite laboratuvarı; ÖNERİ),mutfak terazisi genelde 1 g okur ve yetmez (DOĞRULANMADI); bardağın üstünü kapat (buharlaşma)
+C-P01,ESP32 DevKit V1 (38 pin),1,8.2,ESP32 DevKit V1 30 pin,30 pinli kartta pin sırası farklıdır; pin adlarına göre bağla
+C-P02,USB veri kablosu,1,8.3,,program yüklerken takılır; o sırada pil anahtarı kapalı olur (ÖNERİ)
+C-P03,18650 Li-ion hücre ve 2'li yuva,1 set,8.2,,motor sürücüsü pil voltajıyla (6.0–8.4 V) çalışır; 4 AA pil motor için zayıf kalabilir (DOĞRULANMADI); hücreler korumalı ve markalı olsun
+C-P04,Pil koruma kartı (BMS) 2S,1,8.2,,önceki modüllerin kartı kullanılabilir; çıkış akımı motoru beslemeye yetmeli (DOĞRULANMADI)
+C-P15,Buck dönüştürücü (voltaj düşürücü),1,8.2,,çıkışı multimetreyle 5.0 V'a ayarla; sadece ESP32'yi besler
+C-P14,"1,3"" OLED ekran (I2C, SH1106)",1,8.2,,önceki modüllerin ekranı kullanılabilir; program SH1106 sürücüsünü kullanır
+C-P05,Breadboard 830 delik,1,8.2,,ESP32 + TMC2209 + HX711 + üç düğme + buzzer için
+C-P06,Jumper kablo seti (erkek-dişi ve erkek-erkek) ve uzatma kabloları,1 set,8.2,,kutudan gövdeye 11 uzatma kablosu (yaklaşık 30 cm; motor 4 + yük hücresi 4 + sınır anahtarları 3) gerekir; motor için kalın kırmızı ve siyah kablo
+C-P08,Dijital multimetre,1,8.2,,buck ayarı; Vref ölçümü; motor sargılarını bulma; düğme ve kısa devre denetimi
+C-P17,Koruyucu gözlük,1,8.2,,delik açarken ve tıkanma sınamasında takılır (ders 8.4 YAP 5)

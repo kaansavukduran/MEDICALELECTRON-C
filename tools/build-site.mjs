@@ -866,7 +866,7 @@ function pompaPage() {
 <h2>Bu modelin sınırları</h2>
 <ul>
 <li>Gerçek pompada ilaç kütüphanesi, doz sınırları, çift kontrol ve hava kabarcığı algılama vardır. Bu modelde yoktur.</li>
-<li>Kompliyans, sürtünme ve mil yalpalaması tasarım değerleridir (ÖNERİ). Kendi modelinde notebook bölüm 6 ile ölç.</li>
+<li>Kompliyans, sürtünme ve mil yalpalaması tasarım değerleridir (ÖNERİ). Kompliyansı kendi modelinde notebook bölüm 5 ile ölç.</li>
 <li>Trompet eğrisi IEC 60601-2-24 yöntemine benzetildi. Standardın pencere, süre ve terazi koşulları DOĞRULANMADI.</li>
 </ul>`;
   const css = `.pu .oled{background:#05080c;color:#e8f0f4;border-radius:var(--radius);padding:10px 14px;min-width:210px;font-family:var(--font-mono)}.pu .oled .big{font-size:30px;font-weight:700;line-height:1.15;white-space:nowrap}.pu .oled .amb{font-size:13px;margin-top:4px;min-height:16px}.pu .oled .w{color:#ffcf5a;font-size:11px;font-weight:700;margin-top:6px}

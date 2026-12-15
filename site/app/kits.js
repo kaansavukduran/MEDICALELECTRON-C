@@ -470,7 +470,7 @@ kit({ id: "m08", modul: 8, ad: "Şırınga pompası modeli", oda: "yogun-bakim",
   rehber: "m08-siringa-pompasi/02-yap-devre.html",
   parts: (() => {
     const base = boxKit({ W: 20, D: 14, screen: [{ t: "10.0 mL/sa", size: 24, bold: true }, WARN, WARN2],
-      lidStep: "Kapakta üç düğmenin üstüne birer 6 mm delik aç (ÖNERİ). Uzatma kablolarını kutunun arka duvarındaki 8 mm delikten dışarı geçir (ÖNERİ). Kapağı kapat ve dört vidayı tak. Anahtarı aç; ekranda uyarı yazısını gör.",
+      lidStep: "Kapakta üç düğmenin üstüne birer 6 mm delik aç (ÖNERİ). On bir uzatma kablosunu kutunun arka duvarındaki 8 mm delikten dışarı geçir (ÖNERİ). Kapağı kapat ve dört vidayı tak. Anahtarı aç; ESP32'nin güç ışığını gör. Uyarı yazısı program yüklenince görünür.",
       wires: [[[[-1, 2.4, 1.0], [2, 4, -8], [0, 2, -10]], 0x2a9d8f], [[[-1, 2.4, 1.0], [4, 3.4, 3.5], [7.2, 1.6, 2.6]], 0xe76f51], [[[-1, 2.4, 1.0], [1, 3.0, 3.6], [2.2, 1.5, 4.3]], 0xf1f1f1]] });
     return base.concat([
       { id: "frame", name: "Pompa gövdesi (3B baskı)", kod: "M08-P01", group: "Mekanik", color: "#6c757d", mass: 0.12, explode: [0, 0, -12], stage: 4, order: 23,
