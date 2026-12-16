@@ -1,5 +1,7 @@
 # Tasarım dosyası · eğitim tipi nabız oksimetresi
 
+EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
 **Dosya OX-E01, revizyon 1.** Kapsam, MODÜL 2'nin optik ölçüm zinciridir. Bu dosya bir eğitim örneğidir. Klinik kullanım, klinik performans iddiası ve uygunluk beyanı kapsam dışındadır.
 
 ## Kullanım amacı ve ihtiyaç

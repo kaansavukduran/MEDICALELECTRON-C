@@ -1,5 +1,17 @@
 # Sürüm geçmişi
 
+## 3.1.0 · Baştan sona denetim ve ayrıntılı pompa rehberi
+
+- MODÜL 8 rehberi ayrıntılandırıldı: adımdan hacme hesap, devre, kod ve su deneyi. Her sayı notebook ve firmware ile karşılaştırıldı. Kablo tablosu ve malzeme listesi parça seçim nedenlerini içerir.
+- Rehberlerin h bölümü "DERS ÖZETİ" olarak kalır; soru yoktur (PLAN.md F9, kullanıcı kararı).
+- Ders ve oda metinlerinde okuyucuya klinik talimat veren cümleler "Klinikte ekip … yapar" biçimine çevrildi (90 ders, 613 adım korunur).
+- Cihaz ekranlarında tedavi ayarı gibi okunan değerler kaldırıldı ("SİMÜLASYON", "TEST BALONU"). Uyarı yazısı multimetre dahil her ekranda görünür.
+- MODÜL 12 ve 15 firmware'leri "EĞİTİM MODELİ – TANI İÇİN DEĞİL" satırını yazar. config.h açıklamaları Türkçe ve birimlidir.
+- MODÜL 15 dersleri tam YAP biçiminde ve uyarılı: rotor, besleme, sıcak yüzey.
+- MODÜL 10 kullanım metni firmware'deki ŞARJ ve OLAY düğmeleriyle aynıdır. MODÜL 16 bağlantıları GitHub'da da çalışır.
+- Doğrulanmamış standart sürümleri DOĞRULANMADI ile işaretlendi. VFDB kaynağı olarak PhysioNet gösterilir.
+- Rehberlerde 3B kaydırıcının adı düzeltildi: "Parçalara ayır".
+
 ## 3.0.0 · Sanal hastanede kesintisiz öğrenme
 
 - Hastanede her cihazın kullanım dersi ile etkileşimli montajı ayrı yerlerden sürdürülebiliyor. Katalogdaki bağlantılar da kaldığın adımı gösteriyor. Kayıtlar bu tarayıcıda kalıyor.

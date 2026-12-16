@@ -1,5 +1,7 @@
 # Risk yönetim kaydı · OX-E01
 
+EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
 ISO 14971 yaklaşımında tehlike, tehlikeli durum ve zarar birbirine bağlanır. Aşağıdaki önlemler eğitim tasarımı için belirlenmiştir. Her satırdaki doğrulama, kontrolün gerçekten çalıştığını gösterecek kayıttır.
 
 | No | Tehlikeli durum ve olası zarar | Kontrol | Doğrulama |

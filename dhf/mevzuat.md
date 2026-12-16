@@ -1,5 +1,7 @@
 # Klinik kanıt, mevzuat ve meslekler
 
+EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
 ## Klinik değerlendirme
 
 Önce amaçlanan kullanıcıyı, kullanım ortamını, hasta grubunu ve performans iddiasını tanımla. Mevcut literatürün ve benzer cihaz verisinin uygulanabilirliğini değerlendir. Nabız oksimetresinde hareket, düşük perfüzyon ve deri pigmentasyonu performansı etkileyebilir. Referans yöntem, alt gruplar, belirsizlik ve klinik açıdan kabul edilebilir hata çalışma başlamadan belirlenir. Sentetik PPG ve parmakta iki ekranın benzer sayı göstermesi klinik doğruluk kanıtı sağlamaz.

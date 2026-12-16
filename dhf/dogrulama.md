@@ -1,5 +1,7 @@
 # Doğrulama, yazılım ve üretim · OX-E01
 
+EĞİTİM MODELİ – TANI İÇİN DEĞİL
+
 | Test | Yöntem ve kabul | Kanıt durumu |
 |---|---|---|
 | V1 · hesap | Bilinen sentetik frekanstan nabız ve iki kanaldan R üret. Notebook ve simülatörün referans farkını yaz. | Mevcut otomatik model denetimi ve MODÜL 2 notebook'u hesap kanıtıdır. |
